@@ -21,40 +21,30 @@ for which a new license (GPL+exception) is in place.
 #include <QUuid>
 #include <QDebug>
 
-#include <cstdlib>
-
-#include "ui/customfdialog.h"
 #include "importsvm.h"
 #include "loadsaveplugin.h"
 #include "fileloader.h"
 #include "ui/missing.h"
 #include "ui/multiprogressdialog.h"
 #include "pageitem_imageframe.h"
-#include "pagesize.h"
-#include "prefscontext.h"
-#include "prefsfile.h"
 #include "prefsmanager.h"
-#include "prefstable.h"
 #include "ui/propertiespalette.h"
-#include "rawimage.h"
 #include "sccolorengine.h"
 #include "scconfig.h"
 #include "scmimedata.h"
-#include "scpaths.h"
 #include "scpattern.h"
 #include "scribus.h"
 #include "scribusdoc.h"
 #include "scribusview.h"
 #include "scribusXml.h"
 #include "scribuscore.h"
-#include "sctextstream.h"
 #include "selection.h"
 #include "undomanager.h"
 #include "util.h"
 #include "util_file.h"
-#include "util_formats.h"
 #include "util_math.h"
 
+// Constants not yet in use are commented out
 constexpr quint16 U_PMR_HEADER                  = 0x4001;
 constexpr quint16 U_PMR_ENDOFFILE               = 0x4002;
 constexpr quint16 U_PMR_COMMENT                 = 0x4003;
@@ -120,7 +110,7 @@ constexpr quint32 U_BT_TextureFill              = 0x02;
 constexpr quint32 U_BT_PathGradient             = 0x03;
 constexpr quint32 U_BT_LinearGradient           = 0x04;
 
-constexpr quint32 U_OT_Invalid                  = 0x00;
+// constexpr quint32 U_OT_Invalid                  = 0x00;
 constexpr quint32 U_OT_Brush                    = 0x01;
 constexpr quint32 U_OT_Pen                      = 0x02;
 constexpr quint32 U_OT_Path                     = 0x03;
@@ -128,7 +118,7 @@ constexpr quint32 U_OT_Region                   = 0x04;
 constexpr quint32 U_OT_Image                    = 0x05;
 constexpr quint32 U_OT_Font                     = 0x06;
 constexpr quint32 U_OT_StringFormat             = 0x07;
-constexpr quint32 U_OT_ImageAttributes          = 0x08;
+// constexpr quint32 U_OT_ImageAttributes          = 0x08;
 constexpr quint32 U_OT_CustomLineCap            = 0x09;
 
 constexpr quint32 U_UT_World                    = 0x00;
@@ -157,7 +147,7 @@ constexpr quint8  U_PPT_Start                   = 0x00;
 constexpr quint8  U_PPT_Line                    = 0x01;
 constexpr quint8  U_PPT_Bezier                  = 0x03;
 
-constexpr quint32 U_SA_Near                     = 0x00;
+// constexpr quint32 U_SA_Near                     = 0x00;
 constexpr quint32 U_SA_Center                   = 0x01;
 constexpr quint32 U_SA_Far                      = 0x02;
 
@@ -167,75 +157,75 @@ constexpr quint32 U_HSP_ForwardDiagonal         = 0x00000002;
 constexpr quint32 U_HSP_BackwardDiagonal        = 0x00000003;
 constexpr quint32 U_HSP_LargeGrid               = 0x00000004;
 constexpr quint32 U_HSP_DiagonalCross           = 0x00000005;
-constexpr quint32 U_HSP_05Percent               = 0x00000006;
-constexpr quint32 U_HSP_10Percent               = 0x00000007;
-constexpr quint32 U_HSP_20Percent               = 0x00000008;
-constexpr quint32 U_HSP_25Percent               = 0x00000009;
-constexpr quint32 U_HSP_30Percent               = 0x0000000A;
-constexpr quint32 U_HSP_40Percent               = 0x0000000B;
-constexpr quint32 U_HSP_50Percent               = 0x0000000C;
-constexpr quint32 U_HSP_60Percent               = 0x0000000D;
-constexpr quint32 U_HSP_70Percent               = 0x0000000E;
-constexpr quint32 U_HSP_75Percent               = 0x0000000F;
-constexpr quint32 U_HSP_80Percent               = 0x00000010;
-constexpr quint32 U_HSP_90Percent               = 0x00000011;
-constexpr quint32 U_HSP_LightDownwardDiagonal   = 0x00000012;
-constexpr quint32 U_HSP_LightUpwardDiagonal     = 0x00000013;
-constexpr quint32 U_HSP_DarkDownwardDiagonal    = 0x00000014;
-constexpr quint32 U_HSP_DarkUpwardDiagonal      = 0x00000015;
-constexpr quint32 U_HSP_WideDownwardDiagonal    = 0x00000016;
-constexpr quint32 U_HSP_WideUpwardDiagonal      = 0x00000017;
-constexpr quint32 U_HSP_LightVertical           = 0x00000018;
-constexpr quint32 U_HSP_LightHorizontal         = 0x00000019;
-constexpr quint32 U_HSP_NarrowVertical          = 0x0000001A;
-constexpr quint32 U_HSP_NarrowHorizontal        = 0x0000001B;
-constexpr quint32 U_HSP_DarkVertical            = 0x0000001C;
-constexpr quint32 U_HSP_DarkHorizontal          = 0x0000001D;
-constexpr quint32 U_HSP_DashedDownwardDiagonal  = 0x0000001E;
-constexpr quint32 U_HSP_DashedUpwardDiagonal    = 0x0000001F;
-constexpr quint32 U_HSP_DashedHorizontal        = 0x00000020;
-constexpr quint32 U_HSP_DashedVertical          = 0x00000021;
-constexpr quint32 U_HSP_SmallConfetti           = 0x00000022;
-constexpr quint32 U_HSP_LargeConfetti           = 0x00000023;
-constexpr quint32 U_HSP_ZigZag                  = 0x00000024;
-constexpr quint32 U_HSP_Wave                    = 0x00000025;
-constexpr quint32 U_HSP_DiagonalBrick           = 0x00000026;
-constexpr quint32 U_HSP_HorizontalBrick         = 0x00000027;
-constexpr quint32 U_HSP_Weave                   = 0x00000028;
-constexpr quint32 U_HSP_Plaid                   = 0x00000029;
-constexpr quint32 U_HSP_Divot                   = 0x0000002A;
-constexpr quint32 U_HSP_DottedGrid              = 0x0000002B;
-constexpr quint32 U_HSP_DottedDiamond           = 0x0000002C;
-constexpr quint32 U_HSP_Shingle                 = 0x0000002D;
-constexpr quint32 U_HSP_Trellis                 = 0x0000002E;
-constexpr quint32 U_HSP_Sphere                  = 0x0000002F;
-constexpr quint32 U_HSP_SmallGrid               = 0x00000030;
-constexpr quint32 U_HSP_SmallCheckerBoard       = 0x00000031;
-constexpr quint32 U_HSP_LargeCheckerBoard       = 0x00000032;
-constexpr quint32 U_HSP_OutlinedDiamond         = 0x00000033;
-constexpr quint32 U_HSP_SolidDiamond            = 0x00000034;
+// constexpr quint32 U_HSP_05Percent               = 0x00000006;
+// constexpr quint32 U_HSP_10Percent               = 0x00000007;
+// constexpr quint32 U_HSP_20Percent               = 0x00000008;
+// constexpr quint32 U_HSP_25Percent               = 0x00000009;
+// constexpr quint32 U_HSP_30Percent               = 0x0000000A;
+// constexpr quint32 U_HSP_40Percent               = 0x0000000B;
+// constexpr quint32 U_HSP_50Percent               = 0x0000000C;
+// constexpr quint32 U_HSP_60Percent               = 0x0000000D;
+// constexpr quint32 U_HSP_70Percent               = 0x0000000E;
+// constexpr quint32 U_HSP_75Percent               = 0x0000000F;
+// constexpr quint32 U_HSP_80Percent               = 0x00000010;
+// constexpr quint32 U_HSP_90Percent               = 0x00000011;
+// constexpr quint32 U_HSP_LightDownwardDiagonal   = 0x00000012;
+// constexpr quint32 U_HSP_LightUpwardDiagonal     = 0x00000013;
+// constexpr quint32 U_HSP_DarkDownwardDiagonal    = 0x00000014;
+// constexpr quint32 U_HSP_DarkUpwardDiagonal      = 0x00000015;
+// constexpr quint32 U_HSP_WideDownwardDiagonal    = 0x00000016;
+// constexpr quint32 U_HSP_WideUpwardDiagonal      = 0x00000017;
+// constexpr quint32 U_HSP_LightVertical           = 0x00000018;
+// constexpr quint32 U_HSP_LightHorizontal         = 0x00000019;
+// constexpr quint32 U_HSP_NarrowVertical          = 0x0000001A;
+// constexpr quint32 U_HSP_NarrowHorizontal        = 0x0000001B;
+// constexpr quint32 U_HSP_DarkVertical            = 0x0000001C;
+// constexpr quint32 U_HSP_DarkHorizontal          = 0x0000001D;
+// constexpr quint32 U_HSP_DashedDownwardDiagonal  = 0x0000001E;
+// constexpr quint32 U_HSP_DashedUpwardDiagonal    = 0x0000001F;
+// constexpr quint32 U_HSP_DashedHorizontal        = 0x00000020;
+// constexpr quint32 U_HSP_DashedVertical          = 0x00000021;
+// constexpr quint32 U_HSP_SmallConfetti           = 0x00000022;
+// constexpr quint32 U_HSP_LargeConfetti           = 0x00000023;
+// constexpr quint32 U_HSP_ZigZag                  = 0x00000024;
+// constexpr quint32 U_HSP_Wave                    = 0x00000025;
+// constexpr quint32 U_HSP_DiagonalBrick           = 0x00000026;
+// constexpr quint32 U_HSP_HorizontalBrick         = 0x00000027;
+// constexpr quint32 U_HSP_Weave                   = 0x00000028;
+// constexpr quint32 U_HSP_Plaid                   = 0x00000029;
+// constexpr quint32 U_HSP_Divot                   = 0x0000002A;
+// constexpr quint32 U_HSP_DottedGrid              = 0x0000002B;
+// constexpr quint32 U_HSP_DottedDiamond           = 0x0000002C;
+// constexpr quint32 U_HSP_Shingle                 = 0x0000002D;
+// constexpr quint32 U_HSP_Trellis                 = 0x0000002E;
+// constexpr quint32 U_HSP_Sphere                  = 0x0000002F;
+// constexpr quint32 U_HSP_SmallGrid               = 0x00000030;
+// constexpr quint32 U_HSP_SmallCheckerBoard       = 0x00000031;
+// constexpr quint32 U_HSP_LargeCheckerBoard       = 0x00000032;
+// constexpr quint32 U_HSP_OutlinedDiamond         = 0x00000033;
+// constexpr quint32 U_HSP_SolidDiamond            = 0x00000034;
 
 constexpr quint32 U_LS_Solid                    = 0x00;
 constexpr quint32 U_LS_Dash                     = 0x01;
 constexpr quint32 U_LS_Dot                      = 0x02;
 constexpr quint32 U_LS_DashDot                  = 0x03;
 constexpr quint32 U_LS_DashDotDot               = 0x04;
-constexpr quint32 U_LS_Custom                   = 0x05;
+// constexpr quint32 U_LS_Custom                   = 0x05;
 
 constexpr quint32 U_LJT_Miter                   = 0x00;
 constexpr quint32 U_LJT_Bevel                   = 0x01;
 constexpr quint32 U_LJT_Round                   = 0x02;
-constexpr quint32 U_LJT_MiterClipped            = 0x03;
+// constexpr quint32 U_LJT_MiterClipped            = 0x03;
 
 constexpr quint32 U_LCT_Flat                    = 0x00;
 constexpr quint32 U_LCT_Square                  = 0x01;
 constexpr quint32 U_LCT_Round                   = 0x02;
 
-constexpr quint32 U_MDT_Wmf                     = 0x01;
+// constexpr quint32 U_MDT_Wmf                     = 0x01;
 constexpr quint32 U_MDT_WmfPlaceable            = 0x02;
 constexpr quint32 U_MDT_Emf                     = 0x03;
-constexpr quint32 U_MDT_EmfPlusOnly             = 0x04;
-constexpr quint32 U_MDT_EmfPlusDual             = 0x05;
+// constexpr quint32 U_MDT_EmfPlusOnly             = 0x04;
+// constexpr quint32 U_MDT_EmfPlusDual             = 0x05;
 
 constexpr quint32 U_IDT_Bitmap                  = 0x01;
 constexpr quint32 U_IDT_Metafile                = 0x02;
@@ -245,15 +235,15 @@ constexpr quint32   U_PF_4bppIndexed            = 0x00030402;
 constexpr quint32   U_PF_8bppIndexed            = 0x00030803;
 constexpr quint32   U_PF_16bppGrayScale         = 0x00101004;
 constexpr quint32   U_PF_16bppRGB555            = 0x00021005;
-constexpr quint32   U_PF_16bppRGB565            = 0x00021006;
-constexpr quint32   U_PF_16bppARGB1555          = 0x00061007;
+// / constexpr quint32   U_PF_16bppRGB565            = 0x00021006;
+// / constexpr quint32   U_PF_16bppARGB1555          = 0x00061007;
 constexpr quint32   U_PF_24bppRGB               = 0x00021808;
 constexpr quint32   U_PF_32bppRGB               = 0x00022009;
 constexpr quint32   U_PF_32bppARGB              = 0x0026200A;
-constexpr quint32   U_PF_32bppPARGB             = 0x000E200B;
-constexpr quint32   U_PF_48bppRGB               = 0x0010300C;
-constexpr quint32   U_PF_64bppARGB              = 0x0034400D;
-constexpr quint32   U_PF_64bppPARGB             = 0x001A400E;
+// constexpr quint32   U_PF_32bppPARGB             = 0x000E200B;
+// constexpr quint32   U_PF_48bppRGB               = 0x0010300C;
+// constexpr quint32   U_PF_64bppARGB              = 0x0034400D;
+// constexpr quint32   U_PF_64bppPARGB             = 0x001A400E;
 
 #define   U_IE_BlurEffectGuid                     "{633C80A4-1843-482B-9EF2-BE2834C5FDD4}"
 #define   U_IE_BrightnessContrastEffectGuid       "{D3A1DBE1-8EC4-4C17-9F4C-EA97AD1C343D}"
@@ -267,16 +257,16 @@ constexpr quint32   U_PF_64bppPARGB             = 0x001A400E;
 #define   U_IE_SharpenEffectGuid                  "{63CBF3EE-C526-402C-8F71-62C540BF5142}"
 #define   U_IE_TintEffectGuid                     "{1077AF00-2848-4441-9489-44AD4C2D7A2C}"
 
-constexpr quint32 U_RNDT_Kids                   = 0x00000000;
+// constexpr quint32 U_RNDT_Kids                   = 0x00000000;
 constexpr quint32 U_RNDT_And                    = 0x00000001;
 constexpr quint32 U_RNDT_Or                     = 0x00000002;
-constexpr quint32 U_RNDT_Xor                    = 0x00000003;
+// constexpr quint32 U_RNDT_Xor                    = 0x00000003;
 constexpr quint32 U_RNDT_Exclude                = 0x00000004;
 constexpr quint32 U_RNDT_Complement             = 0x00000005;
 constexpr quint32 U_RNDT_Rect                   = 0x10000000;
 constexpr quint32 U_RNDT_Path                   = 0x10000001;
-constexpr quint32 U_RNDT_Empty                  = 0x10000002;
-constexpr quint32 U_RNDT_Infinite               = 0x10000003;
+// constexpr quint32 U_RNDT_Empty                  = 0x10000002;
+// constexpr quint32 U_RNDT_Infinite               = 0x10000003;
 
 SvmPlug::SvmPlug(ScribusDoc* doc, int flags)
 {
