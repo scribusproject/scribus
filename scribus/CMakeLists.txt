@@ -119,11 +119,6 @@ if(HAVE_PODOFO)
 
 endif()
 
-if(HAVE_HYPHEN)
-	target_link_libraries(${EXE_NAME} PRIVATE ${HYPHEN_LIBRARY})
-endif()
-
-
 if(GESTURE_FRAME_PREVIEW)
 	 message(STATUS "Enable gesture frame preview [experimental]")
 	 set(GESTURE_FRAME_PREVIEW_SOURCES	pageitempreview.cpp)
@@ -172,6 +167,11 @@ else()
 		${GESTURE_FRAME_PREVIEW_SOURCES}
 	)
 endif ()
+
+if(HAVE_HYPHEN)
+	include_directories(${HYPHEN_INCLUDE_DIR})
+	target_link_libraries(${EXE_NAME} PRIVATE ${HYPHEN_LIBRARIES})
+endif()
 
 if(WANT_PCH)
 	target_precompile_headers(${EXE_NAME} PRIVATE scribus_pch.h)

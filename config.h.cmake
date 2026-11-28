@@ -37,5 +37,6 @@
 #cmakedefine HAVE_XML 1
 #cmakedefine HUNSPELL_VERSION "@HUNSPELL_VERSION@"
 #cmakedefine HAVE_HUNSPELL "@HAVE_HUNSPELL@"
+#cmakedefine HAVE_HYPHEN 1
 #cmakedefine WITH_TESTS 1
 #cmakedefine WORDS_BIGENDIAN 1

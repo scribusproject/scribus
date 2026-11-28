@@ -76,7 +76,8 @@ bool Hyphenator::loadDict(const QString& name)
 	if (!file.open(QIODevice::ReadOnly))
 		return false;
 
-	m_codec = QTextCodec::codecForName(file.readLine());
+	const QByteArray encoding = file.readLine().trimmed();
+	m_codec = QTextCodec::codecForName(encoding);
 	if (!m_codec)
 	{
 		qDebug()<<"Unable to load lines from Hyphenator file";

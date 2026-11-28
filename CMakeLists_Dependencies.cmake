@@ -262,6 +262,31 @@ else()
 endif()
 #>>HUNSPELL for Spelling support
 
+#<<HYPHEN for Hyphenation support
+# Bundled hyphen is used by default on platforms where we ship self-contained
+# application bundles (macOS, Windows).
+if(APPLE OR WIN32)
+	set(WITH_HYPHEN_DEFAULT OFF)
+else()
+	set(WITH_HYPHEN_DEFAULT ON)
+endif()
+option(WITH_HYPHEN "Enable support for system libhyphen" ${WITH_HYPHEN_DEFAULT})
+if (WITH_HYPHEN)
+	find_package(HYPHEN)
+	if (HYPHEN_FOUND)
+		if (HYPHEN_VERSION AND HYPHEN_VERSION VERSION_LESS "2.8.10")
+			message(STATUS "Hyphen ${HYPHEN_VERSION} is too old - Using bundled hyphen")
+			set(HYPHEN_FOUND FALSE)
+		else()
+			message(STATUS "Hyphen Found OK")
+			set(HAVE_HYPHEN ON)
+		endif()
+	else()
+		message(STATUS "Hyphen NOT found - Using bundled hyphen")
+	endif()
+endif()
+#>>HYPHEN for Hyphenation support
+
 
 
 #<<Boost for 2Geom Tools

@@ -13,7 +13,12 @@ for which a new license (GPL+exception) is in place.
 #include <QSet>
 
 #include "scribusapi.h"
+#include "scconfig.h"
+#ifdef HAVE_HYPHEN
+#include <hyphen.h>
+#else
 #include "third_party/hyphen/hyphen.h"
+#endif
 
 class ScribusDoc;
 class ScribusMainWindow;
