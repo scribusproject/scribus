@@ -22,7 +22,7 @@ InsertTable::InsertTable( QWidget* parent, int maxRow, int maxCol ) : QDialog( p
 	layout2->setSpacing(6);
 	Cols = new QSpinBox(this);
 	Cols->setRange(1, maxCol);
-	Cols->setValue(1);
+	Cols->setValue(4);
 	layout2->addWidget( Cols, 1, 1 );
 	Text1 = new QLabel( tr( "Number of rows:" ), this);
 	Text2 = new QLabel( tr( "Number of columns:" ), this);
@@ -30,7 +30,7 @@ InsertTable::InsertTable( QWidget* parent, int maxRow, int maxCol ) : QDialog( p
 	layout2->addWidget( Text2, 1, 0 );
 	Rows = new QSpinBox(this);
 	Rows->setRange(1, maxRow);
-	Rows->setValue(1);
+	Rows->setValue(4);
 	layout2->addWidget( Rows, 0, 1 );
 	InsertTableLayout->addLayout( layout2 );
 	layout1 = new QHBoxLayout();
