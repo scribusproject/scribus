@@ -65,7 +65,7 @@ void ContextMenu::processSelection()
 	int selectedItemCount = m_Sel.count();
 	if (selectedItemCount == 0)
 		return;
-	
+
 	PageItem* currItem = nullptr;
 	for (int i = 0; i < selectedItemCount; ++i)
 	{
@@ -85,7 +85,7 @@ void ContextMenu::createMenuItems_Selection()
 	//Find our doc from first item in selection if we have an item
 	PageItem *currItem = m_Sel.itemAt(0);
 	assert(m_doc!=nullptr && currItem!=nullptr);
-	
+
 	QMenu *menuConvertTo = new QMenu(this);
 	QMenu *menuEditContent = new QMenu(this);
 	QMenu *menuInfo = new QMenu(this);
@@ -100,6 +100,66 @@ void ContextMenu::createMenuItems_Selection()
 	QMenu *menuEdit = new QMenu(this);
 	QMenu *menuImage = new QMenu(this);
 //	QMenu *menuWeld = new QMenu(this);
+
+	//<<-- Text frame in edit mode, add spelling options to menu first
+
+	// Inside the modeEdit block, after the existing marks menu
+	if (selectedItemCount == 1 && currItem->isTextFrame() && TextFrameSpellChecker::instance()->isEnabled())
+	{
+		PageItem_TextFrame* tf = currItem->asTextFrame();
+		bool addedEntry = false;
+		// Convert current cursor position to text position
+		QPointF canvasPoint = m_doc->view()->m_canvas->globalToCanvas(QCursor::pos()).toQPointF();
+		int textPos = tf->textPositionFromPoint(canvasPoint);
+
+		// Check if cursor is over a misspelled word
+		const QVector<SpellError> errors = TextFrameSpellChecker::instance()->getErrors(tf);
+
+		for (const SpellError& error : errors)
+		{
+			if (textPos >= error.position && textPos < error.position + error.length)
+			{
+				// addSeparator();
+
+				// Fetch suggestions now — only for this one word
+				QStringList suggestions = getSpellingSuggestions(error.word, error.language);
+
+				if (suggestions.isEmpty())
+				{
+					QAction* act = addAction(tr("No suggestions for \"%1\"").arg(error.word));
+					act->setEnabled(false);
+				}
+				else
+				{
+					// QMenu* spellMenu = new QMenu(this);
+					// QAction* menuAct = addMenu(spellMenu);
+					// menuAct->setText(tr("Spelling: \"%1\"").arg(error.word));
+
+					for (const QString& suggestion : suggestions)
+					{
+						QAction* sugAct = addAction(suggestion);
+						addedEntry = true;
+						// Connect to replace the word in the frame
+						connect(sugAct, &QAction::triggered, this, [this, tf, error, suggestion]() { replaceSpellingError(tf, error, suggestion); } );
+					}
+
+					// spellMenu->addSeparator();
+					// QAction* ignoreAct = spellMenu->addAction(tr("Ignore"));
+					// connect(ignoreAct, &QAction::triggered, this,
+					// 	[tf, error]() {
+					// 		// For now just triggers a recheck which will
+					// 		// re-evaluate — proper ignore list is future work
+					// 		TextFrameSpellChecker::instance()->frameTextChanged(tf);
+					// 	});
+				}
+				break; // Only show menu for the word under cursor
+			}
+		}
+		if (addedEntry)
+			addSeparator();
+	}
+
+	//-->>
 
 	//<-- Add Info
 	//Test new method with image frames first
@@ -124,10 +184,10 @@ void ContextMenu::createMenuItems_Selection()
 		infoGroupLayout->setAlignment( Qt::AlignTop );
 		infoGroupLayout->setSpacing(3);
 		infoGroupLayout->setContentsMargins(3, 3, 3, 3);
-		if (currItem->createInfoGroup(infoGroup, infoGroupLayout)) 
+		if (currItem->createInfoGroup(infoGroup, infoGroupLayout))
 		{
 			int row = infoGroupLayout->rowCount(); // <a.l.e>
-	
+
 			QLabel *printCT = new QLabel(infoGroup);
 			QLabel *printT = new QLabel(infoGroup);
 			printCT->setText( tr("Print: "));
@@ -137,11 +197,11 @@ void ContextMenu::createMenuItems_Selection()
 			else
 				printT->setText( tr("Disabled"));
 			infoGroupLayout->addWidget( printT, row, 1 ); // </a.l.e>
-					
+
 			QWidgetAction* MenAct = new QWidgetAction(this);
 			MenAct->setDefaultWidget(infoGroup);
 			menuInfo->addAction(MenAct);
-	
+
 			QAction *act = addMenu(menuInfo);
 			act->setText( tr("In&fo"));
 		}
@@ -240,61 +300,7 @@ void ContextMenu::createMenuItems_Selection()
 			}
 
 
-			// Inside the modeEdit block, after the existing marks menu
-			if (TextFrameSpellChecker::instance()->isEnabled() && selectedItemCount == 1 && currItem->isTextFrame())
-			{
-				PageItem_TextFrame* tf = currItem->asTextFrame();
 
-				// Convert current cursor position to text position
-				QPointF canvasPoint = m_doc->view()->m_canvas->globalToCanvas(QCursor::pos()).toQPointF();
-				int textPos = tf->textPositionFromPoint(canvasPoint); // see note below
-
-				// Check if cursor is over a misspelled word
-				const QVector<SpellError> errors = TextFrameSpellChecker::instance()->getErrors(tf);
-
-				for (const SpellError& error : errors)
-				{
-					if (textPos >= error.position && textPos < error.position + error.length)
-					{
-						addSeparator();
-
-						// Fetch suggestions now — only for this one word
-						QStringList suggestions = getSpellingSuggestions(error.word, error.language);
-
-						if (suggestions.isEmpty())
-						{
-							QAction* act = addAction(tr("No suggestions for \"%1\"").arg(error.word));
-							act->setEnabled(false);
-						}
-						else
-						{
-							QMenu* spellMenu = new QMenu(this);
-							QAction* menuAct = addMenu(spellMenu);
-							menuAct->setText(tr("Spelling: \"%1\"").arg(error.word));
-
-							for (const QString& suggestion : suggestions)
-							{
-								QAction* sugAct = spellMenu->addAction(suggestion);
-								// Connect to replace the word in the frame
-								connect(sugAct, &QAction::triggered, this,
-									[this, tf, error, suggestion]() {
-									replaceSpellingError(tf, error, suggestion);
-								});
-							}
-
-							spellMenu->addSeparator();
-							QAction* ignoreAct = spellMenu->addAction(tr("Ignore"));
-							connect(ignoreAct, &QAction::triggered, this,
-								[tf, error]() {
-									// For now just triggers a recheck which will
-									// re-evaluate — proper ignore list is future work
-									TextFrameSpellChecker::instance()->frameTextChanged(tf);
-								});
-						}
-						break; // Only show menu for the word under cursor
-					}
-				}
-			}
 
 
 		}
@@ -371,7 +377,7 @@ void ContextMenu::createMenuItems_Selection()
 				act->setText( tr("Preview Settings"));
 			}
 		}
-		
+
 		if (m_actionList.contains("styleImageEffects"))
 			menuImage->addAction(m_ScMW->scrActions["styleImageEffects"]);
 		if (m_actionList.contains("editEditWithImageEditor"))
@@ -415,7 +421,7 @@ void ContextMenu::createMenuItems_Selection()
 				}
 			}
 		}
-		
+
 		if ((selectedItemCount == 1) && currItem->isTextFrame())
 		{
 			if (currItem->itemText.isNotEmpty())
@@ -429,7 +435,7 @@ void ContextMenu::createMenuItems_Selection()
 
 	addSeparator();
 
-	
+
 	if (selectedItemCount > 0)
 	{
 		//<-- Item Locking
@@ -508,7 +514,7 @@ void ContextMenu::createMenuItems_Selection()
 		}
 	}
 	//-->
-	
+
 	//<-- Add Convert To Items
 	if (m_doc->appMode != modeEdit && (itemsAreSameType || currItem->isSingleSel)) //Create convertTo Menu
 	{
@@ -598,7 +604,7 @@ void ContextMenu::createMenuItems_Selection()
 	actEdit->setText( tr("Edit"));
 	//-->
 	//-->
-	
+
 	//<-- Add Welding Menu
 	addSeparator();
 	if (selectedItemCount > 0 && m_doc->appMode != modeEdit)
@@ -617,7 +623,7 @@ void ContextMenu::createMenuItems_Selection()
 	if (selectedItemCount == 2 && m_doc->appMode != modeEdit)
 		addAction(m_ScMW->scrActions["itemWeld"]);
 	//-->
-	
+
 	//<-- Add Properties
 	addSeparator();
 
@@ -632,7 +638,7 @@ void ContextMenu::createMenuItems_NoSelection(double mx, double my)
 	if (selectedItemCount != 0)
 		return;
 	bool layerLocked = m_doc->layerLocked(m_doc->activeLayer());
-	
+
 	// PasteToPage() also handles a table on the clipboard, which is not Scribus
 	// data, by creating a table for it at dragX/dragY.
 	if (!layerLocked &&
@@ -652,7 +658,7 @@ void ContextMenu::createMenuItems_NoSelection(double mx, double my)
 		QMenu* menuPasteRecent = new QMenu(this);
 		QAction *act = addMenu(menuPasteRecent);
 		act->setText( tr("Paste Recent"));
-		
+
 		ScrAction *recentPasteAction;
 		foreach (recentPasteAction, m_ScMW->scrRecentPasteActions)
 			menuPasteRecent->addAction(recentPasteAction);
@@ -683,7 +689,7 @@ void ContextMenu::createMenuItems_NoSelection(double mx, double my)
 	addAction(m_ScMW->scrActions["viewSnapToGrid"]);
 	addAction(m_ScMW->scrActions["viewSnapToGuides"]);
 	addAction(m_ScMW->scrActions["viewSnapToItems"]);
-	
+
 	onAPage = (m_doc->OnPage(mx, my) != -1);
 	if (onAPage)
 	{
