@@ -433,8 +433,8 @@ bool XfigPlug::parseHeader(const QString& fName, double &x, double &y, double &b
 			return false;
 		}
 		QString orientation = readLineFromDataStream(ts);
-		QString justification = readLineFromDataStream(ts);
-		QString units = readLineFromDataStream(ts);
+		readLineFromDataStream(ts); // Justification
+		readLineFromDataStream(ts); // Units
 		QString papersize = readLineFromDataStream(ts);
 		PageSize ps(papersize);
 		if (orientation.startsWith("Landscape"))
@@ -1601,14 +1601,14 @@ bool XfigPlug::convert(const QString& fn)
 			QApplication::processEvents();
 		}
 		QDataStream ts(&f);
-		QString version = readLineFromDataStream(ts);
-		QString orientation = readLineFromDataStream(ts);
-		QString justification = readLineFromDataStream(ts);
-		QString units = readLineFromDataStream(ts);
-		QString papersize = readLineFromDataStream(ts);
-		QString magnification = readLineFromDataStream(ts);
-		QString multiple = readLineFromDataStream(ts);
-		QString transparent = readLineFromDataStream(ts);
+		readLineFromDataStream(ts); // Version
+		readLineFromDataStream(ts); // Orientation
+		readLineFromDataStream(ts); // Justification
+		readLineFromDataStream(ts); // Units
+		readLineFromDataStream(ts); // Paper size
+		readLineFromDataStream(ts); // Magnification
+		readLineFromDataStream(ts); // Multiple pages
+		readLineFromDataStream(ts); // Transparent colour
 		tmp = readLineFromDataStream(ts);
 		if (tmp.startsWith("#"))
 			tmp = readLineFromDataStream(ts);

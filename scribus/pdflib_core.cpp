@@ -131,7 +131,7 @@ public:
 	{
 		QByteArray result;
 
-		if (firstUse || 
+		if (firstUse ||
 			(fontName != prevState.fontName) ||
 			(fontSize != prevState.fontSize))
 		{
@@ -177,7 +177,6 @@ class PdfPainter: public TextLayoutPainter
 	QByteArray m_backBuffer;
 	QByteArray m_glyphBuffer;
 	QByteArray m_pathBuffer;
-	QMap<QString, PdfFont>  m_UsedFontsP;
 	PDFLibCore *m_pdf { nullptr };
 	uint m_PNr { 0 };
 	const ScPage* m_page { nullptr };
@@ -201,7 +200,7 @@ public:
 	{
 		if (gc.isControlGlyphs() || gc.isEmpty())
 			return;
-			
+
 		double current_x = 0.0;
 		for (const GlyphLayout& gl : gc.glyphs())
 		{
@@ -477,7 +476,7 @@ public:
 				transform.translate(x() + gl.xoffset + current_x, y() + gl.yoffset);
 				transform.scale(qMax(gc.scaleH(), 0.1), qMax(gc.scaleV(), 0.1));
 				m_textState.textMatrix = transform;
-				
+
 				m_glyphBuffer += m_textState.write(m_prevState);
 				m_prevState = m_textState;
 
@@ -567,7 +566,7 @@ public:
 PDFLibCore::PDFLibCore(ScribusDoc & docu)
 	: PDFLibCore(docu, docu.pdfOptions())
 {
-	
+
 }
 
 PDFLibCore::PDFLibCore(ScribusDoc & docu, const PDFOptions& options)
@@ -815,7 +814,7 @@ QByteArray PDFLibCore::EncString(const QByteArray & in, PdfId ObjNum)
 	{
 		return Pdf::toLiteralString(in);
 	}
-	
+
 	return Pdf::toHexString(writer.encryptBytes(in, ObjNum));
 }
 
@@ -960,13 +959,13 @@ bool PDFLibCore::PDF_Begin_Doc(const QString& fn, BookmarkView* vi)
 {
 	if (!writer.open(fn))
 		return false;
-	
+
 	inPattern = 0;
 	Bvie = vi;
 	BookMinUse = false;
 	UsedFontsP.clear();
 	UsedFontsF.clear();
-	
+
 	writer.writeHeader(Options.Version);
 
 	PDF_Begin_Catalog();
@@ -974,7 +973,7 @@ bool PDFLibCore::PDF_Begin_Doc(const QString& fn, BookmarkView* vi)
 	PDF_Begin_WriteUsedFonts(PDF_Begin_FindUsedFonts());
 	PDF_Begin_Colors();
 	PDF_Begin_Layers();
-	
+
 	return true;
 }
 
@@ -1161,9 +1160,9 @@ PDFLibCore::PDF_Begin_FindUsedFonts()
 	PageItem* pgit;
 	QMap<int, QByteArray> ind2PDFabr;
 	const QByteArray tmpf[] = { "/Courier", "/Courier-Bold", "/Courier-Oblique", "/Courier-BoldOblique",
-	                            "/Helvetica", "/Helvetica-Bold", "/Helvetica-Oblique", "/Helvetica-BoldOblique",
-	                            "/Times-Roman", "/Times-Bold", "/Times-Italic", "/Times-BoldItalic",
-	                            "/ZapfDingbats", "/Symbol" };
+								"/Helvetica", "/Helvetica-Bold", "/Helvetica-Oblique", "/Helvetica-BoldOblique",
+								"/Times-Roman", "/Times-Bold", "/Times-Italic", "/Times-BoldItalic",
+								"/ZapfDingbats", "/Symbol" };
 	size_t ar = sizeof(tmpf) / sizeof(*tmpf);
 	for (uint ax = 0; ax < ar; ++ax)
 		ind2PDFabr[ax] = tmpf[ax];
@@ -1740,7 +1739,7 @@ PdfFont PDFLibCore::PDF_EncodeCidFont(const QByteArray& fontName, ScFace& face, 
 	result.method = glyphmap.isEmpty()? Use_Embedded : Use_Subset;
 	result.encoding = glyphmap.isEmpty() ? Encode_IdentityH : Encode_Subset;
 	result.glyphmap = glyphmap;
-	
+
 	PdfId fontWidths2 = writer.newObject();
 	writer.startObj(fontWidths2);
 	QList<QByteArray> toUnicodeMaps;
@@ -1758,7 +1757,7 @@ PdfFont PDFLibCore::PDF_EncodeCidFont(const QByteArray& fontName, ScFace& face, 
 	auto lastIt = std::unique(keys.begin(), keys.end());
 	keys.erase(lastIt, keys.end());
 	bool seenNotDef = false;
-	
+
 	PutDoc("[ ");
 	for (auto git = keys.begin(); git != keys.end(); ++git)
 	{
@@ -1864,7 +1863,7 @@ PdfFont PDFLibCore::PDF_EncodeSimpleFont(const QByteArray& fontName, ScFace& fac
 
 	ScFace::FaceEncoding gl;
 	face.glyphNames(gl);
-	
+
 	int nglyphs = 0;
 	for (auto gli = gl.cbegin(); gli != gl.cend(); ++gli)
 	{
@@ -1873,7 +1872,7 @@ PdfFont PDFLibCore::PDF_EncodeSimpleFont(const QByteArray& fontName, ScFace& fac
 	}
 	++nglyphs;
 	//			qDebug() << QString("pdflib: nglyphs %1 max %2").arg(nglyphs).arg(face.maxGlyph());
-	
+
 	uint Fcc = nglyphs / 224;
 	if ((nglyphs % 224) != 0)
 		Fcc += 1;
@@ -2013,7 +2012,7 @@ PdfFont PDFLibCore::PDF_EncodeFormFont(const QByteArray& fontName, const ScFace&
 	PdfFont formFont;
 	formFont.name = Pdf::toName(fontName) + "Form";
 	formFont.usage = Used_in_Forms;
-	
+
 	PdfId fontWidthsForm = writer.newObject();
 	writer.startObj(fontWidthsForm);
 	PutDoc("[ 0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 ");
@@ -2103,7 +2102,7 @@ PdfFont PDFLibCore::PDF_WriteTtfSubsetFont(const QByteArray& fontName, ScFace& f
 	QByteArray subsetName = subsetTag + '+' + baseFont;
 	PdfId embeddedFontObj = PDF_EmbedFontObject(subset, QByteArray());
 	PdfId fontDes = PDF_WriteFontDescriptor(subsetName, face, face.format(), embeddedFontObj);
-	
+
 	PdfFont result = PDF_EncodeCidFont(fontName, face, subsetName, fontDes, usedGlyphs, glyphMap);
 	return result;
 }
@@ -2133,7 +2132,7 @@ PdfFont PDFLibCore::PDF_WriteCffSubsetFont(const QByteArray& fontName, ScFace& f
 	QByteArray subsetName = subsetTag + '+' + baseFont;
 	PdfId embeddedFontObj = PDF_EmbedFontObject(subset, "/CIDFontType0C");
 	PdfId fontDes = PDF_WriteFontDescriptor(subsetName, face, face.format(), embeddedFontObj);
-	
+
 	PdfFont result = PDF_EncodeCidFont(fontName, face, subsetName, fontDes, usedGlyphs, glyphMap);
 	return result;
 }
@@ -2174,7 +2173,7 @@ PdfFont PDFLibCore::PDF_WriteOpenTypeSubsetFont(const QByteArray& fontName, ScFa
 	QByteArray subsetName = subsetTag + '+' + baseFont;
 	PdfId embeddedFontObj = PDF_EmbedFontObject(subset, subType);
 	PdfId fontDes = PDF_WriteFontDescriptor(subsetName, face, face.format(), embeddedFontObj);
-	
+
 	PdfFont result = PDF_EncodeCidFont(fontName, face, subsetName, fontDes, usedGlyphs, glyphMap);
 	return result;
 }
@@ -2332,7 +2331,7 @@ void PDFLibCore::PDF_Begin_WriteUsedFonts(const QMap<QString, QMap<uint, QString
 		usedGlyphs.removeIf([](QMap<uint, QString>::iterator glyphIt) { return glyphIt.key() >= ScFace::CONTROL_GLYPHS; });
 		if (usedGlyphs.count() <= 0)
 			continue;
-		
+
 		// qDebug() << "pdf font" << it.key();
 		if (Options.OutlineList.contains(it.key()))
 		{
@@ -2369,10 +2368,10 @@ void PDFLibCore::PDF_Begin_WriteUsedFonts(const QMap<QString, QMap<uint, QString
 			else
 			{
 				PdfId embeddedFontObject = PDF_EmbedFontObject(it.key(), face);
-				
+
 				QByteArray baseFont  = sanitizeFontName(face.psName());
 				PdfId fontDescriptor = PDF_WriteFontDescriptor(baseFont, face, fformat, embeddedFontObject);
-				
+
 				QByteArray subtype = (fformat == ScFace::SFNT || fformat == ScFace::TTCF) ? "/TrueType" : "/Type1";
 
 				// Avoid using a custom font encoding for TrueType and OTF fonts. We were previously already avoiding
@@ -3234,7 +3233,7 @@ bool PDFLibCore::PDF_TemplatePage(const ScPage* pag, bool)
 			double maxBoxY = ActPageP->height() + Options.bleeds.top() + Options.bleeds.bottom();
 			PutDoc("/BBox [ " + FToStr(-bleedLeft) + " " + FToStr(-Options.bleeds.bottom()) + " " + FToStr(maxBoxX) + " " + FToStr(maxBoxY) + " ]\n");
 //				PutDoc("/BBox [ 0 0 " + FToStr(ActPageP->width()) + " " + FToStr(ActPageP->height()) + " ]\n");
-				
+
 			Pdf::ResourceDictionary dict;
 			dict.XObject.insert(pageData.ImgObjects);
 			dict.XObject.insert(pageData.XObjects);
@@ -3246,7 +3245,7 @@ bool PDFLibCore::PDF_TemplatePage(const ScPage* pag, bool)
 			dict.ColorSpace.append(asColorSpace(spotMap.values()));
 			writer.write("/Resources ");
 			writer.write(dict);
-				
+
 			if (Options.Compress)
 				Content = CompressArray(Content);
 			PutDoc("/Length " + Pdf::toPdf(Content.length() + 1));
@@ -3254,7 +3253,7 @@ bool PDFLibCore::PDF_TemplatePage(const ScPage* pag, bool)
 				PutDoc("\n/Filter /FlateDecode");
 			PutDoc(" >>\nstream\n" + EncStream(Content, templateObject) + "\nendstream");
 			writer.endObj(templateObject);
-				
+
 			int pIndex = doc.MasterPages.indexOf((ScPage* const) pag) + 1;
 			QByteArray name = QByteArray("master_page_obj_%1_%2")
 										.replace("%1", Pdf::toPdf(pIndex))
@@ -3355,7 +3354,7 @@ void PDFLibCore::PDF_End_Page()
 			PutPage(FToStr(maxBoxX - markDelta) + " " + FToStr(maxBoxY - Options.bleeds.top() - markOffs) + " m\n");
 			PutPage(FToStr(maxBoxX - markDelta - Options.markLength) + " " + FToStr(maxBoxY - Options.bleeds.top() - markOffs) + " l\n");
 			PutPage("S\n");
- 			PutPage(FToStr(maxBoxX - bleedRight - markOffs) + " " + FToStr(maxBoxY - markDelta) + " m\n");
+			PutPage(FToStr(maxBoxX - bleedRight - markOffs) + " " + FToStr(maxBoxY - markDelta) + " m\n");
 			PutPage(FToStr(maxBoxX - bleedRight - markOffs) + " " + FToStr(maxBoxY - markDelta - Options.markLength) + " l\n");
 			PutPage("S\n");
 		}
@@ -4228,9 +4227,9 @@ QByteArray PDFLibCore::PDF_PutSoftShadow(PageItem* ite)
 	writer.endObj(softMaskTransGroupObj);
 
 	PdfId softMaskGroupGStateObj = writeGState("/AIS false\n/BM /Normal\n"
-	                                           "/ca 1.0\n/CA 1.0\n"
-	                                           "/op false\n/OP false\n/OPM 1\n"
-	                                           "/SA true\n/SMask /None\n");
+											   "/ca 1.0\n/CA 1.0\n"
+											   "/op false\n/OP false\n/OPM 1\n"
+											   "/SA true\n/SMask /None\n");
 
 	PdfId softMaskGroupObj = writer.newObject();
 	writer.startObj(softMaskGroupObj);
@@ -5805,7 +5804,7 @@ QByteArray PDFLibCore::setTextSt(PageItem *ite, uint PNr, const ScPage* pag)
 	ite->OwnPage = PNr;
 	ite->layout();
 	ite->OwnPage = savedOwnPage;
-	
+
 	PdfPainter p(this, PNr, pag);
 	ite->textLayout.renderBackground(&p);
 	ite->textLayout.render(&p);
@@ -6159,7 +6158,7 @@ QByteArray PDFLibCore::PDF_TransparenzFill(const PageItem *currItem)
 		}
 		else
 		{
-			// # 15747: it looks this line incorrectly offset transparency 
+			// # 15747: it looks this line incorrectly offset transparency
 			// mpa.translate(bleedDisplacementX, bleedDisplacementY);
 			if (currItem->isImageFrame())
 			{
@@ -6278,7 +6277,7 @@ QByteArray PDFLibCore::PDF_TransparenzFill(const PageItem *currItem)
 		PutDoc(">>\n");
 		writer.endObj(patObject);
 		Patterns.insert("Pattern" + Pdf::toPdf(patObject), patObject);
-		
+
 		PdfId formObject = writer.newObject();
 		writer.startObj(formObject);
 		PutDoc("<<\n/Type /XObject\n/Subtype /Form\n");
@@ -6296,7 +6295,7 @@ QByteArray PDFLibCore::PDF_TransparenzFill(const PageItem *currItem)
 		dict.XObject.insert(pageData.XObjects);
 		writer.write(dict);
 		PutDoc("\n");
-		
+
 		QByteArray stre = "q\n";
 		if (currItem->isGroup())
 		{
@@ -6366,7 +6365,7 @@ QByteArray PDFLibCore::PDF_TransparenzFill(const PageItem *currItem)
 		dict.XObject.insert(pageData.XObjects);
 		writer.write(dict);
 		PutDoc("\n");
-		
+
 		QByteArray stre = "q\n";
 		if (currItem->isGroup() || (currItem->itemType() == PageItem::Symbol))
 		{
@@ -6664,7 +6663,7 @@ bool PDFLibCore::PDF_PatternFillStroke(QByteArray& output, const PageItem *currI
 	PutDoc("/XStep " + FToStr(pat->width) + "\n");
 	PutDoc("/YStep " + FToStr(pat->height) + "\n");
 	PutDoc("/Resources ");
-	
+
 	Pdf::ResourceDictionary dict;
 	dict.XObject.insert(pageData.ImgObjects);
 	dict.XObject.insert(pageData.XObjects);
@@ -6675,7 +6674,7 @@ bool PDFLibCore::PDF_PatternFillStroke(QByteArray& output, const PageItem *currI
 	dict.ColorSpace.append(asColorSpace(ICCProfiles.values()));
 	dict.ColorSpace.append(asColorSpace(spotMap.values()));
 	writer.write(dict);
-	
+
 	PutDoc("/Length " + Pdf::toPdf(tmp2.length()));
 	if (Options.Compress)
 		PutDoc("\n/Filter /FlateDecode");
@@ -6841,7 +6840,7 @@ bool PDFLibCore::PDF_MeshGradientFill(QByteArray& output, const PageItem *c)
 			PutDoc("/Filter /FlateDecode\n");
 		PutDoc(">>\nstream\n" + EncStream(dat, shadeObjectT) + "\nendstream");
 		writer.endObj(shadeObjectT);
-		
+
 		PdfId patObject = writer.newObject();
 		writer.startObj(patObject);
 		PutDoc("<<\n/Type /Pattern\n");
@@ -6858,7 +6857,7 @@ bool PDFLibCore::PDF_MeshGradientFill(QByteArray& output, const PageItem *c)
 		double lw = c->lineWidth();
 		PutDoc("/BBox [" + FToStr(-lw / 2.0) + " " + FToStr(lw / 2.0) + " " + FToStr(c->width() + lw) + " " + FToStr(-(c->height() + lw)) + " ]\n");
 		PutDoc("/Resources ");
-		
+
 		Pdf::ResourceDictionary dict;
 		dict.Pattern = Patterns;
 		writer.write(dict);
@@ -6913,7 +6912,7 @@ bool PDFLibCore::PDF_MeshGradientFill(QByteArray& output, const PageItem *c)
 			for (int sc = 0; sc < spotColorSet.count(); sc++)
 			{
 				PutDoc(" " + Pdf::toName(spotColorSet.at(sc).simplified()));
-				       // " /" + spotColorSet.at(sc).simplified().replace("#", "#23").replace( QRegularExpression("[\\s\\/\\{\\[\\]\\}\\<\\>\\(\\)\\%]"), "#20" ));
+					   // " /" + spotColorSet.at(sc).simplified().replace("#", "#23").replace( QRegularExpression("[\\s\\/\\{\\[\\]\\}\\<\\>\\(\\)\\%]"), "#20" ));
 				entx += " 0 1";
 			}
 			PutDoc(" ]\n");
@@ -6972,7 +6971,7 @@ bool PDFLibCore::PDF_MeshGradientFill(QByteArray& output, const PageItem *c)
 		PutDoc("/Filter /FlateDecode\n");
 	PutDoc(">>\nstream\n" + EncStream(dat, shadeObject) + "\nendstream");
 	writer.endObj(shadeObject);
-	
+
 	PdfId patObject = writer.newObject();
 	writer.startObj(patObject);
 	PutDoc("<<\n/Type /Pattern\n");
@@ -7181,11 +7180,11 @@ bool PDFLibCore::PDF_PatchMeshGradientFill(QByteArray& output, const PageItem *c
 		double lw = c->lineWidth();
 		PutDoc("/BBox [" + FToStr(-lw / 2.0) + " " + FToStr(lw / 2.0) + " " + FToStr(c->width() + lw) + " " + FToStr(-(c->height() + lw)) + " ]\n");
 		PutDoc("/Resources ");
-		
+
 		Pdf::ResourceDictionary dict;
 		dict.Pattern = Patterns;
 		writer.write(dict);
-		
+
 		QByteArray stre = "q\n" + SetClipPath(c) + "h\n";
 		stre += FToStr(fabs(c->lineWidth())) + " w\n";
 		stre += "/Pattern cs\n";
@@ -7236,7 +7235,7 @@ bool PDFLibCore::PDF_PatchMeshGradientFill(QByteArray& output, const PageItem *c
 			for (int sc = 0; sc < spotColorSet.count(); sc++)
 			{
 				PutDoc(" " + Pdf::toName(spotColorSet.at(sc).simplified()));
-				       //" /" + spotColorSet.at(sc).simplified().replace("#", "#23").replace( QRegularExpression("[\\s\\/\\{\\[\\]\\}\\<\\>\\(\\)\\%]"), "#20" ));
+					   //" /" + spotColorSet.at(sc).simplified().replace("#", "#23").replace( QRegularExpression("[\\s\\/\\{\\[\\]\\}\\<\\>\\(\\)\\%]"), "#20" ));
 				entx += " 0 1";
 			}
 			PutDoc(" ]\n");
@@ -7541,11 +7540,11 @@ bool PDFLibCore::PDF_DiamondGradientFill(QByteArray& output, const PageItem *c)
 		double lw = c->lineWidth();
 		PutDoc("/BBox [" + FToStr(-lw / 2.0) + " " + FToStr(lw / 2.0) + " " + FToStr(c->width() + lw) + " " + FToStr(-(c->height() + lw)) + " ]\n");
 		PutDoc("/Resources ");
-		
+
 		Pdf::ResourceDictionary dict;
 		dict.Pattern = Patterns;
 		writer.write(dict);
-		
+
 		QByteArray stre = "q\n" + SetClipPath(c) + "h\n";
 		stre += FToStr(fabs(c->lineWidth())) + " w\n";
 		stre += "/Pattern cs\n";
@@ -7596,7 +7595,7 @@ bool PDFLibCore::PDF_DiamondGradientFill(QByteArray& output, const PageItem *c)
 			for (int sc = 0; sc < spotColorSet.count(); sc++)
 			{
 				PutDoc(" " + Pdf::toName(spotColorSet.at(sc).simplified()));
-				       //" /" + spotColorSet.at(sc).simplified().replace("#", "#23").replace( QRegularExpression("[\\s\\/\\{\\[\\]\\}\\<\\>\\(\\)\\%]"), "#20" ));
+					   //" /" + spotColorSet.at(sc).simplified().replace("#", "#23").replace( QRegularExpression("[\\s\\/\\{\\[\\]\\}\\<\\>\\(\\)\\%]"), "#20" ));
 				entx += " 0 1";
 			}
 			PutDoc(" ]\n");
@@ -7904,11 +7903,11 @@ bool PDFLibCore::PDF_TensorGradientFill(QByteArray& output, const PageItem *c)
 		double lw = c->lineWidth();
 		PutDoc("/BBox [" + FToStr(-lw / 2.0) + " " + FToStr(lw / 2.0) + " " + FToStr(c->width() + lw) + " " + FToStr(-(c->height() + lw)) + " ]\n");
 		PutDoc("/Resources ");
-		
+
 		Pdf::ResourceDictionary dict;
 		dict.Pattern = Patterns;
 		writer.write(dict);
-		
+
 		QByteArray stre = "q\n" + SetClipPath(c) + "h\n";
 		stre += FToStr(fabs(c->lineWidth())) + " w\n";
 		stre += "/Pattern cs\n";
@@ -7959,7 +7958,7 @@ bool PDFLibCore::PDF_TensorGradientFill(QByteArray& output, const PageItem *c)
 			for (int sc = 0; sc < spotColorSet.count(); sc++)
 			{
 				PutDoc(" " + Pdf::toName(spotColorSet.at(sc).simplified()));
-				       //" /" + spotColorSet.at(sc).simplified().replace("#", "#23").replace( QRegularExpression("[\\s\\/\\{\\[\\]\\}\\<\\>\\(\\)\\%]"), "#20" ));
+					   //" /" + spotColorSet.at(sc).simplified().replace("#", "#23").replace( QRegularExpression("[\\s\\/\\{\\[\\]\\}\\<\\>\\(\\)\\%]"), "#20" ));
 				entx += " 0 1";
 			}
 			PutDoc(" ]\n");
@@ -8364,7 +8363,7 @@ bool PDFLibCore::PDF_GradientFillStroke(QByteArray& output, const PageItem *curr
 		double lw = currItem->lineWidth();
 		PutDoc("/BBox [" + FToStr(-lw / 2.0) + " " + FToStr(lw / 2.0) + " " + FToStr(currItem->width() + lw) + " " + FToStr(-(currItem->height() + lw)) + " ]\n");
 		PutDoc("/Resources ");
-		
+
 		Pdf::ResourceDictionary dict;
 		dict.Pattern = Patterns;
 		writer.write(dict);
@@ -8429,7 +8428,7 @@ bool PDFLibCore::PDF_GradientFillStroke(QByteArray& output, const PageItem *curr
 			for (int sc = 0; sc < spotColorSet.count(); sc++)
 			{
 				PutDoc("" + Pdf::toName(spotColorSet.at(sc).simplified()));
-				       //" /" + spotColorSet.at(sc).simplified().replace("#", "#23").replace( QRegularExpression("[\\s\\/\\{\\[\\]\\}\\<\\>\\(\\)\\%]"), "#20" ));
+					   //" /" + spotColorSet.at(sc).simplified().replace("#", "#23").replace( QRegularExpression("[\\s\\/\\{\\[\\]\\}\\<\\>\\(\\)\\%]"), "#20" ));
 			}
 			PutDoc(" ]\n");
 			PutDoc("/DeviceCMYK\n");
@@ -9771,7 +9770,7 @@ void PDFLibCore::PDF_xForm(PdfId objNr, double w, double h, const QByteArray& im
 	PutDoc("<<\n/Type /XObject\n/Subtype /Form\n");
 	PutDoc("/BBox [ 0 0 " + FToStr(w) + " " + FToStr(h) + " ]\n");
 	PutDoc("/Resources ");
-	
+
 	Pdf::ResourceDictionary dict;
 	dict.XObject.insert(pageData.ImgObjects);
 	dict.XObject.insert(pageData.XObjects);
@@ -9791,7 +9790,7 @@ void PDFLibCore::PDF_Form(const QByteArray& im) // unused? - av
 	writer.startObj(form);
 	PutDoc("<<\n");
 	PutDoc("/Resources ");
-	
+
 	Pdf::ResourceDictionary dict;
 	dict.Font = pageData.FObjects;
 	writer.write(dict);
@@ -9812,7 +9811,7 @@ bool PDFLibCore::PDF_EmbeddedPDF(PageItem* c, const QString& fn, double sx, doub
 	if (!Options.embedPDF)
 		return false;
 	fatalError = false;
-	
+
 #ifdef HAVE_PODOFO
 	// Try to catch potential pdf parsing exceptions early
 	// so we can use the raster fallback if needed
@@ -10486,7 +10485,7 @@ void PDFLibCore::copyPoDoFoDirect(const PoDoFo::PdfObject* obj, QList<PoDoFo::Pd
 			PutDoc("[");
 			for (uint i = 0; i < array.size(); ++i)
 				copyPoDoFoDirect( &(array[i]), referencedObjects, importedObjects);
-			PutDoc("]");	
+			PutDoc("]");
 			break;
 		}
 		case PoDoFo::ePdfDataType_Dictionary:
@@ -10680,7 +10679,7 @@ bool PDFLibCore::PDF_Image(PageItem* item, const QString& fn, double sx, double 
 			if (fatalError)
 			{
 				PDF_Error( tr("Failed to embed the PDF file : %1.\n"
-				              "Please disable experimental PDF and PS embedding and try again.").arg(pdfFile) );
+							  "Please disable experimental PDF and PS embedding and try again.").arg(pdfFile) );
 				return false;
 			}
 			qDebug() << "Failed to embed the PDF file: " << pdfFile;
@@ -10743,7 +10742,7 @@ bool PDFLibCore::PDF_Image(PageItem* item, const QString& fn, double sx, double 
 								break;
 						}
 						// BBox is not used...
-						
+
 						f.close();
 						if (found)
 						{
@@ -10816,7 +10815,7 @@ bool PDFLibCore::PDF_Image(PageItem* item, const QString& fn, double sx, double 
 					origHeight = img.height();
 					double ax = img.width() / a2;
 					double ay = img.height() / a1;
-					// #10510 : do not use scaled() here, may cause display problem 
+					// #10510 : do not use scaled() here, may cause display problem
 					// with acrobat reader if image contains some transparency
 					img.scaleImage(qRound(ax), qRound(ay));
 					ImInfo.sxa = sx * a2;
@@ -11042,7 +11041,7 @@ bool PDFLibCore::PDF_Image(PageItem* item, const QString& fn, double sx, double 
 			PutDoc("/Width " + Pdf::toPdf(img.width()) + "\n");
 			PutDoc("/Height " + Pdf::toPdf(img.height()) + "\n");
 			enum PDFOptions::PDFCompression compress_method = Options.CompressMethod;
- 			enum PDFOptions::PDFCompression cm = Options.CompressMethod;
+			enum PDFOptions::PDFCompression cm = Options.CompressMethod;
 			bool exportToCMYK = false;
 			bool exportToGrayscale = false;
 			bool jpegUseOriginal = false;
@@ -11273,7 +11272,7 @@ void PDFLibCore::PDF_End_Bookmarks()
 
 	if ((Bvie->topLevelItemCount() <= 0) || (!Options.Bookmarks) || (!BookMinUse))
 		return;
-	
+
 	QByteArray content;
 	QMap<int, QByteArray> bookmarkMap;
 	const BookMItem* ip = (BookMItem*) Bvie->topLevelItem(0);
@@ -11332,7 +11331,7 @@ void PDFLibCore::PDF_End_Resources()
 {
 	writer.ResourcesObj = writer.newObject();
 	writer.startObj(writer.ResourcesObj);
-	
+
 	Pdf::ResourceDictionary dict;
 	dict.XObject.insert(pageData.ImgObjects);
 	dict.XObject.insert(pageData.XObjects);
@@ -11408,7 +11407,7 @@ void PDFLibCore::PDF_End_NamedDests()
 		{
 			if (PageTree.KidsMap.contains(vt->PageNr))
 				PutDoc(Pdf::toName(vt->Name) + " [" + Pdf::toObjRef(PageTree.KidsMap[vt->PageNr])
-				       + " /XYZ " + Pdf::toPdfDocEncoding(vt->Act) + "]\n");
+					   + " /XYZ " + Pdf::toPdfDocEncoding(vt->Act) + "]\n");
 		}
 	}
 	PutDoc(">>");
@@ -11502,7 +11501,7 @@ void PDFLibCore::PDF_End_Articles()
 			PdfBead bd;
 			if (currentThreadObj == 0)
 				currentThreadObj = writer.newObject();
-				
+
 			PdfId fir = currentThreadObj + 1;
 			PdfId ccb = currentThreadObj + 1;
 			bd.Parent = currentThreadObj;
@@ -11543,10 +11542,10 @@ void PDFLibCore::PDF_End_Articles()
 				PutDoc("   /F " + Pdf::toPdf(fir) + " 0 R\n");
 				PutDoc(">>");
 				writer.endObj(currentThreadObj);
-					
+
 				Beads[0].Prev = fir + Beads.count() - 1;
 				Beads.last().Next = fir;
-				
+
 				for (int beac = 0; beac < Beads.count(); ++beac)
 				{
 					PdfId beadObj = writer.startObj();
@@ -11555,8 +11554,8 @@ void PDFLibCore::PDF_End_Articles()
 					PutDoc("   /N " + Pdf::toPdf(Beads[beac].Next) + " 0 R\n");
 					PutDoc("   /V " + Pdf::toPdf(Beads[beac].Prev) + " 0 R\n");
 					PutDoc("   /P " + Pdf::toPdf(Beads[beac].Page) + " 0 R\n");
-					PutDoc("   /R [ " + Pdf::toPdf(Beads[beac].Rect.x()) + " " + 
-						    Pdf::toPdf(Beads[beac].Rect.y()) + " ");
+					PutDoc("   /R [ " + Pdf::toPdf(Beads[beac].Rect.x()) + " " +
+							Pdf::toPdf(Beads[beac].Rect.y()) + " ");
 					PutDoc(Pdf::toPdf(Beads[beac].Rect.bottomRight().x()) + " " + Pdf::toPdf(Beads[beac].Rect.y() - Beads[beac].Rect.height()) + " ]\n");
 					PutDoc(">>");
 					writer.endObj(beadObj);
@@ -11670,7 +11669,7 @@ bool PDFLibCore::PDF_End_OutputProfile(const QString& profilePath)
 	PutDoc(dataP);
 	PutDoc("\nendstream");
 	writer.endObj(profileObj);
-		
+
 	writer.startObj(writer.OutputIntentObj);
 
 	PutDoc("<<\n/Type /OutputIntent\n/S /GTS_PDFX\n");

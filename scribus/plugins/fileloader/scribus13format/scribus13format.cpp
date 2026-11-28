@@ -1229,7 +1229,6 @@ void scribus13format_freePlugin(ScPlugin* plugin)
 
 void Scribus13Format::GetItemText(QDomElement *it, ScribusDoc *doc, PageItem* obj, LastStyles* last, bool impo, bool VorLFound)
 {
-	ScFace dummy = ScFace::none();
 	QString tmp2, tmpf;
 	CharStyle newStyle;
 

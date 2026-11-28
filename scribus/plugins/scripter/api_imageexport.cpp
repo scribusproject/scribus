@@ -84,16 +84,16 @@ void ImageExport::setDir(QString name)
 	{
 		RAISE("The directory name should not be empty string.");
 	}
-	
+
 
 	_name = QDir::fromNativeSeparators(name);
-	
+
 	QFileInfo fi(_name);
 	if(!fi.isDir())
 	{
 		RAISE("The target location must be an existing directory");
 	}
-	
+
 	if(!fi.isWritable())
 	{
 		RAISE("The target location must be writable");
@@ -112,7 +112,6 @@ QString ImageExport::getFileName(ScribusDoc* doc, uint pageNr)
 
 bool ImageExport::exportPage(ScribusDoc* doc, uint pageNr, bool single = true)
 {
-	bool saved = false, doFileSave = true;
 	QString fileName(getFileName(doc, pageNr));
 
 	if (!doc->Pages->at(pageNr))
@@ -137,9 +136,8 @@ bool ImageExport::exportPage(ScribusDoc* doc, uint pageNr, bool single = true)
 	{
 		RAISE("File exists and overwrite is set to false");
 	}
-	if (doFileSave)
-		saved = im.save(fileName, _type.toLocal8Bit().constData(), _quality);
-	if (!saved && doFileSave)
+	bool saved = im.save(fileName, _type.toLocal8Bit().constData(), _quality);
+	if (!saved)
 	{
 		RAISE("Error writing the output file(s).");
 	}

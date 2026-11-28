@@ -5734,7 +5734,6 @@ int ScribusDoc::itemAddUserFrame(InsertAFrameData &iafData)
 
 void ScribusDoc::itemAddDetails(const PageItem::ItemType itemType, const PageItem::ItemFrameType frameType, PageItem* newItem)
 {
-	ParagraphStyle defaultParagraphStyle;
 	Q_ASSERT(newItem->realItemType() == itemType);
 
 	// New items inherit the document's default text direction.
@@ -5765,11 +5764,7 @@ void ScribusDoc::itemAddDetails(const PageItem::ItemType itemType, const PageIte
 			newItem->setFillShade(m_docPrefsData.itemToolPrefs.textFillColorShade);
 			newItem->setLineColor(m_docPrefsData.itemToolPrefs.textLineColor);
 			newItem->setLineShade(m_docPrefsData.itemToolPrefs.textLineColorShade);
-			// 13792 : Commented out because this trigger the first line of a text frame having
-			// default character style explicitly assigned, which we don't want
-			/*defaultParagraphStyle.setParent(CommonStrings::DefaultParagraphStyle);
-			defaultParagraphStyle.charStyle().setParent(CommonStrings::DefaultCharacterStyle);
-			newItem->itemText.setDefaultStyle(defaultParagraphStyle);*/
+			// #13792: Do not explicitly assign the default character style to the first line.
 			break;
 		case PageItem::Line:
 			newItem->PLineArt = Qt::PenStyle(m_docPrefsData.itemToolPrefs.lineStyle);

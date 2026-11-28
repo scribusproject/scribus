@@ -58,8 +58,8 @@ for which a new license (GPL+exception) is in place.
 #endif
 
 AIPlug::AIPlug(ScribusDoc* doc, int flags)
-      : m_Doc(doc),
-        importerFlags(flags)
+	  : m_Doc(doc),
+		importerFlags(flags)
 {
 	tmpSel = new Selection(this, false);
 	interactive = (flags & LoadSavePlugin::lfInteractive);
@@ -295,7 +295,7 @@ bool AIPlug::importFile(const QString& fNameIn, const TransactionSettings& trSet
 		interactive = false;
 		showProgress = false;
 	}
-	
+
 /* Check if the file is an old style AI or one of the newer PDF wrapped ones */
 	QFile fT(fName);
 	if (fT.open(QIODevice::ReadOnly))
@@ -1643,7 +1643,7 @@ void AIPlug::processData(const QString& data)
 						groupStack.top().append(ite);
 					if (importerFlags & LoadSavePlugin::lfCreateDoc)
 						ite->setLocked(itemLocked);
-					
+
 				}
 				else if (!m_Doc->Items->isEmpty())
 				{
@@ -2960,7 +2960,7 @@ void AIPlug::processRaster(QDataStream &ts)
 //		cmyk = true;
 	if (tmp.startsWith("%%BeginData"))
 	{
-		ScTextStream gVals2(&tmp, QIODevice::ReadOnly);
+		// ScTextStream gVals2(&tmp, QIODevice::ReadOnly);
 		tmp = readLineFromDataStream(ts);
 	}
 	QByteArray psdata;

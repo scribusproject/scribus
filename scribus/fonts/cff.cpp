@@ -13,7 +13,7 @@
 #include <QDebug>
 
 namespace cff {
-	
+
 	static const char* cffDictKeys[] = {
 		"version",
 		"Notice",
@@ -38,7 +38,7 @@ namespace cff {
 		"defaultWidthX",
 		"nominalWidthX"
 	};
-	
+
 	static const char* cffDictKeys0c[] = {
 		"Copyright",
 		"IsFixedPitch",
@@ -80,7 +80,7 @@ namespace cff {
 		"FDSelect",
 		"FontName"
 	};
-	
+
 	static const char* cff_operator(cff::operator_type id)
 	{
 		if ((id & 0x0c00) == 0x0c00)
@@ -94,7 +94,7 @@ namespace cff {
 			return cffDictKeys[id];
 		return "";
 	}
-	
+
 	static const char* stdStrings[] = {
 		/* 0 */
 		".notdef",
@@ -510,7 +510,7 @@ namespace cff {
 		/* 390 */
 		"Semibold"
 	};
-	
+
 	bool CFF_Number::isCardinal() const
 	{
 		switch (type)
@@ -522,7 +522,7 @@ namespace cff {
 				return true;
 		}
 	}
-	
+
 	double CFF_Number::toDouble() const
 	{
 		switch (type)
@@ -534,13 +534,13 @@ namespace cff {
 		}
 
 	}
-	
+
 	int CFF_Number::toCardinal() const
 	{
 		return card;
 	}
 
-	
+
 	CFF::CFF() : m_bytes(), m_offsetSize(4)
 	{
 		for (int i = 0; i <= sid_last_std; ++i)
@@ -549,7 +549,7 @@ namespace cff {
 			m_sids[stdStrings[i]] = i;
 		}
 	}
-	
+
 	CFF::CFF(const QByteArray& cff) : m_bytes(cff)
 	{
 		// read header
@@ -587,26 +587,26 @@ namespace cff {
 		// read global subroutines
 		m_globalSubr = readIndex(pos);
 	}
-	
-	
+
+
 	QByteArray CFF::readSegment(uint pos, uint size) const
 	{
 		return QByteArray::fromRawData(m_bytes.data() + pos, size);
 	}
-	
-	
+
+
 	uint CFF::readCard(uint pos) const
 	{
 		return static_cast<uchar>(m_bytes[pos]) << 8 | static_cast<uchar>(m_bytes[pos+1]);
 	}
-	
-	
-	
+
+
+
 	QMap<operator_type,CFF_Variant> CFF::getDict(const QByteArray& dict) const
 	{
 		QMap<uint,CFF_Variant> result;
 		QList<CFF_Number> stack;
-		
+
 		uint pos = 0;
 		while (pos < (uint) dict.length())
 		{
@@ -639,8 +639,8 @@ namespace cff {
 		// TODO: adapt variant type according to operator
 		return result;
 	}
-	
-	
+
+
 	CFF_Number CFF::parseDictElement(const QByteArray& dict, uint& pos) const
 	{
 		uint code = dict[pos];
@@ -669,8 +669,8 @@ namespace cff {
 		qDebug() << "parsed operator" << cff_operator(code) << "(" << code << ")";
 		return num;
 	}
-	
-	
+
+
 	CFF_Number CFF::parseCard(const QByteArray& dict, uint& pos) const
 	{
 		CFF_Number result;
@@ -718,8 +718,8 @@ namespace cff {
 		qDebug() << "parsed" << QByteArray::fromRawData(dict.data()+start, pos-start).toHex() << "to card " << result.card;
 		return result;
 	}
-	
-	
+
+
 	CFF_Number CFF::parseReal(const QByteArray& dict, uint& pos) const
 	{
 		assert( dict[pos] == cff_dict_Real );
@@ -749,7 +749,7 @@ namespace cff {
 				nibble = twoNibbles >> 4;
 				upperNibble = true;
 			}
-			
+
 			// decode
 			switch (nibble)
 			{
@@ -789,7 +789,7 @@ namespace cff {
 					break;
 			}
 		} while (nibble != cff_nibble_End);
-			
+
 		// finish
 		if (haveSeenMinus)
 			result.card = -result.card;
@@ -801,8 +801,8 @@ namespace cff {
 
 		return result;
 	}
-	
-	
+
+
 	QList<QByteArray> CFF::readIndex(uint& pos) const
 	{
 		qDebug() << "read INDEX @" << pos;
@@ -838,15 +838,15 @@ namespace cff {
 		qDebug() << "INDEX ends @" << end;
 		return result;
 	}
-	
-	
+
+
 	QList<uint> CFF::readEncoding(uint& pos) const
 	{
 		QList<uint> result;
 		result.reserve(256);
 		for(int i = 0; i < 256; ++i)
 			result.append(0);
-		
+
 		uchar format = m_bytes[pos++];
 		uchar N = m_bytes[pos++];
 		int gid;
@@ -896,19 +896,19 @@ namespace cff {
 		}
 		return result;
 	}
-	
-	
+
+
 	QList<sid_type> CFF::readCharset(uint nGlyphs, uint& pos) const
 	{
 		QList<sid_type> result;
 		result.append(0); // sid for .notdef
-		
+
 		uchar format = m_bytes[pos++];
-		
+
 		sid_type first;
 		uchar nLeft1;
 		uint nLeft2;
-		
+
 		switch (format)
 		{
 			case 0:
@@ -946,8 +946,8 @@ namespace cff {
 		}
 		return result;
 	}
-	
-	
+
+
 	QByteArray CFF::dump(const CFF_Variant& var) const
 	{
 		QByteArray result;
@@ -986,8 +986,8 @@ namespace cff {
 		}
 		return result;
 	}
-	
-	
+
+
 	void CFF::dump()
 	{
 		qDebug() << "CFF" << m_fontTopDicts.count() << "fonts, size =" << m_bytes.size() << "offset size=" << m_offsetSize;
@@ -1002,19 +1002,19 @@ namespace cff {
 			}
 		}
 	}
-	
-	
+
+
 	static QByteArray num(uint n)
 	{
 		return QByteArray::number(n);
 	}
-	
-	
+
+
 	static void write(QDataStream& out, const QByteArray& data)
 	{
 		out.writeRawData(data.data(), data.length());
 	}
-	
+
 	static void dumpData(const QList<QByteArray>& index, QDataStream& out, const QByteArray& indent)
 	{
 		for (int i = 0; i < index.length(); ++i)
@@ -1058,7 +1058,7 @@ namespace cff {
 			write(out, "' />\n");
 		}
 	}
-	
+
 	void CFF::dump(QDataStream& out) const
 	{
 		write(out, "<CFF version='1.0' offsetSize='" + num(m_offsetSize) + "' >\n");
@@ -1078,7 +1078,8 @@ namespace cff {
 				{
 					write(out, "    <Encoding>\n    ");
 					pos = encOffset;
-					QList<uint> enc = readEncoding(pos);
+					//QList<uint> enc = readEncoding(pos);
+					readEncoding(pos);
 					write(out, readSegment(encOffset, pos - encOffset).toHex());
 					write(out, "\n    </Encoding>\n");
 				}
@@ -1132,7 +1133,7 @@ namespace cff {
 		write(out, "  </GlobalSubrs>\n");
 		write(out, "</CFF>\n");
 	}
-    
+
 	/// encodes 'value' as exactly 'nBytes' bytes in Big Endian
 	static QByteArray encodeBE(int nbytes, uint value)
 	{
@@ -1144,8 +1145,8 @@ namespace cff {
 		}
 		return result;
 	}
-	
-	
+
+
 	/// calculates the required offset size to represent 'dataLength'
 	static int requiredOffsetSize(int dataLength)
 	{
@@ -1157,8 +1158,8 @@ namespace cff {
 			return 3;
 		return 4;
 	}
-	
-	
+
+
 	static void writeCard(QByteArray& bytes, int val)
 	{
 		int biasedVal = val - cff_dict_biasSmallCard;
@@ -1200,25 +1201,25 @@ namespace cff {
 			bytes.append(encodeBE(4, val));
 		}
 	}
-	
-	
+
+
 	/// creates one byte per digit (not ASCII!)
 	static QByteArray bsdNibbles(long long val)
 	{
 		QByteArray result;
 		if (val < 0)
 			val = -val;
-		
+
 		do {
 			result.prepend((char) (val % 10));
 			val /= 10;
 		}
 		while (val != 0);
-		
+
 		return result;
 	}
-	
-	
+
+
 	static void writeReal(QByteArray& bytes, CFF_Number num)
 	{
 		QByteArray bsd;
@@ -1244,7 +1245,7 @@ namespace cff {
 		bsd.append((char) cff_nibble_End);
 		if (bsd.length() % 2 == 1)
 			bsd.append((char) cff_nibble_End);
-		
+
 		uint start = bytes.length();
 		bytes.append((char) cff_dict_Real);
 		for (int i= 0; i < bsd.length(); i += 2)
@@ -1253,16 +1254,16 @@ namespace cff {
 		}
 		qDebug() << "writeReal" << num.card << "E" << num.exponent << "as" << bytes.mid(start).toHex();
 	}
-	
-	
+
+
 	uint CFF::writeSegment(const QByteArray& data)
 	{
 		uint result = m_bytes.length();
 		m_bytes.append(data);
 		return result;
 	}
-	
-	
+
+
 	sid_type CFF::createSid(const QByteArray& str)
 	{
 		sid_type result;
@@ -1279,8 +1280,8 @@ namespace cff {
 		}
 		return result;
 	}
-	
-	
+
+
 	uint CFF::writeTopDict(const QByteArray& name,
 						   const QMap<operator_type, CFF_Variant>& dict,
 						   const QList<QByteArray>& oldStrings,
@@ -1293,7 +1294,7 @@ namespace cff {
 		m_bytes.append((char) 0);                     // format 1.0
 		m_bytes.append((char) 4);                     // header length 4
 		m_bytes.append((char) 4);                     // offsetSize 4
-		
+
 		// write Name index
 		m_bytes.append(encodeBE(2,1));                  // count
 		assert (name.length() < 255);
@@ -1301,8 +1302,8 @@ namespace cff {
 		m_bytes.append(encodeBE(1, 1));                 // offset 1
 		m_bytes.append(encodeBE(1, 1 + name.length())); // offset 2
 		m_bytes.append(name);
-		
-		
+
+
 		// write TopDict index
 		QByteArray topDict = makeDict(dict, oldStrings, patchAddresses);
 		int offSize = requiredOffsetSize(topDict.length());
@@ -1314,11 +1315,11 @@ namespace cff {
 		m_bytes.append(topDict);
 		return start;
 	}
-	
-	
+
+
 	QByteArray CFF::makeDict(QMap<operator_type, CFF_Variant> dict,
 							 const QList<QByteArray>& oldStrings,
-	                         QHash<operator_type, uint>& patchAddresses)
+							 QHash<operator_type, uint>& patchAddresses)
 	{
 		QByteArray result;
 		if (dict.contains(cff_dict_ROS))
@@ -1413,13 +1414,13 @@ namespace cff {
 		}
 		return result;
 	}
-	
-	
+
+
 	void CFF::patch(QHash<operator_type, uint> patchPositions,
-	                uint patchOffset,
-	                operator_type op,
-	                uint offset,
-	                uint length)
+					uint patchOffset,
+					operator_type op,
+					uint offset,
+					uint length)
 	{
 		if (patchPositions.contains(op))
 		{
@@ -1481,8 +1482,8 @@ namespace cff {
 			}
 		}
 	}
-	
-	
+
+
 	QByteArray CFF::makeIndex(QList<QByteArray> data) const
 	{
 		QByteArray result;
@@ -1495,7 +1496,7 @@ namespace cff {
 		result.append(encodeBE(2, data.length())); // count
 		if (data.length() == 0)
 			return result;
-		
+
 		result.append(encodeBE(1, offSize));	   // offSize
 		uint offset = 1;
 		result.append(encodeBE(offSize, offset));  // offset 1
@@ -1511,7 +1512,7 @@ namespace cff {
 		return result;
 	}
 
-	
+
 	QByteArray CFF::makeCharset(QList<sid_type> sids) const
 	{
 		QByteArray result;
@@ -1523,8 +1524,8 @@ namespace cff {
 		}
 		return result;
 	}
-	
-	
+
+
 	QByteArray CFF::makeEncoding(QList<uint> encoding) const
 	{
 		QByteArray result;
@@ -1537,7 +1538,7 @@ namespace cff {
 			uint gid = encoding[c];
 			if (gid > maxGid && gid < 256)
 				maxGid = gid;
-			
+
 			if (gid != 0)
 			{
 				if (gid >= 256 || codes.contains(gid))
@@ -1574,21 +1575,21 @@ namespace cff {
 #endif
 		return result;
 	}
-	
-	
+
+
 	CFF CFF::extractSubset(uint faceIndex, QList<uint> cids) const
 	{
 		uint pos;
-		
+
 		// get top dict
 		QByteArray fontName = m_names[faceIndex];
 		QMap<operator_type, CFF_Variant> topDict = m_fontTopDicts[fontName];
-		
+
 		// get charstrings
 		QList<QByteArray> charStrings;
 		pos = topDict[cff_dict_CharStrings].array[0].toCardinal();
 		charStrings = readIndex(pos);
-		
+
 		// get encoding (optional, maybe predefined 0-1)
 		QList<uint> encoding;
 		if (topDict.contains(cff_dict_Encoding))
@@ -1603,7 +1604,7 @@ namespace cff {
 			else
 				encoding.append(offset);
 		}
-		
+
 		// get charmap (optional, maybe predefined 0-2)
 		QList<sid_type> charset;
 		if (topDict.contains(cff_dict_charset))
@@ -1618,11 +1619,11 @@ namespace cff {
 			else
 				charset.append(offset);
 		}
-		
+
 		// get private dict
 		QList<CFF_Number> lengthOffset = topDict[cff_dict_Private].array;
 		QMap<operator_type, CFF_Variant> privateDict = getDict(readSegment(lengthOffset[1].toCardinal(), lengthOffset[0].toCardinal()));
-		
+
 		// get local subr (optional)
 		QList<QByteArray> localSubrs;
 		if (privateDict.contains(cff_dict_Subrs))
@@ -1630,22 +1631,22 @@ namespace cff {
 			pos = lengthOffset[1].toCardinal() + privateDict[cff_dict_Subrs].array[0].toCardinal();
 			localSubrs = readIndex(pos);
 		}
-		
+
 		// now create new font
 		CFF result;
 		result.m_globalSubr = m_globalSubr;  // no changes
-		
+
 		// subset
 		if (cids.length() > 0)
 		{
 			// normalize .notdef
 			cids.removeAll(0);
 			cids.prepend(0);
-			
+
 			// forget encoding
 			topDict.remove(cff_dict_Encoding);
 			encoding = QList<uint>();
-		
+
 			// new charset
 			QList<sid_type> newCharset;
 			// new charStrings
@@ -1664,7 +1665,7 @@ namespace cff {
 				newCharset.append(sid);
 				newCharStrings.append(charStrings[gid]);
 			}
-			
+
 			charset = newCharset;
 			charStrings = newCharStrings;
 		}
@@ -1681,34 +1682,34 @@ namespace cff {
 				charset[i] = cid;
 			}
 		}
-		
+
 		// create new private dict
 		QHash<operator_type, uint> privatePatches;
 		QByteArray privateBytes = result.makeDict(privateDict, m_strings, privatePatches);
-		
+
 		// write new header, name and topdict, remember offset positions for patching
 		QHash<operator_type, uint> patchPositions;
 		uint topDictOffset = result.writeTopDict(fontName, topDict, m_strings, patchPositions);
-		
+
 		// write strings
 		// makeDict() needs to be called before this in order to create SIDs for used strings
 		result.writeSegment(makeIndex(result.m_strings.mid(sid_last_std + 1)));
-		
+
 		// write global subr (required but maybe empty)
 		result.writeSegment(makeIndex(m_globalSubr));
 
 		// write encoding
 		uint encodingOffset = encoding.size() > 1 ? result.writeSegment(makeEncoding(encoding)) : (encoding.size() == 1 ? encoding[0] : 0);
-		
+
 		// write charset
 		uint charsetOffset = charset.size() > 1 ? result.writeSegment(makeCharset(charset)) : (charset.size() == 1 ? charset[0] : 0);
-		
+
 		// write charstrings
 		uint charStringsOffset = result.writeSegment(makeIndex(charStrings));
-		
+
 		// write private dict
 		uint privateOffset = result.writeSegment(privateBytes);
-		
+
 		// write local subr
 		if (!localSubrs.empty())
 		{
@@ -1716,23 +1717,23 @@ namespace cff {
 
 			result.patch(privatePatches, privateOffset, cff_dict_Subrs, localSubrOffset - privateOffset);
 		}
-		
+
 		// patch topdict offset positions for charset, encoding, charstrings, private
 		result.patch(patchPositions, topDictOffset, cff_dict_charset, charsetOffset);
 		result.patch(patchPositions, topDictOffset, cff_dict_Encoding, encodingOffset);
 		result.patch(patchPositions, topDictOffset, cff_dict_CharStrings, charStringsOffset);
 		result.patch(patchPositions, topDictOffset, cff_dict_Private, privateOffset, privateBytes.length());
-		
+
 		// no FDArray and FDSelect yet
-		
+
 		return result;
 	}
-	
+
 	QByteArray extractFace(const QByteArray& cff, int faceIndex)
 	{
 		return CFF(cff).extractSubset(faceIndex, QList<uint>()).data();
 	}
-	
+
 	QByteArray subsetFace(const QByteArray& cff, QList<uint> cids, QMap<uint, uint>& glyphMap)
 	{
 		glyphMap.clear();
@@ -1744,5 +1745,5 @@ namespace cff {
 		}
 		return result;
 	}
-	
+
 } // namespace

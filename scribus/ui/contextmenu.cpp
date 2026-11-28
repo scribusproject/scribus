@@ -104,7 +104,7 @@ void ContextMenu::createMenuItems_Selection()
 	//<<-- Text frame in edit mode, add spelling options to menu first
 
 	// Inside the modeEdit block, after the existing marks menu
-	if (selectedItemCount == 1 && currItem->isTextFrame() && TextFrameSpellChecker::instance()->isEnabled())
+	if (m_doc->appMode == modeEdit && selectedItemCount == 1 && currItem->isTextFrame() && TextFrameSpellChecker::instance()->isEnabled())
 	{
 		PageItem_TextFrame* tf = currItem->asTextFrame();
 		bool addedEntry = false;

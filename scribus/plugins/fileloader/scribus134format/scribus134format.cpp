@@ -1566,7 +1566,6 @@ bool Scribus134Format::readArrows(ScribusDoc* doc, ScXmlStreamAttributes& attrs)
 bool Scribus134Format::readMultiline(MultiLine& ml, ScXmlStreamReader& reader)
 {
 	ml = MultiLine();
-	ScXmlStreamAttributes rattrs = reader.scAttributes();
 	QString tagName = reader.nameAsString();
 	while (!reader.atEnd() && !reader.hasError())
 	{
