@@ -62,7 +62,7 @@ PropertiesPalette_XYZ::PropertiesPalette_XYZ( QWidget* parent) : QWidget(parent)
 
 	flipH->setCheckable(true);
 	flipV->setCheckable(true);
-	
+
 	doLock->setCheckable(true);
 	noResize->setCheckable(true);
 
@@ -279,7 +279,7 @@ void PropertiesPalette_XYZ::setCurrentItem(PageItem *item)
 		m_doc->m_Selection->getGroupRect(&selX, &selY, &selW, &selH);
 //	showXY(selX, selY);
 //	showWH(selW, selH);
-	
+
 	bool checkableFlip = (item->isImageFrame() || item->isTextFrame() || item->isLatexFrame() || item->isOSGFrame() || item->isSymbol() || item->isGroup() || item->isSpiral());
 	flipH->setCheckable(checkableFlip);
 	flipV->setCheckable(checkableFlip);
@@ -468,7 +468,7 @@ void PropertiesPalette_XYZ::handleSelectionChanged()
 	else
 	{
 		int itemType = currItem ? (int) currItem->itemType() : -1;
-		
+
 		m_haveItem = (itemType!=-1);
 		if (itemType == -1)
 		{
@@ -499,7 +499,7 @@ void PropertiesPalette_XYZ::handleSelectionChanged()
 			flipH->setChecked(false);
 			flipV->setChecked(false);
 		}
-		
+
 		//CB Why can't we do this for lines?
 //		flipH->setEnabled((itemType !=-1) && (itemType != 5));
 //		flipV->setEnabled((itemType !=-1) && (itemType != 5));
@@ -517,9 +517,9 @@ void PropertiesPalette_XYZ::handleSelectionChanged()
 			xposSpin->showValue(0);
 			yposSpin->showValue(0);
 			widthSpin->showValue(0);
-			heightSpin->showValue(0);			
+			heightSpin->showValue(0);
 			rotationSpin->showValue(0);
-			basePointWidget->setAngle(0);			
+			basePointWidget->setAngle(0);
 
 			heightSpin->setVisible(true);
 			heightLabel->setVisible(true);
@@ -927,7 +927,7 @@ void PropertiesPalette_XYZ::handleNewW()
 {
 	if (!m_haveDoc || !m_haveItem || !m_ScMW || m_ScMW->scriptIsRunning())
 		return;
-	
+
 	double x = xposSpin->value() / m_unitRatio;
 	double y = yposSpin->value() / m_unitRatio;
 	double w = widthSpin->value() / m_unitRatio;
@@ -1446,7 +1446,7 @@ void PropertiesPalette_XYZ::iconSetChange()
 
 	buttonLineBasePoint->setIcon(im.loadIcon("toggle-object-coordination"));
 	labelRotation->setPixmap(im.loadPixmap("object-rotation"));
-	
+
 	QIcon a;
 	a.addPixmap(im.loadPixmap("lock"), QIcon::Normal, QIcon::On);
 	a.addPixmap(im.loadPixmap("lock-unlocked"), QIcon::Normal, QIcon::Off);
@@ -1470,6 +1470,7 @@ void PropertiesPalette_XYZ::languageChange()
 	heightSpin->setSuffix(suffix);
 
 	buttonLineBasePoint->setToolTip( tr("Change settings for left or end points"));
+	basePointWidget->setToolTip(tr("The point on the selecte page item where the X, Y, and rotation values refer to."))
 }
 
 void PropertiesPalette_XYZ::updateSpinBoxConstants()
@@ -1513,7 +1514,7 @@ void PropertiesPalette_XYZ::showSizeLocked(bool isSizeLocked)
 	widthSpin->setReadOnly(b);
 	heightSpin->setReadOnly(b);
 	QPalette pal(QApplication::palette());
-	
+
 	if (b)
 		pal.setCurrentColorGroup(QPalette::Disabled);
 
