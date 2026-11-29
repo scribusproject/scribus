@@ -58,7 +58,7 @@ PDFExportDialog::PDFExportDialog( QWidget* parent, const QString & docFileName,
 	m_printerProfiles(printerProfiles)
 {
 	setModal(true);
-	setWindowTitle( tr( "Save as PDF" ) );
+	setWindowTitle( tr( "Create PDF" ) );
 	setWindowIcon(IconManager::instance().loadIcon("app-icon"));
 	PDFExportLayout = new QVBoxLayout( this );
 	PDFExportLayout->setSpacing(6);
@@ -101,10 +101,10 @@ PDFExportDialog::PDFExportDialog( QWidget* parent, const QString & docFileName,
 	changeButton->setText( tr( "Cha&nge..." ) );
 	changeButton->setMinimumSize( QSize( 88, 24 ) );
 	NameLayout->addWidget( changeButton, 0, 1 );
-	multiFile = new QCheckBox( tr( "Output one file for eac&h page" ), Name );
+	multiFile = new QCheckBox( tr( "Create one PDF file for eac&h page" ), Name );
 	multiFile->setChecked(m_opts.doMultiFile);
 	NameLayout->addWidget( multiFile, 1, 0 );
-	openAfterExportCheckBox = new QCheckBox( tr( "Open PDF after Export" ), Name );
+	openAfterExportCheckBox = new QCheckBox( tr( "Open PDF after creation" ), Name );
 	openAfterExportCheckBox->setChecked(m_opts.openAfterExport);
 	NameLayout->addWidget( openAfterExportCheckBox, 2, 0 );
 	PDFExportLayout->addWidget( Name );
@@ -116,7 +116,7 @@ PDFExportDialog::PDFExportDialog( QWidget* parent, const QString & docFileName,
 	Layout7->setContentsMargins(0, 0, 0, 0);
 	QSpacerItem* spacer_2 = new QSpacerItem( 2, 2, QSizePolicy::Expanding, QSizePolicy::Minimum );
 	Layout7->addItem( spacer_2 );
-	okButton = new QPushButton( tr( "&Save" ), this );
+	okButton = new QPushButton( tr( "&Create" ), this );
 	okButton->setAutoDefault( true );
 	okButton->setDefault( true );
 	Layout7->addWidget( okButton );
@@ -128,9 +128,9 @@ PDFExportDialog::PDFExportDialog( QWidget* parent, const QString & docFileName,
 	resize(sizeHint());
 //	setMaximumSize( sizeHint() );
 //tooltips
-	multiFile->setToolTip( "<qt>" + tr( "This enables exporting one individually named PDF file for each page in the document. Page numbers are added automatically. This is most useful for imposing PDF for commercial printing.") + "</qt>" );
-	openAfterExportCheckBox->setToolTip( "<qt>" + tr( "Open the exported PDF with the PDF viewer as set in External Tools preferences, when not exporting to a multi-file export destination") + "</qt>" );
-	okButton->setToolTip( "<qt>" + tr( "The save button will be disabled if you are trying to export PDF/X and the info string is missing from the PDF/X tab") + "</qt>" );
+	multiFile->setToolTip( "<qt>" + tr( "Create a separate PDF file for each page. Page numbers are added automatically. This is useful for PDF imposition in commercial printing.") + "</qt>" );
+	openAfterExportCheckBox->setToolTip( "<qt>" + tr( "Open the created PDF in the PDF viewer configured in External Tools preferences when creating a single PDF file.") + "</qt>" );
+	okButton->setToolTip( "<qt>" + tr( "Create is disabled for PDF/X until the required Info String is entered on the Pre-Press tab.") + "</qt>" );
 	// signals and slots connections
 	connect( changeButton, SIGNAL( clicked() ), this, SLOT( ChangeFile() ) );
 	connect( okButton, SIGNAL( clicked() ), this, SLOT( DoExport() ) );
@@ -170,7 +170,7 @@ void PDFExportDialog::DoExport()
 
 	if ((pageNumbers.empty()) || hasInvalidPageRange)
 	{
-		ScMessageBox::warning(this, CommonStrings::trWarning, tr("The range of pages to export is invalid.\nPlease check it and try again."));
+		ScMessageBox::warning(this, CommonStrings::trWarning, tr("The page range is invalid.\nPlease check it and try again."));
 		return;
 	}
 
@@ -181,8 +181,8 @@ void PDFExportDialog::DoExport()
 	QString dirPath = QDir::toNativeSeparators(fi.absolutePath());
 	if (!QFile::exists(fi.absolutePath()))
 	{
-		if (ScMessageBox::question(this, tr( "Save as PDF" ),
-									tr("%1 does not exists and will be created, continue?").arg(dirPath),
+		if (ScMessageBox::question(this, tr( "Create PDF" ),
+									tr("The folder %1 does not exist and will be created, continue?").arg(dirPath),
 									QMessageBox::Ok | QMessageBox::Cancel,
 									QMessageBox::NoButton,	// GUI default
 									QMessageBox::Ok)	// batch default
@@ -192,7 +192,7 @@ void PDFExportDialog::DoExport()
 		}
 		createPath = true;
 	}
-	
+
 	// NOTE: Qt4 contains QDir::mkpath()
 	QDir d(fn);
 	if (createPath)
@@ -232,7 +232,7 @@ void PDFExportDialog::ChangeFile()
 	PrefsContext* dirs = PrefsManager::instance().prefsFile->getContext("dirs");
 	QString wdir  = dirs->get("pdf", ScPaths::userDocumentDir());
 
-	QString wfile = QDir::fromNativeSeparators(fileNameLineEdit->text()); 
+	QString wfile = QDir::fromNativeSeparators(fileNameLineEdit->text());
 	if (!wfile.isEmpty())
 	{
 		QFileInfo fInfo(wfile);
@@ -247,7 +247,7 @@ void PDFExportDialog::ChangeFile()
 		QString fn(QDir::fromNativeSeparators(d));
 		dirs->set("pdf", fn.left(fn.lastIndexOf("/")));
 		fileNameLineEdit->setText(QDir::toNativeSeparators(d));
-	}	
+	}
 }
 
 void PDFExportDialog::fileNameChanged()

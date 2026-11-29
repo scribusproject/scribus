@@ -1587,7 +1587,7 @@ void ActionManager::languageChange()
 
 	(*scrActions)["fileExportText"]->setTexts( tr("Save &Text..."));
 	(*scrActions)["fileExportAsEPS"]->setTexts( tr("Save as &EPS..."));
-	(*scrActions)["fileExportAsPDF"]->setTexts( tr("Save as P&DF..."));
+	(*scrActions)["fileExportAsPDF"]->setTexts( tr("Create P&DF..."));
 //	(*scrActions)["fileDocSetup"]->setTexts( tr("Document &Setup (old)..."));
 	(*scrActions)["fileDocSetup150"]->setTexts( tr("Document &Setup..."));
 //	(*scrActions)["filePreferences"]->setTexts( tr("P&references (old)..."));
@@ -1890,7 +1890,7 @@ void ActionManager::languageChange()
 	(*scrActions)["editRedoAction"]->setStatusTextAndShortcut( tr("Redo"));
 	(*scrActions)["editUndoAction"]->setStatusTextAndShortcut( tr("Undo"));
 	(*scrActions)["fileClose"]->setStatusTextAndShortcut( tr("Close the current document"));
-	(*scrActions)["fileExportAsPDF"]->setStatusTextAndShortcut( tr("Export the document to PDF"));
+	(*scrActions)["fileExportAsPDF"]->setStatusTextAndShortcut( tr("Create a PDF from the document"));
 	(*scrActions)["fileNew"]->setStatusTextAndShortcut( tr("Create a new document"));
 	(*scrActions)["fileOpen"]->setStatusTextAndShortcut( tr("Open an existing document"));
 	(*scrActions)["filePrint"]->setStatusTextAndShortcut( tr("Print the document"));
