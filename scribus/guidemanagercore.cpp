@@ -135,7 +135,8 @@ void GuideManagerCore::deleteHorizontal(double value, GuideType type)
 	switch (type)
 	{
 		case Standard:
-			m_horizontalStdG.removeAt(m_horizontalStdG.indexOf(value));
+			if (!m_horizontalStdG.removeOne(value))
+				return;
 			if (UndoManager::undoEnabled())
 			{
 				auto* ss = new SimpleState(Um::DelHGuide, nullptr, Um::IGuides);
@@ -153,7 +154,8 @@ void GuideManagerCore::deleteVertical(double value, GuideType type)
 	switch (type)
 	{
 		case Standard:
-			m_verticalStdG.removeAt(m_verticalStdG.indexOf(value));
+			if (!m_verticalStdG.removeOne(value))
+				return;
 			if (UndoManager::undoEnabled())
 			{
 				auto* ss = new SimpleState(Um::DelVGuide, nullptr, Um::IGuides);
@@ -381,7 +383,15 @@ void GuideManagerCore::moveHorizontal(double from, double to, GuideType type)
 	switch (type)
 	{
 		case Standard:
-			m_horizontalStdG.removeAt(m_horizontalStdG.indexOf(from));
+			if ((from == to) || !m_horizontalStdG.contains(from))
+				return;
+			// Moving onto another guide merges the two, which undo can restore as a removal
+			if (m_horizontalStdG.contains(to))
+			{
+				deleteHorizontal(from, type);
+				return;
+			}
+			m_horizontalStdG.removeOne(from);
 			m_horizontalStdG.append(to);
 			if (UndoManager::undoEnabled())
 			{
@@ -401,7 +411,15 @@ void GuideManagerCore::moveVertical(double from, double to, GuideType type)
 	switch (type)
 	{
 		case Standard:
-			m_verticalStdG.removeAt(m_verticalStdG.indexOf(from));
+			if ((from == to) || !m_verticalStdG.contains(from))
+				return;
+			// Moving onto another guide merges the two, which undo can restore as a removal
+			if (m_verticalStdG.contains(to))
+			{
+				deleteVertical(from, type);
+				return;
+			}
+			m_verticalStdG.removeOne(from);
 			m_verticalStdG.append(to);
 			if (UndoManager::undoEnabled())
 			{

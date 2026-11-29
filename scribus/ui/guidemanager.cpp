@@ -380,53 +380,51 @@ void GuideManager::unitChange()
 
 void GuideManager::deleteHorizontalButton_clicked()
 {
-	if (!currentPage)
-		return;
-	finishGuideEditors();
-	discardPendingGuide(true);
-	const QModelIndexList indexes = horizontalView->selectionModel()->selectedRows(0);
-	Guides v;
-
-	if (indexes.isEmpty())
-		return;
-	for (const QModelIndex& ix : indexes)
-		// here *must* go EditRole due truncations in DisplayRole
-		// see GuidesModel::data()
-		v.append(horizontalModel->data(ix, Qt::UserRole).toDouble());
-
-	horizontalModel->removeValues(v);
-
-	currentPage->guides.clearHorizontals(GuideManagerCore::Standard);
-	currentPage->guides.addHorizontals(horizontalModel->values(), GuideManagerCore::Standard);
-	drawGuides();
-	m_doc->changed();
-
-	updateClearButtons();
+	deleteSelectedGuides(true);
 }
 
 void GuideManager::deleteVerticalButton_clicked()
 {
+	deleteSelectedGuides(false);
+}
+
+void GuideManager::deleteSelectedGuides(bool horizontal)
+{
 	if (!currentPage)
 		return;
 	finishGuideEditors();
-	discardPendingGuide(false);
-	const QModelIndexList indexes = verticalView->selectionModel()->selectedRows(0);
-	Guides v;
-
-	if (indexes.isEmpty())
-		return;
+	discardPendingGuide(horizontal);
+	const GuidesView* view = horizontal ? horizontalView : verticalView;
+	const GuidesModel* model = horizontal ? horizontalModel : verticalModel;
+	const QModelIndexList indexes = view->selectionModel()->selectedRows(0);
+	Guides positions;
 	for (const QModelIndex& ix : indexes)
-		// here *must* go EditRole due truncations in DisplayRole
+		// here *must* go UserRole due truncations in DisplayRole
 		// see GuidesModel::data()
-		v.append(verticalModel->data(ix, Qt::UserRole).toDouble());
+		positions.append(model->data(ix, Qt::UserRole).toDouble());
+	if (positions.isEmpty())
+		return;
 
-	verticalModel->removeValues(v);
+	// Remove only the selected guides, as one undo step when there are several
+	UndoTransaction trans;
+	if ((positions.count() > 1) && UndoManager::undoEnabled())
+		trans = UndoManager::instance()->beginTransaction(currentPage->getUName(), currentPage->getUPixmap(), horizontal ? Um::RemoveHGuides : Um::RemoveVGuides, "", Um::IGuides);
+	for (double position : std::as_const(positions))
+	{
+		if (horizontal)
+			currentPage->guides.deleteHorizontal(position, GuideManagerCore::Standard);
+		else
+			currentPage->guides.deleteVertical(position, GuideManagerCore::Standard);
+	}
+	if (trans)
+		trans.commit();
 
-	currentPage->guides.clearVerticals(GuideManagerCore::Standard);
-	currentPage->guides.addVerticals(verticalModel->values(), GuideManagerCore::Standard);
+	if (horizontal)
+		clearRestoreHorizontalList();
+	else
+		clearRestoreVerticalList();
 	drawGuides();
 	m_doc->changed();
-
 	updateClearButtons();
 }
 

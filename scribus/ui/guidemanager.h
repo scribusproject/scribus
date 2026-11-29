@@ -112,6 +112,8 @@ private:
 	void addGuide(bool horizontal, double position);
 	void setAddButtonEditing(QToolButton* button, bool editing, bool horizontal);
 	void discardPendingGuide(bool horizontal);
+	/*! \brief Remove the guides selected in the horizontal or vertical list. */
+	void deleteSelectedGuides(bool horizontal);
 	void finishGuideEditors();
 	void updateClearButtons();
 	/*! \brief Remove all guides from \a page and reset its rows and columns. */
