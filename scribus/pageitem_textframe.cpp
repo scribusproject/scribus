@@ -4747,6 +4747,7 @@ void PageItem_TextFrame::deleteSelectedTextFromFrame(/*bool findNotes*/)
 	int savedStart = itemText.startOfSelection();
 	int savedStop = itemText.endOfSelection();
 	int marksNum = 0;
+	const bool reachesOtherFrames = (start < firstInFrame()) || (stop > lastInFrame() + 1);
 	if (UndoManager::undoEnabled())
 	{
 		int lastPos = start;
@@ -4927,6 +4928,8 @@ void PageItem_TextFrame::deleteSelectedTextFromFrame(/*bool findNotes*/)
 	HasSel = false;
 //	m_Doc->updateFrameItems();
 	m_Doc->scMW()->setCopyCutEnabled(false);
+	if (reachesOtherFrames)
+		m_Doc->regionsChanged()->update(QRectF());
 }
 
 bool PageItem_TextFrame::checkKeyIsShortcut(QKeyEvent *k)
