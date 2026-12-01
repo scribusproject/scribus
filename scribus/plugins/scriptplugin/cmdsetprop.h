@@ -237,9 +237,17 @@ QT_TR_NOOP("setObjectAttributes(attributes, [\"name\"])\n\
 Sets attributes of the object \"name\".\n\
 If \"name\" is not given the currently selected item is used.\n\
 \n\
-attributes is a list of dictionary. Each dictionary must have those keys:\n\
-Name, Type, Value, Parameter, Relationship, RelationshipTo, AutoAddTo\n\
-All values must be strings.\n\
+attributes is a list of dictionaries. Each dictionary must have those keys:\n\
+\n\
+- Name,\n\
+- Type: 'none', 'boolean', 'integer', 'double', 'string',\n\
+- Value,\n\
+- Parameter,\n\
+- Relationship: 'none', 'relation', 'parent', 'child'\n\
+- RelationshipTo,\n\
+- AutoAddTo.\n\
+\n\
+All values must be strings, can be an empty string, and the names can have duplicates.\n\
 \n\
 May raise NotFoundError if the object doesn't exist.\n\
 "));
