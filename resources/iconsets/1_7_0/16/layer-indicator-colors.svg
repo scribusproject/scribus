@@ -1,0 +1,5 @@
+<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+  <path d="M1 1h10v2H3v8H1z" opacity=".6"/>
+  <path fill-rule="evenodd" d="M5 5h10v10H5z M6 6h8v8H6z"/>
+  <rect x="6" y="6" width="8" height="8" fill-opacity=".4"/>
+</svg>

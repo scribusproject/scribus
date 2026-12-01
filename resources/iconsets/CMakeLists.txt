@@ -104,23 +104,23 @@ ADD_SUBDIRECTORY(artwork)
 ##################
 
 #Install our 1.7.0 icons
-file( GLOB SCRIBUS_ICONS_1_7_0_UNSORTED 1_7_0/*.jpg 1_7_0/*.png 1_7_0/*.xpm 1_7_0/*.svg 1_7_0/*.css)
+file( GLOB SCRIBUS_ICONS_1_7_0_UNSORTED CONFIGURE_DEPENDS 1_7_0/*.jpg 1_7_0/*.png 1_7_0/*.xpm 1_7_0/*.svg 1_7_0/*.css)
 install(FILES ${SCRIBUS_ICONS_1_7_0_UNSORTED} DESTINATION ${ICONDIR}/1_7_0/)
 
 #Install our 16x16 icons
-file( GLOB SCRIBUS_ICONS_1_7_0_16 1_7_0/16/*.svg )
+file( GLOB SCRIBUS_ICONS_1_7_0_16 CONFIGURE_DEPENDS 1_7_0/16/*.svg )
 install(FILES ${SCRIBUS_ICONS_1_7_0_16} DESTINATION ${ICONDIR}/1_7_0/16)
 
 #Install our 32x32 icons
-file( GLOB SCRIBUS_ICONS_1_7_0_32 1_7_0/32/*.svg)
+file( GLOB SCRIBUS_ICONS_1_7_0_32 CONFIGURE_DEPENDS 1_7_0/32/*.svg)
 install(FILES ${SCRIBUS_ICONS_1_7_0_32} DESTINATION ${ICONDIR}/1_7_0/32)
 
 #Install our images
-file( GLOB SCRIBUS_ICONS_1_7_0_IMAGES 1_7_0/images/*.svg 1_7_0/images/*.png )
+file( GLOB SCRIBUS_ICONS_1_7_0_IMAGES CONFIGURE_DEPENDS 1_7_0/images/*.svg 1_7_0/images/*.png )
 install(FILES ${SCRIBUS_ICONS_1_7_0_IMAGES} DESTINATION ${ICONDIR}/1_7_0/images)
 
 #Install our stylesheet icons
-file( GLOB SCRIBUS_ICONS_1_7_0_STYLE 1_7_0/stylesheet/*.png )
+file( GLOB SCRIBUS_ICONS_1_7_0_STYLE CONFIGURE_DEPENDS 1_7_0/stylesheet/*.png )
 install(FILES ${SCRIBUS_ICONS_1_7_0_STYLE} DESTINATION ${ICONDIR}/1_7_0/stylesheet)
 
 #Install our XML

@@ -42,6 +42,8 @@ for which a new license (GPL+exception) is in place.
 #include "docks/dock_panelbase.h"
 #include "undomanager.h"
 
+constexpr QSize layerSwatchSize(14, 14);
+
 LayerPalette::LayerPalette(QWidget* parent) : DockPanelBase("Layers", "panel-layers", parent)
 {
 	setObjectName(QString::fromLocal8Bit("Layers"));
@@ -74,7 +76,7 @@ LayerPalette::LayerPalette(QWidget* parent) : DockPanelBase("Layers", "panel-lay
 
 	IconManager& im = IconManager::instance();
 	Table = new QTableWidget(0, 8, this );
-	Table->setHorizontalHeaderItem(0, new QTableWidgetItem(""));
+	Table->setHorizontalHeaderItem(0, new QTableWidgetItem(im.loadIcon("layer-indicator-colors"), ""));
 	Table->setHorizontalHeaderItem(1, new QTableWidgetItem(im.loadIcon("show-object"), ""));
 	Table->setHorizontalHeaderItem(2, new QTableWidgetItem(im.loadIcon("document-print"), ""));
 	Table->setHorizontalHeaderItem(3, new QTableWidgetItem(im.loadIcon("lock"), ""));
@@ -127,7 +129,7 @@ LayerPalette::LayerPalette(QWidget* parent) : DockPanelBase("Layers", "panel-lay
 	deleteLayerButton->setText( "" );
 	deleteLayerButton->setIcon(IconManager::instance().loadIcon("list-remove"));
 	Layout1->addWidget( deleteLayerButton );
-	
+
 	duplicateLayerButton = new QToolButton( this );
 	duplicateLayerButton->setIconSize(QSize(16, 16));
 	duplicateLayerButton->setMinimumSize( QSize( 48, 0 ) );
@@ -238,15 +240,16 @@ void LayerPalette::rebuildList()
 		int layerLevel = m_Doc->layerLevelFromID(layerID);
 		tmp.setNum(layerLevel);
 		int row = layerCount-layerLevel - 1;
-		QToolButton *pb = new QToolButton(this);
-		pb->setObjectName(tmp);
-		pb->setAutoRaise(true);
-		pb->setText( "" );
-		QPixmap pm(20,15);
-		pm.fill(m_Doc->layerMarker(layerID));
-		pb->setIcon(pm);
-		Table->setCellWidget(row, 0, pb);
-		connect(pb, SIGNAL(clicked()), this, SLOT(markLayer()));
+		QToolButton *layerColorSwatchButton = new QToolButton(this);
+		layerColorSwatchButton->setObjectName(tmp);
+		layerColorSwatchButton->setAutoRaise(true);
+		layerColorSwatchButton->setText(QString());
+		layerColorSwatchButton->setToolTip(tr("Change layer indicator color"));
+		QPixmap layerColorPixmap(layerSwatchSize);
+		layerColorPixmap.fill(m_Doc->layerMarker(layerID));
+		layerColorSwatchButton->setIcon(layerColorPixmap);
+		Table->setCellWidget(row, 0, layerColorSwatchButton);
+		connect(layerColorSwatchButton, SIGNAL(clicked()), this, SLOT(markLayer()));
 
 		QWidget *cw1 = new QWidget(Table);
 		QCheckBox *cp1 = new QCheckBox(cw1);
@@ -339,9 +342,9 @@ void LayerPalette::dupLayer()
 	UndoTransaction copyTransaction;
 	if (UndoManager::undoEnabled())
 		copyTransaction = UndoManager::instance()->beginTransaction("", Um::ILayerAction, Um::DuplicateLayer.arg(m_Doc->activeLayerName()) , "", Um::ICreate);
-	
+
 	int current = m_Doc->activeLayer();
-	
+
 	m_Doc->addLayer(QString(), true);
 	rebuildList();
 	markActiveLayer();
@@ -592,7 +595,7 @@ void LayerPalette::markLayer()
 		QColor newColor(QColorDialog::getColor(m_Doc->layerMarker(layerID), this));
 		if (newColor.isValid())
 		{
-			QPixmap pm(20,15);
+			QPixmap pm(layerSwatchSize);
 			pm.fill(newColor);
 			((QToolButton*)(senderBox))->setIcon(pm);
 			m_Doc->setLayerMarker(layerID, newColor);
@@ -634,7 +637,7 @@ void LayerPalette::markActiveLayer(int layerID)
 	opacitySpinBox->setValue(qRound(m_Doc->layerTransparency(layerToMark) * 100));
 	blendMode->setCurrentIndex(m_Doc->layerBlendMode(layerToMark));
 	deleteLayerButton->setEnabled(m_Doc->layerCount() > 1 && !m_Doc->layerLocked( m_Doc->activeLayer() ));
-		
+
 	if (layers->count() > 1)
 	{
 		raiseLayerButton->setEnabled(Table->currentRow() != 0);
@@ -696,6 +699,7 @@ void LayerPalette::iconSetChange()
 {
 	IconManager& iconManager = IconManager::instance();
 
+	Table->horizontalHeaderItem(0)->setIcon(iconManager.loadIcon("layer-indicator-colors"));
 	Table->horizontalHeaderItem(1)->setIcon(iconManager.loadIcon("show-object"));
 	Table->horizontalHeaderItem(2)->setIcon(iconManager.loadIcon("document-print"));
 	Table->horizontalHeaderItem(3)->setIcon(iconManager.loadIcon("lock"));
@@ -732,7 +736,7 @@ void LayerPalette::languageChange()
 	lowerLayerButton->setToolTip( tr( "Lower Layer" ) );
 	blendMode->setToolTip( tr("Selects the Blendmode, works only in PDF 1.4"));
 	opacitySpinBox->setToolTip( tr("Layer Transparency, works only in PDF 1.4 and SVG"));
-	Table->horizontalHeaderItem(0)->setToolTip("<qt>" + tr("Color of the Layer Indicator. Each layer has a color assigned to display on the canvas when layer indicators are enabled. You can double click to edit the color.") + "</qt>");
+	Table->horizontalHeaderItem(0)->setToolTip("<qt>" + tr("Each layer's indicator color appears on the canvas when layer indicators are enabled. Click a layer's swatch to change its indicator color.") + "</qt>");
 	Table->horizontalHeaderItem(1)->setToolTip("<qt>" + tr("Make Layer Visible. Uncheck to hide the layer from the display.") + "</qt>" );
 	Table->horizontalHeaderItem(2)->setToolTip("<qt>" + tr("Print Layer. Uncheck to disable printing.") + "</qt>" );
 	Table->horizontalHeaderItem(3)->setToolTip("<qt>" + tr("Lock or Unlock Layer. Unchecked is unlocked.") + "</qt>" );
@@ -740,5 +744,10 @@ void LayerPalette::languageChange()
 	Table->horizontalHeaderItem(5)->setToolTip("<qt>" + tr("Outline Mode. Toggles the 'wireframe' display of objects to speed the display of very complex objects.") + "</qt>" ) ;
 	Table->horizontalHeaderItem(6)->setToolTip("<qt>" + tr("Select Objects on Layer. Check to enable selecting.") + "</qt>" );
 	Table->horizontalHeaderItem(7)->setToolTip("<qt>" + tr("Name of the Layer. Double click on the name of a layer to edit the name.") + "</qt>" );
+	for (int row = 0; row < Table->rowCount(); ++row)
+	{
+		if (QWidget* swatch = Table->cellWidget(row, 0))
+			swatch->setToolTip(tr("Change layer indicator color"));
+	}
 }
 
