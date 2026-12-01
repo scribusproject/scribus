@@ -42,8 +42,9 @@ public slots:
 	void StdScript(const QString& baseFilename);
 	void RecentScript(const QString& fn);
 	void runScriptFile(const QString& path);
-	void slotRunScriptFile(const QString& fileName, bool inMainInterpreter = false);
-	void slotRunScriptFile(const QString& fileName, QStringList arguments, bool inMainInterpreter = false);
+	int slotRunScriptFile(const QString& fileName, bool inMainInterpreter = false);
+	/// Returns the script's exit status: its sys.exit() code, or EXIT_FAILURE after an uncaught exception
+	int slotRunScriptFile(const QString& fileName, QStringList arguments, bool inMainInterpreter = false);
 	void slotRunPythonScript(); // needed for running python script from CLI
 	void slotRunScript(const QString& script);
 	void slotInteractiveScript(bool);

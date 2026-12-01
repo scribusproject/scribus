@@ -134,6 +134,8 @@ int mainApp(ScribusQApp& app)
 		{
 			if (ScribusQApp::useGUI)
 				appRetVal = ScribusQApp::exec();
+			else
+				appRetVal = app.exitCode;
 		}
 #ifndef _DEBUG
 	}

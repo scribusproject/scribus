@@ -234,17 +234,18 @@ void ScripterCore::RecentScript(const QString& fileName)
 	finishScriptRun();
 }
 
-void ScripterCore::slotRunScriptFile(const QString& fileName, bool inMainInterpreter)
+int ScripterCore::slotRunScriptFile(const QString& fileName, bool inMainInterpreter)
 {
-	slotRunScriptFile(fileName, QStringList(), inMainInterpreter);
+	return slotRunScriptFile(fileName, QStringList(), inMainInterpreter);
 }
 
-void ScripterCore::slotRunScriptFile(const QString& fileName, QStringList arguments, bool inMainInterpreter)
+int ScripterCore::slotRunScriptFile(const QString& fileName, QStringList arguments, bool inMainInterpreter)
 /** run "filename" python script with the additional arguments provided in "arguments" */
 {
 	// Prevent two scripts to be run concurrently or face crash!
 	if (ScCore->primaryMainWindow()->scriptIsRunning())
-		return;
+		return EXIT_FAILURE;
+	int exitCode = EXIT_SUCCESS;
 	disableMainWindowMenu();
 
 	PyThreadState *state = nullptr;
@@ -289,7 +290,10 @@ void ScripterCore::slotRunScriptFile(const QString& fileName, QStringList argume
 	// call python script
 	PyObject* m = PyImport_AddModule("__main__");
 	if (m == nullptr)
+	{
 		qDebug("Failed to get __main__ - aborting script");
+		exitCode = EXIT_FAILURE;
+	}
 	else
 	{
 		// Path separators need to be escaped on Windows
@@ -318,10 +322,17 @@ void ScripterCore::slotRunScriptFile(const QString& fileName, QStringList argume
 			cm+= QString("scribus.mainInterpreter = True\n");
 		else
 			cm+= QString("scribus.mainInterpreter = False\n");
+		// sys.exit() must not end Scribus, but its code is kept for the exit status
+		cm        += QString("_exitCode = None\n");
 		cm        += QString("try:\n");
 		cm        += QString("    exec(open(\"%1\", \"rb\").read())\n").arg(escapedFileName);
-		cm        += QString("except SystemExit:\n");
-		cm        += QString("    pass\n");
+		cm        += QString("except SystemExit as _exitError:\n");
+		cm        += QString("    _exitCode = _exitError.code\n");
+		// As in Python, a code that is not a number is printed and gives status 1
+		cm        += QString("    if not isinstance(_exitCode, (int, type(None))):\n");
+		if (!ScCore->usingGUI())
+			cm += QString("        print(_exitCode, file=sys.stderr)\n");
+		cm        += QString("        _exitCode = 1\n");
 		// Capture the text of any other exception that's raised by the interpreter
 		// into a StringIO buffer for later extraction.
 		cm        += QString("except:\n");
@@ -342,6 +353,7 @@ void ScripterCore::slotRunScriptFile(const QString& fileName, QStringList argume
 		// other return value (most likely None anyway) and can ignore it.
 		if (result == nullptr)
 		{
+			exitCode = EXIT_FAILURE;
 			PyObject* errorMsgPyStr = PyMapping_GetItemString(globals, "_errorMsg");
 			if (errorMsgPyStr == nullptr)
 			{
@@ -370,6 +382,14 @@ void ScripterCore::slotRunScriptFile(const QString& fileName, QStringList argume
 			// We've already processed the exception text, so clear the exception
 			PyErr_Clear();
 		} // end if result == nullptr
+		else
+		{
+			PyObject* exitCodeObj = PyMapping_GetItemString(globals, "_exitCode");
+			if (exitCodeObj != nullptr && PyLong_Check(exitCodeObj))
+				exitCode = static_cast<int>(PyLong_AsLong(exitCodeObj));
+			Py_XDECREF(exitCodeObj);
+			PyErr_Clear();
+		}
 		// Because 'result' may be nullptr, not a PyObject*, we must call PyXDECREF not Py_DECREF
 		Py_XDECREF(result);
 	} // end if m == nullptr
@@ -383,6 +403,7 @@ void ScripterCore::slotRunScriptFile(const QString& fileName, QStringList argume
 	}
 
 	enableMainWindowMenu();
+	return exitCode;
 }
 
 // needed for running script from CLI
@@ -390,7 +411,7 @@ void ScripterCore::slotRunPythonScript()
 {
 	if (ScQApp->pythonScript.isNull())
 		return;
-	slotRunScriptFile(ScQApp->pythonScript, ScQApp->pythonScriptArgs, true);
+	ScQApp->exitCode = slotRunScriptFile(ScQApp->pythonScript, ScQApp->pythonScriptArgs, true);
 	finishScriptRun();
 }
 

@@ -85,7 +85,7 @@ int mainApp(int argc, char **argv)
 		return(EXIT_FAILURE);
 	if (app.useGUI)
 		return app.exec();
-	return EXIT_SUCCESS;
+	return app.exitCode;
 }
 
 void initCrashHandler()

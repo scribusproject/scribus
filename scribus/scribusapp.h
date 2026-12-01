@@ -81,6 +81,7 @@ class SCRIBUS_API ScribusQApp : public QApplication
 		ScDLManager* dlManager() { return m_scDLMgr; }
 		QString pythonScript; // script to be run in python from CLI
 		QStringList pythonScriptArgs; // command line arguments and flags for script from CLI
+		int exitCode { EXIT_SUCCESS }; // returned when running without GUI, set by the task that ran
 
 	private:
 		void showHeader();
