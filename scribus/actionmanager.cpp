@@ -153,14 +153,9 @@ void ActionManager::initFileMenuActions()
 	name = "fileExportAsPDF";
 	scrActions->insert(name, new ScrAction("pref-pdf-export", "pref-pdf-export", "", defaultKey(name), mainWindow));
 	//Rest of File Menu
-//	name = "fileDocSetup";
-//	scrActions->insert(name, new ScrAction("document-properties", "document-properties", "", defaultKey(name), mainWindow));
-	name = "fileDocSetup150";
+	name = "fileDocSetup";
 	scrActions->insert(name, new ScrAction("document-properties", "document-properties", "", defaultKey(name), mainWindow));
-//	name = "filePreferences";
-//	scrActions->insert(name, new ScrAction("", defaultKey(name), mainWindow));
-//	(*scrActions)[name]->setMenuRole(QAction::NoRole);
-	name = "filePreferences150";
+	name = "filePreferences";
 	scrActions->insert(name, new ScrAction("", defaultKey(name), mainWindow));
 	(*scrActions)[name]->setMenuRole(QAction::PreferencesRole);
 	name = "filePrint";
@@ -187,8 +182,8 @@ void ActionManager::initFileMenuActions()
 	connect( (*scrActions)["OutputPreviewPS"], SIGNAL(triggered()), mainWindow, SLOT(outputPreviewPS()) );
 	connect( (*scrActions)["fileSave"], SIGNAL(triggered()), mainWindow, SLOT(slotFileSave()) );
 	connect( (*scrActions)["fileSaveAs"], SIGNAL(triggered()), mainWindow, SLOT(slotFileSaveAs()) );
-	connect( (*scrActions)["fileDocSetup150"], SIGNAL(triggered()), mainWindow, SLOT(slotDocSetup()) );
-	connect( (*scrActions)["filePreferences150"], SIGNAL(triggered()), mainWindow, SLOT(slotPrefsOrg()) );
+	connect( (*scrActions)["fileDocSetup"], SIGNAL(triggered()), mainWindow, SLOT(slotDocSetup()) );
+	connect( (*scrActions)["filePreferences"], SIGNAL(triggered()), mainWindow, SLOT(slotPrefsOrg()) );
 	connect( (*scrActions)["fileRevert"], SIGNAL(triggered()), mainWindow, SLOT(slotFileRevert()) );
 	connect( (*scrActions)["fileCollect"], SIGNAL(triggered()), mainWindow, SLOT(fileCollect()) );
 	connect( (*scrActions)["fileQuit"], SIGNAL(triggered()), mainWindow, SLOT(slotFileQuit()) );
@@ -1589,9 +1584,9 @@ void ActionManager::languageChange()
 	(*scrActions)["fileExportAsEPS"]->setTexts( tr("Save as &EPS..."));
 	(*scrActions)["fileExportAsPDF"]->setTexts( tr("Create P&DF..."));
 //	(*scrActions)["fileDocSetup"]->setTexts( tr("Document &Setup (old)..."));
-	(*scrActions)["fileDocSetup150"]->setTexts( tr("Document &Setup..."));
+	(*scrActions)["fileDocSetup"]->setTexts( tr("Document &Setup..."));
 //	(*scrActions)["filePreferences"]->setTexts( tr("P&references (old)..."));
-	(*scrActions)["filePreferences150"]->setTexts( tr("P&references..."));
+	(*scrActions)["filePreferences"]->setTexts( tr("P&references..."));
 	(*scrActions)["filePrint"]->setTexts( tr("&Print..."));
 	(*scrActions)["PrintPreview"]->setTexts( tr("Print Previe&w..."));
 	(*scrActions)["OutputPreviewPDF"]->setTexts( tr("PDF..."));
@@ -2194,9 +2189,9 @@ void ActionManager::createDefaultMenus()
 		<< "fileExportAsEPS"
 		<< "fileExportAsPDF"
 //		<< "fileDocSetup"
-		<< "fileDocSetup150"
+		<< "fileDocSetup"
 //		<< "filePreferences"
-		<< "filePreferences150"
+		<< "filePreferences"
 		<< "filePrint"
 		<< "PrintPreview"
 		<< "OutputPreviewPDF"

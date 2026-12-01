@@ -966,8 +966,8 @@ void ScribusMainWindow::initMenuBar()
 	scrMenuMgr->addMenuItemString("fileExportText", "FileExport");
 	scrMenuMgr->addMenuItemString("fileExportAsEPS", "FileExport");
 	scrMenuMgr->addMenuItemString("SEPARATOR", "File");
-	scrMenuMgr->addMenuItemString("fileDocSetup150", "File");
-	scrMenuMgr->addMenuItemString("filePreferences150", "File");
+	scrMenuMgr->addMenuItemString("fileDocSetup", "File");
+	scrMenuMgr->addMenuItemString("filePreferences", "File");
 	scrMenuMgr->addMenuItemString("SEPARATOR", "File");
 	scrMenuMgr->addMenuItemString("fileExportAsPDF", "File");
 	scrMenuMgr->addMenuItemString("filePrint", "File");

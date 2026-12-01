@@ -1203,7 +1203,7 @@ void AppModeHelper::setSymbolEditMode(bool b, const ScribusDoc* doc)
 		(*a_scrActions)["pageMove"]->setEnabled(setter);
 	}
 	(*a_scrActions)["fileRevert"]->setEnabled(b2);
-	(*a_scrActions)["fileDocSetup150"]->setEnabled(b2);
+	(*a_scrActions)["fileDocSetup"]->setEnabled(b2);
 	(*a_scrActions)["filePrint"]->setEnabled(b2);
 	(*a_scrActions)["fileCollect"]->setEnabled(b2);
 	(*a_scrActions)["fileSaveAs"]->setEnabled(b2);
@@ -1258,7 +1258,7 @@ void AppModeHelper::setInlineEditMode(bool b, const ScribusDoc *doc)
 		(*a_scrActions)["pageMove"]->setEnabled(setter);
 	}
 	(*a_scrActions)["fileRevert"]->setEnabled(b2);
-	(*a_scrActions)["fileDocSetup150"]->setEnabled(b2);
+	(*a_scrActions)["fileDocSetup"]->setEnabled(b2);
 	(*a_scrActions)["filePrint"]->setEnabled(b2);
 	(*a_scrActions)["fileCollect"]->setEnabled(b2);
 	(*a_scrActions)["fileSaveAs"]->setEnabled(b2);
@@ -1317,7 +1317,7 @@ void AppModeHelper::setMasterPageEditMode(bool b, const ScribusDoc* doc)
 	}
 
 	(*a_scrActions)["fileRevert"]->setEnabled(b2);
-	(*a_scrActions)["fileDocSetup150"]->setEnabled(b2);
+	(*a_scrActions)["fileDocSetup"]->setEnabled(b2);
 	(*a_scrActions)["filePrint"]->setEnabled(b2);
 	if (ScCore->haveGS() || ScCore->isWinGUI())
 		(*a_scrActions)["PrintPreview"]->setEnabled(b2);
@@ -1479,7 +1479,7 @@ void AppModeHelper::mainWindowHasNewDoc(const ScribusDoc *doc, bool clipScrapHav
 	(*a_scrActions)["filePrint"]->setEnabled(true);
 	(*a_scrActions)["fileSave"]->setEnabled(!doc->isConverted);
 	(*a_scrActions)["fileClose"]->setEnabled(true);
-	(*a_scrActions)["fileDocSetup150"]->setEnabled(true);
+	(*a_scrActions)["fileDocSetup"]->setEnabled(true);
 	(*a_scrActions)["fileRevert"]->setEnabled(false);
 	(*a_scrActions)["fileCollect"]->setEnabled(true);
 	(*a_scrActions)["fileSaveAs"]->setEnabled(true);
@@ -1690,7 +1690,7 @@ void AppModeHelper::mainWindowCloseLastDoc()
 	(*a_scrActions)["extrasHyphenateText"]->setEnabled(false);
 	(*a_scrActions)["fileClose"]->setEnabled(false);
 	(*a_scrActions)["fileCollect"]->setEnabled(false);
-	(*a_scrActions)["fileDocSetup150"]->setEnabled(false);
+	(*a_scrActions)["fileDocSetup"]->setEnabled(false);
 	(*a_scrActions)["fileExportAsEPS"]->setEnabled(false);
 	(*a_scrActions)["fileExportAsPDF"]->setEnabled(false);
 	(*a_scrActions)["fileExportText"]->setEnabled(false);
@@ -1877,7 +1877,7 @@ void AppModeHelper::enableTextStyleActions(bool enabled)
 void AppModeHelper::setStartupActionsEnabled(bool enabled)
 {
 	Q_UNUSED(enabled);
-	(*a_scrActions)["fileDocSetup150"]->setEnabled(false);
+	(*a_scrActions)["fileDocSetup"]->setEnabled(false);
 	(*a_scrActions)["filePrint"]->setEnabled(false);
 	(*a_scrActions)["fileSave"]->setEnabled(false);
 	(*a_scrActions)["fileSaveAs"]->setEnabled(false);
