@@ -1470,7 +1470,7 @@ void PropertiesPalette_XYZ::languageChange()
 	heightSpin->setSuffix(suffix);
 
 	buttonLineBasePoint->setToolTip( tr("Change settings for left or end points"));
-	basePointWidget->setToolTip(tr("The point on the selecte page item where the X, Y, and rotation values refer to."));
+	basePointWidget->setToolTip(tr("The point on the selected page item where the X, Y, and rotation values refer to."));
 }
 
 void PropertiesPalette_XYZ::updateSpinBoxConstants()
