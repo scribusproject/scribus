@@ -503,7 +503,7 @@
     <message>
         <location filename="../../scribus/actionmanager.cpp" line="1585"/>
         <source>Create P&amp;DF...</source>
-        <translation type="unfinished"></translation>
+        <translation>Créer un fichier P&amp;DF...</translation>
     </message>
     <message>
         <location filename="../../scribus/actionmanager.cpp" line="1592"/>
@@ -21364,7 +21364,7 @@ Voulez-vous utiliser celle-ci&#xa0;?</translation>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_pdfexportbase.ui" line="414"/>
         <source>Image Output Quality:</source>
-        <translation type="unfinished"></translation>
+        <translation>Qualité de sortie des images :</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_pdfexportbase.ui" line="1454"/>
@@ -22007,7 +22007,7 @@ Voulez-vous utiliser celle-ci&#xa0;?</translation>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_pdfexport.cpp" line="79"/>
         <source>Output quality for lossy compression methods: the Maximum setting will produce the best quality but bigger file size, the Minimum setting will produce smaller file sizes at the cost of a reduction of the visual output quality. Note that a quality level does not directly determine the size of the resulting image - both size and quality loss vary from image to image at any given quality level. Even with Maximum selected, there is always some quality loss with jpeg.</source>
-        <translation type="unfinished"></translation>
+        <translation>Qualité de sortie pour les méthodes de compression avec perte : le paramètre « Maximale » produira la meilleure qualité de sortie au dépend d&apos;une taille de fichier plus grande, le paramètre « Minimale » produira des fichiers plus petits au prix d&apos;une réduction de la qualité visuelle des images. Notez qu&apos;un niveau de qualité ne détermine pas directement la taille des fichiers résultants. La taille et la perte de qualité varient d&apos;une image à l&apos;autre à niveau constant. Même en qualité maximum, il y a toujours une petite perte de qualité avec le format jpeg.</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_pdfexport.cpp" line="81"/>
@@ -40155,7 +40155,7 @@ Utilisez le vérificateur afin de les corriger</translation>
     <message>
         <location filename="../../scribus/ui/tabpdfoptions.ui" line="322"/>
         <source>Output &amp;Quality:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Qualité de sortie :</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/tabpdfoptions.ui" line="810"/>
@@ -40340,7 +40340,7 @@ Utilisez le vérificateur afin de les corriger</translation>
     <message>
         <location filename="../../scribus/ui/tabpdfoptions.cpp" line="217"/>
         <source>Output quality for lossy compression methods: the Maximum setting will produce the best quality but bigger file size, the Minimum setting will produce smaller file sizes at the cost of a reduction of the visual output quality. Note that a quality level does not directly determine the size of the resulting image - both size and quality loss vary from image to image at any given quality level. Even with Maximum selected, there is always some quality loss with jpeg.</source>
-        <translation type="unfinished"></translation>
+        <translation>Qualité de sortie pour les méthodes de compression avec perte : le paramètre « Maximale » produira la meilleure qualité de sortie au dépend d&apos;une taille de fichier plus grande, le paramètre « Minimale » produira des fichiers plus petits au prix d&apos;une réduction de la qualité visuelle des images. Notez qu&apos;un niveau de qualité ne détermine pas directement la taille des fichiers résultants. La taille et la perte de qualité varient d&apos;une image à l&apos;autre à niveau constant. Même en qualité maximum, il y a toujours une petite perte de qualité avec le format jpeg.</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/tabpdfoptions.cpp" line="260"/>
