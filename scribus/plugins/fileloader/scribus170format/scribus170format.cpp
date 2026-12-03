@@ -1038,9 +1038,11 @@ bool Scribus170Format::loadPalette(const QString & fileName)
 	}
 	QString fileDir = QFileInfo(fileName).absolutePath();
 
+	// A gzip stream has no size, so progress follows the compressed file instead
+	const QIODevice* progressDevice = ioDevice->isSequential() ? &aFile : ioDevice.data();
 	if (m_mwProgressBar != nullptr)
 	{
-		m_mwProgressBar->setMaximum(ioDevice->size());
+		m_mwProgressBar->setMaximum(progressDevice->size());
 		m_mwProgressBar->setValue(0);
 	}
 
@@ -1087,10 +1089,10 @@ bool Scribus170Format::loadPalette(const QString & fileName)
 
 		if (m_mwProgressBar != nullptr)
 		{
-			int newProgress = qRound(ioDevice->pos() / (double) ioDevice->size() * 100);
+			int newProgress = (progressDevice->size() > 0) ? qRound(progressDevice->pos() / (double) progressDevice->size() * 100) : 0;
 			if (newProgress != progress)
 			{
-				m_mwProgressBar->setValue(reader.characterOffset());
+				m_mwProgressBar->setValue(progressDevice->pos());
 				progress = newProgress;
 			}
 		}
@@ -1568,7 +1570,7 @@ bool Scribus170Format::loadPalette(const QString & fileName)
 		m_Doc->Layers.newLayer( QObject::tr("Background") );
 	if (m_mwProgressBar != nullptr)
 	{
-		m_mwProgressBar->setValue(reader.characterOffset());
+		m_mwProgressBar->setValue(progressDevice->size());
 		m_mwProgressBar->reset();
 	}
 	return true;
@@ -1626,9 +1628,11 @@ bool Scribus170Format::loadFile(const QString & fileName, const FileFormat & /* 
 	int firstPage = 0;
 	int layerToSetActive = 0;
 
+	// A gzip stream has no size, so progress follows the compressed file instead
+	const QIODevice* progressDevice = ioDevice->isSequential() ? &aFile : ioDevice.data();
 	if (m_mwProgressBar != nullptr)
 	{
-		m_mwProgressBar->setMaximum(ioDevice->size());
+		m_mwProgressBar->setMaximum(progressDevice->size());
 		m_mwProgressBar->setValue(0);
 	}
 	// Stop autosave timer,it will be restarted only if doc has autosave feature is enabled
@@ -1676,10 +1680,10 @@ bool Scribus170Format::loadFile(const QString & fileName, const FileFormat & /* 
 
 		if (m_mwProgressBar != nullptr)
 		{
-			int newProgress = qRound(ioDevice->pos() / (double) ioDevice->size() * 100);
+			int newProgress = (progressDevice->size() > 0) ? qRound(progressDevice->pos() / (double) progressDevice->size() * 100) : 0;
 			if (newProgress != progress)
 			{
-				m_mwProgressBar->setValue(reader.characterOffset());
+				m_mwProgressBar->setValue(progressDevice->pos());
 				progress = newProgress;
 			}
 		}
@@ -2369,7 +2373,7 @@ bool Scribus170Format::loadFile(const QString & fileName, const FileFormat & /* 
 //	m_Doc->autoSaveTimer->start(m_Doc->autoSaveTime());
 
 	if (m_mwProgressBar != nullptr)
-		m_mwProgressBar->setValue(reader.characterOffset());
+		m_mwProgressBar->setValue(progressDevice->size());
 	return true;
 }
 

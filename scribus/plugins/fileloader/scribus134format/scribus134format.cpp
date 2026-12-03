@@ -222,9 +222,11 @@ bool Scribus134Format::loadFile(const QString & fileName, const FileFormat & /* 
 	int firstPage = 0;
 	int layerToSetActive = 0;
 
+	// A gzip stream has no size, so progress follows the compressed file instead
+	const QIODevice* progressDevice = ioDevice->isSequential() ? &aFile : ioDevice.data();
 	if (m_mwProgressBar != nullptr)
 	{
-		m_mwProgressBar->setMaximum(ioDevice->size());
+		m_mwProgressBar->setMaximum(progressDevice->size());
 		m_mwProgressBar->setValue(0);
 	}
 	// Stop autosave timer,it will be restarted only if doc has autosave feature is enabled
@@ -271,10 +273,10 @@ bool Scribus134Format::loadFile(const QString & fileName, const FileFormat & /* 
 
 		if (m_mwProgressBar != nullptr)
 		{
-			int newProgress = qRound(ioDevice->pos() / (double) ioDevice->size() * 100);
+			int newProgress = (progressDevice->size() > 0) ? qRound(progressDevice->pos() / (double) progressDevice->size() * 100) : 0;
 			if (newProgress != progress)
 			{
-				m_mwProgressBar->setValue(reader.characterOffset());
+				m_mwProgressBar->setValue(progressDevice->pos());
 				progress = newProgress;
 			}
 		}
@@ -812,7 +814,7 @@ bool Scribus134Format::loadFile(const QString & fileName, const FileFormat & /* 
 		m_Doc->restartAutoSaveTimer();
 
 	if (m_mwProgressBar != nullptr)
-		m_mwProgressBar->setValue(reader.characterOffset());
+		m_mwProgressBar->setValue(progressDevice->size());
 
 	ScMessageBox::warning(ScCore->primaryMainWindow(),
 						  CommonStrings::trWarning,
