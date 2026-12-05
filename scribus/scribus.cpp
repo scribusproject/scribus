@@ -8621,12 +8621,19 @@ void ScribusMainWindow::objectAttributes()
 
 void ScribusMainWindow::generateTableOfContents()
 {
-	if (!HaveDoc)
+	// Tables of contents and indexes are made from the document pages
+	if (!HaveDoc || doc->masterPageMode())
 		return;
 
+	// One undo entry for clearing and refilling all destination frames
+	UndoTransaction transaction;
+	if (UndoManager::undoEnabled())
+		transaction = m_undoManager->beginTransaction(doc->getUName(), Um::IDocument, tr("Generate Table of Contents and Indexes"), QString(), Um::ITextFrame);
 	m_tocGenerator->generateByAttribute();
 	m_tocGenerator->generateByStyle();
 	m_tocGenerator->generateIndex();
+	if (transaction)
+		transaction.commit();
 }
 
 void ScribusMainWindow::updateDocument()
@@ -9918,7 +9925,7 @@ bool ScribusMainWindow::editMarkDlg(Mark *mrk, PageItem_TextFrame* currItem)
 				//TODO: maybe if indexSetups's empty, error out instead of opening the entry creation dialog?
 				for (auto indexSetupIt = indexSetups.begin(); indexSetupIt != indexSetups.end(); ++indexSetupIt)
 					indexList.append(indexSetupIt->name);
-				editMDialog = (MarkInsert*) new MarkIndex(mrk->label, index, indexList, this);
+				editMDialog = (MarkInsert*) new MarkIndex(mrk->getString(), index, indexList, this);
 			}
 			break;
 		default:
@@ -10041,16 +10048,16 @@ bool ScribusMainWindow::editMarkDlg(Mark *mrk, PageItem_TextFrame* currItem)
 			case MARKNoteMasterType:
 				break;
 			case MARKIndexType:
-				//only gets label for new mark
-				editMDialog->values(label);
-				if (label.isEmpty())
-					label = tr("Index mark");
-				if (mrk->label != label)
-				{
-					getUniqueName(label, doc->marksLabelsList(mrk->getType()), "_"); //FIX ME here user should be warned that inserted mark`s label was changed
-					mrk->label = label;
-					emit UpdateRequest(reqMarksUpdate);
-				}
+				// The index lists the entry text, and the label names the mark in the Marks palette
+				editMDialog->values(text);
+				if (text.isEmpty() || mrk->getString() == text)
+					break;
+				mrk->setString(text);
+				label = text;
+				getUniqueName(label, doc->marksLabelsList(mrk->getType()), "_");
+				mrk->label = label;
+				docWasChanged = true;
+				emit UpdateRequest(reqMarksUpdate);
 				break;
 			default:
 				break;

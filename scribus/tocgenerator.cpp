@@ -36,6 +36,7 @@ for which a new license (GPL+exception) is in place.
 #include "scpage.h"
 #include "scribusdoc.h"
 #include "text/storytext.h"
+#include "undomanager.h"
 
 TOCGenerator::TOCGenerator(QObject *parent, ScribusDoc *doc)
             : QObject(parent), m_doc(doc)
@@ -53,17 +54,49 @@ PageItem* TOCGenerator::findTargetFrame(const QString &targetFrameName)
 	if (!m_doc)
 		return nullptr;
 
-	for (int i = 0; i < m_doc->DocItems.count(); ++i)
+	// Destination frames can be inside groups
+	PageItemIterator itemIt(m_doc->DocItems, PageItemIterator::IterateInGroups);
+	for (PageItem* docItem = *itemIt; docItem; docItem = itemIt.next())
 	{
-		PageItem* docItem = m_doc->DocItems.at(i);
-		if (docItem == nullptr)
-			continue;
 		if (docItem->itemType() != PageItem::TextFrame)
 			continue;
 		if (docItem->itemName() == targetFrameName)
 			return docItem;
 	}
 	return nullptr;
+}
+
+void TOCGenerator::recordGeneratedText(PageItem* frame) const
+{
+	// The writer does not record undo, so record the new text as one paste into the story
+	if (!UndoManager::undoEnabled())
+		return;
+	PageItem* firstFrame = frame->firstInChain();
+	if (firstFrame->itemText.length() == 0)
+		return;
+	auto* state = new ScItemState<StoryText>(Um::Paste);
+	state->set("PASTE_TEXT");
+	state->set("START", 0);
+	state->setItem(firstFrame->itemText.copy());
+	UndoManager::instance()->action(firstFrame, state);
+}
+
+QSet<const Mark*> TOCGenerator::marksInNonPrintingFrames() const
+{
+	QSet<const Mark*> marks;
+	PageItemIterator itemIt(m_doc->DocItems, PageItemIterator::IterateInGroups);
+	for (PageItem* item = *itemIt; item; item = itemIt.next())
+	{
+		if (!item->isTextFrame() || item->printEnabled())
+			continue;
+		const int last = item->lastInFrame();
+		for (int pos = item->firstInFrame(); pos <= last; ++pos)
+		{
+			if (item->itemText.hasMark(pos, MARKIndexType))
+				marks.insert(item->itemText.mark(pos));
+		}
+	}
+	return marks;
 }
 
 void TOCGenerator::generateByAttribute()
@@ -80,6 +113,8 @@ void TOCGenerator::generateByAttribute()
 		PageItem* tocFrame = findTargetFrame(tocSetupIt->frameName);
 		if (tocFrame == nullptr)
 			continue;
+		// Clear here, as the other generators do, so the old text can be restored by undo
+		tocFrame->clearContents();
 
 		const PageItem *currentDocItem;
 		QMap<QString, QString> tocMap;
@@ -153,6 +188,7 @@ void TOCGenerator::generateByAttribute()
 			tocLine += "\n";
 			writer.append(tocLine);
 		}
+		recordGeneratedText(tocFrame);
 	}
 }
 
@@ -336,6 +372,7 @@ void TOCGenerator::generateByStyle()
 			writer.setParagraphStyle(pstyle);
 			writer.append(tocLine);
 		}
+		recordGeneratedText(tocFrame);
 	}
 }
 
@@ -356,6 +393,7 @@ void TOCGenerator::generateIndex()
 		TOCPageLocation entryPageLocation;
 	};
 
+	const QSet<const Mark*> nonPrintingMarks = marksInNonPrintingFrames();
 	IndexSetupVector &indexSetups = m_doc->indexSetups();
 	for (auto indexSetupIt = indexSetups.begin(); indexSetupIt != indexSetups.end(); ++indexSetupIt)
 	{
@@ -376,6 +414,8 @@ void TOCGenerator::generateIndex()
 			{
 				// Marks in frames that are not on a page have no page number
 				if (marks[i]->OwnPage < 0 || marks[i]->OwnPage >= m_doc->DocPages.count())
+					continue;
+				if (!indexSetupIt->listNonPrintingFrames && nonPrintingMarks.contains(marks[i]))
 					continue;
 				QString pageID = QString("%1").arg(marks[i]->OwnPage + m_doc->FirstPnum, pageNumberWidth);
 				QString sectionID = m_doc->getSectionPageNumberForPageIndex(marks[i]->OwnPage);
@@ -492,5 +532,6 @@ void TOCGenerator::generateIndex()
 			writer.setParagraphStyle(pstyle);
 			writer.append(indexLine);
 		}
+		recordGeneratedText(indexFrame);
 	}
 }

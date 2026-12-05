@@ -190,7 +190,7 @@ class SCRIBUS_API ScribusDoc : public QObject, public UndoObject, public Observa
 		void setIndexSetups(IndexSetupVector& isv) { m_docPrefsData.indexPrefs.defaultIndexSetup = isv; }
 		void clearIndexSetups() { m_docPrefsData.indexPrefs.defaultIndexSetup.clear(); }
 		void appendToIndexSetups(const IndexSetup& is) { m_docPrefsData.indexPrefs.defaultIndexSetup.append(is); }
-		bool hasIndexSetup() { return !m_docPrefsData.indexPrefs.defaultIndexSetup.empty(); }
+		bool hasIndexSetup() const { return !m_docPrefsData.indexPrefs.defaultIndexSetup.empty(); }
 
 
 		ToCSetupVector& tocSetups() { return m_docPrefsData.tocPrefs.defaultToCSetups; }
@@ -198,7 +198,7 @@ class SCRIBUS_API ScribusDoc : public QObject, public UndoObject, public Observa
 		void clearTocSetups() { m_docPrefsData.tocPrefs.defaultToCSetups.clear(); }
 		void appendToTocSetups(const ToCSetup& ts) { m_docPrefsData.tocPrefs.defaultToCSetups.append(ts); }
 		/*! \brief Does this doc have any TOC setups and potentially a TOC to generate */
-		bool hasTOCSetup() { return !m_docPrefsData.tocPrefs.defaultToCSetups.empty(); }
+		bool hasTOCSetup() const { return !m_docPrefsData.tocPrefs.defaultToCSetups.empty(); }
 
 		void setArrowStyles(QList<ArrowDesc>& as) { m_docPrefsData.arrowStyles = as; }
 		QList<ArrowDesc>& arrowStyles() { return m_docPrefsData.arrowStyles; }

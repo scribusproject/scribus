@@ -1286,6 +1286,7 @@ void AppModeHelper::setInlineEditMode(bool b, const ScribusDoc *doc)
 void AppModeHelper::setMasterPageEditMode(bool b, const ScribusDoc* doc)
 {
 	bool b2 = !b;
+	(*a_scrActions)["extrasGenerateTableOfContents"]->setEnabled(b2 && (doc->hasTOCSetup() || doc->hasIndexSetup()));
 	(*a_scrActions)["pageInsert"]->setEnabled(b2);
 	(*a_scrActions)["pageImport"]->setEnabled(b2);
 	(*a_scrActions)["pageDelete"]->setEnabled(b2);

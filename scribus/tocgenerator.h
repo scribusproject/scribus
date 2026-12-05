@@ -22,10 +22,12 @@ for which a new license (GPL+exception) is in place.
 #define TOCGENERATOR_H
 
 #include <QObject>
+#include <QSet>
 
 #include "scribusapi.h"
 
 class ScribusDoc;
+class Mark;
 class PageItem;
 
 /**
@@ -45,6 +47,8 @@ class SCRIBUS_API TOCGenerator : public QObject
 
 	private:
 		PageItem* findTargetFrame(const QString &targetFrameName);
+		QSet<const Mark*> marksInNonPrintingFrames() const;
+		void recordGeneratedText(PageItem* frame) const;
 		ScribusDoc *m_doc { nullptr };
 };
 

@@ -4406,6 +4406,7 @@ bool Scribus171Format::readIndexes(ScribusDoc* doc, ScXmlStreamReader& reader) c
 				indexSetup.combineIdenticalEntries = QVariant(attrs.valueAsString("CombineIdenticalEntries")).toBool();
 			else
 				indexSetup.combineIdenticalEntries = false;
+			indexSetup.combinePageNumbers = attrs.valueAsBool("CombinePageNumbers", true);
 			if (attrs.hasAttribute("CaseSensitiveCombination"))
 				indexSetup.caseSensitiveCombination = QVariant(attrs.valueAsString("CaseSensitiveCombination")).toBool();
 			else

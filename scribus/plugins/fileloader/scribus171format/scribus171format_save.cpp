@@ -1431,6 +1431,7 @@ void Scribus171Format::writeIndexes(ScXmlStreamWriter & docu) const
 		docu.writeAttribute("FrameName", indexSetupIt->frameName);
 		docu.writeAttribute("ListNonPrinting", indexSetupIt->listNonPrintingFrames);
 		docu.writeAttribute("CombineIdenticalEntries", indexSetupIt->combineIdenticalEntries);
+		docu.writeAttribute("CombinePageNumbers", indexSetupIt->combinePageNumbers);
 		docu.writeAttribute("CaseSensitiveCombination", indexSetupIt->caseSensitiveCombination);
 		docu.writeAttribute("AutoCapitalizeEntries", indexSetupIt->autoCapitalizeEntries);
 		docu.writeAttribute("AddAlphaSeparators", indexSetupIt->addAlphaSeparators);
