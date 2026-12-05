@@ -137,6 +137,33 @@ if (ZLIB_FOUND)
 endif()
 #>> ZLIB
 
+#<< LIBZIP for ZIP based formats (ODT, DOCX, IDML, XPS...)
+# Without libzip, the bundled zip code in scribus/third_party/zip is used.
+option(WITH_LIBZIP "Use libzip for ZIP archives when it is available" ON)
+if (WITH_LIBZIP)
+	# pkg-config first: some distributions ship a libzip CMake package that
+	# refers to command line tools which are not installed
+	find_package(PkgConfig QUIET)
+	if (PKG_CONFIG_FOUND)
+		pkg_check_modules(LIBZIP GLOBAL IMPORTED_TARGET libzip>=1.0)
+	endif()
+	if (LIBZIP_FOUND)
+		set(LIBZIP_TARGET PkgConfig::LIBZIP)
+	else()
+		find_package(libzip 1.0 CONFIG QUIET)
+		if (libzip_FOUND)
+			set(LIBZIP_TARGET libzip::zip)
+		endif()
+	endif()
+endif()
+if (LIBZIP_TARGET)
+	message("libzip Library Found OK")
+	set(HAVE_LIBZIP ON)
+else()
+	message("libzip NOT found or turned off - using the bundled zip code")
+endif()
+#>> LIBZIP
+
 #<< JPEG, PNG, TIFF
 find_package(JPEG REQUIRED)
 if (JPEG_FOUND)
@@ -360,5 +387,5 @@ if (HARFBUZZ_VECTOR_FOUND)
 endif()
 
 #if(WANT_QTADS)
-  set(HAVE_QTADS ON)
+set(HAVE_QTADS ON)
 #endif()

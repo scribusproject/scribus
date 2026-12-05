@@ -22,8 +22,16 @@ for which a new license (GPL+exception) is in place.
 #define SCZIPHANDLER_H
 
 #include <QtCore>
+
+// Every file including this header must see the same HAVE_LIBZIP, as it changes the class members
+#include "scconfig.h"
+
+#ifdef HAVE_LIBZIP
+struct zip;
+#else
 class Zip;
 class UnZip;
+#endif
 
 class ScZipHandler
 {
@@ -48,8 +56,13 @@ class ScZipHandler
 		QStringList files() const;
 
 	private:
+#ifdef HAVE_LIBZIP
+		bool m_forWrite { false };
+		struct zip* m_zip { nullptr };
+#else
 		UnZip* m_uz { nullptr };
 		Zip* m_zi { nullptr };
+#endif
 };
 
 #endif

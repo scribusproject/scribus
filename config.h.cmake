@@ -25,6 +25,7 @@
 #cmakedefine HAVE_JXL 1
 #cmakedefine HAVE_LCMS2 1
 #cmakedefine HAVE_LIBZ 1
+#cmakedefine HAVE_LIBZIP 1
 #cmakedefine HAVE_MEMRCHR 1
 #cmakedefine HAVE_OSG 1
 #cmakedefine HAVE_PODOFO 1

@@ -9,6 +9,7 @@ ${SCRIBUS_AUTOGEN_INCLUDE_PATH}
 set(SCRIBUS_TEST_SOURCES
 runtests.cpp
 #testIndex.cpp
+testScZipHandler.cpp
 testStoryText.cpp
 )
 
@@ -22,6 +23,11 @@ set_target_properties(${SCRIBUS_TESTS_LIB}
   PROPERTIES
   COMPILE_FLAGS -DCOMPILE_SCRIBUS_MAIN_APP
   )
+
+# The ScZipHandler tests build their own archives with libzip
+if (HAVE_LIBZIP)
+	target_link_libraries(${SCRIBUS_TESTS_LIB} PRIVATE ${LIBZIP_TARGET})
+endif()
 
 
 # Regular unit tests below.
