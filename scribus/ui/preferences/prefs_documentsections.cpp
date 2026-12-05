@@ -194,8 +194,9 @@ void Prefs_DocumentSections::addEntry()
 		uint count = m_localSections.count();
 		blank.number = count;
 		blank.name = CommonStrings::trSectionName.arg(count + 1);
-		blank.fromindex = m_maxPageIndex + 1;
-		blank.toindex = m_maxPageIndex + 1;
+		// A new last section starts on the last page: there is no page after it
+		blank.fromindex = m_maxPageIndex;
+		blank.toindex = m_maxPageIndex;
 		blank.type = Type_1_2_3;
 		blank.sectionstartindex = 1;
 		blank.reversed = false;
@@ -220,8 +221,9 @@ void Prefs_DocumentSections::addEntry()
 				struct DocumentSection blank;
 				blank.number = ++i;
 				blank.name = CommonStrings::trSectionName.arg(i + 1);
-				blank.fromindex = it->toindex + 1;
-				blank.toindex = it->toindex + 2;
+				// Keep the new section within the document's pages
+				blank.fromindex = qMin(it->toindex + 1, m_maxPageIndex);
+				blank.toindex = qMin(it->toindex + 2, m_maxPageIndex);
 				blank.type = Type_1_2_3;
 				blank.sectionstartindex = 1;
 				blank.reversed = false;

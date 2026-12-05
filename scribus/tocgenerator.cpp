@@ -20,6 +20,7 @@ for which a new license (GPL+exception) is in place.
  ***************************************************************************/
 #include "tocgenerator.h"
 
+#include <algorithm>
 #include <vector>
 
 #include <QDebug>
@@ -351,6 +352,7 @@ void TOCGenerator::generateIndex()
 		QString pageID;
 		QString sectionID;
 		QString tocID;
+		int pageIndex { 0 };
 		TOCPageLocation entryPageLocation;
 	};
 
@@ -372,6 +374,9 @@ void TOCGenerator::generateIndex()
 		{
 			if (marks[i]->isType(MARKIndexType))
 			{
+				// Marks in frames that are not on a page have no page number
+				if (marks[i]->OwnPage < 0 || marks[i]->OwnPage >= m_doc->DocPages.count())
+					continue;
 				QString pageID = QString("%1").arg(marks[i]->OwnPage + m_doc->FirstPnum, pageNumberWidth);
 				QString sectionID = m_doc->getSectionPageNumberForPageIndex(marks[i]->OwnPage);
 				QString tocID = QString("%1").arg(pageCounter.at(marks[i]->OwnPage)++, 3, 10, QChar('0'));
@@ -384,6 +389,7 @@ void TOCGenerator::generateIndex()
 				ied.pageID = pageID;
 				ied.sectionID = sectionID;
 				ied.tocID = tocID;
+				ied.pageIndex = marks[i]->OwnPage;
 				ied.entryPageLocation = End;
 				indexMap.insert(key, ied);
 				if (!indexSetupIt->caseSensitiveCombination)
@@ -420,20 +426,24 @@ void TOCGenerator::generateIndex()
 					continue;
 				skippedKeys.append(tmpKey);
 
+				QList<int> pageIndexes;
 				auto [i, end] = indexMultiMap.equal_range(tmpKey);
 				while (i != end)
 				{
 					// If we're combining page number entries don't add the page number to the page number list.
-					if (!indexSetupIt->combinePageNumbers || (!pages.contains(i.value().pageID)))
-						pages.append(i.value().pageID);
+					if (!indexSetupIt->combinePageNumbers || (!pageIndexes.contains(i.value().pageIndex)))
+						pageIndexes.append(i.value().pageIndex);
 					i++;
 				}
-				//Sort the page list and join back by comma (should probably use QLocale::createSeparatedList based on the para style language)
-				pages.sort();
+				// Sort the pages in document order, then show the numbers of their sections, as the TOC does.
+				// Join back by comma (should probably use QLocale::createSeparatedList based on the para style language)
+				std::sort(pageIndexes.begin(), pageIndexes.end());
+				for (int pageIndex : std::as_const(pageIndexes))
+					pages.append(m_doc->getSectionPageNumberForPageIndex(pageIndex));
 				indexPage = pages.join(",");
 			}
 			else
-				indexPage = indexIt->pageID;
+				indexPage = indexIt->sectionID;
 
 			QString tmpEntryText(indexIt->entryText);
 			//Capitalise our text if requested

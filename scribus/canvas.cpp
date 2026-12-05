@@ -1422,7 +1422,8 @@ void Canvas::DrawMasterItems(ScPainter *painter, const ScPage *page, const ScLay
 		{
 			if (!((m_viewMode.operItemMoving) && (currItem->isSelected())))
 			{
-				if (m_viewMode.forceRedraw)
+				// Page numbers differ from page to page, so a layout made for another page cannot be reused
+				if (m_viewMode.forceRedraw || currItem->hasPageNumberCharacters())
 					currItem->invalidateLayout();
 				currItem->DrawObj(painter, cullingArea);
 				currItem->DrawObj_Decoration(painter);

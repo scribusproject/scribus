@@ -1016,6 +1016,23 @@ PageItem * PageItem::frameTextEnd()
 	return LastBox;
 }
 
+bool PageItem::hasPageNumberCharacters() const
+{
+	if (!isTextFrame() && !isPathText())
+		return false;
+
+	// Only the part of a linked story shown in this frame, so long stories are not scanned
+	const int start = isTextFrame() ? firstInFrame() : 0;
+	const int stop = isTextFrame() ? lastInFrame() + 1 : itemText.length();
+	for (int i = start; i < stop; ++i)
+	{
+		const QChar ch = itemText.text(i);
+		if ((ch == SpecialChars::PAGENUMBER) || (ch == SpecialChars::PAGECOUNT))
+			return true;
+	}
+	return false;
+}
+
 /// returns true if text overflows
 bool PageItem::frameOverflows() const
 {

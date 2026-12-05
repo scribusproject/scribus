@@ -5,11 +5,11 @@ a copyright and/or license notice that predates the release of Scribus 1.3.2
 for which a new license (GPL+exception) is in place.
 */
 /***************************************************************************
-                          pageitem.h  -  description
-                             -------------------
-    begin                : Sat Apr 7 2001
-    copyright            : (C) 2001 by Franz Schmid
-    email                : Franz.Schmid@altmuehlnet.de
+						  pageitem.h  -  description
+							 -------------------
+	begin                : Sat Apr 7 2001
+	copyright            : (C) 2001 by Franz Schmid
+	email                : Franz.Schmid@altmuehlnet.de
  ***************************************************************************/
 
 /***************************************************************************
@@ -154,7 +154,7 @@ class SCRIBUS_API PageItem : public QObject, public UndoObject, public SaxIO, pu
 public:	// Start enumerator definitions
 
 	/** @brief Draw options for DrawObj_toImage()
-	 * 
+	 *
 	 */
 	enum DrawOption {
 		NoRotation = 1, // Draw as if item was not rotated
@@ -322,7 +322,7 @@ public: // Start public functions
 	//added switch for not updating welded items - used by notes frames with automatic size adjusted
 	void updateClip(bool updateWelded = true);
 	void convertClip();
-	
+
 	QRectF getBoundingRect() const;
 	QRectF getCurrentBoundingRect(double moreSpace = 0.0) const;
 	QRectF getOldBoundingRect() const;
@@ -433,6 +433,8 @@ public: // Start public functions
 	PageItem * frameTextEnd();
 	/// returns true if text overflows
 	bool frameOverflows() const;
+	/// True when the text in a text frame or pathtext includes a page number or page count character,
+	bool hasPageNumberCharacters() const;
 	bool frameUnderflows() const;
 	int frameOverflowCount() const;
 	int frameOverflowBlankCount() const;
@@ -443,7 +445,7 @@ public: // Start public functions
 	/// returns index of last char displayed in this frame, used to be MaxChars-1
 	int lastInFrame() const;
 
-	
+
 	const ParagraphStyle& currentStyle() const; ///< returns the style at the current charpos
 	ParagraphStyle& changeCurrentStyle(); ///< returns the style at the current charpos
 	/// returns the style at the current charpos
@@ -851,7 +853,7 @@ public: // Start public functions
 	*/
 	virtual void setOwnerPage(int page) { OwnPage = page; }
 
-	/** 
+	/**
 	 * @brief Get the name of the gradient of the object
 	 */
 	QString gradient() const { return m_gradientName; }
@@ -1292,10 +1294,10 @@ public: // Start public functions
 	void rotateWelded(double dR, double oldRot);
 	void setWeldPoint(double dX, double dY, const PageItem *pItem); 	///< added for autowelding feature of notes frames, setting welding point with given pItem to given coords
 	QString getItemTextSaxed(int selStart, int selLength); ///< used by notes frames to get content of notes from itemText
-	
+
 	bool groupClipping() const { return m_groupClips; }
 	void setGroupClipping(bool val) { m_groupClips = val; }
-	
+
 	virtual bool hasFill() const { return ((fillColor() != CommonStrings::None) || (GrType != 0)); }
 	virtual bool hasStroke() const { return ((lineColor() != CommonStrings::None) || (GrTypeStroke != 0) || (!NamedLStyle.isEmpty()) || (!patternStrokeVal.isEmpty())); }
 
@@ -1940,7 +1942,7 @@ private:	// Start private variables
 			// End private variables
 
 
-	
+
 signals:
 	//Frame signals
 	void myself(PageItem *);

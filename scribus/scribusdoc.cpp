@@ -4504,21 +4504,7 @@ void ScribusDoc::checkItemForFonts(PageItem *it, QMap<QString, QMap<uint, QStrin
 	// Process page numbers and page count special characters on master pages
 	if (!it->OnMasterPage.isEmpty())
 	{
-		bool hasPageNumbers = false;
-
-		int start = it->isTextFrame() ? it->firstInFrame() : 0;
-		int stop = it->isTextFrame() ? it->lastInFrame() + 1 : it->itemText.length();
-		for (int e = start; e < stop; ++e)
-		{
-			QChar chr = it->itemText.text(e);
-			if ((chr == SpecialChars::PAGENUMBER) || (chr == SpecialChars::PAGECOUNT))
-			{
-				hasPageNumbers = true;
-				break;
-			}
-		}
-
-		if (hasPageNumbers)
+		if (it->hasPageNumberCharacters())
 		{
 			it->savedOwnPage = it->OwnPage;
 			int docPageCount = DocPages.count();
