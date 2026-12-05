@@ -100,7 +100,7 @@ void Prefs_Indexes::enableGUIWidgets()
 	combinePageNumbersCheckBox->setEnabled(haveIndexSelected);
 	combineIdenticalEntriesCheckBox->setEnabled(haveIndexSelected);
 	bool caseSensitiveTest = false;
-	if (numSelected > 0 && numSelected < localIndexSetupVector.count())
+	if (numSelected >= 0 && numSelected < localIndexSetupVector.count())
 		caseSensitiveTest = localIndexSetupVector[numSelected].combineIdenticalEntries;
 	caseSensitiveCombinationCheckBox->setEnabled(haveIndexSelected && caseSensitiveTest);
 	autoCapitalizeEntriesCheckBox->setEnabled(haveIndexSelected);
@@ -326,7 +326,11 @@ void Prefs_Indexes::itemFrameSelected(const QString &frameName)
 {
 	if (numSelected < 0 || numSelected >= localIndexSetupVector.count())
 		return;
-	localIndexSetupVector[numSelected].frameName = frameName;
+	// Store None untranslated, as the generator and the file format expect
+	if (frameName == CommonStrings::tr_None)
+		localIndexSetupVector[numSelected].frameName = CommonStrings::None;
+	else
+		localIndexSetupVector[numSelected].frameName = frameName;
 }
 
 void Prefs_Indexes::listNonPrintingChecked(bool b)
@@ -418,7 +422,7 @@ void Prefs_Indexes::level3StyleSelected(const QString &style)
 	QString level3Style = style;
 	if (style == CommonStrings::trDefaultParagraphStyle)
 		level3Style = CommonStrings::DefaultParagraphStyle;
-	localIndexSetupVector[numSelected].level2Style = level3Style;
+	localIndexSetupVector[numSelected].level3Style = level3Style;
 }
 
 
