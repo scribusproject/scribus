@@ -57,11 +57,6 @@
         <translation>저작권(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/about.cpp" line="202"/>
-        <source>Unable to open license file. Please check your install directory or the Scribus website for licencing information.</source>
-        <translation>저작권 파일을 열 수 없습니다. 저작권 정보는 설치 폴더 또는 Scribus 웹사이트를 확인하세요.</translation>
-    </message>
-    <message>
         <location filename="../../scribus/ui/about.cpp" line="214"/>
         <source>&amp;Build Information</source>
         <translation>빌드 정보(&amp;B)</translation>
@@ -215,6 +210,11 @@
         <location filename="../../scribus/ui/about.cpp" line="110"/>
         <source>About Scribus %1</source>
         <translation>Scribus %1 소개</translation>
+    </message>
+    <message>
+        <location filename="../../scribus/ui/about.cpp" line="202"/>
+        <source>Unable to open license file. Please check your install directory or the Scribus website for licensing information.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../scribus/ui/about.cpp" line="319"/>
@@ -4383,40 +4383,40 @@ Please choose another one.</source>
 <context>
     <name>Canvas</name>
     <message>
-        <location filename="../../scribus/canvas.cpp" line="2478"/>
-        <location filename="../../scribus/canvas.cpp" line="2513"/>
+        <location filename="../../scribus/canvas.cpp" line="2479"/>
+        <location filename="../../scribus/canvas.cpp" line="2514"/>
         <source>X: %1
 Y: %2</source>
         <translation>X값: %1
 Y값: %2</translation>
     </message>
     <message>
-        <location filename="../../scribus/canvas.cpp" line="2494"/>
+        <location filename="../../scribus/canvas.cpp" line="2495"/>
         <source>X: %1</source>
         <translation>X값: %1</translation>
     </message>
     <message>
-        <location filename="../../scribus/canvas.cpp" line="2501"/>
+        <location filename="../../scribus/canvas.cpp" line="2502"/>
         <source>Y: %1</source>
         <translation>Y값: %1</translation>
     </message>
     <message>
-        <location filename="../../scribus/canvas.cpp" line="2525"/>
+        <location filename="../../scribus/canvas.cpp" line="2526"/>
         <source>Length: %1
 Angle: %2</source>
         <translation>길이: %1
 각도: %2</translation>
     </message>
     <message>
-        <location filename="../../scribus/canvas.cpp" line="2527"/>
+        <location filename="../../scribus/canvas.cpp" line="2528"/>
         <source>Width: %1
 Height: %2</source>
         <translation>너비: %1
 높이: %2</translation>
     </message>
     <message>
-        <location filename="../../scribus/canvas.cpp" line="2542"/>
-        <location filename="../../scribus/canvas.cpp" line="2552"/>
+        <location filename="../../scribus/canvas.cpp" line="2543"/>
+        <location filename="../../scribus/canvas.cpp" line="2553"/>
         <source>Angle: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13603,9 +13603,8 @@ Enter a preset name.</source>
         <translation>제어점을 독립적으로 이동</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/nodeeditpalette.cpp" line="926"/>
         <source>Move Control Points Symmetrical</source>
-        <translation>제어점을 대칭적으로 이동</translation>
+        <translation type="vanished">제어점을 대칭적으로 이동</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/nodeeditpalette.cpp" line="212"/>
@@ -13635,11 +13634,6 @@ Enter a preset name.</source>
     <message>
         <location filename="../../scribus/ui/nodeeditpalette.cpp" line="918"/>
         <source>&amp;Y:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../scribus/ui/nodeeditpalette.cpp" line="925"/>
-        <source>Move Control Points Asymetrical</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -13725,6 +13719,16 @@ Enter a preset name.</source>
     <message>
         <location filename="../../scribus/ui/nodeeditpalette.cpp" line="912"/>
         <source> %</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../scribus/ui/nodeeditpalette.cpp" line="925"/>
+        <source>Move Control Points Asymetrically</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../scribus/ui/nodeeditpalette.cpp" line="926"/>
+        <source>Move Control Points Symmetrically</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -15197,8 +15201,8 @@ Please disable experimental PDF and PS embedding and try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem.cpp" line="8124"/>
-        <location filename="../../scribus/pageitem.cpp" line="8125"/>
+        <location filename="../../scribus/pageitem.cpp" line="8141"/>
+        <location filename="../../scribus/pageitem.cpp" line="8142"/>
         <source>Copy of</source>
         <translation>복사</translation>
     </message>
@@ -15642,32 +15646,32 @@ Please disable experimental PDF and PS embedding and try again.</source>
 <context>
     <name>PageItem_TextFrame</name>
     <message>
-        <location filename="../../scribus/pageitem_textframe.cpp" line="5219"/>
+        <location filename="../../scribus/pageitem_textframe.cpp" line="5220"/>
         <source>Linked Text</source>
         <translation>링크된 문자열</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_textframe.cpp" line="5221"/>
+        <location filename="../../scribus/pageitem_textframe.cpp" line="5222"/>
         <source>Text Frame</source>
         <translation>문자열 프레임</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_textframe.cpp" line="5225"/>
+        <location filename="../../scribus/pageitem_textframe.cpp" line="5226"/>
         <source>Paragraphs: </source>
         <translation>문단수:</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_textframe.cpp" line="5233"/>
+        <location filename="../../scribus/pageitem_textframe.cpp" line="5234"/>
         <source>Lines: </source>
         <translation>줄수:</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_textframe.cpp" line="5239"/>
+        <location filename="../../scribus/pageitem_textframe.cpp" line="5240"/>
         <source>Words: </source>
         <translation>단어수:</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_textframe.cpp" line="5247"/>
+        <location filename="../../scribus/pageitem_textframe.cpp" line="5248"/>
         <source>Chars: </source>
         <translation>문자수:</translation>
     </message>
@@ -15710,7 +15714,7 @@ Please disable experimental PDF and PS embedding and try again.</source>
     <message>
         <location filename="../../scribus/ui/pagepalette.cpp" line="221"/>
         <location filename="../../scribus/ui/pagepalette.cpp" line="256"/>
-        <source>Manage Masterpages</source>
+        <source>Manage Master Pages</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -22680,7 +22684,7 @@ Do you want to use this?</source>
     <name>Prefs_TableOfContents</name>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_tableofcontentsbase.ui" line="36"/>
-        <location filename="../../scribus/ui/preferences/prefs_tableofcontents.cpp" line="347"/>
+        <location filename="../../scribus/ui/preferences/prefs_tableofcontents.cpp" line="349"/>
         <source>Table of Contents</source>
         <translation>목차</translation>
     </message>
@@ -22842,7 +22846,7 @@ Do you want to use this?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/preferences/prefs_tableofcontents.cpp" line="349"/>
+        <location filename="../../scribus/ui/preferences/prefs_tableofcontents.cpp" line="351"/>
         <source>Table of Contents %1</source>
         <translation>목차 %1</translation>
     </message>
@@ -26981,12 +26985,12 @@ Check path and filename.</source>
     </message>
     <message>
         <location filename="../../scribus/plugins/fileloader/scribus12format/scribus12format.cpp" line="1278"/>
-        <location filename="../../scribus/plugins/fileloader/scribus134format/scribus134format.cpp" line="630"/>
+        <location filename="../../scribus/plugins/fileloader/scribus134format/scribus134format.cpp" line="632"/>
         <location filename="../../scribus/plugins/fileloader/scribus13format/scribus13format.cpp" line="1086"/>
-        <location filename="../../scribus/plugins/fileloader/scribus150format/scribus150format.cpp" line="1572"/>
-        <location filename="../../scribus/plugins/fileloader/scribus150format/scribus150format.cpp" line="2211"/>
-        <location filename="../../scribus/plugins/fileloader/scribus170format/scribus170format.cpp" line="1568"/>
-        <location filename="../../scribus/plugins/fileloader/scribus170format/scribus170format.cpp" line="2217"/>
+        <location filename="../../scribus/plugins/fileloader/scribus150format/scribus150format.cpp" line="1574"/>
+        <location filename="../../scribus/plugins/fileloader/scribus150format/scribus150format.cpp" line="2215"/>
+        <location filename="../../scribus/plugins/fileloader/scribus170format/scribus170format.cpp" line="1570"/>
+        <location filename="../../scribus/plugins/fileloader/scribus170format/scribus170format.cpp" line="2221"/>
         <source>Background</source>
         <translation>배경</translation>
     </message>
@@ -28538,6 +28542,7 @@ External Links
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../../scribus/langmgr.cpp" line="619"/>
         <location filename="../../scribus/langmgr.cpp" line="626"/>
         <source>Ukrainian</source>
         <translation type="unfinished"></translation>
@@ -30048,9 +30053,8 @@ External Links
         <translation>터키어</translation>
     </message>
     <message>
-        <location filename="../../scribus/langmgr.cpp" line="619"/>
         <source>Ukranian</source>
-        <translation>우크라이나어</translation>
+        <translation type="vanished">우크라이나어</translation>
     </message>
     <message>
         <location filename="../../scribus/langmgr.cpp" line="642"/>
@@ -32453,7 +32457,7 @@ Therefore the image may be not correct</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="19318"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="19304"/>
         <source>Unacceptable settings for note style</source>
         <translation type="unfinished"></translation>
     </message>
@@ -36659,7 +36663,7 @@ If you save it in this version, it will no longer be readable by older Scribus v
 <context>
     <name>Scribus134Format</name>
     <message>
-        <location filename="../../scribus/plugins/fileloader/scribus134format/scribus134format.cpp" line="3967"/>
+        <location filename="../../scribus/plugins/fileloader/scribus134format/scribus134format.cpp" line="3969"/>
         <source>Copy #%1 of </source>
         <translation>#%1 복사</translation>
     </message>
@@ -36674,7 +36678,7 @@ If you save it in this version, it will no longer be readable by older Scribus v
         <translation>Scribus 1.3.4 이상의 파일 형식 읽기 허용.</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/fileloader/scribus134format/scribus134format.cpp" line="819"/>
+        <location filename="../../scribus/plugins/fileloader/scribus134format/scribus134format.cpp" line="821"/>
         <source>You have opened a file produced by Scribus 1.3.4 - 1.3.9, or 1.4.x.
 If you save it in this version, it will no longer be readable by older Scribus versions.</source>
         <translation type="unfinished"></translation>
@@ -36736,7 +36740,7 @@ If you save it in this version, it will no longer be readable by older Scribus v
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/fileloader/scribus150format/scribus150format.cpp" line="7319"/>
+        <location filename="../../scribus/plugins/fileloader/scribus150format/scribus150format.cpp" line="7323"/>
         <source>Copy #%1 of </source>
         <translation>#%1 복사</translation>
     </message>
@@ -36760,7 +36764,7 @@ If you save it in this version, it will no longer be readable by older Scribus v
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/fileloader/scribus170format/scribus170format.cpp" line="7388"/>
+        <location filename="../../scribus/plugins/fileloader/scribus170format/scribus170format.cpp" line="7392"/>
         <source>Copy #%1 of </source>
         <translation type="unfinished">#%1 복사</translation>
     </message>
@@ -36784,7 +36788,7 @@ If you save it in this version, it will no longer be readable by older Scribus v
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/fileloader/scribus171format/scribus171format.cpp" line="9096"/>
+        <location filename="../../scribus/plugins/fileloader/scribus171format/scribus171format.cpp" line="9101"/>
         <source>Copy #%1 of </source>
         <translation type="unfinished">#%1 복사</translation>
     </message>
@@ -36848,7 +36852,7 @@ If you save it in this version, it will no longer be readable by older Scribus v
         <location filename="../../scribus/scribusdoc.cpp" line="213"/>
         <location filename="../../scribus/scribusdoc.cpp" line="219"/>
         <location filename="../../scribus/scribusdoc.cpp" line="249"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="17713"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="17699"/>
         <source>Document</source>
         <translation>문서</translation>
     </message>
@@ -36857,27 +36861,27 @@ If you save it in this version, it will no longer be readable by older Scribus v
         <translation type="vanished">배경</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="12100"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="12086"/>
         <source>Cannot Delete In-Use Item</source>
         <translation>사용 중인 객체를 삭제할 수 없습니다</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="12100"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="12086"/>
         <source>The item %1 is currently being edited by Story Editor. The delete operation will be cancelled</source>
         <translation>객체 %1을 스토리 편집기에서 편집 중입니다. 삭제 작업을 취소합니다</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="12913"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="12899"/>
         <source>Some objects are locked.</source>
         <translation>몇몇 객체를 잠금.</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="12909"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="12895"/>
         <source>&amp;Unlock All</source>
         <translation>전체 잠금 해제(&amp;U)</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="12910"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="12896"/>
         <source>&amp;Skip locked objects</source>
         <translation>잠긴 객체 건너뛰기(&amp;S)</translation>
     </message>
@@ -36888,23 +36892,23 @@ If you save it in this version, it will no longer be readable by older Scribus v
     </message>
     <message>
         <location filename="../../scribus/scribusdoc.cpp" line="984"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="17385"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="17371"/>
         <source>Adjusting Colors</source>
         <translation>색상 조정 중</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="9795"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="9915"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="9781"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="9901"/>
         <source>remove direct paragraph formatting</source>
         <translation>직접 문단 형식 제거</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="10315"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="10301"/>
         <source>remove direct char formatting</source>
         <translation>직접 문자 형태 제거</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="14444"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="14430"/>
         <source>Number of copies: %1
 Horizontal shift: %2
 Vertical shift: %3
@@ -36915,7 +36919,7 @@ Rotation: %4</source>
 회전: %4</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="14478"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="14464"/>
         <source>Number of rows: %1
 Number of columns: %2
 Horizontal gap: %3
@@ -36923,9 +36927,9 @@ Vertical gap: %4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="15927"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="15982"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="16144"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="15913"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="15968"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="16130"/>
         <source>Group%1</source>
         <translation>그룹 %1</translation>
     </message>
@@ -36936,28 +36940,28 @@ Vertical gap: %4</source>
         <translation>읽어옴</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="14607"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="14593"/>
         <source>Copied %1 item(s) on %2 page(s)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="17729"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="17715"/>
         <source>File %1 autosaved</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="18947"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="18984"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="18933"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="18970"/>
         <source>No Style</source>
         <translation>스타일 없음</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="19312"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="19298"/>
         <source>%1 note style has document as range and provide same numbering style as set %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="11996"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="11982"/>
         <source>Do you really want to clear the content of all selected frames?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -37028,7 +37032,7 @@ Vertical gap: %4</source>
         <location filename="../../scribus/scribus.cpp" line="4282"/>
         <location filename="../../scribus/scribus.cpp" line="4444"/>
         <location filename="../../scribus/scribus.cpp" line="6751"/>
-        <location filename="../../scribus/scribus.cpp" line="8718"/>
+        <location filename="../../scribus/scribus.cpp" line="8725"/>
         <source>Ready</source>
         <translation>준비</translation>
     </message>
@@ -37232,7 +37236,7 @@ Consider using the Preflight Verifier to correct them</source>
     </message>
     <message>
         <location filename="../../scribus/scribus.cpp" line="3967"/>
-        <location filename="../../scribus/scribus.cpp" line="8915"/>
+        <location filename="../../scribus/scribus.cpp" line="8922"/>
         <source>Do you really want to replace your existing image?</source>
         <translation>기존 이미지를 정말 치환할까요?</translation>
     </message>
@@ -37305,14 +37309,14 @@ Consider using the Preflight Verifier to correct them</source>
         <translation>전체 지원하는 형식</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="9192"/>
-        <location filename="../../scribus/scribus.cpp" line="9271"/>
+        <location filename="../../scribus/scribus.cpp" line="9199"/>
+        <location filename="../../scribus/scribus.cpp" line="9278"/>
         <source>&amp;Name:</source>
         <translation>이름(&amp;N):</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="9192"/>
-        <location filename="../../scribus/scribus.cpp" line="9271"/>
+        <location filename="../../scribus/scribus.cpp" line="9199"/>
+        <location filename="../../scribus/scribus.cpp" line="9278"/>
         <source>New Entry</source>
         <translation>새 엔트리</translation>
     </message>
@@ -37363,26 +37367,26 @@ Consider using the Preflight Verifier to correct them</source>
         <translation>마크</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="9687"/>
-        <location filename="../../scribus/scribus.cpp" line="9952"/>
+        <location filename="../../scribus/scribus.cpp" line="9694"/>
+        <location filename="../../scribus/scribus.cpp" line="9959"/>
         <source>Anchor mark</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="9695"/>
-        <location filename="../../scribus/scribus.cpp" line="9965"/>
+        <location filename="../../scribus/scribus.cpp" line="9702"/>
+        <location filename="../../scribus/scribus.cpp" line="9972"/>
         <source>Mark with &lt;%1&gt; variable text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="9703"/>
-        <location filename="../../scribus/scribus.cpp" line="10004"/>
+        <location filename="../../scribus/scribus.cpp" line="9710"/>
+        <location filename="../../scribus/scribus.cpp" line="10011"/>
         <source>Mark to %1 item</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="9713"/>
-        <location filename="../../scribus/scribus.cpp" line="10025"/>
+        <location filename="../../scribus/scribus.cpp" line="9720"/>
+        <location filename="../../scribus/scribus.cpp" line="10032"/>
         <source>Mark to %1 mark</source>
         <translation type="unfinished"></translation>
     </message>
@@ -37498,13 +37502,13 @@ Consider using the Preflight Verifier to correct them</source>
     </message>
     <message>
         <location filename="../../scribus/scribus.cpp" line="1517"/>
-        <location filename="../../scribus/scribus.cpp" line="8714"/>
+        <location filename="../../scribus/scribus.cpp" line="8721"/>
         <source>X:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../scribus/scribus.cpp" line="1519"/>
-        <location filename="../../scribus/scribus.cpp" line="8715"/>
+        <location filename="../../scribus/scribus.cpp" line="8722"/>
         <source>Y:</source>
         <translation>Y(노란색):</translation>
     </message>
@@ -37544,48 +37548,52 @@ Consider using the Preflight Verifier to correct them</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="8708"/>
+        <location filename="../../scribus/scribus.cpp" line="8631"/>
+        <source>Generate Table of Contents and Indexes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../scribus/scribus.cpp" line="8715"/>
         <source>Current zoom level</source>
         <translation>현재 배율 레벨</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="8709"/>
+        <location filename="../../scribus/scribus.cpp" line="8716"/>
         <source>Zoom to 100%</source>
         <translation>100% 배율로</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="8710"/>
+        <location filename="../../scribus/scribus.cpp" line="8717"/>
         <source>Zoom out by the stepping value in Tools preferences</source>
         <translation>도구 설정에서 단계 값에 의해 축소</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="8711"/>
+        <location filename="../../scribus/scribus.cpp" line="8718"/>
         <source>Zoom in by the stepping value in Tools preferences</source>
         <translation>도구 설정에서 단계 값에 의해 확대</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="8712"/>
+        <location filename="../../scribus/scribus.cpp" line="8719"/>
         <source>Select the current layer</source>
         <translation>현재 레이어 선택</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="8713"/>
+        <location filename="../../scribus/scribus.cpp" line="8720"/>
         <source>Select the current unit</source>
         <translation>현재 단위 선택</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="9661"/>
+        <location filename="../../scribus/scribus.cpp" line="9668"/>
         <source>Insert New </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="9736"/>
-        <location filename="../../scribus/scribus.cpp" line="10047"/>
+        <location filename="../../scribus/scribus.cpp" line="9743"/>
         <source>Index mark</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="9932"/>
+        <location filename="../../scribus/scribus.cpp" line="9939"/>
         <source>Edit %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -37814,17 +37822,17 @@ Consider using the Preflight Verifier to correct them</source>
         <translation>취소</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem.cpp" line="11093"/>
+        <location filename="../../scribus/pageitem.cpp" line="11110"/>
         <source>Print: </source>
         <translation>인쇄:</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem.cpp" line="11095"/>
+        <location filename="../../scribus/pageitem.cpp" line="11112"/>
         <source>Enabled</source>
         <translation>가능</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem.cpp" line="11097"/>
+        <location filename="../../scribus/pageitem.cpp" line="11114"/>
         <source>Disabled</source>
         <translation>불가능</translation>
     </message>

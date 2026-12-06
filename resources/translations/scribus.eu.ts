@@ -57,11 +57,6 @@
         <translation>&amp;Lizentzia</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/about.cpp" line="202"/>
-        <source>Unable to open license file. Please check your install directory or the Scribus website for licencing information.</source>
-        <translation>Ezin da ireki lizentzia-fitxategia. Lizentziei buruzko informaziorako egiaztatu instalazio-direktorioa edo Scribus gunea.</translation>
-    </message>
-    <message>
         <location filename="../../scribus/ui/about.cpp" line="214"/>
         <source>&amp;Build Information</source>
         <translation>&amp;Eraikuntza-informazioa</translation>
@@ -215,6 +210,11 @@
         <location filename="../../scribus/ui/about.cpp" line="110"/>
         <source>About Scribus %1</source>
         <translation>Scribus %1 buruz</translation>
+    </message>
+    <message>
+        <location filename="../../scribus/ui/about.cpp" line="202"/>
+        <source>Unable to open license file. Please check your install directory or the Scribus website for licensing information.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../scribus/ui/about.cpp" line="319"/>
@@ -4449,40 +4449,40 @@ Hautatu beste izen bat.</translation>
 <context>
     <name>Canvas</name>
     <message>
-        <location filename="../../scribus/canvas.cpp" line="2478"/>
-        <location filename="../../scribus/canvas.cpp" line="2513"/>
+        <location filename="../../scribus/canvas.cpp" line="2479"/>
+        <location filename="../../scribus/canvas.cpp" line="2514"/>
         <source>X: %1
 Y: %2</source>
         <translation>X: %1
 Y: %2</translation>
     </message>
     <message>
-        <location filename="../../scribus/canvas.cpp" line="2494"/>
+        <location filename="../../scribus/canvas.cpp" line="2495"/>
         <source>X: %1</source>
         <translation>X: %1</translation>
     </message>
     <message>
-        <location filename="../../scribus/canvas.cpp" line="2501"/>
+        <location filename="../../scribus/canvas.cpp" line="2502"/>
         <source>Y: %1</source>
         <translation>Y: %1</translation>
     </message>
     <message>
-        <location filename="../../scribus/canvas.cpp" line="2525"/>
+        <location filename="../../scribus/canvas.cpp" line="2526"/>
         <source>Length: %1
 Angle: %2</source>
         <translation>Luzera: %1
 Angelua: %2</translation>
     </message>
     <message>
-        <location filename="../../scribus/canvas.cpp" line="2527"/>
+        <location filename="../../scribus/canvas.cpp" line="2528"/>
         <source>Width: %1
 Height: %2</source>
         <translation>Zabalera: %1
 Altuera: %2</translation>
     </message>
     <message>
-        <location filename="../../scribus/canvas.cpp" line="2542"/>
-        <location filename="../../scribus/canvas.cpp" line="2552"/>
+        <location filename="../../scribus/canvas.cpp" line="2543"/>
+        <location filename="../../scribus/canvas.cpp" line="2553"/>
         <source>Angle: %1</source>
         <translation>Angelua: %1</translation>
     </message>
@@ -4992,7 +4992,7 @@ Insert teklak glifo bat txertatzen du beheko hautapenean, eta Supr teklak txerta
     <message>
         <location filename="../../scribus/ui/checkDocument.cpp" line="148"/>
         <source>This layer is visible but set to not print, or vice versa. Verify if the layer visibility is supposed to be different to the printability.</source>
-        <translation type="unfinished"></translation>
+        <translation>Geruza hau ikusgai dago baina ez da inprimatuko, edo alderantziz. Egiaztatu geruzaren ikusgaitasunak inprimagarritasunaren desberdina izan behar duen ala ez. </translation>
     </message>
     <message>
         <location filename="../../scribus/ui/checkDocument.cpp" line="440"/>
@@ -5088,7 +5088,7 @@ Insert teklak glifo bat txertatzen du beheko hautapenean, eta Supr teklak txerta
     <message>
         <location filename="../../scribus/ui/checkDocument.cpp" line="151"/>
         <source>One or more layers have the same name. Layers are identified by name in the Layers palette, in scripts and in exported PDF layers, so give each layer its own name. PDFs in particular require individually named layers.</source>
-        <translation type="unfinished"></translation>
+        <translation>Geruza batek baino gehiagok izen bera dute. Geruzak izenaren bidez identifikatzen dira geruzen paletan, scriptetan eta esportatutako PDF geruzetan. Beraz, hobe da geruza bakoitzak bere izena izan dezan. PDFek, bereziki, geruzak banaka izendatuak izan daitezen eskatzen dute.</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/checkDocument.cpp" line="443"/>
@@ -12301,7 +12301,7 @@ eta haien datu bektorialak Scribus objektu bihurtzen ditu.</translation>
         <location filename="../../scribus/ui/layers.cpp" line="247"/>
         <location filename="../../scribus/ui/layers.cpp" line="750"/>
         <source>Change layer indicator color</source>
-        <translation type="unfinished"></translation>
+        <translation>Aldatu geruza-adierazlearen kolorea</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/layers.cpp" line="720"/>
@@ -12345,7 +12345,7 @@ eta haien datu bektorialak Scribus objektu bihurtzen ditu.</translation>
     <message>
         <location filename="../../scribus/ui/layers.cpp" line="739"/>
         <source>Each layer&apos;s indicator color appears on the canvas when layer indicators are enabled. Click a layer&apos;s swatch to change its indicator color.</source>
-        <translation type="unfinished"></translation>
+        <translation>Geruza bakoitzaren adierazlearen kolorea oihalean agertzen da geruza-adierazleak gaituta daudenean. Egin klik geruzaren lagin multzoan bere adierazlearen kolorea aldatzeko.</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/layers.cpp" line="740"/>
@@ -13756,9 +13756,8 @@ Sartu izen bat aurrezarpenerako.</translation>
         <translation>Mugitu kontrol-puntuak bakarka</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/nodeeditpalette.cpp" line="926"/>
         <source>Move Control Points Symmetrical</source>
-        <translation>Mugitu kontrol-puntuak simetrikoki</translation>
+        <translation type="vanished">Mugitu kontrol-puntuak simetrikoki</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/nodeeditpalette.cpp" line="212"/>
@@ -13789,11 +13788,6 @@ Sartu izen bat aurrezarpenerako.</translation>
         <location filename="../../scribus/ui/nodeeditpalette.cpp" line="918"/>
         <source>&amp;Y:</source>
         <translation>&amp;Y:</translation>
-    </message>
-    <message>
-        <location filename="../../scribus/ui/nodeeditpalette.cpp" line="925"/>
-        <source>Move Control Points Asymetrical</source>
-        <translation>Mugitu kontrol-puntuak asimetrikoki</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/nodeeditpalette.cpp" line="928"/>
@@ -13879,6 +13873,16 @@ Sartu izen bat aurrezarpenerako.</translation>
         <location filename="../../scribus/ui/nodeeditpalette.cpp" line="912"/>
         <source> %</source>
         <translation> %</translation>
+    </message>
+    <message>
+        <location filename="../../scribus/ui/nodeeditpalette.cpp" line="925"/>
+        <source>Move Control Points Asymetrically</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../scribus/ui/nodeeditpalette.cpp" line="926"/>
+        <source>Move Control Points Symmetrically</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../scribus/ui/nodeeditpalette.cpp" line="939"/>
@@ -15129,28 +15133,29 @@ berriagoa behar da.</translation>
     <message>
         <location filename="../../scribus/ui/pdfexportdialog.cpp" line="131"/>
         <source>Create a separate PDF file for each page. Page numbers are added automatically. This is useful for PDF imposition in commercial printing.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sortu PDF bereizi bana orrialde bakoitzerako. Orrialde-zenbakiak automatikoki gehituko dira. Inprimatze komertzialean PDFak erabiltzeko erabilgarria da.</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/pdfexportdialog.cpp" line="132"/>
         <source>Open the created PDF in the PDF viewer configured in External Tools preferences when creating a single PDF file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ireki sortutako PDFa kanpoko tresnen hobespenetan ezarri den PDF ikustailearekin, PDF fitxategi bakar bat sortzen denean.</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/pdfexportdialog.cpp" line="133"/>
         <source>Create is disabled for PDF/X until the required Info String is entered on the Pre-Press tab.</source>
-        <translation type="unfinished"></translation>
+        <translation>PDF/X fitxategiak sortzea desgaituta dago beharrezkoa den informazio-katea &apos;Aurreinprimatzea&apos; fitxan sartu arte.</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/pdfexportdialog.cpp" line="173"/>
         <source>The page range is invalid.
 Please check it and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Orrialde-barrutia baliogabea da.
+Egiaztatu ondo dagoela eta saiatu berriro.</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/pdfexportdialog.cpp" line="185"/>
         <source>The folder %1 does not exist and will be created, continue?</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 karpeta ez dago lehendik eta sortu egingo da, jarraitu?</translation>
     </message>
     <message>
         <source>Output one file for eac&amp;h page</source>
@@ -15191,7 +15196,7 @@ Please check it and try again.</source>
     </message>
     <message>
         <source>Open the exported PDF with the PDF viewer as set in External Tools preferences, when not exporting to a multi-file export destination</source>
-        <translation type="vanished">Ireki esportatutako PDFa kanpoko tresnen hobespenetan ezarri den PDF bisorearekin, fitxategi anitzeko esportazioa egin ez denean</translation>
+        <translation type="vanished">Ireki esportatutako PDFa kanpoko tresnen hobespenetan ezarri den PDF ikustailearekin, fitxategi anitzeko esportazioa egin ez denean</translation>
     </message>
     <message>
         <source>The save button will be disabled if you are trying to export PDF/X and the info string is missing from the PDF/X tab</source>
@@ -15376,8 +15381,8 @@ Desgaitu PDF eta PS kapsulatze esperimentala eta saiatu berriro.</translation>
         <translation>Ikurra</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem.cpp" line="8124"/>
-        <location filename="../../scribus/pageitem.cpp" line="8125"/>
+        <location filename="../../scribus/pageitem.cpp" line="8141"/>
+        <location filename="../../scribus/pageitem.cpp" line="8142"/>
         <source>Copy of</source>
         <translation>Honen kopia</translation>
     </message>
@@ -15821,32 +15826,32 @@ Desgaitu PDF eta PS kapsulatze esperimentala eta saiatu berriro.</translation>
 <context>
     <name>PageItem_TextFrame</name>
     <message>
-        <location filename="../../scribus/pageitem_textframe.cpp" line="5219"/>
+        <location filename="../../scribus/pageitem_textframe.cpp" line="5220"/>
         <source>Linked Text</source>
         <translation>Estekatutako testua</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_textframe.cpp" line="5221"/>
+        <location filename="../../scribus/pageitem_textframe.cpp" line="5222"/>
         <source>Text Frame</source>
         <translation>Testu-markoa</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_textframe.cpp" line="5225"/>
+        <location filename="../../scribus/pageitem_textframe.cpp" line="5226"/>
         <source>Paragraphs: </source>
         <translation>Paragrafoak: </translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_textframe.cpp" line="5233"/>
+        <location filename="../../scribus/pageitem_textframe.cpp" line="5234"/>
         <source>Lines: </source>
         <translation>Lerroak:</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_textframe.cpp" line="5239"/>
+        <location filename="../../scribus/pageitem_textframe.cpp" line="5240"/>
         <source>Words: </source>
         <translation>Hitzak: </translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_textframe.cpp" line="5247"/>
+        <location filename="../../scribus/pageitem_textframe.cpp" line="5248"/>
         <source>Chars: </source>
         <translation>Karak.: </translation>
     </message>
@@ -15887,10 +15892,14 @@ Desgaitu PDF eta PS kapsulatze esperimentala eta saiatu berriro.</translation>
 <context>
     <name>PagePalette</name>
     <message>
+        <source>Manage Masterpages</source>
+        <translation type="vanished">Kudeatu orri maisuak</translation>
+    </message>
+    <message>
         <location filename="../../scribus/ui/pagepalette.cpp" line="221"/>
         <location filename="../../scribus/ui/pagepalette.cpp" line="256"/>
-        <source>Manage Masterpages</source>
-        <translation>Kudeatu orri maisuak</translation>
+        <source>Manage Master Pages</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../scribus/ui/pagepalette.cpp" line="239"/>
@@ -18984,7 +18993,7 @@ egoerako %2 kodea</translation>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_documentinformation.cpp" line="74"/>
         <source>A unique identifier for the document, for example a URI a string conforming to an identification system. Examples: urn:isbn:9781234567897, urn:issn:1234-5678, doi:10.1000/182 or urn:uuid:...</source>
-        <translation type="unfinished"></translation>
+        <translation>Dokumenturako identifikatzaile bakarra, adibidez identifikazio-sistema jakin baten bat datorren URI bat. Adibideak: urn:isbn:9781234567897, urn:issn:1234-5678, doi:10.1000/182 or urn:uuid:...</translation>
     </message>
 </context>
 <context>
@@ -21940,7 +21949,7 @@ Adobe&amp;#174; Reader&amp;#174; eta beste PDF ikustaileak erabiltzean</translat
     <message>
         <location filename="../../scribus/ui/preferences/prefs_pdfexport.cpp" line="623"/>
         <source>Use the viewer&apos;s defaults or the user&apos;s preferences if set differently from the viewer defaults</source>
-        <translation>Erabili bisorearen balio lehenetsiak, edo erabiltzaile-hobespenak bisorearen lehenespenen desberdinak badira</translation>
+        <translation>Erabili ikustailearen balio lehenetsiak, edo erabiltzaile-hobespenak ikustailearen lehenespenen desberdinak badira</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_pdfexport.cpp" line="624"/>
@@ -22025,7 +22034,7 @@ Adobe&amp;#174; Reader&amp;#174; eta beste PDF ikustaileak erabiltzean</translat
     <message>
         <location filename="../../scribus/ui/preferences/prefs_pdfexport.cpp" line="79"/>
         <source>Output quality for lossy compression methods: the Maximum setting will produce the best quality but bigger file size, the Minimum setting will produce smaller file sizes at the cost of a reduction of the visual output quality. Note that a quality level does not directly determine the size of the resulting image - both size and quality loss vary from image to image at any given quality level. Even with Maximum selected, there is always some quality loss with jpeg.</source>
-        <translation type="unfinished"></translation>
+        <translation>Irteerako kalitatea galeradun konpresio-metodoetarako. &apos;Maximoa&apos; ezarpenak kalitatea onena emango du, baina fitxategi-tamaina handiagoa izango da. &apos;Minimoa&apos; ezarpenak, berriz, fitxategi-tamaina txikiagoak emango ditu baina irteeraren kalitatea txarragoa izango da. Kontuan izan kalitate-mailak ez duela zuzenean zehazten emaitza gisa lortuko den irudiaren tamaina - biak, tamaina eta kalitate-galera aldakorrak dira irudi batetik bestera, edozein kalitate-mailan. Nahiz eta maximoa egon hautatuta, beti dago galera txiki bat JPEG formatuan.</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_pdfexport.cpp" line="81"/>
@@ -22075,12 +22084,12 @@ Adobe&amp;#174; Reader&amp;#174; eta beste PDF ikustaileak erabiltzean</translat
     <message>
         <location filename="../../scribus/ui/preferences/prefs_pdfexport.cpp" line="629"/>
         <source>Hides the Menu Bar for the viewer, the PDF will display in a plain window</source>
-        <translation>Bisorearen menu-barra ezkutatzen du, PDFa leiho arrunt batean erakutsiko da</translation>
+        <translation>Ikustailearen menu-barra ezkutatzen du, PDFa leiho arrunt batean erakutsiko da</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_pdfexport.cpp" line="630"/>
         <source>Fit the document page or pages to the available space in the viewer window</source>
-        <translation>Doitu dokumentuaren orrialdea edo orrialdeak bisorearen leihoan erabilgarri dagoen espaziora</translation>
+        <translation>Doitu dokumentuaren orrialdea edo orrialdeak ikustailearen leihoan erabilgarri dagoen espaziora</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_pdfexport.cpp" line="618"/>
@@ -22314,12 +22323,12 @@ Adobe&amp;#174; Reader&amp;#174; eta beste PDF ikustaileak erabiltzean</translat
     <message>
         <location filename="../../scribus/ui/preferences/prefs_preflightverifierbase.ui" line="393"/>
         <source>Check for visible/printable mismatch in layers</source>
-        <translation type="unfinished"></translation>
+        <translation>Egiaztatu, geruzetan, inprimatzen dena eta ikusten dena bat datorrela</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_preflightverifierbase.ui" line="400"/>
         <source>Check for duplicate layer names</source>
-        <translation type="unfinished"></translation>
+        <translation>Egiaztatu ez dagoela geruza-izen bikoizturik</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_preflightverifierbase.ui" line="417"/>
@@ -22932,7 +22941,7 @@ PostScript 1. edo 2. maila ezartzen bada, fitxategi handiak sortu daitezke.</tra
     <name>Prefs_TableOfContents</name>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_tableofcontentsbase.ui" line="36"/>
-        <location filename="../../scribus/ui/preferences/prefs_tableofcontents.cpp" line="347"/>
+        <location filename="../../scribus/ui/preferences/prefs_tableofcontents.cpp" line="349"/>
         <source>Table of Contents</source>
         <translation>Gaien aurkibidea</translation>
     </message>
@@ -23094,7 +23103,7 @@ PostScript 1. edo 2. maila ezartzen bada, fitxategi handiak sortu daitezke.</tra
         <translation>Atributua</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/preferences/prefs_tableofcontents.cpp" line="349"/>
+        <location filename="../../scribus/ui/preferences/prefs_tableofcontents.cpp" line="351"/>
         <source>Table of Contents %1</source>
         <translation>%1 gaien aurkibidea</translation>
     </message>
@@ -25294,7 +25303,7 @@ berriagoa behar da.</translation>
     <message>
         <location filename="../../scribus/ui/propertiespalette_xyz.cpp" line="1473"/>
         <source>The point on the selected page item where the X, Y, and rotation values refer to.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hautatutako orrialde-elementuko puntuaren X, Y eta biraketaren balioak.</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/propertiespalette_xyz.cpp" line="1465"/>
@@ -27252,12 +27261,12 @@ Egiaztatu bide-izena eta fitxategi-izena.</translation>
     </message>
     <message>
         <location filename="../../scribus/plugins/fileloader/scribus12format/scribus12format.cpp" line="1278"/>
-        <location filename="../../scribus/plugins/fileloader/scribus134format/scribus134format.cpp" line="630"/>
+        <location filename="../../scribus/plugins/fileloader/scribus134format/scribus134format.cpp" line="632"/>
         <location filename="../../scribus/plugins/fileloader/scribus13format/scribus13format.cpp" line="1086"/>
-        <location filename="../../scribus/plugins/fileloader/scribus150format/scribus150format.cpp" line="1572"/>
-        <location filename="../../scribus/plugins/fileloader/scribus150format/scribus150format.cpp" line="2211"/>
-        <location filename="../../scribus/plugins/fileloader/scribus170format/scribus170format.cpp" line="1568"/>
-        <location filename="../../scribus/plugins/fileloader/scribus170format/scribus170format.cpp" line="2217"/>
+        <location filename="../../scribus/plugins/fileloader/scribus150format/scribus150format.cpp" line="1574"/>
+        <location filename="../../scribus/plugins/fileloader/scribus150format/scribus150format.cpp" line="2215"/>
+        <location filename="../../scribus/plugins/fileloader/scribus170format/scribus170format.cpp" line="1570"/>
+        <location filename="../../scribus/plugins/fileloader/scribus170format/scribus170format.cpp" line="2221"/>
         <source>Background</source>
         <translation>Atzeko planoa</translation>
     </message>
@@ -28814,6 +28823,7 @@ Kanpoko estekak
         <translation>Piemontera</translation>
     </message>
     <message>
+        <location filename="../../scribus/langmgr.cpp" line="619"/>
         <location filename="../../scribus/langmgr.cpp" line="626"/>
         <source>Ukrainian</source>
         <translation>Ukrainera</translation>
@@ -30324,9 +30334,8 @@ Kanpoko estekak
         <translation>Turkiera</translation>
     </message>
     <message>
-        <location filename="../../scribus/langmgr.cpp" line="619"/>
         <source>Ukranian</source>
-        <translation>Ukrainera</translation>
+        <translation type="vanished">Ukrainera</translation>
     </message>
     <message>
         <location filename="../../scribus/langmgr.cpp" line="642"/>
@@ -31013,7 +31022,7 @@ Kanpoko estekak
         <location filename="../../scribus/plugins/scriptplugin/cmdobj.cpp" line="684"/>
         <source>Cannot clear formatting on a non-text frame.</source>
         <comment>python error</comment>
-        <translation type="unfinished"></translation>
+        <translation>Ezin da formatua garbitu testu-markoa ez den batean.</translation>
     </message>
     <message>
         <location filename="../../scribus/plugins/scriptplugin/cmdobj.cpp" line="745"/>
@@ -32801,7 +32810,7 @@ Baliteke irudia zuzena ez izatea</translation>
         <translation>&lt;p&gt;Uneko dokumentuan (orrialde aktibotik hasita) daudenak baino orrialde gehiago inportatzen saiatzen ari zara&lt;/p&gt;Hautatu hauetako bat:&lt;ul&gt;&lt;li&gt;&lt;b&gt;Sortu&lt;/b&gt; falta diren orrialdeak&lt;/li&gt;&lt;li&gt;&lt;b&gt;Inportatu&lt;/b&gt;orrialdeak azkenekoraino&lt;/li&gt;&lt;li&gt;&lt;b&gt;Utzi&lt;/b&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="19318"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="19304"/>
         <source>Unacceptable settings for note style</source>
         <translation>Ezarpen onartezinak oharpen-estilorako</translation>
     </message>
@@ -37013,7 +37022,7 @@ Bertsio honetan gordetzen baduzu, Scribus bertsio zaharrek ezin izango dute irak
 <context>
     <name>Scribus134Format</name>
     <message>
-        <location filename="../../scribus/plugins/fileloader/scribus134format/scribus134format.cpp" line="3967"/>
+        <location filename="../../scribus/plugins/fileloader/scribus134format/scribus134format.cpp" line="3969"/>
         <source>Copy #%1 of </source>
         <translation>%1. kopia / </translation>
     </message>
@@ -37028,7 +37037,7 @@ Bertsio honetan gordetzen baduzu, Scribus bertsio zaharrek ezin izango dute irak
         <translation>Scribus 1.3.4 formatuko eta formatu berriagoko fitxategiak irakurtzea ahalbidetzen dio Scribusi.</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/fileloader/scribus134format/scribus134format.cpp" line="819"/>
+        <location filename="../../scribus/plugins/fileloader/scribus134format/scribus134format.cpp" line="821"/>
         <source>You have opened a file produced by Scribus 1.3.4 - 1.3.9, or 1.4.x.
 If you save it in this version, it will no longer be readable by older Scribus versions.</source>
         <translation>Scribus 1.3.3 - 1.3.9 edo 1.4.x bertsioarekin sortutako fitxategi bat ireki duzu.
@@ -37091,7 +37100,7 @@ Bertsio honetan gordetzen baduzu, Scribus bertsio zaharrek ezin izango dute irak
         <translation>Scribus 1.5.x-1.6.x formatuko fitxategiak irakurtzea ahalbidetzen dio Scribusi.</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/fileloader/scribus150format/scribus150format.cpp" line="7319"/>
+        <location filename="../../scribus/plugins/fileloader/scribus150format/scribus150format.cpp" line="7323"/>
         <source>Copy #%1 of </source>
         <translation>%1. kopia / </translation>
     </message>
@@ -37115,7 +37124,7 @@ Bertsio honetan gordetzen baduzu, Scribus bertsio zaharrek ezin izango dute irak
         <translation>Scribus 1.7.0 formatuko fitxategiak irakurtzea ahalbidetzen dio Scribusi.</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/fileloader/scribus170format/scribus170format.cpp" line="7388"/>
+        <location filename="../../scribus/plugins/fileloader/scribus170format/scribus170format.cpp" line="7392"/>
         <source>Copy #%1 of </source>
         <translation>Kopiatu #%1 hautetatik: </translation>
     </message>
@@ -37139,7 +37148,7 @@ Bertsio honetan gordetzen baduzu, Scribus bertsio zaharrek ezin izango dute irak
         <translation>Scribus 1.7.1 formatuko eta formatu berriagoko fitxategiak irakurtzea ahalbidetzen dio Scribusi.</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/fileloader/scribus171format/scribus171format.cpp" line="9096"/>
+        <location filename="../../scribus/plugins/fileloader/scribus171format/scribus171format.cpp" line="9101"/>
         <source>Copy #%1 of </source>
         <translation>Kopiatu #%1 hautetatik: </translation>
     </message>
@@ -37203,7 +37212,7 @@ Bertsio honetan gordetzen baduzu, Scribus bertsio zaharrek ezin izango dute irak
         <location filename="../../scribus/scribusdoc.cpp" line="213"/>
         <location filename="../../scribus/scribusdoc.cpp" line="219"/>
         <location filename="../../scribus/scribusdoc.cpp" line="249"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="17713"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="17699"/>
         <source>Document</source>
         <translation>Dokumentua</translation>
     </message>
@@ -37212,27 +37221,27 @@ Bertsio honetan gordetzen baduzu, Scribus bertsio zaharrek ezin izango dute irak
         <translation type="vanished">Atzeko planoa</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="12100"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="12086"/>
         <source>Cannot Delete In-Use Item</source>
         <translation>Ezin da erabiltzen dagoen elementua ezabatu</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="12100"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="12086"/>
         <source>The item %1 is currently being edited by Story Editor. The delete operation will be cancelled</source>
         <translation>%1 elementua artikulu-editorean editatzen ari zara. Ezabatze-eragiketa bertan behera utziko da</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="12913"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="12899"/>
         <source>Some objects are locked.</source>
         <translation>Objektu batzuk blokeatuta daude</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="12909"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="12895"/>
         <source>&amp;Unlock All</source>
         <translation>&amp;Desblokeatu denak</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="12910"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="12896"/>
         <source>&amp;Skip locked objects</source>
         <translation>&amp;Saltatu blokeatutako objektuak</translation>
     </message>
@@ -37243,23 +37252,23 @@ Bertsio honetan gordetzen baduzu, Scribus bertsio zaharrek ezin izango dute irak
     </message>
     <message>
         <location filename="../../scribus/scribusdoc.cpp" line="984"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="17385"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="17371"/>
         <source>Adjusting Colors</source>
         <translation>Koloreak doitzen</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="9795"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="9915"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="9781"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="9901"/>
         <source>remove direct paragraph formatting</source>
         <translation>kendu paragrafo-formatu zuzena</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="10315"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="10301"/>
         <source>remove direct char formatting</source>
         <translation>kendu karaktere-formatu zuzena</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="14444"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="14430"/>
         <source>Number of copies: %1
 Horizontal shift: %2
 Vertical shift: %3
@@ -37270,7 +37279,7 @@ Desplazamendu bertikala: %3
 Biraketa: %4</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="14478"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="14464"/>
         <source>Number of rows: %1
 Number of columns: %2
 Horizontal gap: %3
@@ -37281,9 +37290,9 @@ Tarte horizontala: %3
 Tarte bertikala: %4</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="15927"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="15982"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="16144"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="15913"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="15968"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="16130"/>
         <source>Group%1</source>
         <translation>%1taldea</translation>
     </message>
@@ -37294,28 +37303,28 @@ Tarte bertikala: %4</translation>
         <translation>Inportatua</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="14607"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="14593"/>
         <source>Copied %1 item(s) on %2 page(s)</source>
         <translation>%1 elementu kopiatu dira %2 orrialdetan</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="17729"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="17715"/>
         <source>File %1 autosaved</source>
         <translation>%1 fitxategia automatikoki gorde da</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="18947"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="18984"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="18933"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="18970"/>
         <source>No Style</source>
         <translation>Estilorik ez</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="19312"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="19298"/>
         <source>%1 note style has document as range and provide same numbering style as set %2</source>
         <translation>%1 ohar-estiloak dokumentua du barruti gisa eta %2(e)n ezarritako zenbakitze-estilo bera ematen du</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="11996"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="11982"/>
         <source>Do you really want to clear the content of all selected frames?</source>
         <translation>Benetan garbitu nahi duzu hautatutako marko guztien edukia?</translation>
     </message>
@@ -37386,7 +37395,7 @@ Tarte bertikala: %4</translation>
         <location filename="../../scribus/scribus.cpp" line="4282"/>
         <location filename="../../scribus/scribus.cpp" line="4444"/>
         <location filename="../../scribus/scribus.cpp" line="6751"/>
-        <location filename="../../scribus/scribus.cpp" line="8718"/>
+        <location filename="../../scribus/scribus.cpp" line="8725"/>
         <source>Ready</source>
         <translation>Prest</translation>
     </message>
@@ -37452,7 +37461,7 @@ Tarte bertikala: %4</translation>
     <message>
         <location filename="../../scribus/scribus.cpp" line="3701"/>
         <source>Removed local numbering overrides added by an earlier version of Scribus. Paragraphs repaired: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Scribus-en bertsio zaharrago batek gehitu zituen zenbakitze lokalen indargabetzeak kendu dira. Konpondutako paragrafoak: %1</translation>
     </message>
     <message>
         <location filename="../../scribus/scribus.cpp" line="4045"/>
@@ -37592,7 +37601,7 @@ Inprimatze aurreko egiaztatzailea erabil dezakezu haiek zuzentzeko.</translation
     </message>
     <message>
         <location filename="../../scribus/scribus.cpp" line="3967"/>
-        <location filename="../../scribus/scribus.cpp" line="8915"/>
+        <location filename="../../scribus/scribus.cpp" line="8922"/>
         <source>Do you really want to replace your existing image?</source>
         <translation>Ziur zaude existitzen den irudia ordeztea nahi duzula?</translation>
     </message>
@@ -37665,14 +37674,14 @@ Inprimatze aurreko egiaztatzailea erabil dezakezu haiek zuzentzeko.</translation
         <translation>Onartutako formatu guztiak</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="9192"/>
-        <location filename="../../scribus/scribus.cpp" line="9271"/>
+        <location filename="../../scribus/scribus.cpp" line="9199"/>
+        <location filename="../../scribus/scribus.cpp" line="9278"/>
         <source>&amp;Name:</source>
         <translation>&amp;Izena:</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="9192"/>
-        <location filename="../../scribus/scribus.cpp" line="9271"/>
+        <location filename="../../scribus/scribus.cpp" line="9199"/>
+        <location filename="../../scribus/scribus.cpp" line="9278"/>
         <source>New Entry</source>
         <translation>Sarrera berria</translation>
     </message>
@@ -37723,26 +37732,26 @@ Inprimatze aurreko egiaztatzailea erabil dezakezu haiek zuzentzeko.</translation
         <translation>Markak</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="9687"/>
-        <location filename="../../scribus/scribus.cpp" line="9952"/>
+        <location filename="../../scribus/scribus.cpp" line="9694"/>
+        <location filename="../../scribus/scribus.cpp" line="9959"/>
         <source>Anchor mark</source>
         <translation>Aingura-marka</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="9695"/>
-        <location filename="../../scribus/scribus.cpp" line="9965"/>
+        <location filename="../../scribus/scribus.cpp" line="9702"/>
+        <location filename="../../scribus/scribus.cpp" line="9972"/>
         <source>Mark with &lt;%1&gt; variable text</source>
         <translation>Marka &lt;%1&gt; testu aldakorrarekin</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="9703"/>
-        <location filename="../../scribus/scribus.cpp" line="10004"/>
+        <location filename="../../scribus/scribus.cpp" line="9710"/>
+        <location filename="../../scribus/scribus.cpp" line="10011"/>
         <source>Mark to %1 item</source>
         <translation>marka %1 elementura</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="9713"/>
-        <location filename="../../scribus/scribus.cpp" line="10025"/>
+        <location filename="../../scribus/scribus.cpp" line="9720"/>
+        <location filename="../../scribus/scribus.cpp" line="10032"/>
         <source>Mark to %1 mark</source>
         <translation>Marka %1 markara</translation>
     </message>
@@ -37862,13 +37871,13 @@ Inprimatze aurreko egiaztatzailea erabil dezakezu haiek zuzentzeko.</translation
     </message>
     <message>
         <location filename="../../scribus/scribus.cpp" line="1517"/>
-        <location filename="../../scribus/scribus.cpp" line="8714"/>
+        <location filename="../../scribus/scribus.cpp" line="8721"/>
         <source>X:</source>
         <translation>X:</translation>
     </message>
     <message>
         <location filename="../../scribus/scribus.cpp" line="1519"/>
-        <location filename="../../scribus/scribus.cpp" line="8715"/>
+        <location filename="../../scribus/scribus.cpp" line="8722"/>
         <source>Y:</source>
         <translation>H:</translation>
     </message>
@@ -37908,48 +37917,52 @@ Inprimatze aurreko egiaztatzailea erabil dezakezu haiek zuzentzeko.</translation
         <translation>%1 programa falta da edo ezin izan da irek</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="8708"/>
+        <location filename="../../scribus/scribus.cpp" line="8631"/>
+        <source>Generate Table of Contents and Indexes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../scribus/scribus.cpp" line="8715"/>
         <source>Current zoom level</source>
         <translation>Uneko zoom-maila</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="8709"/>
+        <location filename="../../scribus/scribus.cpp" line="8716"/>
         <source>Zoom to 100%</source>
         <translation>%100eko zooma</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="8710"/>
+        <location filename="../../scribus/scribus.cpp" line="8717"/>
         <source>Zoom out by the stepping value in Tools preferences</source>
         <translation>Txikiagotu tresnen-hobespenetan ezarritako urrats-tamainak jarraituz</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="8711"/>
+        <location filename="../../scribus/scribus.cpp" line="8718"/>
         <source>Zoom in by the stepping value in Tools preferences</source>
         <translation>Handiagotu tresnen-hobespenetan ezarritako urrats-tamainak jarraituz</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="8712"/>
+        <location filename="../../scribus/scribus.cpp" line="8719"/>
         <source>Select the current layer</source>
         <translation>Hautatu uneko geruza</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="8713"/>
+        <location filename="../../scribus/scribus.cpp" line="8720"/>
         <source>Select the current unit</source>
         <translation>Hautatu uneko unitatea</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="9661"/>
+        <location filename="../../scribus/scribus.cpp" line="9668"/>
         <source>Insert New </source>
         <translation>Txertatu berria</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="9736"/>
-        <location filename="../../scribus/scribus.cpp" line="10047"/>
+        <location filename="../../scribus/scribus.cpp" line="9743"/>
         <source>Index mark</source>
         <translation>Indize-marka</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="9932"/>
+        <location filename="../../scribus/scribus.cpp" line="9939"/>
         <source>Edit %1</source>
         <translation>Editatu %1</translation>
     </message>
@@ -38178,17 +38191,17 @@ Inprimatze aurreko egiaztatzailea erabil dezakezu haiek zuzentzeko.</translation
         <translation>Utzi</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem.cpp" line="11093"/>
+        <location filename="../../scribus/pageitem.cpp" line="11110"/>
         <source>Print: </source>
         <translation>Inprimatu: </translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem.cpp" line="11095"/>
+        <location filename="../../scribus/pageitem.cpp" line="11112"/>
         <source>Enabled</source>
         <translation>Gaituta</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem.cpp" line="11097"/>
+        <location filename="../../scribus/pageitem.cpp" line="11114"/>
         <source>Disabled</source>
         <translation>Desgaituta</translation>
     </message>
@@ -38654,7 +38667,7 @@ helbidera bidaliko bazenu.</translation>
     <message>
         <location filename="../../scribus/ui/searchbase.ui" line="144"/>
         <source>Feedback</source>
-        <translation type="unfinished"></translation>
+        <translation>Iradokizunak</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/searchbase.ui" line="183"/>
@@ -40367,7 +40380,7 @@ helbidera bidaliko bazenu.</translation>
     <message>
         <location filename="../../scribus/ui/tabpdfoptions.cpp" line="217"/>
         <source>Output quality for lossy compression methods: the Maximum setting will produce the best quality but bigger file size, the Minimum setting will produce smaller file sizes at the cost of a reduction of the visual output quality. Note that a quality level does not directly determine the size of the resulting image - both size and quality loss vary from image to image at any given quality level. Even with Maximum selected, there is always some quality loss with jpeg.</source>
-        <translation type="unfinished"></translation>
+        <translation>Irteerako kalitatea galeradun konpresio-metodoetarako. &apos;Maximoa&apos; ezarpenak kalitatea onena emango du, baina fitxategi-tamaina handiagoa izango da. &apos;Minimoa&apos; ezarpenak, berriz, fitxategi-tamaina txikiagoak emango ditu baina irteeraren kalitatea txarragoa izango da. Kontuan izan kalitate-mailak ez duela zuzenean zehazten emaitza gisa lortuko den irudiaren tamaina - biak, tamaina eta kalitate-galera aldakorrak dira irudi batetik bestera, edozein kalitate-mailan. Nahiz eta maximoa egon hautatuta, beti dago galera txiki bat JPEG formatuan.</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/tabpdfoptions.cpp" line="260"/>
@@ -40759,7 +40772,7 @@ Adobe&amp;#174; Reader&amp;#174; eta beste PDF ikustaileak erabiltzean</translat
     <message>
         <location filename="../../scribus/ui/tabpdfoptions.cpp" line="241"/>
         <source>Use the viewer&apos;s defaults or the user&apos;s preferences if set differently from the viewer defaults</source>
-        <translation>Erabili bisorearen balio lehenetsiak, edo erabiltzaile-hobespenak bisorearen lehenespenen desberdinak badira</translation>
+        <translation>Erabili ikustailearen balio lehenetsiak, edo erabiltzaile-hobespenak ikustailearen lehenespenen desberdinak badira</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/tabpdfoptions.cpp" line="242"/>
@@ -40999,12 +41012,12 @@ Adobe&amp;#174; Reader&amp;#174; eta beste PDF ikustaileak erabiltzean</translat
     <message>
         <location filename="../../scribus/ui/tabpdfoptions.cpp" line="247"/>
         <source>Hides the Menu Bar for the viewer, the PDF will display in a plain window</source>
-        <translation>Bisorearen menu-barra ezkutatzen du, PDFa leiho arrunt batean erakutsiko da</translation>
+        <translation>Ikustailearen menu-barra ezkutatzen du, PDFa leiho arrunt batean erakutsiko da</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/tabpdfoptions.cpp" line="248"/>
         <source>Fit the document page or pages to the available space in the viewer window</source>
-        <translation>Doitu dokumentuaren orrialdea edo orrialdeak bisorearen leihoan erabilgarri dagoen espaziora</translation>
+        <translation>Doitu dokumentuaren orrialdea edo orrialdeak ikustailearen leihoan erabilgarri dagoen espaziora</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/tabpdfoptions.cpp" line="254"/>
