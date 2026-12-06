@@ -3947,7 +3947,8 @@ void PageItem_TextFrame::clearContents()
 	nextItem->asTextFrame()->deleteSelectedTextFromFrame();
 	if (!isNoteFrame())
 	{
-		if (UndoManager::undoEnabled() && undoManager->getLastUndo())
+		// Inside a transaction the delete is not on the stack yet, so the last undo is an earlier action
+		if (UndoManager::undoEnabled() && !undoManager->isTransactionMode() && undoManager->getLastUndo())
 			undoManager->getLastUndo()->setName(Um::ClearText);
 		nextItem->itemText.setDefaultStyle(defaultStyle);
 	}
