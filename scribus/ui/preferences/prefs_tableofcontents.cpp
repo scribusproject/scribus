@@ -37,7 +37,7 @@ Prefs_TableOfContents::Prefs_TableOfContents(QWidget* parent, ScribusDoc* doc)
 	//do not connect( tocListBox, SIGNAL( currentRowChanged(int) ), this, SLOT( selectToC(int) ) );
 	connect(tocAddButton, SIGNAL(clicked()), this, SLOT(addToC()));
 	connect(tocDeleteButton, SIGNAL(clicked()), this, SLOT(deleteToC()));
-	connect(itemToCSource, SIGNAL(currentTextChanged(QString)), this, SLOT(tocSourceSelected(QString)));
+	connect(itemToCSource, SIGNAL(currentIndexChanged(int)), this, SLOT(tocSourceSelected(int)));
 	connect(itemAttrComboBox, SIGNAL(currentTextChanged(QString)), this, SLOT(itemAttributeSelected(QString)));
 	connect(itemDestFrameComboBox, SIGNAL(currentTextChanged(QString)), this, SLOT(itemFrameSelected(QString)));
 	connect(itemParagraphStyleComboBox, SIGNAL(currentTextChanged(QString)), this, SLOT(itemParagraphStyleSelected(QString)));
@@ -125,8 +125,8 @@ void Prefs_TableOfContents::languageChange()
 
 	int i = itemToCSource->currentIndex();
 	itemToCSource->clear();
-	itemToCSource->addItem(trStrTOCSrcStyle);
-	itemToCSource->addItem(trStrTOCSrcAttribute);
+	itemToCSource->addItem(trStrTOCSrcStyle, strTOCSrcStyle);
+	itemToCSource->addItem(trStrTOCSrcAttribute, strTOCSrcAttribute);
 	itemToCSource->setCurrentIndex(i);
 
 	i = itemNumberPlacementComboBox->currentIndex();
@@ -212,7 +212,9 @@ void Prefs_TableOfContents::selectToC(int numberSelected)
 	if (localToCSetupVector.count() < numSelected)
 		numSelected = 0;
 
-	setCurrentComboItem(itemToCSource, localToCSetupVector.at(numSelected).tocSource);
+	// The source is stored untranslated, so find it by item data rather than by the shown text
+	const int sourceIndex = itemToCSource->findData(localToCSetupVector.at(numSelected).tocSource);
+	itemToCSource->setCurrentIndex(qMax(sourceIndex, 0));
 
 	enableGUIWidgets();
 
@@ -349,7 +351,7 @@ void Prefs_TableOfContents::addToC()
 		newName = tr("Table of Contents %1").arg(localToCSetupVector.count() + 1);
 	ToCSetup newToCEntry;
 	newToCEntry.name = newName;
-	newToCEntry.tocSource = trStrTOCSrcStyle;
+	newToCEntry.tocSource = strTOCSrcStyle;
 	newToCEntry.itemAttrName = CommonStrings::None;
 	newToCEntry.frameName = CommonStrings::None;
 	newToCEntry.textStyle = CommonStrings::None;
@@ -398,7 +400,7 @@ void Prefs_TableOfContents::deleteToC()
 	enableGUIWidgets();
 }
 
-void Prefs_TableOfContents::tocSourceSelected(const QString &tocSource)
+void Prefs_TableOfContents::tocSourceSelected(int sourceIndex)
 {
 	int numberSelected = tocListBox->currentRow();
 	if (numberSelected < 0)
@@ -411,7 +413,8 @@ void Prefs_TableOfContents::tocSourceSelected(const QString &tocSource)
 		++it;
 		++i;
 	}
-	(*it).tocSource = tocSource;
+	// Store the untranslated source, which the generator and the file format compare against
+	(*it).tocSource = itemToCSource->itemData(sourceIndex).toString();
 	enableGUIWidgets();
 }
 

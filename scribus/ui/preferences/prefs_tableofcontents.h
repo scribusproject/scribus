@@ -47,7 +47,7 @@ class SCRIBUS_API Prefs_TableOfContents : public Prefs_Pane, Ui::Prefs_TableOfCo
 		virtual void updateParagraphStyleComboBox();
 		virtual void updateDocParagraphStyleComboBox();
 		virtual void deleteToC();
-		virtual void tocSourceSelected( const QString & tocSource );
+		virtual void tocSourceSelected(int sourceIndex);
 		virtual void itemAttributeSelected( const QString & itemAttributeName );
 		virtual void itemFrameSelected( const QString & frameName );
 		virtual void itemPageNumberPlacedSelected( const QString & pageLocation );
