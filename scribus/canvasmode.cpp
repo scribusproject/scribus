@@ -802,7 +802,12 @@ void CanvasMode::commonDrawTextCursor(QPainter* p, PageItem_TextFrame* textframe
 			cursor.setP2(QPointF(cursor.x2(), cursor.y1() - maxHeight));
 	}
 
-	cPen.setColor(ScColorEngine::getRGBColor(m_doc->PageColors[textframe->itemText.charStyle(textCursorPos).fillColor()], m_doc));
+	// A bullet or number shows the paragraph effect style, which is not the style text is typed in
+	const StoryText& story = textframe->itemText;
+	const int stylePos = qMin(textCursorPos, story.length() - 1);
+	const bool onBullet = (stylePos >= 0) && story.hasMark(stylePos, MARKBullNumType);
+	const CharStyle& cursorStyle = onBullet ? story.paragraphStyle(textCursorPos).charStyle() : story.charStyle(textCursorPos);
+	cPen.setColor(ScColorEngine::getRGBColor(m_doc->PageColors[cursorStyle.fillColor()], m_doc));
 
 	p->save();
 	p->setTransform(textframe->getTransform(), true);

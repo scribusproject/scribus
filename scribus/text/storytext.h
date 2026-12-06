@@ -331,6 +331,8 @@ private:
 	void fixSurrogateSelection();
 
 	QString textWithSoftHyphens (int pos, uint len) const;
+	/// Index of the character whose style text inserted at pos takes, or -1 for the paragraph style
+	int neighbourStyleIndex(int pos) const;
 	void insertCharsWithSoftHyphens(int pos, const QString& txt, bool applyNeighbourStyle = false);
 	
 	/// mark these runs as invalid, ie. need itemize and shaping

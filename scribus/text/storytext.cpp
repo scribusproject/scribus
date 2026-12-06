@@ -750,9 +750,12 @@ void StoryText::insertChars(int pos, const QString& txt, bool applyNeighbourStyl
 	ScText clone;
 	if (applyNeighbourStyle)
 	{
-		int referenceChar = qMax(0, qMin(pos - 1, length() - 1));
-		clone.applyCharStyle(charStyle(referenceChar));
-		clone.setEffects(ScStyle_Default);
+		const int referenceChar = neighbourStyleIndex(pos);
+		if (referenceChar >= 0)
+		{
+			clone.applyCharStyle(charStyle(referenceChar));
+			clone.setEffects(ScStyle_Default);
+		}
 	}
 
 	for (int i = 0; i < txt.length(); ++i)
@@ -777,6 +780,20 @@ void StoryText::insertChars(int pos, const QString& txt, bool applyNeighbourStyl
 	invalidate(pos, pos + txt.length());
 }
 
+int StoryText::neighbourStyleIndex(int pos) const
+{
+	if (isEmpty())
+		return 0;
+	const int referenceChar = qMax(0, qMin(pos - 1, length() - 1));
+	// A bullet or number carries the paragraph effect character style, so typed text takes
+	// the style of the text after it instead, or the paragraph style in an empty paragraph
+	if (!hasMark(referenceChar, MARKBullNumType))
+		return referenceChar;
+	if ((pos < length()) && (text(pos) != SpecialChars::PARSEP) && !hasMark(pos, MARKBullNumType))
+		return pos;
+	return -1;
+}
+
 void StoryText::insertCharsWithSoftHyphens(int pos, const QString& txt, bool applyNeighbourStyle)
 {
 	if (pos < 0)
@@ -793,9 +810,12 @@ void StoryText::insertCharsWithSoftHyphens(int pos, const QString& txt, bool app
 	ScText clone;
 	if (applyNeighbourStyle)
 	{
-		int referenceChar = qMax(0, qMin(pos - 1, length() - 1));
-		clone.applyCharStyle(charStyle(referenceChar));
-		clone.setEffects(ScStyle_Default);
+		const int referenceChar = neighbourStyleIndex(pos);
+		if (referenceChar >= 0)
+		{
+			clone.applyCharStyle(charStyle(referenceChar));
+			clone.setEffects(ScStyle_Default);
+		}
 	}
 
 	int inserted = 0;
