@@ -46,6 +46,9 @@
 /* Define if you have libz */
 #define HAVE_LIBZ 1
 
+/* Define if you have libzip */
+#undef HAVE_LIBZIP
+
 /* Define if you have the development files for podofo */
 #define HAVE_PODOFO 1
 
