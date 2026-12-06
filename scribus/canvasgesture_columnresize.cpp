@@ -31,7 +31,7 @@ void ColumnResize::keyPressEvent(QKeyEvent* event)
 	}
 	if (event->key() == Qt::Key_Shift)
 	{
-		// Re-copy column geometires since resizing behavior will change.
+		// Re-copy column geometries since resizing behavior will change.
 		m_columnWidths = table()->columnWidths();
 		m_columnPositions = table()->columnPositions();
 	}
@@ -41,7 +41,7 @@ void ColumnResize::keyReleaseEvent(QKeyEvent* event)
 {
 	if (event->key() == Qt::Key_Shift)
 	{
-		// Re-copy column geometires since resizing behavior will change.
+		// Re-copy column geometries since resizing behavior will change.
 		m_columnWidths = table()->columnWidths();
 		m_columnPositions = table()->columnPositions();
 	}

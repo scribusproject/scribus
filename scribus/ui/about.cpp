@@ -57,19 +57,19 @@ for which a new license (GPL+exception) is in place.
 /*
 * The content for the About dialog is mostly built from the files in
 * // SCRIBUS_INSTALL_DIRECTORY/share/doc/scribus-1.3.5svn/
-* 
+*
 * The format of the files should follow this pattern:
 * - AUTHOR
 *   Tr(Title)
 *   first_name name email_address
 *   first_name name email_address
-*   
+*
 *   Tr(Title)
 *   ...
 *
 * - TRANSLATION
 *   Tr(Title)
-*   
+*
 *   Language(language_code)
 *   first_name name (email_address)
 *
@@ -187,7 +187,7 @@ About::About( QWidget* parent, AboutMode diaMode ) : QDialog( parent )
 	updateView = new QTextBrowser( tab_5);
 	updateLayout->addWidget( checkForUpdateButton );
 	updateLayout->addWidget( updateView );
-	
+
 	/*! LICENSE tab */
 	tab_License = new QWidget( tabWidget2 );
 	tabWidget2->addTab( tab_License, tr("&License") );
@@ -196,10 +196,10 @@ About::About( QWidget* parent, AboutMode diaMode ) : QDialog( parent )
 	licenceLayout->setContentsMargins(9, 9, 9, 9);
 	textViewLicense = new QTextBrowser( tab_License);
 	licenceLayout->addWidget( textViewLicense );
-	
+
 	QFile licenceFile(ScPaths::instance().docDir() + "/COPYING");
 	if (!licenceFile.open(QIODevice::ReadOnly | QIODevice::Text))
-		textViewLicense->setPlainText(tr("Unable to open license file. Please check your install directory or the Scribus website for licencing information.") );
+		textViewLicense->setPlainText(tr("Unable to open license file. Please check your install directory or the Scribus website for licensing information.") );
 	else
 	{
 		QTextStream inTS(&licenceFile);
@@ -207,7 +207,7 @@ About::About( QWidget* parent, AboutMode diaMode ) : QDialog( parent )
 		inTS.setEncoding(QStringConverter::Utf8);
 		QString licenceText = inTS.readAll();
 		textViewLicense->setPlainText(licenceText);
-	} 
+	}
 
 	/*! BUILD tab */
 	tab_build = new QWidget( tabWidget2 );

@@ -47,11 +47,11 @@ struct PageCollectionInfo
 struct PageSizeInfo
 {
 	int pageUnitIndex {-1};
-	int layout {-1}; // -1 = undefinded, 0 = single, 1 = double
-	int firstPage {-1}; // -1 = undefinded, 0 = left, 1 = right
+	int layout {-1}; // -1 = undefined, 0 = single, 1 = double
+	int firstPage {-1}; // -1 = undefined, 0 = left, 1 = right
 	double width {0.0};
 	double height {0.0};
-	int bindingDirection {-1}; // -1 = undefinded, 0 = LTR, 1 = RTL
+	int bindingDirection {-1}; // -1 = undefined, 0 = LTR, 1 = RTL
 	QString displayName {"undefined"};
 	QString name {"undefined"}; // original name
 	QString id;

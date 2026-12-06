@@ -99,7 +99,7 @@ void PagePalette::rebuildPages()
 {
 	if (m_scMW->scriptIsRunning())
 		return;
-	
+
 	PagePalette_Pages* pageWidget = dynamic_cast<PagePalette_Pages*>(this->currentWidget());
 	if (pageWidget)
 		pageWidget->rebuildPages();
@@ -180,7 +180,7 @@ bool PagePalette::masterPageMode()
 void PagePalette::startMasterPageMode(const QString& masterPage)
 {
 	ScribusDoc* doc = m_view->m_doc;
-	
+
 	bool mustDeselect = false;
 	mustDeselect |= (!doc->masterPageMode());
 	mustDeselect |= (doc->masterPageMode() && doc->currentPage()->pageName() != masterPage);
@@ -218,7 +218,7 @@ void PagePalette::startMasterPageMode(const QString& masterPage)
 	// Set focus to page palette or focus may be set to wrong document window
 	this->setFocus();
 	stackedWidget->setCurrentIndex(1);
-	setWindowTitle( tr( "Manage Masterpages" ) );
+	setWindowTitle( tr( "Manage Master Pages" ) );
 }
 
 void PagePalette::endMasterPageMode()
@@ -253,7 +253,7 @@ void PagePalette::changeEvent(QEvent *e)
 void PagePalette::languageChange()
 {
 	if (masterPageMode())
-		setWindowTitle( tr( "Manage Masterpages" ) );
+		setWindowTitle( tr( "Manage Master Pages" ) );
 	else
 		setWindowTitle( tr( "Arrange Pages" ) );
 }

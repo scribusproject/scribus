@@ -5,11 +5,11 @@ a copyright and/or license notice that predates the release of Scribus 1.3.2
 for which a new license (GPL+exception) is in place.
 */
 /***************************************************************************
-                          scriptplugin.cpp  -  description
-                             -------------------
-    begin                : Thu Oct 3 08:00:00 CEST 2002
-    copyright            : (C) 2002 by Franz Schmid
-    email                : Franz.Schmid@altmuehlnet.de
+						  scriptplugin.cpp  -  description
+							 -------------------
+	begin                : Thu Oct 3 08:00:00 CEST 2002
+	copyright            : (C) 2002 by Franz Schmid
+	email                : Franz.Schmid@altmuehlnet.de
  ***************************************************************************/
 
 /***************************************************************************
@@ -177,7 +177,7 @@ bool ScriptPlugin::initPlugin()
 	Py_Initialize();
 
 	//initscribus(ScCore->primaryMainWindow());
-	
+
 #ifdef HAVE_SCRIPTER2
 	scripter2_init();
 #endif
@@ -674,7 +674,7 @@ PyMethodDef scribus_methods[] = {
 
 struct scribus_module_state
 {
-    PyObject *error;
+	PyObject *error;
 };
 #define GETSTATE(m) ((struct scribus_module_state*) PyModule_GetState(m))
 
@@ -691,15 +691,15 @@ static int scribus_extension_clear(PyObject *m)
 }
 
 static struct PyModuleDef scribus_module_def = {
-        PyModuleDef_HEAD_INIT,
-        "scribus",
-        nullptr,
-        sizeof(struct scribus_module_state),
-        scribus_methods,
-        nullptr,
-        scribus_extension_traverse,
-        scribus_extension_clear,
-        nullptr
+		PyModuleDef_HEAD_INIT,
+		"scribus",
+		nullptr,
+		sizeof(struct scribus_module_state),
+		scribus_methods,
+		nullptr,
+		scribus_extension_traverse,
+		scribus_extension_clear,
+		nullptr
 };
 
 void initscribus_failed(const char* fileName, int lineNo)
@@ -1077,7 +1077,7 @@ is not exhaustive due to exceptions from called functions.\n\
 	else
 		PyDict_SetItemString(d, "__doc__", docStr);
 
-	// Wrap up pointers to the the QApp and main window and push them out
+	// Wrap up pointers to the QApp and main window and push them out
 	// to Python.
 	wrappedQApp = wrapQObject(qApp);
 	if (!wrappedQApp)

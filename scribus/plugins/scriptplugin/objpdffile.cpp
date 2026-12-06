@@ -386,7 +386,7 @@ static int PDFfile_init(PDFfile *self, PyObject * /*args*/, PyObject * /*kwds*/)
 	QMap<QString,int> usedFonts = currentDoc->UsedFonts;
 	QList<QString> usedFontNames = usedFonts.keys();
 
-	// Determine which fonts should be subsetted
+	// Determine which fonts should be subset
 	// Copied from TabPDFOptions::restoreDefaults()
 	const SCFonts& availableFonts = PrefsManager::instance().appPrefs.fontPrefs.AvailFonts;
 	PDFVersion pdfVersion = pdfOptions.Version;
@@ -406,7 +406,7 @@ static int PDFfile_init(PDFfile *self, PyObject * /*args*/, PyObject * /*kwds*/)
 	}
 
 	// Create list of fully embedded fonts
-	for (int i = 0; i < usedFontNames.count(); ++i) 
+	for (int i = 0; i < usedFontNames.count(); ++i)
 	{
 		const QString& fontName = usedFontNames.at(i);
 		if (subsettedFonts.contains(fontName))
@@ -476,9 +476,9 @@ static int PDFfile_init(PDFfile *self, PyObject * /*args*/, PyObject * /*kwds*/)
 	self->colorMarks = pdfOptions.colorMarks;
 	// Output doc info marks ?
 	self->docInfoMarks = pdfOptions.docInfoMarks;
-	// Cropmarks offset 
+	// Cropmarks offset
 	self->markOffset = pdfOptions.markOffset * currentDoc->unitRatio();
-	// Cropmarks length 
+	// Cropmarks length
 	self->markLength = pdfOptions.markLength * currentDoc->unitRatio();
 	// Set automatic compression
 	self->compress = pdfOptions.Compress;
@@ -509,7 +509,7 @@ static int PDFfile_init(PDFfile *self, PyObject * /*args*/, PyObject * /*kwds*/)
 	}
 	else
 	{
-		PyErr_SetString(PyExc_SystemError, "Can not initialize 'downsamle' attribute");
+		PyErr_SetString(PyExc_SystemError, "Can not initialize 'downsample' attribute");
 		return -1;
 	}
 	// No bookmarks
@@ -771,11 +771,11 @@ static PyMemberDef PDFfile_members[] = {
 	{ "doClip", T_INT, offsetof(PDFfile, doClip), 0, "Do not show objects outside the margins in the exported file" },
 	{ "isGrayscale", T_INT, offsetof(PDFfile, isGrayscale), 0, "Export PDF in grayscale" },
 	{ "pageLayout", T_INT, offsetof(PDFfile, pageLayout), 0, "Document layout in PDF viewer:\n"
-												     "\t0 - Show the document in single page mode\n"
-												     "\t1 - Show the document in single page mode with the pages displayed continuously end to end like a scroll\n"
-												     "\t2 - Show the document with facing pages, starting with the first page displayed on the left\n"
-												     "\t3 - Show the document with facing pages, starting with the first page displayed on the right"
-												     },
+													 "\t0 - Show the document in single page mode\n"
+													 "\t1 - Show the document in single page mode with the pages displayed continuously end to end like a scroll\n"
+													 "\t2 - Show the document with facing pages, starting with the first page displayed on the left\n"
+													 "\t3 - Show the document with facing pages, starting with the first page displayed on the right"
+													 },
 	{ "displayBookmarks", T_INT, offsetof(PDFfile, displayBookmarks), 0, "Display the bookmarks upon opening" },
 	{ "displayThumbs", T_INT, offsetof(PDFfile, displayThumbs), 0, "Display the page thumbnails upon opening" },
 	{ "displayLayers", T_INT, offsetof(PDFfile, displayLayers), 0, "Display the layer list upon opening. Useful only for PDF 1.5+." },
@@ -1346,10 +1346,10 @@ static PyGetSetDef PDFfile_getseters [] = {
 	{ "file", (getter) PDFfile_getfile, (setter) PDFfile_setfile, "Name of file to save into", nullptr},
 	{ "fontEmbedding", (getter) PDFfile_getFontEmbeddingMode, (setter) PDFfile_setFontEmbeddingMode, "Font embedding mode.\n\tValue must be one of integers: 0 (Embed), 1 (Outline), 2 (No embedding).", nullptr},
 	{ "fonts", (getter) PDFfile_getfonts, (setter) PDFfile_setfonts, "List of fonts to embed.", nullptr},
-	{ "subsetList", (getter) PDFfile_getSubsetList, (setter) PDFfile_setSubsetList, "List of fonts to subsetted.", nullptr},
+	{ "subsetList", (getter) PDFfile_getSubsetList, (setter) PDFfile_setSubsetList, "List of fonts to subset.", nullptr},
 	{ "pages", (getter) PDFfile_getpages, (setter) PDFfile_setpages, "List of pages to print", nullptr},
 	{ "resolution", (getter) PDFfile_getresolution, (setter) PDFfile_setresolution, "Resolution of output file. Values from 35 to 4000.", nullptr},
-	{ "downsample", (getter) PDFfile_getdownsample, (setter) PDFfile_setdownsample, "Downsample image resolusion to this value. Values from 35 to 4000\nSet 0 for not to downsample", nullptr},
+	{ "downsample", (getter) PDFfile_getdownsample, (setter) PDFfile_setdownsample, "Downsample image resolution to this value. Values from 35 to 4000\nSet 0 for not to downsample", nullptr},
 	{ "effval", (getter) PDFfile_geteffval, (setter) PDFfile_seteffval, effval_doc, nullptr},
 	{ "lpival", (getter) PDFfile_getlpival, (setter) PDFfile_setlpival, lpival_doc, nullptr},
 	{ "owner", (getter) PDFfile_getowner, (setter) PDFfile_setowner, "Owner's password", nullptr},
@@ -1424,8 +1424,8 @@ static PyObject *PDFfile_save(PDFfile *self)
 	// Apply font embedding mode
 	pdfOptions.FontEmbedding = (PDFOptions::PDFFontEmbedding) PyLong_AsLong(self->fontEmbedding);
 	if (pdfOptions.Version == PDFVersion::PDF_X1a ||
-	    pdfOptions.Version == PDFVersion::PDF_X3 ||
-	    pdfOptions.Version == PDFVersion::PDF_X4)
+		pdfOptions.Version == PDFVersion::PDF_X3 ||
+		pdfOptions.Version == PDFVersion::PDF_X4)
 	{
 		pdfOptions.FontEmbedding = PDFOptions::EmbedFonts;
 	}
@@ -1488,7 +1488,7 @@ static PyObject *PDFfile_save(PDFfile *self)
 	// Apply quality attribute
 	self->quality = minmaxi(self->quality, 0, 4);
 	pdfOptions.Quality = self->quality;
-	// Apply resolusion attribute
+	// Apply resolution attribute
 	pdfOptions.Resolution = PyLong_AsLong(self->resolution);
 	// Apply downsample attribute
 	pdfOptions.RecalcPic = PyLong_AsLong(self->downsample);
@@ -1547,7 +1547,7 @@ static PyObject *PDFfile_save(PDFfile *self)
 	pdfOptions.UseLPI = self->uselpi;
 	pdfOptions.UseSpotColors = self->usespot;
 	pdfOptions.doMultiFile = self->domulti;
-	
+
 	if (self->encrypt)
 	{
 		int Perm = -64;

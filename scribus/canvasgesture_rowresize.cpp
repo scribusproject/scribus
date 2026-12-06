@@ -31,7 +31,7 @@ void RowResize::keyPressEvent(QKeyEvent* event)
 	}
 	if (event->key() == Qt::Key_Shift)
 	{
-		// Re-copy row geometires since resizing behavior will change.
+		// Re-copy row geometries since resizing behavior will change.
 		m_rowHeights = table()->rowHeights();
 		m_rowPositions = table()->rowPositions();
 	}
@@ -41,7 +41,7 @@ void RowResize::keyReleaseEvent(QKeyEvent* event)
 {
 	if (event->key() == Qt::Key_Shift)
 	{
-		// Re-copy row geometires since resizing behavior will change.
+		// Re-copy row geometries since resizing behavior will change.
 		m_rowHeights = table()->rowHeights();
 		m_rowPositions = table()->rowPositions();
 	}

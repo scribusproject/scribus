@@ -29,7 +29,7 @@ class SCRIBUS_API FontListView : public QTableView
 		void setFonts(const SCFonts& f);
 		QString fontName(int i);
 		bool    isFontUsable(int i);
-		bool    isFontSubsetted(int i);
+		bool    isFontSubset(int i);
 	public slots:
 		void customContextMenuRequested(QPoint pos);
 	private:

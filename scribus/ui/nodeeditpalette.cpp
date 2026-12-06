@@ -13,7 +13,7 @@ for which a new license (GPL+exception) is in place.
 #include "scpage.h"
 #include "scribusapp.h"
 #include "scribusdoc.h"
-#include "scribusview.h" 
+#include "scribusview.h"
 #include "selection.h"
 #include "undomanager.h"
 #include "undostate.h"
@@ -835,8 +835,8 @@ void NodePalette::ResetToEditDefaults()
 	{
 		// See comment in NodePalette::CancelEdit
 		currItem->PoLine = m_itemPath;
- 		currItem->PoLine.translate(delta.x(), delta.y());
- 		currItem->ContourLine = m_itemContourPath;
+		currItem->PoLine.translate(delta.x(), delta.y());
+		currItem->ContourLine = m_itemContourPath;
 		m_doc->adjustItemSize(currItem);
 	}
 	if (currItem->itemType() == PageItem::PathText)
@@ -922,8 +922,8 @@ void NodePalette::languageChange()
 	MoveNode->setToolTip( tr("Move Nodes"));
 	AddNode->setToolTip( tr("Add Nodes"));
 	DeleteNode->setToolTip( tr("Delete Nodes"));
-	AsymMove->setToolTip( tr("Move Control Points Asymetrical"));
-	SymMove->setToolTip( tr("Move Control Points Symmetrical"));
+	AsymMove->setToolTip( tr("Move Control Points Asymetrically"));
+	SymMove->setToolTip( tr("Move Control Points Symmetrically"));
 	IndependentMove->setToolTip( tr("Move Control Points Independently"));
 	EditControl->setToolTip( tr("Edit Control Points"));
 	PolySplit->setToolTip( tr("Open a Polygon or Cuts a Bezier Curve"));

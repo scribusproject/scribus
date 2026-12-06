@@ -69,7 +69,7 @@ PyObject *scribus_setfileannotation(PyObject * /*self*/, PyObject* args, PyObjec
 PyDoc_STRVAR(scribus_setlinkannotation__doc__,
  QT_TR_NOOP("setLinkAnnotation(page,x,y,[\"name\"])\n\
 \n\
-Turns a text fame into a link that gotos a page in the document.\n\
+Turns a text frame into a link that gotos a page in the document.\n\
 \n\
 Arguments:\n\
 \"page\" is the page the link will take you to.\n\
@@ -90,7 +90,7 @@ PyObject *scribus_setlinkannotation(PyObject * /*self*/, PyObject* args);
 PyDoc_STRVAR(scribus_seturiannotation__doc__,
  QT_TR_NOOP("setURIAnnotation(uri,[\"name\"])\n\
 \n\
-Turns a text fame into a uri link that gotos the uri specified.\n\
+Turns a text frame into a uri link that gotos the uri specified.\n\
 \n\
 Arguments:\n\
 \"uri\" is the uri that the link will be set to.\n\
@@ -109,7 +109,7 @@ PyObject *scribus_seturiannotation(PyObject * /*self*/, PyObject* args);
 PyDoc_STRVAR(scribus_settextannotation__doc__,
  QT_TR_NOOP("setTextAnnotation(icon,isopen,[\"name\"])\n\
 \n\
-Turns a text fame into a text annotation.\n\
+Turns a text frame into a text annotation.\n\
 \n\
 Arguments:\n\
 \"icon\" must be 0-8.  The values correspond to:(\n\

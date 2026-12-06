@@ -70,7 +70,7 @@ bool FontListView::isFontUsable(int i)
 	return (checkState == Qt::Checked);
 }
 
-bool FontListView::isFontSubsetted(int i)
+bool FontListView::isFontSubset(int i)
 {
 	FontListModel* fontModel = qobject_cast<FontListModel*>(model());
 	QModelIndex cellIndex = fontModel->index(i, FontListModel::FontSubset);
@@ -81,7 +81,7 @@ bool FontListView::isFontSubsetted(int i)
 
 void FontListView::customContextMenuRequested(QPoint pos)
 {
-    contextMenu->popup(viewport()->mapToGlobal(pos));
+	contextMenu->popup(viewport()->mapToGlobal(pos));
 }
 
 void FontListView::activateSelection()

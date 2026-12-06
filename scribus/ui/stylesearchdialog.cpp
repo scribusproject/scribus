@@ -101,7 +101,7 @@ void StyleSearchDialog::moveSelectionDown()
 
 /**
  * Fill the list with all styles that match the filter.
- * If the filter contains multiple words, acceppts all styles that
+ * If the filter contains multiple words, accepts all styles that
  * contain all the words
  */
 void StyleSearchDialog::updateList()

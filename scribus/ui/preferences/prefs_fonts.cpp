@@ -148,7 +148,7 @@ void Prefs_Fonts::restoreDefaults(struct ApplicationPrefs *prefsData)
 	headerView->resizeSection(0, 150);
 	headerView->resizeSection(1, 250);
 	headerView->setStretchLastSection(true);
-	
+
 	updateFontList();
 	updateRejectedFontList();
 }
@@ -162,7 +162,7 @@ void Prefs_Fonts::saveGuiToPrefs(struct ApplicationPrefs *prefsData) const
 		ScFace face = m_availFonts[fontName];
 
 		face.usable(fontListTableView->isFontUsable(i));
-		face.subset(fontListTableView->isFontSubsetted(i));
+		face.subset(fontListTableView->isFontSubset(i));
 	}
 
 	if (m_doc == nullptr && !ScCore->primaryMainWindow()->HaveDoc)
@@ -214,7 +214,7 @@ void Prefs_Fonts::updateRejectedFontList()
 	const auto& rejectedFonts = m_availFonts.rejectedFonts;
 
 	fontsRejectedTableWidget->clearContents();
-	
+
 	int i = 0;
 	for (auto it = rejectedFonts.cbegin(); it != rejectedFonts.cend(); ++it)
 	{

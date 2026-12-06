@@ -76,7 +76,7 @@ file, e.g. resolution or EXIF data. As the original image is not read when
 fetching images from the cache, this data needs to be cached as well.
 
 Meta information, finally, is information describing the cache entry. It
-contains properties like the the on-disk image file path, the image file size
+contains properties like the on-disk image file path, the image file size
 or the last modification date. It is used to identify whether or not an image
 can be fetched from the cache or must be reloaded from its original file.
 
@@ -90,7 +90,7 @@ can be fetched from the cache or must be reloaded from its original file.
   |modifiers        |         |                 |-------->|                 |
   |image information|    .--->|                 |         |                 |
   '-----------------'    |    '-----------------'         '-----------------'
-                         |
+						 |
   .-----------------.    |
   |meta information |    |
   |modifiers        |----'
@@ -260,10 +260,10 @@ zero will significantly increase the cache file size.
 
 \verbatim
 -------------------------------------------------------------------------------
-                    trunk original      trunk with cache    trunk with cache
-                    no cache support    cache disabled      cache enabled
+					trunk original      trunk with cache    trunk with cache
+					no cache support    cache disabled      cache enabled
 -------------------------------------------------------------------------------
-                    wall      real      wall      real      wall      real
+					wall      real      wall      real      wall      real
 -------------------------------------------------------------------------------
 
 1 page document
@@ -479,7 +479,7 @@ void ScImageCacheManager::sanitizeCache()
 	QDirIterator di(ScPaths::imageCacheDir(), QDirIterator::Subdirectories);
 	QDir dir(ScPaths::imageCacheDir());
 
-	QHash<QString, QString> metafile;       // meta-filename => base 
+	QHash<QString, QString> metafile;       // meta-filename => base
 	QHash<QString, int> reffile;            // ref-filename  => refcount
 	QHash<QString, int> imgfile;            // img-filename  => 0
 
@@ -582,7 +582,7 @@ void ScImageCacheManager::sanitizeCache()
 			if (QFile::remove(absolutePath(isi.key())))
 				action.add(isi.key());
 			else
-			 	scDebug() << "could not remove" << absolutePath(isi.key());
+				scDebug() << "could not remove" << absolutePath(isi.key());
 			isi = reffile.erase(isi);
 		}
 		else
@@ -605,7 +605,7 @@ void ScImageCacheManager::sanitizeCache()
 			if (QFile::remove(absolutePath(iss.key())))
 				action.add(iss.key());
 			else
-			 	scDebug() << "could not remove" << iss.key();
+				scDebug() << "could not remove" << iss.key();
 			iss = metafile.erase(iss);
 		}
 		else
@@ -637,11 +637,11 @@ void ScImageCacheManager::sanitizeCache()
 			if (QFile::remove(absolutePath(ref)))
 				action.add(ref);
 			else
-			 	scDebug() << "could not remove" << absolutePath(ref);
+				scDebug() << "could not remove" << absolutePath(ref);
 			if (QFile::remove(absolutePath(img)))
 				action.add(img);
 			else
-			 	scDebug() << "could not remove" << absolutePath(img);
+				scDebug() << "could not remove" << absolutePath(img);
 		}
 		else if (*isi != (newRefCount = references[isi.key()]))
 		{
@@ -701,7 +701,7 @@ void ScImageCacheManager::updateCache()
 				m_root = nullptr;
 				return;
 			}
-		
+
 			for (int k = 0; k < 16; k++)
 			{
 				ScImageCacheDir *d2 = d1->newSubDir(QString::number(k, 16), true, suffixes);

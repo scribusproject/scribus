@@ -169,7 +169,7 @@ static QString gradientTypeDebug(int type)
 		return "Gradient_Hatch";
 		break;
 	default:
-		return "undefinded type: " + QString::number(type);
+		return "undefined type: " + QString::number(type);
 		break;
 	}
 };
@@ -222,7 +222,7 @@ static QString gradientMaskDebug(int type)
 		return "GradMask_PatternInverted";
 		break;
 	default:
-		return "undefinded type: " + QString::number(type);
+		return "undefined type: " + QString::number(type);
 		break;
 	}
 };

@@ -123,7 +123,7 @@ public:
 	/// Same as render() but handles text selection, for rendering on screen.
 	virtual void render(ScreenPainter *p, ITextContext *ctx) const = 0;
 
-	/// Draw selection if the the box selected
+	/// Draw selection if the box selected
 	virtual void drawSelection(ScreenPainter *p, ITextContext *ctx) const {}
 
 	/// Get natural ascent and descent.

@@ -42,9 +42,9 @@ class PageItem_Line;
   This class realizes moving the endpoints of a line on behalf of its parent mode.
   The user presses the mousebutton at one endpoint of the line, drags it to a new position
   and releases the mousebutton.
- 
+
   When the parent mode becomes active again, it can retrieve the new line with endPoint().
- 
+
   If the constructor with a pageitem is used, the gesture will change the item directly.
  */
 class SCRIBUS_API LineMove : public CanvasGesture
@@ -52,30 +52,30 @@ class SCRIBUS_API LineMove : public CanvasGesture
 public:
 	explicit LineMove (CanvasMode* parent): CanvasGesture(parent), m_bounds(0,0,0,0) {}
 	~LineMove() override = default;
-	
+
 	/**
 		Prepare a LineMove without attached PageItem
 	 */
 	void prepare(QPointF start, QPointF end);
-	
-	/** Prepare a LineMove gesture for a PageItem_Line. 
-	    useOriginAsEndpoint allows to drag the origin (topleft) in the same way as the other end.
+
+	/** Prepare a LineMove gesture for a PageItem_Line.
+		useOriginAsEndpoint allows to drag the origin (topleft) in the same way as the other end.
 	*/
 	void prepare(PageItem_Line* line, bool useOriginAsEndpoint = false);
-	
+
 	void clear();
-	
+
 	void activate(bool) override;
 	void deactivate(bool) override;
 	void mouseReleaseEvent(QMouseEvent *m) override;
 	void mouseMoveEvent(QMouseEvent *m) override;
 	/**
-		prepares the LineMove for the the current selection. Sets 'haveLineItem'
+		prepares the LineMove for the current selection. Sets 'haveLineItem'
 		to false if the current selection is not a single lineitem.
 	 */
 	void mousePressEvent(QMouseEvent *m) override;
 	void drawControls(QPainter*) override;
-	
+
 	void setStartPoint(QPointF p);
 	void setEndPoint(QPointF p);
 
@@ -83,7 +83,7 @@ public:
 	QPointF endPoint() const { return m_bounds.bottomRight(); }
 
 	bool haveLineItem() const { return m_haveLineItem; }
-	
+
 private:
 	bool      m_haveLineItem {false};
 	bool      m_useOriginAsEndpoint {false};

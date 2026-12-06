@@ -286,7 +286,7 @@ int ScripterCore::slotRunScriptFile(const QString& fileName, QStringList argumen
 	for (int i = 0; i < arguments.size(); i++)
 		delete[] comm[i];
 	delete[] comm;
-	
+
 	// call python script
 	PyObject* m = PyImport_AddModule("__main__");
 	if (m == nullptr)
@@ -451,9 +451,9 @@ void ScripterCore::slotRunScript(const QString& Script)
 				"    sys.stdout = sys.__stdout__\n"
 				"    sys.stderr = sys.__stderr__\n"
 				"except SystemExit:\n"
-				"    print ('Catched SystemExit - it is not good for Scribus')\n"
+				"    print ('Caught SystemExit - it is not good for Scribus')\n"
 				"except KeyboardInterrupt:\n"
-				"    print ('Catched KeyboardInterrupt - it is not good for Scribus')\n"
+				"    print ('Caught KeyboardInterrupt - it is not good for Scribus')\n"
 			  );
 	}
 	// Set up sys.argv
@@ -608,7 +608,7 @@ void ScripterCore::runStartupScript()
 		}
 		else
 			ScMessageBox::warning(ScCore->primaryMainWindow(), tr("Startup Script error"),
-					      tr("Could not find script: %1.").arg( m_startupScript));
+						  tr("Could not find script: %1.").arg( m_startupScript));
 	}
 }
 
