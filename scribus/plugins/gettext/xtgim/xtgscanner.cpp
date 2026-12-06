@@ -165,7 +165,7 @@ void XtgScanner::initLanguages()
 	languages.insert(66,"Slovenian");
 	languages.insert(8,"Spanish");
 	languages.insert(7,"Swedish");
-	languages.insert(62,"Ukranian");
+	languages.insert(62,"Ukrainian");
 }
 
 /** Initialise the m_tagModeHash with the tokens returned in tagMode and its corresponding function pointers */

@@ -616,7 +616,7 @@ void LanguageManager::generateLangList()
 	m_langTable.append(LangDef("tru",      "",         "Turoyo Aramaic",          QObject::tr("Turoyo Aramaic")));
 	m_langTable.append(LangDef("tyv",      "",         "Tuvin",                   QObject::tr("Tuvin")));
 	m_langTable.append(LangDef("tw",       "",         "Twi",                     QObject::tr("Twi")));
-	m_langTable.append(LangDef("uk",       "uk_UA",    "Ukranian",                QObject::tr("Ukranian")));
+	m_langTable.append(LangDef("uk",       "uk_UA",    "Ukrainian",               QObject::tr("Ukrainian")));
 	m_langTable.append(LangDef("sxu",      "",         "Upper Saxon",             QObject::tr("Upper Saxon")));
 	m_langTable.append(LangDef("hsb",      "",         "Upper Sorbian",           QObject::tr("Upper Sorbian")));
 	m_langTable.append(LangDef("udm",      "",         "Udmurt",                  QObject::tr("Udmurt")));
