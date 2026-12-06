@@ -42,7 +42,7 @@ for which a new license (GPL+exception) is in place.
 #include "docks/dock_panelbase.h"
 #include "undomanager.h"
 
-constexpr QSize layerSwatchSize(14, 14);
+constexpr QSize layerSwatchSize(12, 12);
 
 LayerPalette::LayerPalette(QWidget* parent) : DockPanelBase("Layers", "panel-layers", parent)
 {

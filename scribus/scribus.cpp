@@ -1477,6 +1477,7 @@ void ScribusMainWindow::initStatusBar()
 	layerMenu->setObjectName("layerMenu");
 	layerMenu->setEditable(false);
 	layerMenu->setItemDelegate(new QStyledItemDelegate(layerMenu));
+	layerMenu->setIconSize(QSize(12, 12));
 	layerMenu->setFont(fo);
 	layerMenu->setFocusPolicy(Qt::NoFocus);
 	layerMenu->setSizeAdjustPolicy(QComboBox::AdjustToContents);
@@ -7500,7 +7501,7 @@ void ScribusMainWindow::updateLayerMenu()
 	doc->orderedLayerList(&newNames);
 	for (const QString& newName : std::as_const(newNames))
 	{
-		QPixmap pm(20,15);
+		QPixmap pm(layerMenu->iconSize());
 		pm.fill(doc->Layers.layerByName(newName)->markerColor);
 		QIcon icon(pm);
 		icon.addPixmap(pm, QIcon::Selected);
