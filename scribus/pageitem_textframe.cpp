@@ -4489,7 +4489,15 @@ void PageItem_TextFrame::handleModeEditKey(QKeyEvent *k, bool& keyRepeat)
 		if (!itemText.hasSelection())
 		{
 			itemText.setCursorPosition(-1, true);
-			itemText.select(itemText.cursorPosition(), 1, true);
+			// The layout re-adds a bullet or number removed from the start of a paragraph after pressing backspace,
+			// Remove the paragraph break before it instead, as Delete does from the line above
+			int pos = itemText.cursorPosition();
+			if ((pos > 0) && itemText.hasMark(pos, MARKBullNumType) && (itemText.text(pos - 1) == SpecialChars::PARSEP))
+			{
+				--pos;
+				itemText.setCursorPosition(--pos);
+			}
+			itemText.select(pos, 1, true);
 		}
 		deleteSelectedTextFromFrame();
 //		Tinput = false;
