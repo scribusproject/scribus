@@ -1140,6 +1140,8 @@ void ActionManager::initUnicodeActions(QMap<QString, QPointer<ScrAction> > *acti
 	actionMap->insert(name, new ScrAction(defaultKey(name), actionParent, 0x2022));
 	name = "unicodeMidpoint";
 	actionMap->insert(name, new ScrAction(defaultKey(name), actionParent, 0x00B7));
+	name = "unicodeEllipsis";
+	actionMap->insert(name, new ScrAction(defaultKey(name), actionParent, 0x2026));
 	name = "unicodeSolidus";
 	actionMap->insert(name, new ScrAction(defaultKey(name), actionParent, 0x2044));
 	//Dashes
@@ -1217,6 +1219,7 @@ void ActionManager::initUnicodeActions(QMap<QString, QPointer<ScrAction> > *acti
 	*actionNamesList << "unicodeSolidus";
 	//Bullets
 	*actionNamesList << "unicodeBullet" << "unicodeMidpoint";
+	*actionNamesList << "unicodeEllipsis";
 	//Dashes
 	*actionNamesList << "unicodeDashEm" << "unicodeDashEn" << "unicodeDashFigure" << "unicodeDashQuotation";
 	//Straight quotes
@@ -1964,6 +1967,7 @@ void ActionManager::languageChangeUnicodeActions(QMap<QString, QPointer<ScrActio
 	(*actionMap)["unicodeSolidus"]->setTexts( tr("Solidus"));
 	(*actionMap)["unicodeBullet"]->setTexts( tr("Bullet"));
 	(*actionMap)["unicodeMidpoint"]->setTexts( tr("Middle Dot"));
+	(*actionMap)["unicodeEllipsis"]->setTexts( tr("Ellipsis"));
 	(*actionMap)["unicodeDashEm"]->setTexts( tr("Em Dash"));
 	(*actionMap)["unicodeDashEn"]->setTexts( tr("En Dash"));
 	(*actionMap)["unicodeDashFigure"]->setTexts( tr("Figure Dash"));
@@ -2359,6 +2363,7 @@ void ActionManager::createDefaultMenus()
 		<< "unicodeSolidus"
 		<< "unicodeBullet"
 		<< "unicodeMidpoint"
+		<< "unicodeEllipsis"
 		<< "unicodeDashEm"
 		<< "unicodeDashEn"
 		<< "unicodeDashFigure"
@@ -2621,6 +2626,7 @@ void ActionManager::createDefaultNonMenuActions()
 	itnmenua->second << "unicodeSolidus";
 	itnmenua->second << "unicodeBullet";
 	itnmenua->second << "unicodeMidpoint";
+	itnmenua->second << "unicodeEllipsis";
 	itnmenua->second << "unicodeDashEm";
 	itnmenua->second << "unicodeDashEn";
 	itnmenua->second << "unicodeDashFigure";

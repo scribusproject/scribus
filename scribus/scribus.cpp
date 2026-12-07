@@ -1189,6 +1189,7 @@ void ScribusMainWindow::initMenuBar()
 	scrMenuMgr->addMenuItemString("unicodeSolidus", "InsertChar");
 	scrMenuMgr->addMenuItemString("unicodeBullet", "InsertChar");
 	scrMenuMgr->addMenuItemString("unicodeMidpoint", "InsertChar");
+	scrMenuMgr->addMenuItemString("unicodeEllipsis", "InsertChar");
 	scrMenuMgr->addMenuItemString("SEPARATOR", "InsertChar");
 	scrMenuMgr->addMenuItemString("unicodeDashEm", "InsertChar");
 	scrMenuMgr->addMenuItemString("unicodeDashEn", "InsertChar");

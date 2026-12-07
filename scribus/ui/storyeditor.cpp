@@ -1752,6 +1752,7 @@ void StoryEditor::buildMenus()
 	seMenuMgr->addMenuItemString("unicodeSolidus", "InsertChar");
 	seMenuMgr->addMenuItemString("unicodeBullet", "InsertChar");
 	seMenuMgr->addMenuItemString("unicodeMidpoint", "InsertChar");
+	seMenuMgr->addMenuItemString("unicodeEllipsis", "InsertChar");
 	seMenuMgr->addMenuItemString("SEPARATOR", "InsertChar");
 	seMenuMgr->addMenuItemString("unicodeDashEm", "InsertChar");
 	seMenuMgr->addMenuItemString("unicodeDashEn", "InsertChar");
