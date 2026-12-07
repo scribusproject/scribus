@@ -2478,7 +2478,6 @@ void ActionManager::createDefaultMenus()
 		<< "tableAdjustFrameToTable"
 		<< "tableAdjustTableToFrame"
 		<< "tableAdjustRowHeights"
-		<< "tableAdjustRowHeights"
 		<< "tableSelectCell"
 		<< "tableSelectAllCells"
 		<< "tableSelectRow"

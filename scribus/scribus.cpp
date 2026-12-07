@@ -1347,6 +1347,7 @@ void ScribusMainWindow::initMenuBar()
 	scrMenuMgr->addMenuItemString("SEPARATOR", "ItemTable");
 	scrMenuMgr->addMenuItemString("tableAdjustFrameToTable", "ItemTable");
 	scrMenuMgr->addMenuItemString("tableAdjustTableToFrame", "ItemTable");
+	scrMenuMgr->addMenuItemString("tableAdjustRowHeights", "ItemTable");
 
 	//Extra menu
 	scrMenuMgr->createMenu("Extras", ActionManager::defaultMenuNameEntryTranslated("Extras"));
