@@ -4435,6 +4435,16 @@ void PageItem_TextFrame::handleModeEditKey(QKeyEvent *k, bool& keyRepeat)
 		}
 		if (!itemText.hasSelection())
 		{
+			// Skip a bullet or number, which the layout manages, and delete the character after it
+			if (itemText.hasMark(itemText.cursorPosition(), MARKBullNumType))
+			{
+				if (itemText.cursorPosition() + 1 >= itemText.length())
+				{
+					keyRepeat = false;
+					return;
+				}
+				itemText.setCursorPosition(1, true);
+			}
 			int pos1 = itemText.cursorPosition();
 			itemText.moveCursorForward();
 			int pos2 = itemText.cursorPosition();
@@ -4490,10 +4500,18 @@ void PageItem_TextFrame::handleModeEditKey(QKeyEvent *k, bool& keyRepeat)
 		{
 			itemText.setCursorPosition(-1, true);
 			// The layout re-adds a bullet or number removed from the start of a paragraph after pressing backspace,
-			// Remove the paragraph break before it instead, as Delete does from the line above
+			// Remove the paragraph break before it instead, as Delete does from the line above.
+			// Never delete the mark itself, as undo would put back a plain object character
 			int pos = itemText.cursorPosition();
-			if ((pos > 0) && itemText.hasMark(pos, MARKBullNumType) && (itemText.text(pos - 1) == SpecialChars::PARSEP))
+			if (itemText.hasMark(pos, MARKBullNumType))
+			{
+				if ((pos == 0) || (itemText.text(pos - 1) != SpecialChars::PARSEP))
+				{
+					itemText.setCursorPosition(pos + 1);
+					break;
+				}
 				itemText.setCursorPosition(--pos);
+			}
 			itemText.select(pos, 1, true);
 		}
 		deleteSelectedTextFromFrame();
@@ -5061,6 +5079,20 @@ void PageItem_TextFrame::updateBulletsNum()
 			continue;
 		}
 
+	}
+
+	// An empty last paragraph needs a mark too, like every other paragraph, so that text
+	// positions do not depend on whether it is last (undo records positions with marks in place)
+	const int length = itemText.length();
+	if ((length > 0) && (itemText.text(length - 1) == SpecialChars::PARSEP))
+	{
+		const ParagraphStyle& style = itemText.paragraphStyle(length);
+		if (style.hasBullet() || style.hasNum())
+		{
+			auto* mark = new BulNumMark();
+			mark->setString(style.hasBullet() ? style.bulletStr() : QString("?"));
+			itemText.insertMark(mark, length);
+		}
 	}
 
 	m_Doc->updateNumbers();

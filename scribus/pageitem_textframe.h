@@ -101,6 +101,8 @@ public:
 	 */
 	bool cursorOnLastLine() const;
 	void deleteSelectedTextFromFrame();
+	//! Add, update or remove the bullet and number marks at the start of each paragraph
+	void updateBulletsNum();
 	void ExpandSel(int oldPos);
 	void deselectAll();
 
@@ -161,7 +163,6 @@ private:
 	QMap<QString,StoryText> m_shadows;
 	bool checkKeyIsShortcut(QKeyEvent *k);
 	QRectF m_origAnnotPos;
-	void updateBulletsNum();
 	bool m_isTableCellTextFrame { false };
 
 private slots:

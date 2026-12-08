@@ -7171,6 +7171,10 @@ void PageItem::restoreDeleteFrameParagraph(SimpleState *ss, bool isUndo)
 		itemText.select(start, 1);
 		asTextFrame()->deleteSelectedTextFromFrame();
 	}
+	// Bullet and number marks follow the paragraph breaks, and the other steps of this
+	// undo transaction were recorded with the marks in place, so update them now
+	if (isTextFrame())
+		asTextFrame()->updateBulletsNum();
 	update();
 }
 
@@ -7190,6 +7194,9 @@ void PageItem::restoreInsertFrameText(SimpleState *ss, bool isUndo)
 		itemText.insertChars(start, text);
 		itemText.setCursorPosition(start + text.length());
 	}
+	// Inserted text can hold paragraph breaks, see restoreDeleteFrameParagraph()
+	if (isTextFrame() && text.contains(SpecialChars::PARSEP))
+		asTextFrame()->updateBulletsNum();
 
 	// A row grow was folded into this insert (table-cell typing): restore the
 	// row height and reflow the table frame alongside the text. Undo is globally
@@ -7230,6 +7237,9 @@ void PageItem::restoreInsertFrameParagraph(SimpleState *ss, bool isUndo)
 		invalid = true;
 		invalidateLayout();
 	}
+	// See restoreDeleteFrameParagraph()
+	if (isTextFrame())
+		asTextFrame()->updateBulletsNum();
 	update();
 }
 
