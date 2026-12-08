@@ -2998,12 +2998,13 @@ void SlaOutputDev::beginMarkedContent(const char *name, Dict *properties)
 			obj = properties->lookup("Color");
 			if (obj.isArray())
 			{
+				const Array* arr = obj.getArray();
 				Object obj1;
-				obj1 = obj.arrayGet(0);
+				obj1 = arr->get(0);
 				int r = obj1.getNum() / 256;
-				obj1 = obj.arrayGet(1);
+				obj1 = arr->get(1);
 				int g = obj1.getNum() / 256;
-				obj1 = obj.arrayGet(2);
+				obj1 = arr->get(2);
 				int b = obj1.getNum() / 256;
 				m_doc->setLayerMarker(m_currentLayer, QColor(r, g, b));
 			}
