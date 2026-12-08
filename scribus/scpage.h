@@ -49,6 +49,13 @@ class UndoState;
 class SCRIBUS_API ScPage : public UndoObject, public SingleObservable<ScPage>
 {
 public:
+	/**
+	 * @brief Create a page
+	 * @param x X offset of the page on the canvas
+	 * @param y Y offset of the page on the canvas
+	 * @param b page width
+	 * @param h page height
+	 */
 	ScPage(const double x, const double y, const double b, const double h);
 	~ScPage() override;
 
@@ -66,6 +73,11 @@ public:
 	void setInitialWidth(const double);
 	void setInitialHeight(const double);
 	void setOrientation(int);
+	/**
+	 * @brief Copy the size, orientation and initial margins of another page
+	 * @param sourcePage page to copy from
+	 * @param pageMargins margins to set on this page
+	 */
 	void copySizingProperties(const ScPage *sourcePage, const MarginStruct& pageMargins);
 	MarginStruct margins() const { return Margins; }
 	double leftMargin() const { return Margins.left(); }
@@ -75,6 +87,7 @@ public:
 
 	MarginStruct Margins;
 	MarginStruct initialMargins;
+	//! Position of a master page in the page layout: 0 right, 1 left, 2 middle
 	int LeftPg {0};
 	int marginPreset {0};
 

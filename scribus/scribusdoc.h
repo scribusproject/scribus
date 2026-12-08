@@ -112,19 +112,44 @@ class SCRIBUS_API ScribusDoc : public QObject, public UndoObject, public Observa
 	 * @param bindingDirection Defaults to 0 for all the one page temporary documents Scribus creates
 	 */
 		void setup(int unitIndex, int fp, int firstLeft, int orientation, int firstPageNumber, const QSizeF pageSize, const QString& documentName, int bindingDirection = 0);
+		/** @brief Set whether the document is being loaded, see isLoading() */
 		void setLoading(bool);
+		/** @brief Is the document being loaded? */
 		bool isLoading() const;
+		/** @brief Set the modified state of the document, notifying observers when it changes */
 		void setModified(bool);
+		/** @brief Has the document been modified since it was last saved? */
 		bool isModified() const;
 		bool isUndoRedoOngoing() const;
-		/** Setzt die Seitenattribute */
+		/**
+		 * @brief Set the default page size, margins, page layout and automatic text frame settings
+		 * @param w page width
+		 * @param h page height
+		 * @param t top margin
+		 * @param l left margin
+		 * @param r right margin
+		 * @param b bottom margin
+		 * @param sp number of columns of automatic text frames, see PageSp
+		 * @param ab gap between columns of automatic text frames, see PageSpa
+		 * @param atf use automatic text frames
+		 * @param fp page layout (page positioning) index
+		 */
 		void setPage(double w, double h, double t, double l, double r, double b, double sp, double ab, bool atf, int fp);
 
 		/**
 	 * @brief Return the view associated with the document
 	 */
 		ScribusView* view() const;
+		/**
+		 * @brief Return the main window associated with the document
+		 */
 		ScribusMainWindow* scMW() const { return m_ScMW; }
+		/**
+		 * @brief Associate the document with a main window and view
+		 * @param hasgui is the document shown in a GUI, see hasGUI()
+		 * @param mw main window, see scMW()
+		 * @param view view, see view()
+		 */
 		void setGUI(bool hasgui, ScribusMainWindow* mw, ScribusView* view);
 		void createHyphenator();
 
@@ -259,10 +284,19 @@ class SCRIBUS_API ScribusDoc : public QObject, public UndoObject, public Observa
 
 		// Add, delete and move pages
 
+		/**
+		 * @brief Add a page. Use addMasterPage() to add a master page
+		 * @param pageNumber index for the new page
+		 * @param masterPageName master page to apply
+		 * @param addAutoFrame add an automatic text frame to the page
+		 * @return the new page
+		 */
 		ScPage* addPage(int pageNumber, const QString& masterPageName = QString(), bool addAutoFrame = false);
+		/** @brief Delete the page at the given index. Use deleteMasterPage() for a master page */
 		void deletePage(int);
 		//! @brief Add a master page with this function, do not use addPage
 		ScPage* addMasterPage(int, const QString&);
+		/** @brief Delete the master page at the given index */
 		void deleteMasterPage(int);
 		//! @brief Rebuild master name list
 		void rebuildMasterNames();
@@ -293,19 +327,19 @@ class SCRIBUS_API ScribusDoc : public QObject, public UndoObject, public Observa
 		void swapPage(int a, int b);
 		/**
 		 * @brief Move page(s) within the document
-		 * @param fromPage page index
-		 * @param toPage page index
-		 * @param count target to move to (page index)
-		 * @param position Before, After or at the end
+		 * @param fromPage index of the first page to move
+		 * @param toPage index after the last page to move
+		 * @param dest index of the page to move the pages next to
+		 * @param position 0 before dest, 1 after dest, 2 at the end of the document
 		 */
 		void movePage(int fromPage, int toPage, int dest, int position);
 
 		/**
 		 * @brief Copy a page (pageNumberToCopy) copyCount times, whereToInsert(before or after) the existingPage or at the end.
-		 * @param pageNumberToCopy
-		 * @param existingPage
-		 * @param whereToInsert
-		 * @param copyCount
+		 * @param pageNumberToCopy index of the page to copy
+		 * @param existingPage index of the page to insert the copies next to
+		 * @param whereToInsert 0 before existingPage, 1 after existingPage, 2 at the end of the document
+		 * @param copyCount number of copies
 		 */
 		void copyPage(int pageNumberToCopy, int existingPage, int whereToInsert, int copyCount);
 
@@ -829,7 +863,9 @@ class SCRIBUS_API ScribusDoc : public QObject, public UndoObject, public Observa
 		 * @brief Set and get the document's unit index
 		 */
 		void setUnitIndex(int);
+		/** @brief Return the document unit, see scUnit */
 		int unitIndex() const;
+		/** @brief Return the ratio from points to the document unit */
 		double unitRatio() const;
 		/**
 		 * @brief Apply a master page
@@ -876,6 +912,9 @@ class SCRIBUS_API ScribusDoc : public QObject, public UndoObject, public Observa
 		 */
 		void recalculateColorsList(const QList<PageItem *> *itemList);
 		static void recalculateColorItem(PageItem *item);
+		/**
+		 * @brief Recalculate the colors after a colour management settings change and update the items accordingly
+		 */
 		void recalculateColors();
 		/**
 		 * @brief Copies a normal page to be a master pages
@@ -954,6 +993,7 @@ class SCRIBUS_API ScribusDoc : public QObject, public UndoObject, public Observa
 		 * @brief Doc uses automatic text frames?
 		 */
 		bool usesAutomaticTextFrames() const;
+		/** @brief Set whether the document uses automatic text frames, see PageSp and PageSpa */
 		void setUsesAutomaticTextFrames(bool);
 
 		/**
@@ -990,7 +1030,19 @@ class SCRIBUS_API ScribusDoc : public QObject, public UndoObject, public Observa
 		 */
 		QRectF canvasOptimalRect() const;
 
+		/**
+		 * @brief Return the index of the page, including its bleed, that contains the point
+		 *
+		 * In master page mode only the current master page is checked.
+		 * @return page index, or -1 if the point is on no page
+		 */
 		int  OnPage(double x2, double  y2) const;
+		/**
+		 * @brief Return the index of the page, including its bleed, that the item is on
+		 *
+		 * In master page mode only the current master page is checked.
+		 * @return page index, or -1 if the item is on no page
+		 */
 		int  OnPage(PageItem *currItem) const;
 		void GroupOnPage(PageItem *currItem);
 
@@ -1014,7 +1066,17 @@ class SCRIBUS_API ScribusDoc : public QObject, public UndoObject, public Observa
 		 */
 		double getXOffsetForPage(int) const;
 		double getYOffsetForPage(int) const;
+		/**
+		 * @brief Get the bleeds of a page, mirrored for its position in facing pages layouts
+		 * @param pageNumber index of the page
+		 * @param bleedData receives the bleeds
+		 */
 		void getBleeds(int pageNumber, MarginStruct& bleedData) const;
+		/**
+		 * @brief Get the bleeds of a page, mirrored for its position in facing pages layouts
+		 * @param page the page
+		 * @param bleedData receives the bleeds
+		 */
 		void getBleeds(const ScPage* page, MarginStruct& bleedData) const;
 		void getBleeds(const ScPage* page, const MarginStruct& baseValues, MarginStruct& bleedData) const;
 
@@ -1043,7 +1105,12 @@ class SCRIBUS_API ScribusDoc : public QObject, public UndoObject, public Observa
 		void setMasterPageMode(bool);
 		void assignPageModeLists();
 
-		/*** Is the document in master page mode? */
+		/**
+		 * @brief Is the document in master page mode?
+		 *
+		 * In master page mode Pages points to MasterPages and Items to MasterItems,
+		 * otherwise they point to DocPages and DocItems. See assignPageModeLists()
+		 */
 		bool masterPageMode() const { return m_masterPageMode; }
 		/**
 		 * @brief Set the doc into symbol edit mode
@@ -1289,6 +1356,7 @@ class SCRIBUS_API ScribusDoc : public QObject, public UndoObject, public Observa
 		/*! \brief Set new current page
 		\param newPage New current page */
 		void setCurrentPage(ScPage *newPage);
+		/** @brief Is the document shown in a GUI? See setGUI() */
 		bool hasGUI() const {return m_hasGUI;}
 		/*! \brief Apply grid to a QPoint, from ScribusView */
 		QPoint ApplyGrid(const QPoint& in);
@@ -1422,15 +1490,15 @@ class SCRIBUS_API ScribusDoc : public QObject, public UndoObject, public Observa
 		QList<PageItem*> EditFrameItems;
 
 		Selection* const m_Selection;
-		/** \brief Number of Columns */
+		/** \brief Number of columns of automatic text frames */
 		double PageSp {1.0};
-		/** \brief Distance of Columns */
+		/** \brief Gap between columns of automatic text frames */
 		double PageSpa {0.0};
 		///** \brief current Pagelayout */
 		//int currentPageLayout;
 		/** \brief First page number in document */
 		int FirstPnum {1};
-		/** \brief Im Dokument benutzte Farben */
+		/** \brief Colours defined in the document */
 		ColorList PageColors;
 		int appMode {modeNormal};
 		int SubMode {-1};
@@ -1441,9 +1509,9 @@ class SCRIBUS_API ScribusDoc : public QObject, public UndoObject, public Observa
 		QList<AlignObjs> AObjects;
 		ParagraphStyle currentStyle;
 		NodeEditContext nodeEdit;
-		/** \brief Letztes Element fuer AutoTextrahmen */
+		/** \brief Last frame of the automatic text frame chain */
 		PageItem *LastAuto {nullptr};
-		/** \brief Erstes Element fuer AutoTextrahmen */
+		/** \brief First frame of the automatic text frame chain */
 		PageItem *FirstAuto {nullptr};
 		bool DragP {false};
 		bool leaveDrag {false};
@@ -1843,9 +1911,13 @@ class SCRIBUS_API ScribusDoc : public QObject, public UndoObject, public Observa
 		void undoRedoBegin();
 		void undoRedoDone();
 
+		/** @brief Reload the images in the current selection */
 		void updatePic();
+		/** @brief Reload the image with the given file name in all frames using it */
 		void updatePict(const QString& name);
+		/** @brief Reload missing images whose files are now in the given directory */
 		void updatePictDir(const QString& name);
+		/** @brief Mark the image with the given file name as missing in all frames using it */
 		void removePict(const QString& name);
 
 		// Marks and notes

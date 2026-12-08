@@ -42,6 +42,9 @@ double unitGetRatioFromIndex(const int index)
 	return ratio[index];
 }
 
+/*!
+ * @brief Returns the number base used to step through values of the unit: 12 for picas, 10 otherwise
+ */
 int SCRIBUS_API unitGetBaseFromIndex(const int index)
 {
 	if (index == SC_P)
@@ -258,7 +261,7 @@ double cm2pts(double cm)
 }
 
 /*!
- * @brief Returns the pts value from the cm value supplied
+ * @brief Returns the pts value from the cicero value supplied
  */
 double c2pts(double c)
 {
@@ -298,7 +301,7 @@ double pts2cm(double pts)
 }
 
 /*!
- * @brief Returns the c value from the pt value supplied
+ * @brief Returns the cicero value from the pt value supplied
  */
 double pts2c(double pts)
 {
@@ -361,6 +364,13 @@ double value2value(double unitValue, int primaryUnit, int secondaryUnit)
 	return ret;
 }
 
+/*!
+ * @brief Returns a pt value as a string in the given unit
+ * @param unitValue value in points
+ * @param unitIndex unit to show the value in, see scUnit
+ * @param round2Precision round to the precision of the unit, see unitGetPrecisionFromIndex()
+ * @param appendSuffix append the unit suffix
+ */
 QString value2String(double unitValue, int unitIndex, bool round2Precision, bool appendSuffix)
 {
 	QString s;
@@ -408,6 +418,9 @@ double unitRulerGetIter2FromIndex(const int index)
 	return iter[index];
 }
 
+/*!
+ * @brief Returns true if the unit is a length unit usable as a document unit, false for degrees, percent and invalid units
+ */
 bool unitValidForDocUnit(const int index)
 {
 	if (index < UNITMIN || index > UNITMAX)

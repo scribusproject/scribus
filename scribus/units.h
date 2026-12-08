@@ -29,6 +29,7 @@ for which a new license (GPL+exception) is in place.
 #define UNITMIN 0
 #define UNITMAX 7
 
+//! Units of measure. Degrees and percent are not length units, see unitValidForDocUnit()
 enum scUnit {
 	SC_POINTS      = 0,
 	SC_PT          = 0,
