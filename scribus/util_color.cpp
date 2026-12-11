@@ -5,11 +5,11 @@ a copyright and/or license notice that predates the release of Scribus 1.3.2
 for which a new license (GPL+exception) is in place.
 */
 /***************************************************************************
-                          util.cpp  -  description
-                             -------------------
-    begin                : Fri Sep 14 2001
-    copyright            : (C) 2001 by Franz Schmid
-    email                : Franz.Schmid@altmuehlnet.de
+						  util.cpp  -  description
+							 -------------------
+	begin                : Fri Sep 14 2001
+	copyright            : (C) 2001 by Franz Schmid
+	email                : Franz.Schmid@altmuehlnet.de
  ***************************************************************************/
 
 /***************************************************************************
@@ -32,6 +32,7 @@ for which a new license (GPL+exception) is in place.
 #include "palettes/paletteloader_adobe_aco.h"
 #include "palettes/paletteloader_adobe_ase.h"
 #include "palettes/paletteloader_autocad_acb.h"
+#include "palettes/paletteloader_corel_xml.h"
 #include "palettes/paletteloader_cxf.h"
 #include "palettes/paletteloader_ps.h"
 #include "palettes/paletteloader_sk1.h"
@@ -57,7 +58,7 @@ void handleOldColorShade(ScribusDoc* doc, QString& colName, int& shade)
 	const ScColor& scCol1(doc->PageColors[colName]);
 	if ((shade == 100) || (scCol1.getColorModel() != colorModelRGB))
 		return;
-	
+
 	int r, g, b;
 	bool found = false;
 	scCol1.getRGB(&r, &g, &b);
@@ -697,6 +698,15 @@ bool importColorsFromFile(const QString& fileName, ColorList &EditColors, QHash<
 			return swatchbookLoader.importFile(fileName, merge);
 		}
 		return false;
+	}
+	if (ext == "xml") // XML format, possible Corel palette, other XML falls through to the Scribus reader below. WE can add more xml extension files here too.
+	{
+		PaletteLoader_Corel_xml corelLoader;
+		if (corelLoader.isFileSupported(fileName))
+		{
+			corelLoader.setupTargets(&EditColors, dialogGradients);
+			return corelLoader.importFile(fileName, merge);
+		}
 	}
 
 	QFile fiC(fileName);
