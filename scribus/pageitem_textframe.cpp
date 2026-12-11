@@ -4772,6 +4772,27 @@ void PageItem_TextFrame::deleteSelectedTextFromFrame(/*bool findNotes*/)
 	int savedStop = itemText.endOfSelection();
 	int marksNum = 0;
 	const bool reachesOtherFrames = (start < firstInFrame()) || (stop > lastInFrame() + 1);
+
+	// Joining two paragraphs with Backspace or Delete keeps the style of the first one, unless it is empty.
+	// Removing the break alone would give the joined paragraph the style of the second one
+	bool keepFirstStyle = false;
+	ParagraphStyle firstStyle;
+	ParagraphStyle secondStyle;
+	if ((stop == start + 1) && (itemText.text(start) == SpecialChars::PARSEP) && !isNoteFrame())
+	{
+		int first = start;
+		while (!itemText.isBlockStart(first))
+			--first;
+		if (itemText.hasMark(first, MARKBullNumType))
+			++first;
+		if (first < start)
+		{
+			firstStyle = itemText.paragraphStyle(start);
+			secondStyle = itemText.paragraphStyle(start + 1);
+			keepFirstStyle = !firstStyle.equiv(secondStyle);
+		}
+	}
+
 	if (UndoManager::undoEnabled())
 	{
 		int lastPos = start;
@@ -4780,6 +4801,7 @@ void PageItem_TextFrame::deleteSelectedTextFromFrame(/*bool findNotes*/)
 		ScItemState<ParagraphStyle> *ip = nullptr;
 		ScItemState<CharStyle> *is = nullptr;
 		TransactionState *ts = nullptr;
+		TransactionState *paraTs = nullptr;
 		bool added = false;
 		bool lastIsDelete = false;
 		while (state && state->isTransaction()) {
@@ -4853,7 +4875,10 @@ void PageItem_TextFrame::deleteSelectedTextFromFrame(/*bool findNotes*/)
 						is->set("ETEA", eteaString);
 						is->set("TEXT_STR", itemText.text(lastPos, i - lastPos));
 						is->set("START", start);
-						is->setItem(lastParent);
+						// Joining the paragraphs deletes the style this one's context points into
+						CharStyle savedStyle(lastParent);
+						savedStyle.setContext(nullptr);
+						is->setItem(savedStyle);
 					}
 					//delete selected notes from notes frame
 					if (isNoteFrame())
@@ -4918,7 +4943,23 @@ void PageItem_TextFrame::deleteSelectedTextFromFrame(/*bool findNotes*/)
 				ip = new ScItemState<ParagraphStyle>(Um::DeleteText, "", Um::IDelete);
 				ip->set("DELETE_FRAMEPARA");
 				ip->set("ETEA", QString("delete_framepara"));
-				ip->set("START", start);
+				int breakPos = start;
+				if (stop == start + 1)
+				{
+					// Joining two paragraphs gives the result the style of the second one, which can add
+					// or remove the bullet mark at its start. Record the paragraph start and the break
+					// position without the mark, restoreDeleteFrameParagraph() adds back the mark it finds.
+					int first = start;
+					while (!itemText.isBlockStart(first))
+						--first;
+					if (first < start)
+					{
+						ip->set("PARAGRAPH_START", first);
+						if (itemText.hasMark(first, MARKBullNumType))
+							--breakPos;
+					}
+				}
+				ip->set("START", breakPos);
 				ip->setItem(itemText.paragraphStyle(i));
 				lastPos = i + 1;
 				if (lastPos < itemText.length())
@@ -4928,12 +4969,29 @@ void PageItem_TextFrame::deleteSelectedTextFromFrame(/*bool findNotes*/)
 				if (ss)
 					etea = ss->get("ETEA");
 				if (ts && ((etea == "delete_frametext") || (etea == "delete_framepara")))
+				{
 					ts->pushBack(undoTarget, ip);
+					paraTs = ts;
+				}
 				else
 					undoManager->action(undoTarget, ip);
 				is = nullptr;
 				ts = nullptr;
 			}
+		}
+		if (keepFirstStyle)
+		{
+			// Recorded after the break, so that undo restores the second style before putting the break back
+			auto *ps = new ScOldNewState<ParagraphStyle>(Um::SetStyle);
+			ps->set("SET_PARASTYLE");
+			ps->set("ETEA", QString("delete_framepara"));
+			ps->set("POS", start);
+			ps->set("PARAGRAPH", static_cast<int>(itemText.nrOfParagraph(start)));
+			ps->setStates(secondStyle, firstStyle);
+			if (paraTs)
+				paraTs->pushBack(this, ps);
+			else
+				undoManager->action(this, ps);
 		}
 		if (trans)
 		{
@@ -4949,6 +5007,8 @@ void PageItem_TextFrame::deleteSelectedTextFromFrame(/*bool findNotes*/)
 	itemText.setCursorPosition(savedStart);
 	itemText.select(savedStart, savedStop - savedStart - marksNum);
 	itemText.removeSelection();
+	if (keepFirstStyle)
+		itemText.setStyle(savedStart, firstStyle);
 	HasSel = false;
 //	m_Doc->updateFrameItems();
 	m_Doc->scMW()->setCopyCutEnabled(false);

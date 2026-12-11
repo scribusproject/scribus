@@ -7033,6 +7033,14 @@ void PageItem::restoreDefaultParagraphStyle(SimpleState *ss, bool isUndo)
 		itemText.setDefaultStyle(is->getNewState());
 }
 
+int PageItem::paragraphStylePosition(const SimpleState *ss) const
+{
+	// Bullet and number marks can come and go between recording and replay, the paragraph number is stable
+	if (ss->contains("PARAGRAPH"))
+		return itemText.startOfParagraph(ss->getInt("PARAGRAPH"));
+	return qMin(ss->getInt("POS"), itemText.length());
+}
+
 void PageItem::restoreParagraphStyle(SimpleState *ss, bool isUndo)
 {
 	const auto *is = dynamic_cast<ScOldNewState<ParagraphStyle> *>(ss);
@@ -7042,7 +7050,7 @@ void PageItem::restoreParagraphStyle(SimpleState *ss, bool isUndo)
 		return;
 	}
 
-	int pos = is->getInt("POS");
+	const int pos = paragraphStylePosition(is);
 	if (isUndo)
 	{
 		itemText.eraseStyle(pos, is->getNewState());
@@ -7112,7 +7120,7 @@ void PageItem::restoreSetParagraphStyle(SimpleState *ss, bool isUndo)
 		qFatal("PageItem::restoreSetParagraphStyle: dynamic cast failed");
 		return;
 	}
-	int pos = is->getInt("POS");
+	const int pos = paragraphStylePosition(is);
 	if (isUndo)
 		itemText.setStyle(pos, is->getOldState());
 	else
@@ -7157,11 +7165,25 @@ void PageItem::restoreDeleteFrameParagraph(SimpleState *ss, bool isUndo)
 	}
 
 	int start = is->getInt("START");
+	// The break was recorded without the bullet mark, see deleteSelectedTextFromFrame()
+	if (is->contains("PARAGRAPH_START"))
+	{
+		const int first = is->getInt("PARAGRAPH_START");
+		if (first < itemText.length() && itemText.hasMark(first, MARKBullNumType))
+			++start;
+	}
 	itemText.deselectAll();
 	if (isUndo)
 	{
+		// Inserting the last character applies and clears the trailing style, keep it
+		const bool atEnd = (start == itemText.length());
+		ParagraphStyle followingStyle;
+		if (atEnd)
+			followingStyle = itemText.paragraphStyle(start);
 		itemText.insertChars(start, SpecialChars::PARSEP);
-		itemText.applyStyle(start, is->getItem());
+		itemText.setStyle(start, is->getItem());
+		if (atEnd)
+			itemText.setStyle(start + 1, followingStyle);
 		itemText.setCursorPosition(start + 1);
 		invalid = true;
 		invalidateLayout();

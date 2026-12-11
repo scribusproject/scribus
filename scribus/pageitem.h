@@ -1662,6 +1662,8 @@ protected: // Start protected functions
 	void restoreMoveMeshPatch(SimpleState *state, bool isUndo);
 	void restoreName(SimpleState *state, bool isUndo);
 	void restorePStyle(SimpleState *state, bool isUndo);
+	//! Position of the paragraph a paragraph style undo state refers to
+	int paragraphStylePosition(const SimpleState *state) const;
 	void restoreParagraphStyle(SimpleState *state, bool isUndo);
 	void restorePasteInline(SimpleState *state, bool isUndo);
 	void restorePastePlainText(SimpleState *state, bool isUndo);

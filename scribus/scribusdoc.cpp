@@ -9796,6 +9796,8 @@ void ScribusDoc::itemSelection_EraseParagraphStyle(Selection* customSelection)
 				if (start >= stop)
 					start = stop = currItem->itemText.normalizedCursorPosition();
 			}
+			// Undo finds the paragraphs by number, the style change can add or remove bullet marks
+			int paragraph = currItem->itemText.nrOfParagraph(start);
 			for (int pos = start; pos < stop; ++pos)
 			{
 				if (currItem->itemText.text(pos) == SpecialChars::PARSEP)
@@ -9807,10 +9809,12 @@ void ScribusDoc::itemSelection_EraseParagraphStyle(Selection* customSelection)
 						auto *is = new ScOldNewState<ParagraphStyle>(Um::SetStyle);
 						is->set("SET_PARASTYLE");
 						is->set("POS", pos);
+						is->set("PARAGRAPH", paragraph);
 						is->setStates(currItem->itemText.paragraphStyle(pos), newStyle);
 						m_undoManager->action(currItem, is);
 					}
 					currItem->itemText.setStyle(pos, newStyle);
+					++paragraph;
 				}
 			}
 			ParagraphStyle newStyle2;
@@ -9820,6 +9824,7 @@ void ScribusDoc::itemSelection_EraseParagraphStyle(Selection* customSelection)
 				auto *is = new ScOldNewState<ParagraphStyle>(Um::SetStyle);
 				is->set("SET_PARASTYLE");
 				is->set("POS", stop);
+				is->set("PARAGRAPH", paragraph);
 				is->setStates(currItem->itemText.paragraphStyle(stop), newStyle2);
 				m_undoManager->action(currItem, is);
 			}
@@ -10028,6 +10033,8 @@ void ScribusDoc::itemSelection_ApplyParagraphStyle(const ParagraphStyle & newSty
 				if (start >= stop)
 					start = stop = currItem->itemText.normalizedCursorPosition();
 			}
+			// Undo finds the paragraphs by number, the style change can add or remove bullet marks
+			int paragraph = currItem->itemText.nrOfParagraph(start);
 			for (int pos = start; pos < stop; ++pos)
 			{
 				if (currItem->itemText.text(pos) == SpecialChars::PARSEP)
@@ -10037,10 +10044,12 @@ void ScribusDoc::itemSelection_ApplyParagraphStyle(const ParagraphStyle & newSty
 						auto *is = new ScOldNewState<ParagraphStyle>(Um::SetStyle);
 						is->set("APPLY_PARASTYLE");
 						is->set("POS", pos);
+						is->set("PARAGRAPH", paragraph);
 						is->setStates(currItem->itemText.paragraphStyle(pos), newStyle);
 						m_undoManager->action(currItem, is);
 					}
 					currItem->itemText.applyStyle(pos, newStyle, rmDirectFormatting);
+					++paragraph;
 				}
 			}
 			if (UndoManager::undoEnabled())
@@ -10048,6 +10057,7 @@ void ScribusDoc::itemSelection_ApplyParagraphStyle(const ParagraphStyle & newSty
 				auto *is = new ScOldNewState<ParagraphStyle>(Um::SetStyle);
 				is->set("APPLY_PARASTYLE");
 				is->set("POS", stop);
+				is->set("PARAGRAPH", paragraph);
 				is->setStates(currItem->itemText.paragraphStyle(stop), newStyle);
 				m_undoManager->action(currItem, is);
 			}
