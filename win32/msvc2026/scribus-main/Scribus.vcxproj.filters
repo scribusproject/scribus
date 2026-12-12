@@ -502,6 +502,9 @@
     <ClInclude Include="..\..\..\scribus\palettes\paletteloader_autocad_acb.h">
       <Filter>Source Files\palettes</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\scribus\palettes\paletteloader_corel_xml.h">
+      <Filter>Source Files\palettes</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\..\scribus\palettes\paletteloader_cxf.h">
       <Filter>Source Files\palettes</Filter>
     </ClInclude>
@@ -1495,6 +1498,9 @@
       <Filter>Source Files\palettes</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\scribus\palettes\paletteloader_autocad_acb.cpp">
+      <Filter>Source Files\palettes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\scribus\palettes\paletteloader_corel_xml.cpp">
       <Filter>Source Files\palettes</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\scribus\palettes\paletteloader_cxf.cpp">

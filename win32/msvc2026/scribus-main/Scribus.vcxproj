@@ -377,6 +377,7 @@
     <ClInclude Include="..\..\..\scribus\palettes\paletteloader_adobe_aco.h" />
     <ClInclude Include="..\..\..\scribus\palettes\paletteloader_adobe_ase.h" />
     <ClInclude Include="..\..\..\scribus\palettes\paletteloader_autocad_acb.h" />
+    <ClInclude Include="..\..\..\scribus\palettes\paletteloader_corel_xml.h" />
     <ClInclude Include="..\..\..\scribus\palettes\paletteloader_cxf.h" />
     <ClInclude Include="..\..\..\scribus\palettes\paletteloader_ps.h" />
     <ClInclude Include="..\..\..\scribus\palettes\paletteloader_sk1.h" />
@@ -996,6 +997,7 @@
     <ClCompile Include="..\..\..\scribus\palettes\paletteloader_adobe_aco.cpp" />
     <ClCompile Include="..\..\..\scribus\palettes\paletteloader_adobe_ase.cpp" />
     <ClCompile Include="..\..\..\scribus\palettes\paletteloader_autocad_acb.cpp" />
+    <ClCompile Include="..\..\..\scribus\palettes\paletteloader_corel_xml.cpp" />
     <ClCompile Include="..\..\..\scribus\palettes\paletteloader_cxf.cpp" />
     <ClCompile Include="..\..\..\scribus\palettes\paletteloader_ps.cpp" />
     <ClCompile Include="..\..\..\scribus\palettes\paletteloader_sk1.cpp" />
