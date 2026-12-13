@@ -292,6 +292,7 @@ class SCRIBUS_API TextFrameSpellChecker : public QObject
 		// Configuration
 		bool m_enabled {true};
 		bool m_paused {false};
+		int m_pauseCount {0};
 		int m_debounceDelay {500}; // milliseconds
 		int m_maxCachedFrames {10};
 

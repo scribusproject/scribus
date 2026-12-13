@@ -11,6 +11,8 @@
 #include <QDebug>
 
 #include "pageitem_textframe.h"
+#include "scribus.h"
+#include "scribuscore.h"
 #include "scribusdoc.h"
 #include "scribusview.h"
 #include "spellcheckfunctions.h"
@@ -116,7 +118,7 @@ void TextFrameSpellChecker::stopThread()
 
 void TextFrameSpellChecker::pauseChecking()
 {
-	if (m_paused)
+	if (m_pauseCount++ > 0)
 		return;
 	
 	m_paused = true;
@@ -133,7 +135,7 @@ void TextFrameSpellChecker::pauseChecking()
 
 void TextFrameSpellChecker::resumeChecking()
 {
-	if (!m_paused)
+	if (m_pauseCount == 0 || --m_pauseCount > 0)
 		return;
 	
 	m_paused = false;
@@ -267,8 +269,20 @@ void TextFrameSpellChecker::frameDeactivated(PageItem_TextFrame* frame)
 void TextFrameSpellChecker::frameTextChanged(PageItem_TextFrame* frame)
 {
 	// qDebug()<<Q_FUNC_INFO;
-	if (!frame || !m_enabled || m_paused)
+	if (!frame || !m_enabled || !ScCore->usingGUI())
 		return;
+	if (m_paused
+		|| (frame->doc() && frame->doc()->isLoading())
+		|| (ScCore->primaryMainWindow() && ScCore->primaryMainWindow()->scriptIsRunning()))
+	{
+		auto it = m_frameStates.find(frame);
+		if (it != m_frameStates.end())
+		{
+			it->textHash.clear();
+			it->needsRecheck = true;
+		}
+		return;
+	}
 	
 	// Mark as needing recheck
 	FrameState& state = getFrameState(frame);

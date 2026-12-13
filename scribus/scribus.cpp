@@ -2834,7 +2834,12 @@ void ScribusMainWindow::setScriptRunning(bool value)
 {
 	const int prevCount = m_ScriptRunning;
 	m_ScriptRunning = qMax(0, m_ScriptRunning + (value ? 1 : -1));
-	if (prevCount > 0 && m_ScriptRunning == 0)
+	if (prevCount == 0 && m_ScriptRunning > 0)
+	{
+		if (ScCore->usingGUI())
+			TextFrameSpellChecker::instance()->pauseChecking();
+	}
+	else if (prevCount > 0 && m_ScriptRunning == 0)
 	{
 		if (ScCore->usingGUI())
 		{
@@ -2842,6 +2847,7 @@ void ScribusMainWindow::setScriptRunning(bool value)
 				m_undoManager->setTexts();
 			if (undoPalette)
 				undoPalette->flushIfDirty();
+			TextFrameSpellChecker::instance()->resumeChecking();
 		}
 	}
 }
