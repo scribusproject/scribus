@@ -10885,6 +10885,29 @@ void PageItem::updateClip(bool updateWelded)
 	default:
 		if (((!ClipEdited) || (FrameType < 3)) && !(asPathText()))
 		{
+			bool contourMatchesPoLine = (ContourLine.size() == PoLine.size());
+			if (contourMatchesPoLine)
+			{
+				for (int i = 0; i < ContourLine.size(); ++i)
+				{
+					if (ContourLine.isMarker(i) != PoLine.isMarker(i))
+					{
+						contourMatchesPoLine = false;
+						break;
+					}
+					if (!ContourLine.isMarker(i))
+					{
+						const FPoint& cp = ContourLine.point(i);
+						const FPoint& pp = PoLine.point(i);
+						if (qAbs(cp.x() - pp.x()) > 1e-3 || qAbs(cp.y() - pp.y()) > 1e-3)
+						{
+							contourMatchesPoLine = false;
+							break;
+						}
+					}
+				}
+			}
+			bool shouldSyncContour = ContourLine.empty() || contourMatchesPoLine;
 			switch (FrameType)
 			{
 			case 0:
@@ -11017,7 +11040,7 @@ void PageItem::updateClip(bool updateWelded)
 			}
 			OldB2 = width();
 			OldH2 = height();
-			if ((FrameType < 3) && (!ClipEdited))
+			if ((FrameType < 3) && (!ClipEdited) && shouldSyncContour)
 				ContourLine = PoLine.copy();
 		}
 		else
