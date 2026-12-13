@@ -11,7 +11,7 @@ for which a new license (GPL+exception) is in place.
 SMScComboBox::SMScComboBox(QWidget *parent)
 	: QComboBox(parent)
 {
-	
+
 }
 
 void SMScComboBox::clear()
@@ -53,8 +53,11 @@ void SMScComboBox::setCurrentItemByData(int i)
 	m_pItem = 0;
 	for (int idx(0); idx < count(); ++idx)
 	{
-		if (itemData(idx).toInt() == i)
+		if (itemData(idx).isValid() && itemData(idx).toInt() == i)
+		{
 			QComboBox::setCurrentIndex(idx);
+			break;
+		}
 	}
 	connect(this, SIGNAL(currentIndexChanged(int)), this, SLOT(currentChanged()));
 }
@@ -72,10 +75,11 @@ void SMScComboBox::setCurrentItemByData(int i, bool isParentValue)
 
 	for (int idx(0); idx < count(); ++idx)
 	{
-		if (itemData(idx).toInt() == i)
+		if (itemData(idx).isValid() && itemData(idx).toInt() == i)
 		{
 			QComboBox::setCurrentIndex(idx);
 			m_pItem = idx;
+			break;
 		}
 	}
 	connect(this, SIGNAL(currentIndexChanged(int)), this, SLOT(currentChanged()));
@@ -89,8 +93,11 @@ void SMScComboBox::setCurrentItemByData(double d)
 	m_pItem = 0;
 	for (int idx(0); idx < count(); ++idx)
 	{
-		if (itemData(idx).toDouble() == d)
+		if (itemData(idx).isValid() && itemData(idx).toDouble() == d)
+		{
 			QComboBox::setCurrentIndex(idx);
+			break;
+		}
 	}
 	connect(this, SIGNAL(currentIndexChanged(int)), this, SLOT(currentChanged()));
 }
@@ -108,10 +115,11 @@ void SMScComboBox::setCurrentItemByData(double d, bool isParentValue)
 
 	for (int idx(0); idx < count(); ++idx)
 	{
-		if (itemData(idx).toDouble() == d)
+		if (itemData(idx).isValid() && itemData(idx).toDouble() == d)
 		{
 			QComboBox::setCurrentIndex(idx);
 			m_pItem = idx;
+			break;
 		}
 	}
 	connect(this, SIGNAL(currentIndexChanged(int)), this, SLOT(currentChanged()));
@@ -121,7 +129,7 @@ int SMScComboBox::getItemIndexForData(int i)
 {
 	for (int idx(0); idx < count(); ++idx)
 	{
-		if (itemData(idx).toInt() == i)
+		if (itemData(idx).isValid() && itemData(idx).toInt() == i)
 		{
 			return idx;
 		}
@@ -133,7 +141,7 @@ int SMScComboBox::getItemIndexForData(double d)
 {
 	for (int idx(0); idx < count(); ++idx)
 	{
-		if (itemData(idx).toDouble() == d)
+		if (itemData(idx).isValid() && itemData(idx).toDouble() == d)
 		{
 			return idx;
 		}
