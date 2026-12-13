@@ -36,6 +36,7 @@ for which a new license (GPL+exception) is in place.
 #include <QObject>
 #include <QPixmap>
 #include <QRectF>
+#include <QSet>
 #include <QStringList>
 #include <QTimer>
 #include <QUuid>
@@ -1097,6 +1098,8 @@ class SCRIBUS_API ScribusDoc : public QObject, public UndoObject, public Observa
 		 ** CB Moved from PageItem
 		 */
 		bool itemNameExists(const QString& itemName) const;
+		void updateLoadingItemName(const QString& oldName, const QString& newName);
+		void clearLoadingItemNames();
 
 		/**
 		 * @brief Set the doc into Master page mode
@@ -1625,6 +1628,8 @@ class SCRIBUS_API ScribusDoc : public QObject, public UndoObject, public Observa
 		MassObservable<ScPage*> m_pagesChanged;
 		MassObservable<QRectF> m_regionsChanged;
 		DocUpdater* m_docUpdater {nullptr};
+		mutable QSet<QString> m_loadingItemNames;
+		mutable const QList<PageItem*>* m_loadingItemNamesList { nullptr };
 
 	signals:
 		//Lets make our doc talk to our GUI rather than confusing all our normal stuff

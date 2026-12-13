@@ -45,7 +45,10 @@ PageItem_OSGFrame::PageItem_OSGFrame(ScribusDoc *pa, double x, double y, double 
 		: PageItem_ImageFrame(pa, x, y, w, h, w2, fill, outline)
 {
 	setUPixmap(Um::ILatexFrame);
+	QString oldName = m_itemName;
 	m_itemName = tr("OSG") + QString::number(m_Doc->TotalItems);
+	if (m_Doc && m_Doc->isLoading())
+		m_Doc->updateLoadingItemName(oldName, m_itemName);
 	setUName(m_itemName);
 	struct viewDefinition defaultView;
 	defaultView.trackerCenter = osg::Vec3d();

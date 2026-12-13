@@ -793,6 +793,8 @@ void ScribusDoc::createHyphenator()
 
 void ScribusDoc::setLoading(bool docLoading)
 {
+	if (m_loading != docLoading || !docLoading)
+		clearLoadingItemNames();
 	m_loading = docLoading;
 }
 
@@ -6761,6 +6763,37 @@ int ScribusDoc::currentPageNumber() const
 
 bool ScribusDoc::itemNameExists(const QString& checkItemName) const
 {
+	if (m_loading && (Items == &DocItems || Items == &MasterItems))
+	{
+		if (m_loadingItemNamesList != Items)
+		{
+			m_loadingItemNames.clear();
+			std::vector<PageItem*> groups;
+			groups.reserve(32);
+
+			for (PageItem* item: *Items)
+			{
+				m_loadingItemNames.insert(item->itemName());
+				if (item->isGroup())
+					groups.push_back(item);
+			}
+
+			while (!groups.empty())
+			{
+				const PageItem* backItem = groups.back();
+				groups.pop_back();
+				for (PageItem* item: backItem->groupItemList)
+				{
+					m_loadingItemNames.insert(item->itemName());
+					if (item->isGroup())
+						groups.push_back(item);
+				}
+			}
+			m_loadingItemNamesList = Items;
+		}
+		return m_loadingItemNames.contains(checkItemName);
+	}
+
 	std::vector<PageItem*> groups;
 	groups.reserve(32);
 
@@ -6789,6 +6822,22 @@ bool ScribusDoc::itemNameExists(const QString& checkItemName) const
 	return false;
 }
 
+void ScribusDoc::updateLoadingItemName(const QString& oldName, const QString& newName)
+{
+	if (!m_loading || m_loadingItemNamesList == nullptr || m_loadingItemNamesList != Items)
+		return;
+	if (!oldName.isEmpty())
+		m_loadingItemNames.remove(oldName);
+	if (!newName.isEmpty())
+		m_loadingItemNames.insert(newName);
+}
+
+void ScribusDoc::clearLoadingItemNames()
+{
+	m_loadingItemNames.clear();
+	m_loadingItemNamesList = nullptr;
+}
+
 
 void ScribusDoc::setMasterPageMode(bool changeToMasterPageMode)
 {
@@ -6810,6 +6859,7 @@ void ScribusDoc::assignPageModeLists()
 		Pages = &DocPages;
 		Items = &DocItems;
 	}
+	clearLoadingItemNames();
 }
 
 void ScribusDoc::setSymbolEditMode(bool mode, const QString& symbolName)
@@ -6817,6 +6867,7 @@ void ScribusDoc::setSymbolEditMode(bool mode, const QString& symbolName)
 	if (mode == m_symbolEditMode)
 		return;
 	m_symbolEditMode = mode;
+	clearLoadingItemNames();
 	if (mode)
 	{
 		m_storedLayerID = activeLayer();
@@ -6959,6 +7010,7 @@ void ScribusDoc::setInlineEditMode(bool mode, int id)
 	if (mode == m_inlineEditMode)
 		return;
 	m_inlineEditMode = mode;
+	clearLoadingItemNames();
 	if (mode)
 	{
 		m_storedLayerID = activeLayer();

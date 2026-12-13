@@ -348,6 +348,8 @@ PageItem::PageItem(const PageItem & other)
 		++nameNum;
 		m_itemName = oldName + tmp.setNum(nameNum);
 	}
+	if (m_Doc->isLoading())
+		m_Doc->updateLoadingItemName(QString(), m_itemName);
 	
 	uniqueNr = m_Doc->TotalItems;
 	invalid = true;
@@ -498,6 +500,8 @@ PageItem::PageItem(ScribusDoc *doc, ItemType newType, double x, double y, double
 		++nameNum;
 		m_itemName = oldName + tmp.setNum(nameNum);
 	}
+	if (m_Doc->isLoading())
+		m_Doc->updateLoadingItemName(QString(), m_itemName);
 	
 	uniqueNr = m_Doc->TotalItems;
 	setUName(m_itemName);
@@ -2424,6 +2428,8 @@ void PageItem::setItemName(const QString& newName)
 		return;
 	QString oldName = m_itemName;
 	m_itemName = generateUniqueCopyName(newName);
+	if (m_Doc->isLoading())
+		m_Doc->updateLoadingItemName(oldName, m_itemName);
 	AutoName = false;
 	if (UndoManager::undoEnabled())
 	{

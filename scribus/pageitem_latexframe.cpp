@@ -44,9 +44,12 @@ PageItem_LatexFrame::PageItem_LatexFrame(ScribusDoc *pa, double x, double y, dou
 		: PageItem_ImageFrame(pa, x, y, w, h, w2, fill, outline)
 {
 	setUPixmap(Um::ILatexFrame);
+	QString oldName = m_itemName;
 	m_itemName = tr("Render") + QString::number(m_Doc->TotalItems);
+	if (m_Doc && m_Doc->isLoading())
+		m_Doc->updateLoadingItemName(oldName, m_itemName);
 	setUName(m_itemName);
-	
+
 	if (!PrefsManager::instance().latexConfigs().isEmpty())
 		setConfigFile(PrefsManager::instance().latexConfigs()[0]);
 
@@ -54,7 +57,7 @@ PageItem_LatexFrame::PageItem_LatexFrame(ScribusDoc *pa, double x, double y, dou
 	connect(latex, &QProcess::finished, this, &PageItem_LatexFrame::updateImage);
 	connect(latex, &QProcess::errorOccurred, this, &PageItem_LatexFrame::latexError);
 	latex->setProcessChannelMode(QProcess::MergedChannels);
-	
+
 	QTemporaryFile tempFile(QDir::tempPath() + "/scribus_temp_render_XXXXXX");
 	if (tempFile.open())
 	{
@@ -63,7 +66,7 @@ PageItem_LatexFrame::PageItem_LatexFrame(ScribusDoc *pa, double x, double y, dou
 		tempFile.close();
 	}
 	Q_ASSERT(!tempFileBase.isEmpty());
-	
+
 	m_lastDpi = realDpi();
 
 	m_imageXScale *= (72.0 / realDpi());
@@ -73,7 +76,7 @@ PageItem_LatexFrame::PageItem_LatexFrame(ScribusDoc *pa, double x, double y, dou
 PageItem_LatexFrame::~PageItem_LatexFrame()
 {
 	delete internalEditor;
-	
+
 	latex->disconnect();
 	if (latex->state() != QProcess::NotRunning)
 	{
@@ -104,7 +107,7 @@ void PageItem_LatexFrame::deleteImageFile()
 	QFileInfo fi(tempFileBase);
 	QDir dir = fi.absoluteDir();
 	QStringList filter;
-	
+
 	filter << fi.fileName() + "*";
 	Q_ASSERT(!fi.fileName().isEmpty());
 	Q_ASSERT(!fi.fileName().contains("/"));
@@ -190,10 +193,10 @@ void PageItem_LatexFrame::updateImage(int exitCode, QProcess::ExitStatus exitSta
 	appStdout = latex->readAllStandardOutput();
 	invalid = false;
 	m_err = exitCode;
-	
+
 	emit latexFinished();
 	emit stateChanged(latex->state());
-	
+
 	static bool firstWarning = true;
 	if (exitCode) {
 		m_imgValid = false;
@@ -239,7 +242,7 @@ void PageItem_LatexFrame::runApplication()
 	m_imgValid = false;
 	m_err = 0;
 	m_killed = false;
-	
+
 	static bool firstWarningTmpfile = true;
 	static bool firstWarningLatexMissing = true;
 
@@ -248,7 +251,7 @@ void PageItem_LatexFrame::runApplication()
 		qCritical() << "RENDER FRAME:" << tr("No configuration defined to run the application!");
 		return;
 	}
-	
+
 	QFile tempFile(tempFileBase);
 	if (!tempFile.open(QIODevice::Truncate|QIODevice::WriteOnly))
 	{
@@ -257,7 +260,7 @@ void PageItem_LatexFrame::runApplication()
 		if (firstWarningTmpfile)
 		{
 			ScMessageBox::critical(nullptr, tr("Error"), "<qt>" +
-								  tr("Could not create a temporary file to run the application!") 
+								  tr("Could not create a temporary file to run the application!")
 								  + "</qt>");
 			firstWarningTmpfile = false;
 		}
@@ -266,7 +269,7 @@ void PageItem_LatexFrame::runApplication()
 		return;
 	}
 	firstWarningTmpfile = true;
-	
+
 	QString full_command = config->executable();
 	if (full_command.isEmpty())
 	{
@@ -279,7 +282,7 @@ void PageItem_LatexFrame::runApplication()
 									 "</qt>");
 			firstWarningLatexMissing = false;
 		}
-        qCritical() << "RENDER FRAME:" << tr("The config file didn't specify a executable path!");
+		qCritical() << "RENDER FRAME:" << tr("The config file didn't specify a executable path!");
 		return;
 	}
 	firstWarningLatexMissing = true;
@@ -287,7 +290,7 @@ void PageItem_LatexFrame::runApplication()
 	QStringList args = QProcess::splitCommand(full_command);
 	if (args.isEmpty())
 		return;
-	
+
 	QString program = args.at(0);
 	args.removeFirst();
 	if (!full_command.contains("%file"))
@@ -322,12 +325,12 @@ void PageItem_LatexFrame::runApplication()
 
 		args[i] = arg;
 	}
-	
+
 	imageFile = tempFileBase + config->imageExtension();
 
 	writeFileContents(&tempFile);
 	tempFile.close();
-	
+
 	latex->setWorkingDirectory(QDir::tempPath());
 	latex->start(program, args);
 	emit stateChanged(QProcess::Starting);
@@ -439,7 +442,7 @@ void PageItem_LatexFrame::latexError(QProcess::ProcessError error)
 		m_killed = false;
 		update();
 		//Don't show errors caused by killing processes
-		return; 
+		return;
 	}
 	if (firstWarning)
 	{
@@ -455,7 +458,7 @@ void PageItem_LatexFrame::latexError(QProcess::ProcessError error)
 		}
 		firstWarning = false;
 	}
-	qCritical() << "RENDER FRAME: latexError():" << 
+	qCritical() << "RENDER FRAME: latexError():" <<
 			tr("Running the application \"%1\" failed!").arg(config->executable()) << latex->error();
 	emit stateChanged(QProcess::NotRunning);
 }
@@ -502,12 +505,12 @@ void PageItem_LatexFrame::setConfigFile(QString newConfig, bool relative)
 	}
 
 	if (configFilename == newConfig) return;
-	
+
 	bool unchanged = formulaText.isEmpty();
 	if (config && (formulaText == config->emptyFrameText())) {
 		unchanged = true;
 	}
-	
+
 	configFilename = newConfig;
 	config = LatexConfigCache::instance()->parser(configFilename);
 	//Initialize with default values
@@ -530,7 +533,7 @@ void PageItem_LatexFrame::setConfigFile(QString newConfig, bool relative)
 		emit formulaAutoUpdate(formulaText, newFormula);
 		formulaText = newFormula;
 	}
-	
+
 	emit applicationChanged();
 }
 
@@ -561,7 +564,7 @@ void PageItem_LatexFrame::restore(UndoState *state, bool isUndo)
 }
 
 
-void PageItem_LatexFrame::setUsePreamble(bool useP) 
+void PageItem_LatexFrame::setUsePreamble(bool useP)
 {
 	m_usePreamble = useP;
 }
@@ -570,13 +573,13 @@ void PageItem_LatexFrame::layout()
 {
 	if (!invalid) return;
 	invalid = false;
-	
+
 	if (m_width == m_lastWidth && m_height == m_lastHeight && m_lastDpi == realDpi())
 		return;
 	m_lastWidth = m_width;
 	m_lastHeight = m_height;
 	m_lastDpi = realDpi();
-	
+
 	rerunApplication(false);
 }
 

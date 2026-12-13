@@ -21,7 +21,10 @@ PageItem_NoteFrame::PageItem_NoteFrame(NotesStyle *nStyle, ScribusDoc *doc, doub
 	m_nstyle = nStyle;
 	itemText.clear();
 
+	QString oldName = m_itemName;
 	m_itemName = generateUniqueCopyName(nStyle->isEndNotes() ? tr("Endnote frame ") + m_nstyle->name() : tr("Footnote frame ") + m_nstyle->name(), false);
+	if (m_Doc && m_Doc->isLoading())
+		m_Doc->updateLoadingItemName(oldName, m_itemName);
 	AutoName = false; //endnotes frame will saved with name
 	setUName(m_itemName);
 
@@ -54,7 +57,10 @@ PageItem_NoteFrame::PageItem_NoteFrame(PageItem_TextFrame* inFrame, NotesStyle *
 	m_nstyle = nStyle;
 	m_masterFrame = inFrame;
 
+	QString oldName = m_itemName;
 	m_itemName = generateUniqueCopyName(nStyle->isEndNotes() ? tr("Endnote frame ") + m_nstyle->name() : tr("Footnote frame ") + m_nstyle->name(), false);
+	if (m_Doc && m_Doc->isLoading())
+		m_Doc->updateLoadingItemName(oldName, m_itemName);
 	AutoName = false;
 	setUName(m_itemName);
 
@@ -141,7 +147,10 @@ void PageItem_NoteFrame::setNoteStyle(NotesStyle *nStyle, PageItem_TextFrame* ma
 		m_masterFrame = master;
 	itemText.clear();
 
+	QString oldName = m_itemName;
 	m_itemName = generateUniqueCopyName(m_nstyle->isEndNotes() ? "Endnote frame " + m_nstyle->name() : "Footnote frame " + m_nstyle->name(), false);
+	if (m_Doc && m_Doc->isLoading())
+		m_Doc->updateLoadingItemName(oldName, m_itemName);
 	setUName(m_itemName);
 
 	//set default style for note frame
