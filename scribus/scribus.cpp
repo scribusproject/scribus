@@ -3815,10 +3815,10 @@ bool ScribusMainWindow::loadDoc(const QString& fileName)
 	else
 	{
 		pagePalette->setView(nullptr);
+		pagePalette->rebuild();
 	}
 
 	m_undoManager->switchStack(doc->documentFileName());
-	pagePalette->rebuild();
 	QApplication::restoreOverrideCursor();
 	doc->setModified(false);
 	foreach (NotesStyle* NS, doc->m_docNotesStylesList)
