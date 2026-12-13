@@ -313,7 +313,7 @@ void ScribusQApp::parseCommandLine()
 	}
 	//Init translations
 	initLang();
-	
+
 	//Show command line info
 	if (header)
 	{
@@ -329,7 +329,7 @@ void ScribusQApp::parseCommandLine()
 #ifdef WITH_TESTS
 	if (runtests)
 	{
-		int failed = RunTests::runTests(testArgPtrs.size(), testArgPtrs.data());
+		int failed = RunTests::runTests(static_cast<int>(testArgPtrs.size()), testArgPtrs.data());
 		std::exit(failed == 0 ? EXIT_SUCCESS : EXIT_FAILURE);
 	}
 #endif
@@ -344,7 +344,7 @@ void ScribusQApp::parseCommandLine()
 	//proceed
 	if (neversplash)
 		neverSplash(true);
-	
+
 }
 
 int ScribusQApp::init()
@@ -607,7 +607,7 @@ void ScribusQApp::showUsage()
 	printArgLine(ts, ARG_PYTHONSCRIPT_SHORT, qPrintable(QString("%1 <%2> [%3] ").arg(ARG_PYTHONSCRIPT, tr("script"), tr("arguments ..."))), tr("Run script in Python [with optional arguments]. This option must be last option used") );
 	printArgLine(ts, ARG_NOGUI_SHORT, ARG_NOGUI, tr("Do not start GUI") );
 	ts << (QString("     %1").arg(CMD_OPTIONS_END,-39)) << tr("Explicit end of command line options"); Qt::endl(ts);
-	
+
 #if defined(_WIN32) && !defined(_CONSOLE)
 	printArgLine(ts, ARG_CONSOLE_SHORT, ARG_CONSOLE, tr("Display a console window") );
 #endif
