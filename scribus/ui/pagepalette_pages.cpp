@@ -454,38 +454,29 @@ void PagePalette_Pages::rebuildPages()
 
 	m_pagePreviewUpdatePending = false;
 
-//	QElapsedTimer timer;
-//	timer.start();
-
-	// Create all page previews
-	PageToPixmapFlags flags = Pixmap_DrawFrame | Pixmap_DrawBackground | Pixmap_DontReloadImages | Pixmap_NoCanvasModeChange;
-	QMap<int, QImage> previews = currView->PagesToPixmap(pageViewWidget->pageGrid()->pageHeight(), -1, flags);
-
+	// Thumbnails are drawn below when the palette is visible, otherwise when it is next shown
 	for (int i = 0; i < currView->m_doc->DocPages.count(); ++i)
 	{
-		ScPage page = *currView->m_doc->DocPages.at(i);
+		const ScPage* page = currView->m_doc->DocPages.at(i);
 		QString sectionNumber(currView->m_doc->getSectionPageNumberForPageIndex(i));
 		if (sectionNumber.isEmpty())
 			sectionNumber = sectionNumber.setNum(i + 1);
 
 		PageCell *pc = new PageCell(
-			page.masterPageName(),
+			page->masterPageName(),
 			i, sectionNumber,
-			(previews.contains(i)) ? QPixmap::fromImage(previews.value(i)) : QPixmap(),
-			page.width() / page.height()
+			QPixmap(),
+			page->width() / page->height()
 		);
 		pageViewWidget->pageGrid()->pageList.append(pc);
 	}
-
-//	qDebug() << Q_FUNC_INFO << "- Pages rebuilt in" << timer.elapsed() << "milliseconds";
 
 	pageViewWidget->pageGrid()->calculateSize();
 	pageViewWidget->pageGrid()->update();
 
 	m_pagePreviewUpdatePending = true;
-	// All pages were just drawn
-	m_pagePreviewNeeded = false;
-	m_previewStale = false;
+	m_pagePreviewNeeded = true;
+	m_previewStale = true;
 
 	if (currView != nullptr)
 	{
@@ -494,6 +485,13 @@ void PagePalette_Pages::rebuildPages()
 	connect(pageLayout, SIGNAL(schemeChanged(int)), this, SLOT(handlePageLayout(int)));
 	connect(pageLayout, SIGNAL(firstPageChanged(int)), this, SLOT(handleFirstPage(int)));
 	connect(pageLayout, SIGNAL(bindingDirectionChanged(int)), this, SLOT(handleBindingDirection(int)));
+
+	if (isVisible() && currView != nullptr && currView->m_doc != nullptr &&
+		!pageViewWidget->pageGrid()->pageList.empty() &&
+		currView->m_doc->DocPages.count() == pageViewWidget->pageGrid()->pageList.count())
+	{
+		pageView_updatePagePreview();
+	}
 }
 
 void PagePalette_Pages::rebuild()
@@ -569,9 +567,10 @@ void PagePalette_Pages::changeEvent(QEvent *e)
 void PagePalette_Pages::showEvent(QShowEvent *e)
 {
 	QWidget::showEvent(e);
-	// The flag is cleared once all pages are drawn, so a skipped update is retried
+	// The flag is cleared once all pages are drawn, so a skipped update is retried.
+	// Draw now rather than through the timer, so the palette never shows empty cells
 	if (m_pagePreviewNeeded)
-		updatePagePreview();
+		pageView_updatePagePreview();
 }
 
 void PagePalette_Pages::handleAppModeChanged(int oldMode, int newMode)
