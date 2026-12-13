@@ -17,7 +17,68 @@ for which a new license (GPL+exception) is in place.
 #include "tableborder.h"
 #include "units.h"
 
+#include <QHash>
 #include <QMap>
+#include <QPointer>
+
+namespace
+{
+struct CachedPageItem
+{
+	QPointer<PageItem> item;
+	int index { -1 };
+};
+
+PageItem* findPageItemByName(const ScribusDoc* currentDoc, const QString& name)
+{
+	if (!currentDoc || !currentDoc->Items || name.isEmpty())
+		return nullptr;
+
+	// Name lookups from scripts were a linear scan of Items, which made scripts that
+	// address many items by name quadratic. Cache the item and its position in Items
+	static QHash<QString, CachedPageItem> s_itemCache;
+	static const ScribusDoc* s_cachedDoc = nullptr;
+	static const QList<PageItem*>* s_cachedItems = nullptr;
+
+	if (currentDoc != s_cachedDoc || currentDoc->Items != s_cachedItems)
+	{
+		s_itemCache.clear();
+		s_cachedDoc = currentDoc;
+		s_cachedItems = currentDoc->Items;
+	}
+
+	auto it = s_itemCache.constFind(name);
+	if (it != s_itemCache.constEnd())
+	{
+		PageItem* cached = it.value().item.data();
+		int idx = it.value().index;
+		// The item must still be at the same position in Items and still have the same name
+		if (cached != nullptr
+			&& idx >= 0
+			&& idx < currentDoc->Items->count()
+			&& currentDoc->Items->at(idx) == cached
+			&& cached->itemName() == name)
+		{
+			return cached;
+		}
+		s_itemCache.remove(name);
+	}
+
+	for (int i = 0; i < currentDoc->Items->count(); ++i)
+	{
+		PageItem* item = currentDoc->Items->at(i);
+		if (item->itemName() == name)
+		{
+			// Entries for deleted or renamed items are only dropped when looked up again
+			if (s_itemCache.size() > 2 * currentDoc->Items->count() + 1024)
+				s_itemCache.clear();
+			s_itemCache.insert(name, { QPointer<PageItem>(item), i });
+			return item;
+		}
+	}
+	return nullptr;
+}
+}
 
 /// Convert a value in points to a value in the current document units
 double PointToValue(double Val)
@@ -62,18 +123,9 @@ PageItem *GetItem(const QString& name)
 {
 	ScribusDoc* currentDoc = ScCore->primaryMainWindow()->doc;
 	if (!name.isEmpty())
-	{
-		for (int i = 0; i < currentDoc->Items->count(); ++i)
-		{
-			if (currentDoc->Items->at(i)->itemName() == name)
-				return currentDoc->Items->at(i);
-		}
-	}
-	else
-	{
-		if (!currentDoc->m_Selection->isEmpty())
-			return currentDoc->m_Selection->itemAt(0);
-	}
+		return findPageItemByName(currentDoc, name);
+	if (!currentDoc->m_Selection->isEmpty())
+		return currentDoc->m_Selection->itemAt(0);
 	return nullptr;
 }
 
@@ -119,11 +171,8 @@ PageItem* getPageItemByName(const QString& name)
 	}
 
 	const ScribusDoc* currentDoc = ScCore->primaryMainWindow()->doc;
-	for (int i = 0; i < currentDoc->Items->count(); ++i)
-	{
-		if (name == currentDoc->Items->at(i)->itemName())
-			return currentDoc->Items->at(i);
-	}
+	if (PageItem* item = findPageItemByName(currentDoc, name))
+		return item;
 
 	PyErr_SetString(NoValidObjectError, QString("Object not found").toUtf8().constData());
 	return nullptr;
@@ -141,12 +190,7 @@ bool ItemExists(const QString& name)
 		return false;
 
 	const ScribusDoc* currentDoc = ScCore->primaryMainWindow()->doc;
-	for (int i = 0; i < currentDoc->Items->count(); ++i)
-	{
-		if (name == currentDoc->Items->at(i)->itemName())
-			return true;
-	}
-	return false;
+	return findPageItemByName(currentDoc, name) != nullptr;
 }
 
 /*!
@@ -193,15 +237,7 @@ bool setSelectedItemsByName(const QStringList& itemNames)
 	for (const QString& itemName : itemNames)
 	{
 		// Search for the named item
-		PageItem* item = nullptr;
-		for (int j = 0; j < currentDoc->Items->count(); j++)
-		{
-			if (itemName == currentDoc->Items->at(j)->itemName())
-			{
-				item = currentDoc->Items->at(j);
-				break;
-			}
-		}
+		PageItem* item = findPageItemByName(currentDoc, itemName);
 		if (!item)
 			return false;
 		// And select it
