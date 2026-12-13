@@ -1459,15 +1459,18 @@ void Canvas::DrawMasterItems(ScPainter *painter, const ScPage *page, const ScLay
 /**
   draws page items contained in a specific Layer
  */
-void Canvas::DrawPageItems(ScPainter *painter, const ScLayer& layer, QRect clip, bool notesFramesPass)
+void Canvas::DrawPageItems(ScPainter *painter, const ScLayer& layer, QRect clip, bool notesFramesPass, const QList<PageItem*>* items)
 {
+	if (notesFramesPass && m_doc->notesList().isEmpty())
+		return;
 	if ((m_viewMode.previewMode) && (!layer.isPrintable))
 		return;
 	if ((m_viewMode.viewAsPreview) && (!layer.isPrintable))
 		return;
 	if (!layer.isViewable)
 		return;
-	if (m_doc->Items->count() <= 0)
+	const QList<PageItem*>& itemList = items ? *items : *(m_doc->Items);
+	if (itemList.isEmpty())
 		return;
 
 // 	qDebug()<<"Canvas::DrawPageItems"<<m_viewMode.forceRedraw<<m_viewMode.operItemSelecting;
@@ -1484,7 +1487,7 @@ void Canvas::DrawPageItems(ScPainter *painter, const ScLayer& layer, QRect clip,
 	//then we must be sure that text frames are valid and all notes frames are created before we start drawing
 	if (!notesFramesPass && !m_doc->notesList().isEmpty())
 	{
-		for (auto it = m_doc->Items->cbegin(); it != m_doc->Items->cend(); ++it)
+		for (auto it = itemList.cbegin(); it != itemList.cend(); ++it)
 		{
 			PageItem* currItem = *it;
 			if ( !currItem->isTextFrame()
@@ -1500,9 +1503,9 @@ void Canvas::DrawPageItems(ScPainter *painter, const ScLayer& layer, QRect clip,
 				currItem->layout();
 		}
 	}
-	for (int it = 0; it < m_doc->Items->count(); ++it)
+	for (int it = 0; it < itemList.count(); ++it)
 	{
-		currItem = m_doc->Items->at(it);
+		currItem = itemList.at(it);
 		if (notesFramesPass && !currItem->isNoteFrame())
 			continue;
 		if (!notesFramesPass && currItem->isNoteFrame())

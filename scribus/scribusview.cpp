@@ -52,6 +52,7 @@ for which a new license (GPL+exception) is in place.
 #include <QTextCodec>
 #include <QWidgetAction>
 
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -2565,10 +2566,72 @@ QMap<int, QImage> ScribusView::PagesToPixmap(int maxGr, int Nr, PageToPixmapFlag
 	// Draw all pages
 	if (Nr == -1)
 	{
-		for (const ScPage * page : std::as_const(m_doc->DocPages))
+		const int pageCount = m_doc->DocPages.count();
+		if (pageCount > 1 && m_doc->Items != nullptr && !m_doc->Items->isEmpty())
 		{
-			QImage im = drawPageToPixmap(maxGr, page, flags);
-			m_previews.insert(page->pageNr(), im);
+			QVector<QList<PageItem*>> pageBuckets(pageCount);
+			QVector<QRectF> pageRects(pageCount);
+			QVector<double> prefixMaxBottom(pageCount);
+			bool topsSorted = true;
+
+			for (int p = 0; p < pageCount; ++p)
+			{
+				const ScPage* page = m_doc->DocPages.at(p);
+				const double fitSize = flags.testFlag(Pixmap_FitToHeight) ? page->height() : qMax(page->width(), page->height());
+				const double sc = maxGr / fitSize;
+				const int clipx = static_cast<int>(page->xOffset() * sc);
+				const int clipy = static_cast<int>(page->yOffset() * sc);
+				const int clipw = qRound(page->width() * sc);
+				const int cliph = qRound(page->height() * sc);
+				const QRectF pageRect = QRectF(
+					static_cast<int>(clipx / sc),
+					static_cast<int>(clipy / sc),
+					qRound(clipw / sc + 0.5),
+					qRound(cliph / sc + 0.5)).adjusted(-1.0, -1.0, 1.0, 1.0);
+				pageRects[p] = pageRect;
+				if (p > 0 && pageRect.top() < pageRects[p - 1].top())
+					topsSorted = false;
+				prefixMaxBottom[p] = (p == 0) ? pageRect.bottom() : qMax(prefixMaxBottom[p - 1], pageRect.bottom());
+			}
+
+			for (PageItem* currItem : std::as_const(*m_doc->Items))
+			{
+				const QRectF paintBounds = currItem->getVisualBoundingRect().adjusted(0.0, 0.0, 1.0, 1.0);
+				if (topsSorted)
+				{
+					auto it = std::lower_bound(prefixMaxBottom.cbegin(), prefixMaxBottom.cend(), paintBounds.top());
+					for (int p = static_cast<int>(it - prefixMaxBottom.cbegin()); p < pageCount; ++p)
+					{
+						if (pageRects[p].top() > paintBounds.bottom())
+							break;
+						if (pageRects[p].intersects(paintBounds))
+							pageBuckets[p].append(currItem);
+					}
+				}
+				else
+				{
+					for (int p = 0; p < pageCount; ++p)
+					{
+						if (pageRects[p].intersects(paintBounds))
+							pageBuckets[p].append(currItem);
+					}
+				}
+			}
+
+			for (int p = 0; p < pageCount; ++p)
+			{
+				const ScPage* page = m_doc->DocPages.at(p);
+				QImage im = drawPageToPixmap(maxGr, page, flags, &pageBuckets[p]);
+				m_previews.insert(page->pageNr(), im);
+			}
+		}
+		else
+		{
+			for (const ScPage * page : std::as_const(m_doc->DocPages))
+			{
+				QImage im = drawPageToPixmap(maxGr, page, flags);
+				m_previews.insert(page->pageNr(), im);
+			}
 		}
 	}
 	// Draw single page by number
@@ -2606,7 +2669,7 @@ QMap<int, QImage> ScribusView::PagesToPixmap(int maxGr, int Nr, PageToPixmapFlag
 	return m_previews;
 }
 
-QImage ScribusView::drawPageToPixmap(int maxGr, const ScPage *page, PageToPixmapFlags flags)
+QImage ScribusView::drawPageToPixmap(int maxGr, const ScPage *page, PageToPixmapFlags flags, const QList<PageItem*>* pageItems)
 {
 	QImage im;
 	const double fitSize = flags.testFlag(Pixmap_FitToHeight) ? page->height() : qMax(page->width(), page->height());
@@ -2671,11 +2734,12 @@ QImage ScribusView::drawPageToPixmap(int maxGr, const ScPage *page, PageToPixmap
 			currItem->setImageYOffset(imgY);
 		}
 	}
-	if (!m_doc->Items->isEmpty() && !flags.testFlag(Pixmap_DontReloadImages))
+	const QList<PageItem*>& sourceItems = pageItems ? *pageItems : *(m_doc->Items);
+	if (!sourceItems.isEmpty() && !flags.testFlag(Pixmap_DontReloadImages))
 	{
 		FPoint orig = m_canvas->localToCanvas(QPoint(clipx, clipy));
 		QRectF cullingArea(orig.x(), orig.y(), qRound(clipw / sc + 0.5), qRound(cliph / sc + 0.5));
-		QList<PageItem*> itemList = *(m_doc->Items);
+		QList<PageItem*> itemList = sourceItems;
 		while (!itemList.isEmpty())
 		{
 			currItem = itemList.takeFirst();
@@ -2712,12 +2776,14 @@ QImage ScribusView::drawPageToPixmap(int maxGr, const ScPage *page, PageToPixmap
 	ScLayer layer;
 	layer.isViewable = false;
 	int layerCount = m_doc->layerCount();
+	const bool hasNotes = !m_doc->notesList().isEmpty();
 	for (int layerLevel = 0; layerLevel < layerCount; ++layerLevel)
 	{
 		m_doc->Layers.levelToLayer(layer, layerLevel);
 		m_canvas->DrawMasterItems(painter.get(), page, layer, QRect(clipx, clipy, clipw, cliph));
-		m_canvas->DrawPageItems(painter.get(), layer, QRect(clipx, clipy, clipw, cliph), false);
-		m_canvas->DrawPageItems(painter.get(), layer, QRect(clipx, clipy, clipw, cliph), true);
+		m_canvas->DrawPageItems(painter.get(), layer, QRect(clipx, clipy, clipw, cliph), false, pageItems);
+		if (hasNotes)
+			m_canvas->DrawPageItems(painter.get(), layer, QRect(clipx, clipy, clipw, cliph), true, nullptr);
 	}
 	painter->endLayer();
 	painter->end();

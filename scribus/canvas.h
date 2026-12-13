@@ -206,7 +206,7 @@ public:
 
 	void DrawMasterItems(ScPainter *painter, const ScPage *page, const ScLayer& layer, QRect clip);
 	//notesFramesPass determine if notes frames are drawn or not
-	void DrawPageItems(ScPainter *painter, const ScLayer& layer, QRect clip, bool notesFramesPass);
+	void DrawPageItems(ScPainter *painter, const ScLayer& layer, QRect clip, bool notesFramesPass, const QList<PageItem*>* items = nullptr);
 	void paintEvent ( QPaintEvent * p ) override;
 
 	void displayXYHUD(QPointF m);
