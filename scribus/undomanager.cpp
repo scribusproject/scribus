@@ -516,7 +516,11 @@ bool UndoManager::isGlobalMode() const
 
 void UndoManager::setTexts()
 {
+	if (!ScCore->usingGUI())
+		return;
 	ScribusMainWindow* scMW = ScCore->primaryMainWindow();
+	if (!scMW || scMW->scriptIsRunning())
+		return;
 	UndoStack& currentStack = m_stacks[m_currentDoc];
 
 	if (currentStack.undoItems() > 0)

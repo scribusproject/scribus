@@ -152,7 +152,7 @@ public:
 	void getDefaultPrinter(QString& name, QString& file, QString& command) const;
 
 	inline bool scriptIsRunning(void) const { return (m_ScriptRunning > 0); }
-	inline void setScriptRunning(bool value) { m_ScriptRunning += (value ? 1 : -1); }
+	void setScriptRunning(bool value);
 
 	ScribusDoc* doFileNew(double width, double height, double topMargin, double leftMargin, double rightMargin,
 		double bottomMargin, double columnDistance, double columnCount, bool autoTextFrames, int pageArrangement,

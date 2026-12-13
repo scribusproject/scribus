@@ -612,7 +612,8 @@ void ScribusMainWindow::initToolBars()
 	fileToolBar = new FileToolBar(this);
 	editToolBar = new EditToolBar(this);
 	UndoWidget* uWidget = new UndoWidget(editToolBar, "uWidget");
-	m_undoManager->registerGui(uWidget);
+	if (ScCore->usingGUI())
+		m_undoManager->registerGui(uWidget);
 	modeToolBar = new ModeToolBar(this);
 	pdfToolBar = new PDFToolBar(this);
 	viewToolBar = new ViewToolBar(this);
@@ -829,7 +830,8 @@ void ScribusMainWindow::initPalettes()
 	undoPalette = dockManager->undoPalette;
 	undoPalette->setToggleViewAction(scrActions["toolsActionHistory"]);
 	undoPalette->installEventFilter(this);
-	m_undoManager->registerGui(undoPalette);
+	if (ScCore->usingGUI())
+		m_undoManager->registerGui(undoPalette);
 	connect(undoPalette, SIGNAL(objectMode(bool)), this, SLOT(setUndoMode(bool)));
 
 	// initializing style manager here too even it's not strictly a palette
@@ -2826,6 +2828,22 @@ void ScribusMainWindow::HaveNewSel()
 	}
 
 	appModeHelper->updateActionPluginsActions(doc);
+}
+
+void ScribusMainWindow::setScriptRunning(bool value)
+{
+	const int prevCount = m_ScriptRunning;
+	m_ScriptRunning = qMax(0, m_ScriptRunning + (value ? 1 : -1));
+	if (prevCount > 0 && m_ScriptRunning == 0)
+	{
+		if (ScCore->usingGUI())
+		{
+			if (m_undoManager)
+				m_undoManager->setTexts();
+			if (undoPalette)
+				undoPalette->flushIfDirty();
+		}
+	}
 }
 
 void ScribusMainWindow::slotDocCh()

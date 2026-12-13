@@ -260,6 +260,8 @@ const QString ScrAction::actionQString()
 
 void ScrAction::setTexts(const QString &newText)//#9114, qt3-qt4 change of behaviour bug:, bool setTextToo)
 {
+	if (text() == newText)
+		return;
 	QAction::setText(newText);
 //	if (setTextToo)
 	QAction::setIconText(cleanMenuText());

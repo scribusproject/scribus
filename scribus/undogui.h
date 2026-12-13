@@ -280,6 +280,8 @@ public:
 	 * @brief Update the scrActions
 	 */
 	void updateUndoActions() override;
+	/** @brief Flush deferred list update when palette is visible */
+	void flushIfDirty();
 
 protected:
 	void changeEvent(QEvent *e) override;
@@ -294,6 +296,7 @@ private:
 	QPushButton* redoButton { nullptr };
 	QKeySequence initialUndoKS;
 	QKeySequence initialRedoKS;
+	bool m_dirty { false };
 
 	void updateList();
 	void removeRedoItems();
@@ -412,6 +415,7 @@ private slots:
 	void showToolTip(QListWidgetItem *i);
 	void removeToolTip();
 	void objectCheckBoxClicked(bool on);
+	void handleVisibilityChanged(bool visible);
 
 signals:
 	/**

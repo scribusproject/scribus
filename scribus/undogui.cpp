@@ -226,10 +226,12 @@ UndoPalette::UndoPalette(QWidget* parent) : UndoGui(parent, "undoPalette")
 	connect(objectBox, SIGNAL(toggled(bool)), this, SLOT(objectCheckBoxClicked(bool)));
 	connect(ScCore->primaryMainWindow()->scrActions["editActionMode"], SIGNAL(toggled(bool)), objectBox, SLOT(setChecked(bool)));
 	connect(objectBox, SIGNAL(toggled(bool)), ScCore->primaryMainWindow()->scrActions["editActionMode"], SLOT(setChecked(bool)));
+	connect(this, SIGNAL(visibilityChanged(bool)), this, SLOT(handleVisibilityChanged(bool)));
 }
 
 void UndoPalette::clear()
 {
+	m_dirty = false;
 	disconnect(undoList, SIGNAL(currentRowChanged(int)), this, SLOT(undoListClicked(int)));
 	undoList->clear();
 	undoList->addItem( tr("Initial State"));
@@ -290,7 +292,7 @@ void UndoPalette::insertRedoItem(UndoObject* target, UndoState* state)
 
 void UndoPalette::updateUndo(int steps)
 {
-	if (undoList->row(undoList->currentItem()) == currentSelection)
+	if (m_dirty || undoList->row(undoList->currentItem()) == currentSelection)
 	{
 		currentSelection -= steps;
 		updateList();
@@ -299,7 +301,7 @@ void UndoPalette::updateUndo(int steps)
 
 void UndoPalette::updateRedo(int steps)
 {
-	if (undoList->row(undoList->currentItem()) == currentSelection)
+	if (m_dirty || undoList->row(undoList->currentItem()) == currentSelection)
 	{
 		currentSelection += steps;
 		updateList();
@@ -317,6 +319,12 @@ void UndoPalette::popBack()
 
 void UndoPalette::updateList()
 {
+	if (!isVisible() || !ScCore->usingGUI() || (ScCore->primaryMainWindow() && ScCore->primaryMainWindow()->scriptIsRunning()))
+	{
+		m_dirty = true;
+		return;
+	}
+	m_dirty = false;
 	undoList->setCurrentRow(currentSelection);
 	redoButton->setEnabled(currentSelection < undoList->count() - 1);
 	undoButton->setEnabled(currentSelection > 0);
@@ -368,6 +376,18 @@ void UndoPalette::undoListClicked(int i)
 void UndoPalette::objectCheckBoxClicked(bool on)
 {
 	emit objectMode(on);
+}
+
+void UndoPalette::handleVisibilityChanged(bool visible)
+{
+	if (visible && m_dirty)
+		updateList();
+}
+
+void UndoPalette::flushIfDirty()
+{
+	if (m_dirty && isVisible())
+		updateList();
 }
 
 void UndoPalette::showToolTip(QListWidgetItem *i)

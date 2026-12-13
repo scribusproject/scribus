@@ -343,9 +343,8 @@ private:
 	 */
 	void initIcons();
 
-	void setTexts();
-
 public:
+	void setTexts();
 
 	/**
 	* @name Action strings
