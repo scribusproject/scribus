@@ -162,6 +162,13 @@ void ScripterCore::finishScriptRun()
 	if (!mainWin->HaveDoc)
 		return;
 
+	if (!ScCore->usingGUI())
+	{
+		if (mainWin->doc)
+			mainWin->doc->RePos = false;
+		return;
+	}
+
 	mainWin->propertiesPalette->setDoc(mainWin->doc);
 	mainWin->contentPalette->setDoc(mainWin->doc);
 	mainWin->marksManager->setDoc(mainWin->doc);
@@ -253,12 +260,12 @@ int ScripterCore::slotRunScriptFile(const QString& fileName, QStringList argumen
 	QByteArray na = fi.fileName().toLocal8Bit();
 	// Set up a sub-interpreter if needed:
 	PyThreadState* global_state = nullptr;
+	ScCore->primaryMainWindow()->setScriptRunning(true);
 	if (!inMainInterpreter)
 	{
 		ScCore->primaryMainWindow()->propertiesPalette->unsetDoc();
 		ScCore->primaryMainWindow()->contentPalette->unsetDoc();
 		ScCore->primaryMainWindow()->pagePalette->setView(nullptr);
-		ScCore->primaryMainWindow()->setScriptRunning(true);
 		QApplication::setOverrideCursor(QCursor(Qt::WaitCursor));
 		// Create the sub-interpreter
 		// FIXME: This calls abort() in a Python debug build. We're doing something wrong.
@@ -399,8 +406,8 @@ int ScripterCore::slotRunScriptFile(const QString& fileName, QStringList argumen
 		PyThreadState_Swap(global_state);
 		//PyEval_RestoreThread(stateo);
 		QApplication::restoreOverrideCursor();
-		ScCore->primaryMainWindow()->setScriptRunning(false);
 	}
+	ScCore->primaryMainWindow()->setScriptRunning(false);
 
 	enableMainWindowMenu();
 	return exitCode;
@@ -605,6 +612,7 @@ void ScripterCore::runStartupScript()
 			// run the script in the main interpreter. The user will be informed
 			// with a dialog if something has gone wrong.
 			this->slotRunScriptFile(this->m_startupScript, true);
+			finishScriptRun();
 		}
 		else
 			ScMessageBox::warning(ScCore->primaryMainWindow(), tr("Startup Script error"),
