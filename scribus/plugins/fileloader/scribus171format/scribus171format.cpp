@@ -6322,7 +6322,10 @@ PageItem* Scribus171Format::pasteItem(ScribusDoc *doc, const ScXmlStreamAttribut
 			currItem->UseEmbedded = attrs.valueAsInt("EMBEDDED", 1);
 		else
 			currItem->UseEmbedded = attrs.valueAsInt("UseEmbeddedProfile", 1);
-		currItem->pixm.imgInfo.lowResType = attrs.valueAsInt("ImageRes", 1);
+		if (attrs.hasAttribute("ImageRes"))
+			currItem->pixm.imgInfo.lowResType = attrs.valueAsInt("ImageRes", 1);
+		else
+			currItem->pixm.imgInfo.lowResType = attrs.valueAsInt("ImageLowResType", 1);
 		if (attrs.hasAttribute("Pagenumber"))
 			currItem->pixm.imgInfo.actualPageNumber = attrs.valueAsInt("Pagenumber", 0);
 		else
