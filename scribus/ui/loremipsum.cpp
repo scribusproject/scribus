@@ -159,6 +159,7 @@ LoremManager::LoremManager(ScribusDoc* doc, QWidget* parent) : QDialog( parent )
 
 	paraBox = new QSpinBox( this );
 	paraBox->setMinimum( 1 );
+	paraBox->setMaximum(999);
 	paraBox->setValue(PrefsManager::instance().appPrefs.miscPrefs.paragraphsLI);
 	layout2->addWidget( paraBox );
 
@@ -304,7 +305,7 @@ void LoremManager::insertLoremIpsum(const QString& name, int paraCount, bool ran
 			if (item2->itemText.length() != 0)
 				continue;
 		}
-		
+
 		// K.I.S.S.:
 		auto lp = std::make_unique<LoremParser>(name);
 		QString sampleText = lp->createLorem(paraCount, random);
