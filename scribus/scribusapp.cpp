@@ -134,8 +134,8 @@ void ScribusQApp::parseCommandLine()
 	bool runUpgradeCheck = false;
 #ifdef WITH_TESTS
 	bool runtests = false;
-	char** testargsv;
-	int testargsc;
+	QList<QByteArray> testArgStorage;
+	QList<char*> testArgPtrs;
 #endif
 	m_showFontInfo = false;
 	m_showProfileInfo = false;
@@ -202,8 +202,11 @@ void ScribusQApp::parseCommandLine()
 		{
 			header = true;
 			runtests = true;
-			testargsc = argc() - argi;
-			testargsv = argv() + argi;
+			for (int j = argi; j < argsc; ++j)
+				testArgStorage.append(args[j].toLocal8Bit());
+			for (auto& ba : testArgStorage)
+				testArgPtrs.append(ba.data());
+			argi = argsc;
 			break;
 		}
 #endif
@@ -325,7 +328,10 @@ void ScribusQApp::parseCommandLine()
 		showUsage();
 #ifdef WITH_TESTS
 	if (runtests)
-		RunTests::runTests(testargsc, testargsv);
+	{
+		int failed = RunTests::runTests(testArgPtrs.size(), testArgPtrs.data());
+		std::exit(failed == 0 ? EXIT_SUCCESS : EXIT_FAILURE);
+	}
 #endif
 	if (runUpgradeCheck)
 	{

@@ -117,6 +117,10 @@ find_package(Qt6 ${QT_MIN_VERSION} REQUIRED COMPONENTS Svg)
 include_directories(${Qt6Svg_INCLUDE_DIRS})
 add_definitions(${Qt6Svg_DEFINITIONS})
 
+if (WITH_TESTS)
+	find_package(Qt6 ${QT_MIN_VERSION} REQUIRED COMPONENTS Test)
+endif()
+
 message(STATUS "Qt Version Found: ${Qt6Widgets_VERSION}")
 set(QT_VERSION_MAJOR 6)
 

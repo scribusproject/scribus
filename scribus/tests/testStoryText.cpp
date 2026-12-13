@@ -14,7 +14,7 @@ void TestStoryText::initST()
 {
 	StoryText story;
 	QCOMPARE(story.length(), 0);
-	story.insertChars(0, "Hallo Welt");
+	story.insertChars(0, QString("Hallo Welt"));
 	QCOMPARE(story.nrOfParagraphs(), 1u);
 	QCOMPARE(story.nrOfRuns(), 1u);
 }

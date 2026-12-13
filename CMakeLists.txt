@@ -105,7 +105,7 @@ include(TestBigEndian)
 include(GNUInstallDirs)
 #include(FeatureSummary)
 
-#enable_testing()
+enable_testing()
 
 #Set the custom CMake module directory where our include/lib finders are
 set(CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake/modules")
