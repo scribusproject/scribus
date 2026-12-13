@@ -7,9 +7,9 @@
 /***************************************************************************
 pageitem.cpp  -  description
 -------------------
-    begin                : Sat Apr 7 2001
-    copyright            : (C) 2001 by Franz Schmid
-    email                : Franz.Schmid@altmuehlnet.de
+	begin                : Sat Apr 7 2001
+	copyright            : (C) 2001 by Franz Schmid
+	email                : Franz.Schmid@altmuehlnet.de
 ***************************************************************************/
 
 /***************************************************************************
@@ -57,9 +57,9 @@ StoryText::StoryText(ScribusDoc * doc_) : m_doc(doc_)
 
 	d->selFirst = 0;
 	d->selLast = -1;
-	
+
 	m_shapedTextCache = new ShapedTextCache();
-	
+
 	d->len = 0;
 	invalidateAll();
 }
@@ -77,13 +77,13 @@ StoryText::StoryText(const StoryText & other) : m_doc(other.m_doc)
 {
 	d = other.d;
 	d->refs++;
-	
+
 	if (m_doc)
 	{
 		m_doc->paragraphStyles().connect(this, SLOT(invalidateAll()));
 		m_doc->charStyles().connect(this, SLOT(invalidateAll()));
 	}
-	
+
 	d->selFirst = 0;
 	d->selLast = -1;
 	m_shapedTextCache = nullptr;
@@ -107,7 +107,7 @@ StoryText::~StoryText()
 		d->clear();
 		d->len = 0;
 		delete d;
-	}	
+	}
 }
 
 bool StoryText::hasBulletOrNum() const
@@ -179,14 +179,14 @@ StoryText StoryText::copy() const
 StoryText& StoryText::operator= (const StoryText & other)
 {
 	other.d->refs++;
-	
+
 	d->refs--;
 	if (d->refs == 0)
 	{
 		clear();
 		delete d;
 	}
-	
+
 	if (m_doc != other.m_doc)
 	{
 		if (m_doc)
@@ -205,7 +205,7 @@ StoryText& StoryText::operator= (const StoryText & other)
 	}
 
 	d = other.d;
-	
+
 	d->selFirst = 0;
 	d->selLast = -1;
 
@@ -359,7 +359,7 @@ void StoryText::clear()
 {
 	d->selFirst = 0;
 	d->selLast = -1;
-	
+
 	d->defaultStyle.erase();
 	d->trailingStyle.erase();
 
@@ -477,14 +477,14 @@ void StoryText::insert(int pos, const StoryText& other, bool onlySelection)
 {
 	if (pos < 0)
 		pos += length() + 1;
-	
+
 	CharStyle cstyle(charStyle(pos));
 	ParagraphStyle pstyle(paragraphStyle(pos));
-	
+
 	// this style represents all differences between this and other's defaultstyles
 	ParagraphStyle otherDefault(other.defaultStyle());
 	otherDefault.eraseStyle(defaultStyle());
-	
+
 	int oldPos = pos;
 	int oldLen = length();
 	int otherStart  = onlySelection? other.startOfSelection() : 0;
@@ -492,7 +492,7 @@ void StoryText::insert(int pos, const StoryText& other, bool onlySelection)
 	int cstyleStart = otherStart;
 	for (int i = otherStart; i < otherEnd; ++i)
 	{
-		if (other.charStyle(i) == cstyle 
+		if (other.charStyle(i) == cstyle
 			&& other.text(i) != SpecialChars::OBJECT
 			&& other.text(i) != SpecialChars::PARSEP)
 			continue;
@@ -572,7 +572,7 @@ void StoryText::removeParSep(int pos)
 }
 
 /**
-    Make sure that the paragraph CharStyle's point to the new ParagraphStyle
+	Make sure that the paragraph CharStyle's point to the new ParagraphStyle
  */
 void StoryText::insertParSep(int pos)
 {
@@ -658,7 +658,7 @@ void StoryText::removeChars(int pos, uint len)
 {
 	if (pos < 0)
 		pos += length();
-	
+
 	assert( len > 0 );
 	assert( pos >= 0 );
 	// This case can be handled more gracefully
@@ -748,10 +748,10 @@ void StoryText::insertChars(int pos, const QString& txt, bool applyNeighbourStyl
 
 	assert(pos >= 0);
 	assert(pos <= length());
-	
+
 	if (txt.isEmpty())
 		return;
-	
+
 	const StyleContext* cStyleContext = paragraphStyle(pos).charStyleContext();
 
 	ScText clone;
@@ -765,6 +765,8 @@ void StoryText::insertChars(int pos, const QString& txt, bool applyNeighbourStyl
 		}
 	}
 
+	if (txt.length() > 64 && d->capacity() < d->size() + txt.length())
+		d->reserve(qMax(d->capacity() * 2, d->size() + txt.length()));
 	for (int i = 0; i < txt.length(); ++i)
 	{
 		ScText* item = new ScText(clone);
@@ -808,10 +810,10 @@ void StoryText::insertCharsWithSoftHyphens(int pos, const QString& txt, bool app
 
 	assert(pos >= 0);
 	assert(pos <= length());
-	
+
 	if (txt.isEmpty())
 		return;
-	
+
 	const StyleContext* cStyleContext = paragraphStyle(pos).charStyleContext();
 
 	ScText clone;
@@ -826,11 +828,11 @@ void StoryText::insertCharsWithSoftHyphens(int pos, const QString& txt, bool app
 	}
 
 	int inserted = 0;
-	for (int i = 0; i < txt.length(); ++i) 
+	for (int i = 0; i < txt.length(); ++i)
 	{
 		QChar ch = txt.at(i);
 		int  index  = pos + inserted;
-		bool insert = true; 
+		bool insert = true;
 		if (ch == SpecialChars::SHYPHEN && index > 0)
 		{
 			ScText* lastItem = this->item(index - 1);
@@ -877,7 +879,7 @@ void StoryText::replaceChar(int pos, QChar ch)
 		return;
 
 	uint oldMarksCount = d->marksCount;
-	
+
 	if (item->ch == SpecialChars::PARSEP)
 		removeParSep(pos);
 	if ((item->ch == SpecialChars::OBJECT) && (item->mark != nullptr))
@@ -888,7 +890,7 @@ void StoryText::replaceChar(int pos, QChar ch)
 
 	if (oldMarksCount != d->marksCount)
 		d->marksCountChanged = true;
-	
+
 	invalidate(pos, pos + 1);
 }
 
@@ -971,7 +973,7 @@ void StoryText::hyphenateWord(int pos, uint len, const char* hyphens)
 {
 	assert(pos >= 0);
 	assert(pos + signed(len) <= length());
-	
+
 //	QString dump("");
 	for (int i = pos; i < pos + signed(len); ++i)
 	{
@@ -1102,7 +1104,7 @@ QString StoryText::text(int pos, uint len) const
 }
 
 
-bool StoryText::isBlockStart(int pos) const 
+bool StoryText::isBlockStart(int pos) const
 {
 	return pos == 0 || text(pos-1) == SpecialChars::PARSEP;
 }
@@ -1113,11 +1115,11 @@ int StoryText::nextBlockStart(int pos) const
 	int result = pos + 1;
 	while (result < length() && !isBlockStart(result))
 		++result;
-	
+
 	// lump empty (or small) paragraphs together
 	while (result+1 < length() && isBlockStart(result+1))
 		++result;
-	
+
 	return result;
 }
 
@@ -1192,7 +1194,7 @@ QString StoryText::textWithSoftHyphens(int pos, uint len) const
 	len = qMin((uint) (length() - pos), len);
 	for (int i = pos; i < pos+signed(len); ++i)
 	{
-		if (this->charStyle(i).effects() & ScStyle_HyphenationPossible 
+		if (this->charStyle(i).effects() & ScStyle_HyphenationPossible
 			// duplicate SHYPHEN if already present to indicate a user provided SHYPHEN:
 			|| this->text(i) == SpecialChars::SHYPHEN)
 		{
@@ -1311,7 +1313,7 @@ void StoryText::applyMarkCharstyle(Mark* mrk, CharStyle& currStyle) const
 	TextNote* note = mrk->getNotePtr();
 	if (note == nullptr)
 		return;
-	
+
 	NotesStyle* nStyle = note->notesStyle();
 	if (nStyle == nullptr)
 		return;
@@ -1323,7 +1325,7 @@ void StoryText::applyMarkCharstyle(Mark* mrk, CharStyle& currStyle) const
 		if (!currStyle.equiv(marksStyle))
 			currStyle.setParent(chsName);
 	}
-	
+
 	StyleFlag s(currStyle.effects());
 	if (mrk->isType(MARKNoteMasterType))
 	{
@@ -1443,10 +1445,10 @@ const CharStyle & StoryText::charStyle(int pos) const
 		//qDebug() << "storytext::charstyle: access at end of text %i" << pos;
 		--pos;
 	}
-	
+
 	if (text(pos) == SpecialChars::PARSEP)
 		return paragraphStyle(pos).charStyle();
-	
+
 	StoryText* that = const_cast<StoryText *>(this);
 
 	if (hasMark(pos))
@@ -1454,7 +1456,7 @@ const CharStyle & StoryText::charStyle(int pos) const
 		Mark* mrk = mark(pos);
 		applyMarkCharstyle(mrk, *that->d->at(pos)); // hack to keep note charstyles current
 	}
-	
+
 	return dynamic_cast<const CharStyle &> (*that->d->at(pos));
 }
 
@@ -1472,12 +1474,12 @@ const ParagraphStyle & StoryText::paragraphStyle(int pos) const
 	assert(pos <= length());
 
 	assert(d);
-	
+
 	StoryText * that = const_cast<StoryText *> (this);
 //	assert( that->at(pos)->cab >= 0 );
 //	assert( that->at(pos)->cab < doc->docParagraphStyles.count() );
 //	return doc->docParagraphStyles[that->at(pos)->cab];
-	
+
 	while (pos < length() && that->d->at(pos)->ch != SpecialChars::PARSEP)
 		++pos;
 
@@ -1534,10 +1536,10 @@ void StoryText::applyCharStyle(int pos, uint len, const CharStyle& style )
 	for (uint i = pos; i < pos + len; ++i)
 	{
 		itText = d->at(i);
-		// #6165 : applying style on last character applies style on whole text on next open 
+		// #6165 : applying style on last character applies style on whole text on next open
 		/*if (itText->ch == SpecialChars::PARSEP && itText->parstyle != nullptr)
 			itText->parstyle->charStyle().applyCharStyle(style);*/
-		
+
 		// Does not work well, do not reenable before checking #9337, #9376 and #9428
 		// #9173 et. al.: move charstyle to parstyle if whole paragraph is affected
 		/*if (itText->ch == SpecialChars::PARSEP && itText->parstyle != nullptr && lastParStart >= 0)
@@ -1554,7 +1556,7 @@ void StoryText::applyCharStyle(int pos, uint len, const CharStyle& style )
 		eraseCharStyle(lastParStart, length() - lastParStart, style);
 		d->trailingStyle.charStyle().applyCharStyle(style);
 	}*/
-	
+
 	invalidate(pos, pos + len);
 }
 
@@ -1564,13 +1566,13 @@ void StoryText::eraseCharStyle(int pos, uint len, const CharStyle& style )
 {
 	if (pos < 0)
 		pos += length();
-	
+
 	assert(pos >= 0);
 	assert(pos + signed(len) <= length());
-	
+
 	if (len == 0)
 		return;
-	
+
 	ScText* itText;
 	for (uint i = pos; i < pos + len; ++i)
 	{
@@ -1585,7 +1587,7 @@ void StoryText::eraseCharStyle(int pos, uint len, const CharStyle& style )
 	{
 		d->trailingStyle.charStyle().eraseCharStyle(style);
 	}*/
-	
+
 	invalidate(pos, pos + len);
 }
 
@@ -1634,10 +1636,10 @@ void StoryText::eraseStyle(int pos, const ParagraphStyle& style)
 {
 	if (pos < 0)
 		pos += length();
-	
+
 	assert(pos >= 0);
 	assert(pos <= length());
-		
+
 	int i = pos;
 	while (i < length() && d->at(i)->ch != SpecialChars::PARSEP)
 		++i;
@@ -1671,24 +1673,24 @@ void StoryText::setCharStyle(int pos, uint len, const CharStyle& style)
 {
 	if (pos < 0)
 		pos += length();
-	
+
 	assert(pos >= 0);
 	assert(len <= unsigned(length()));
 	assert(pos + signed(len) <= length());
-	
+
 	if (len == 0)
 		return;
-	
+
 	ScText* itText;
 	for (uint i = pos; i < pos + len; ++i)
 	{
 		itText = d->at(i);
-		// #6165 : applying style on last character applies style on whole text on next open 
+		// #6165 : applying style on last character applies style on whole text on next open
 		/*if (itText->ch == SpecialChars::PARSEP && itText->parstyle != nullptr)
 			itText->parstyle->charStyle() = style;*/
 		itText->setStyle(style);
 	}
-	
+
 	invalidate(pos, pos + len);
 }
 
@@ -1721,10 +1723,10 @@ void StoryText::replaceNamedResources(ResourceCollection& newNames)
 
 	d->defaultStyle.replaceNamedResources(newNames);
 	d->trailingStyle.replaceNamedResources(newNames);
-	
+
 	if (len == 0)
 		return;
-	
+
 	ScText* itText;
 	for (int i = 0; i < len; ++i)
 	{
@@ -1734,8 +1736,8 @@ void StoryText::replaceNamedResources(ResourceCollection& newNames)
 		else
 			itText->replaceNamedResources(newNames);
 	}
-	
-	invalidate(0, len);	
+
+	invalidate(0, len);
 }
 
 void StoryText::replaceCharStyles(const QMap<QString,QString>& newNameForOld)
@@ -1923,7 +1925,7 @@ int StoryText::nextWord(int pos) const
 	it->setText(unicodeStr);
 
 	pos = it->following(pos);
-	
+
 	int len = length();
 	while ((pos < len) && (text(pos).isSpace() || text(pos).isPunct()))
 		++pos;
@@ -2055,7 +2057,7 @@ bool StoryText::hasSelection() const
 
 bool StoryText::selected(int pos) const
 {
-	return (d->selFirst <= pos && pos <= d->selLast) 
+	return (d->selFirst <= pos && pos <= d->selLast)
 //	       || (pos >= 0 && pos < length() && const_cast<StoryText*>(this)->d->at(pos)->cselect)
 	;
 }
@@ -2136,7 +2138,7 @@ void StoryText::select(int pos, int len, bool on)
 	}
 
 	fixSurrogateSelection();
-	
+
 //	qDebug("new selection: %d - %d", d->selFirst, d->selLast);
 }
 
@@ -2305,10 +2307,10 @@ StoryTextSnapshot StoryText::createSnapshot() const
 void StoryText::validate()
 {
 	static bool withinValidate = false;
-	
+
 	assert( !withinValidate );
 	withinValidate = true;
-	
+
 	withinValidate = false;
 }
 */
@@ -2350,7 +2352,7 @@ void StoryText::saxx(SaxHandler& handler, const Xml_string& elemtag) const
 	{
 		const QChar curr(text(i));
 		const CharStyle& style(charStyle(i));
-		
+
 		if (curr == SpecialChars::OBJECT ||
 			curr == SpecialChars::TAB ||
 			curr == SpecialChars::PARSEP ||
@@ -2359,7 +2361,7 @@ void StoryText::saxx(SaxHandler& handler, const Xml_string& elemtag) const
 			curr == SpecialChars::FRAMEBREAK ||
 			curr == SpecialChars::PAGENUMBER ||
 			curr == SpecialChars::PAGECOUNT ||
-			curr.unicode() < 32 || 
+			curr.unicode() < 32 ||
 			(0xd800 <= curr.unicode() && curr.unicode() < 0xe000) ||
 			curr.unicode() == 0xfffe || curr.unicode() == 0xffff ||
 			style != lastStyle)
@@ -2391,7 +2393,7 @@ void StoryText::saxx(SaxHandler& handler, const Xml_string& elemtag) const
 			Mark* mrk = mark(i);
 			if ((m_doc->m_Selection->itemAt(0)->isNoteFrame() && mrk->isType(MARKNoteMasterType))
 				|| (!m_doc->m_Selection->itemAt(0)->isTextFrame() && mrk->isType(MARKNoteFrameType))
-			    || mrk->isType(MARKBullNumType))
+				|| mrk->isType(MARKBullNumType))
 				continue; //do not insert notes marks into text frames nad vice versa
 			Xml_attr mark_attr;
 			mark_attr.insert("label", mrk->label);
@@ -2464,7 +2466,7 @@ void StoryText::saxx(SaxHandler& handler, const Xml_string& elemtag) const
 		{
 			handler.beginEnd("var", pageco);
 		}
-		else if (curr.unicode() < 32 || 
+		else if (curr.unicode() < 32 ||
 				 (0xd800 <= curr.unicode() && curr.unicode() < 0xe000) ||
 				 curr.unicode() == 0xfffe || curr.unicode() == 0xffff)
 		{
@@ -2484,19 +2486,19 @@ void StoryText::saxx(SaxHandler& handler, const Xml_string& elemtag) const
 			continue;
 		lastPos = i + 1;
 	}
-	
+
 	if  (length() - lastPos > 0)
 		handler.chars(textWithSoftHyphens(lastPos, length() - lastPos));
 	handler.end("span");
 	handler.end("p");
-	
+
 	handler.end(elemtag);
 }
 
 
 class AppendText_body : public Action_body
 {
-public:	
+public:
 	void chars(const Xml_string& txt) override
 	{
 		QChar chr;
@@ -2522,7 +2524,7 @@ public:
 					obj->setFlag(len - 1, ScLayout_HyphenationPossible);
 				}
 				lastPos = i + 1;
-			} 
+			}
 		}
 		if (lastPos < txt.length())
 		{
@@ -2533,7 +2535,7 @@ public:
 	}
 };
 
-struct  AppendText : public MakeAction<AppendText_body> 
+struct  AppendText : public MakeAction<AppendText_body>
 {};
 
 
@@ -2541,7 +2543,7 @@ class AppendSpecial_body : public Action_body
 {
 public:
 	explicit AppendSpecial_body(QChar sp) : chr(sp) {}
-	
+
 	void begin(const Xml_string& tag, Xml_attr attr) override
 	{
 		StoryText* obj = this->dig->top<StoryText>();
@@ -2604,9 +2606,9 @@ public:
 		StoryText* story = this->dig->top<StoryText>();
 		QString l;
 		MarkType t = MARKNoType;
-		
+
 		Mark* mrk = nullptr;
-		
+
 		if (tag == "mark")
 		{
 			Xml_attr::iterator lIt = attr.find("label");
@@ -2752,7 +2754,7 @@ class Paragraph_body : public Action_body
 {
 public:
 	Paragraph_body() = default;
-	
+
 	~Paragraph_body() override
 	{
 		delete lastStyle;
@@ -2762,7 +2764,7 @@ public:
 	{
 		numPara = 0;
 	}
-	
+
 	void begin(const Xml_string& tag, Xml_attr attr) override
 	{
 		if (tag == "text-content")
@@ -2782,7 +2784,7 @@ public:
 			lastStyle = nullptr;
 		}
 	}
-	
+
 	void end(const Xml_string& tag) override
 	{
 		if (tag == ParagraphStyle::saxxDefaultElem)
@@ -2819,12 +2821,12 @@ class SpanAction_body : public Action_body
 {
 public:
 	SpanAction_body() = default;
-	
+
 	~SpanAction_body() override
 	{
 		delete lastStyle;
 	}
-	
+
 	void begin(const Xml_string& tag, Xml_attr attr) override
 	{
 //		qDebug() << QString("spanaction: begin %1").arg(tag);
@@ -2836,7 +2838,7 @@ public:
 			lastStyle = nullptr;
 		}
 	}
-	
+
 	void end(const Xml_string& tag) override
 	{
 		if (tag == CharStyle::saxxDefaultElem)
@@ -2875,31 +2877,31 @@ void StoryText::desaxeRules(const Xml_string& prefixPattern, Digester& ruleset, 
 
 	ParagraphStyle::desaxeRules(storyPrefix, ruleset, "defaultstyle");
 	ruleset.addRule(Digester::concat(storyPrefix, "defaultstyle"), SetterWithConversion<StoryText, const ParagraphStyle&, ParagraphStyle>( & StoryText::setDefaultStyle ));
-	
+
 	Paragraph paraAction;
 	Xml_string paraPrefix(Digester::concat(storyPrefix, "p"));
 	ruleset.addRule(storyPrefix, paraAction ); // needed to initialize some variables
 	ruleset.addRule(paraPrefix, paraAction );
 	ParagraphStyle::desaxeRules(paraPrefix, ruleset, ParagraphStyle::saxxDefaultElem);
 	ruleset.addRule(Digester::concat(paraPrefix, ParagraphStyle::saxxDefaultElem), paraAction );
-	
+
 	SpanAction spanAction;
 	Xml_string spanPrefix(Digester::concat(paraPrefix, "span"));
 	ruleset.addRule(spanPrefix, spanAction );
 	CharStyle::desaxeRules(spanPrefix, ruleset, CharStyle::saxxDefaultElem);
 	ruleset.addRule(Digester::concat(spanPrefix, CharStyle::saxxDefaultElem), spanAction );
-		
+
 	ruleset.addRule(spanPrefix, AppendText());
-	
+
 	ruleset.addRule(Digester::concat(spanPrefix, "breakline"), AppendSpecial(SpecialChars::LINEBREAK) );
 	ruleset.addRule(Digester::concat(spanPrefix, "breakcol"), AppendSpecial(SpecialChars::COLBREAK) );
 	ruleset.addRule(Digester::concat(spanPrefix, "breakframe"), AppendSpecial(SpecialChars::FRAMEBREAK) );
 	ruleset.addRule(Digester::concat(spanPrefix, "tab"), AppendSpecial(SpecialChars::TAB) );
 	ruleset.addRule(Digester::concat(spanPrefix, "unicode"), AppendSpecial() );
 	ruleset.addRule(Digester::concat(spanPrefix, "var"), AppendSpecial());
-	
+
 	//PageItem::desaxeRules(storyPrefix, ruleset); argh, that would be recursive!
 	ruleset.addRule(Digester::concat(spanPrefix, "item"), AppendInlineFrame() );
 	ruleset.addRule(Digester::concat(spanPrefix, "mark"), AppendMark() );
-	
+
 }

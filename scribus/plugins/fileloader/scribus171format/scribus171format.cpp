@@ -5982,9 +5982,7 @@ bool Scribus171Format::readItemText(StoryText& story, const ScXmlStreamAttribute
 			tmp2 = attrs.valueAsString("Chars");
 
 		// legacy stuff:
-		tmp2.replace(QRegularExpression("\r"), QChar(13));
-		tmp2.replace(QRegularExpression("\n"), QChar(13));
-		tmp2.replace(QRegularExpression("\t"), QChar(9));
+		tmp2.replace(QLatin1Char('\n'), QChar(13));
 	}
 
 	// more legacy stuff:
@@ -6004,19 +6002,30 @@ bool Scribus171Format::readItemText(StoryText& story, const ScXmlStreamAttribute
 	else
 		iobj = attrs.valueAsInt("Object", -1);
 
-	for (int cxx = 0; cxx < tmp2.length(); ++cxx)
+	tmp2.replace(QChar(4), SpecialChars::TAB);
+
+	if (!tmp2.isEmpty() && newStyle != last->Style)
+	{
+		const int pos = story.length();
+		story.setCharStyle(last->StyleStart, pos - last->StyleStart, last->Style);
+		last->Style = newStyle;
+		last->StyleStart = pos;
+	}
+
+	const int len = tmp2.length();
+	int runStart = 0;
+	for (int cxx = 0; cxx < len; ++cxx)
 	{
 		QChar ch = tmp2.at(cxx);
-		{ // Legacy mode
-			if (ch == QChar(5))
-				ch = SpecialChars::PARSEP;
-			if (ch == QChar(4))
-				ch = SpecialChars::TAB;
-		}
+		if (ch == QChar(5))
+			ch = SpecialChars::PARSEP;
 
-		int pos = story.length();
 		if (ch == SpecialChars::OBJECT)
 		{
+			if (cxx > runStart)
+				story.insertChars(story.length(), tmp2.mid(runStart, cxx - runStart));
+
+			int pos = story.length();
 			if (LinkID.contains(iobj))
 			{
 				if (FrameItems.contains(LinkID[iobj]))
@@ -6032,40 +6041,56 @@ bool Scribus171Format::readItemText(StoryText& story, const ScXmlStreamAttribute
 				else
 					qDebug() << QString("scribus171format: invalid inline frame used in text object : %1").arg(iobj);
 			}
+			runStart = cxx + 1;
 		}
-		else if (ch == SpecialChars::SHYPHEN && pos > 0)
+		else if (ch == SpecialChars::SHYPHEN)
 		{
-//			qDebug() << QString("scribus171format: SHYPHEN at %1").arg(pos);
-			// double SHY means user provided SHY, single SHY is automatic one
-			if (story.hasFlag(pos-1, ScLayout_HyphenationPossible))
+			if (cxx > runStart)
+				story.insertChars(story.length(), tmp2.mid(runStart, cxx - runStart));
+
+			int pos = story.length();
+			if (pos > 0)
 			{
-				story.clearFlag(pos-1, ScLayout_HyphenationPossible);
-				story.insertChars(pos, QString(ch));
+				// double SHY means user provided SHY, single SHY is automatic one
+				if (story.hasFlag(pos - 1, ScLayout_HyphenationPossible))
+				{
+					story.clearFlag(pos - 1, ScLayout_HyphenationPossible);
+					story.insertChars(pos, QString(ch));
+				}
+				else
+				{
+					story.setFlag(pos - 1, ScLayout_HyphenationPossible);
+				}
 			}
 			else
 			{
-				story.setFlag(pos-1, ScLayout_HyphenationPossible);
+				story.insertChars(pos, QString(ch));
 			}
+			runStart = cxx + 1;
 		}
-		else {
-			story.insertChars(pos, QString(ch));
-		}
-//		qDebug() << QString("style at %1: %2 ^ %3 = %4 (%5)").arg(pos).arg((uint)newStyle.effects()).arg((uint)last->Style.effects()).arg((uint)(newStyle.effects() ^ last->Style.effects())).arg(newStyle != last->Style);
-		if (newStyle != last->Style) // || (newStyle.effects() ^ last->Style.effects()) == ScStyle_HyphenationPossible)
-		{  // FIXME StyleFlag operator== ignores hyphen flag
-//			qDebug() << QString("new style at %1: %2 -> %3").arg(pos).arg(last->Style.asString()).arg(newStyle.asString());
-			story.setCharStyle(last->StyleStart, pos-last->StyleStart, last->Style);
-			last->Style = newStyle;
-			last->StyleStart = pos;
-		}
-		if (ch == SpecialChars::PARSEP) {
+		else if (ch == SpecialChars::PARSEP)
+		{
+			if (cxx > runStart)
+				story.insertChars(story.length(), tmp2.mid(runStart, cxx - runStart));
+
+			int pos = story.length();
+			story.insertChars(pos, QString(SpecialChars::PARSEP));
+
 			ParagraphStyle pstyle;
-			// Qt4 if (last->ParaStyle >= 0) {
-			if (!last->ParaStyle.isEmpty()) {
-				pstyle.setParent( last->ParaStyle );
-			}
+			if (!last->ParaStyle.isEmpty())
+				pstyle.setParent(last->ParaStyle);
 			story.applyStyle(pos, pstyle);
+
+			runStart = cxx + 1;
 		}
+	}
+
+	if (runStart < len)
+	{
+		if (runStart == 0)
+			story.insertChars(story.length(), tmp2);
+		else
+			story.insertChars(story.length(), tmp2.mid(runStart, len - runStart));
 	}
 
 	story.setCharStyle(last->StyleStart, story.length()-last->StyleStart, last->Style);
