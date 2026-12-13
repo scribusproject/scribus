@@ -46,7 +46,7 @@ PyObject *scribus_createparagraphstyle(PyObject* /* self */, PyObject* args, PyO
 	PyESString name;
 	PyESString charStyle;
 	PyESString bullet;
-	int lineSpacingMode = 0, alignment = 0, dropCapLines = 2, hasDropCap = 0;
+	int lineSpacingMode = 0, alignment = 0, dropCapLines = 2, hasDropCap = 0, unit = 0;
 	double lineSpacing = 15.0, leftMargin = 0.0, rightMargin = 0.0;
 	double gapBefore = 0.0, gapAfter = 0.0, firstIndent = 0.0, peOffset = 0;
 	PyObject *tabDefinitions = nullptr;
@@ -54,7 +54,7 @@ PyObject *scribus_createparagraphstyle(PyObject* /* self */, PyObject* args, PyO
 		 keywordargs, "utf-8", name.ptr(), &lineSpacingMode, &lineSpacing, &alignment,
 		&leftMargin, &rightMargin, &gapBefore, &gapAfter, &firstIndent,
 		&hasDropCap, &dropCapLines, &peOffset, "utf-8", charStyle.ptr(),
-		"utf-8", bullet.ptr(), &tabDefinitions))
+		"utf-8", bullet.ptr(), &tabDefinitions, &unit))
 		return nullptr;
 	if (!checkHaveDocument())
 		return nullptr;
@@ -63,13 +63,13 @@ PyObject *scribus_createparagraphstyle(PyObject* /* self */, PyObject* args, PyO
 		PyErr_SetString(PyExc_ValueError, QObject::tr("Cannot have an empty paragraph style name.","python error").toUtf8().constData());
 		return nullptr;
 	}
-	
+
 	if ((hasDropCap != 0) && (dropCapLines <= 1) )
 	{
 		PyErr_SetString(PyExc_ValueError, QObject::tr("hasdropcap is true but dropcaplines value is invalid","python error").toUtf8().constData());
 		return nullptr;
 	}
-	
+
 	if (bullet.length() > 0 && (hasDropCap  != 0))
 	{
 		PyErr_SetString(PyExc_ValueError, QObject::tr("hasdropcap and bullet are not allowed to be specified together.","python error").toUtf8().constData());
@@ -86,7 +86,7 @@ PyObject *scribus_createparagraphstyle(PyObject* /* self */, PyObject* args, PyO
 	tmpParagraphStyle.setRightMargin(rightMargin);
 	tmpParagraphStyle.setGapBefore(gapBefore);
 	tmpParagraphStyle.setGapAfter(gapAfter);
-	
+
 	if (hasDropCap != 0)
 	{
 		tmpParagraphStyle.setDropCapLines(dropCapLines);
@@ -98,7 +98,7 @@ PyObject *scribus_createparagraphstyle(PyObject* /* self */, PyObject* args, PyO
 	{
 		tmpParagraphStyle.setHasDropCap(false);
 	}
-	
+
 	if (bullet.length() > 0)
 	{
 		tmpParagraphStyle.setBulletStr(QString::fromUtf8(bullet.c_str()));
@@ -218,14 +218,14 @@ PyObject *scribus_createcharstyle(PyObject* /* self */, PyObject* args, PyObject
 	double outlineWidth = dbl_min, underlineOffset = dbl_min, underlineWidth = dbl_min;
 	double strikethruOffset = dbl_min, strikethruWidth = dbl_min;
 	double tracking = dbl_min;
-	
+
 	if (!PyArg_ParseTupleAndKeywords(args, keywords, "es|esdesesdesdsdddddddddddeses", keywordargs,
 									"utf-8", name.ptr(), "utf-8", font.ptr(), &fontSize, "utf-8", features.ptr(),
 									"utf-8", fillColor.ptr(), &fillShade, "utf-8", strokeColor.ptr(), &strokeShade, bgColor.ptr(), &baselineOffset, &shadowXOffset,
 									&shadowYOffset, &outlineWidth, &underlineOffset, &underlineWidth, &strikethruOffset, &strikethruWidth,
 									&scaleH, &scaleV, &tracking, "utf-8", language.ptr(), "utf-8", fontFeatures.ptr()))
 		return nullptr;
-	
+
 	if (name.isEmpty())
 	{
 		PyErr_SetString(PyExc_ValueError, QObject::tr("Cannot have an empty char style name.","python error").toUtf8().constData());
@@ -370,43 +370,43 @@ PyObject *scribus_createcustomlinestyle(PyObject * /* self */, PyObject* args)
 		val = PyDict_GetItemString(line, "Color");
 		if (val)
 			sl.Color = PyUnicode_asQString(val);
-		else 
+		else
 			sl.Color = currentDoc->itemToolPrefs().lineColor;
 
 		val = PyDict_GetItemString(line, "Dash");
 		if (val)
 			sl.Dash = PyLong_AsLong(val);
-		else 
+		else
 			sl.Dash = Qt::SolidLine;
 
 		val = PyDict_GetItemString(line, "LineEnd");
 		if (val)
 			sl.LineEnd = PyLong_AsLong(val);
-		else 
+		else
 			sl.LineEnd = Qt::FlatCap;
 
 		val = PyDict_GetItemString(line, "LineJoin");
 		if (val)
 			sl.LineJoin = PyLong_AsLong(val);
-		else 
+		else
 			sl.LineJoin = Qt::MiterJoin;
 
 		val = PyDict_GetItemString(line, "Shade");
 		if (val)
 			sl.Shade = PyLong_AsLong(val);
-		else 
+		else
 			sl.Shade = currentDoc->itemToolPrefs().lineColorShade;
 
 		val = PyDict_GetItemString(line, "Width");
 		if (val)
 			sl.Width = PyFloat_AsDouble(val);
-		else 
+		else
 			sl.Width = currentDoc->itemToolPrefs().lineWidth;
 
 		val = PyDict_GetItemString(line, "Shortcut");
 		if (val)
 			ml.shortcut = PyUnicode_asQString(val);
-		else 
+		else
 			ml.shortcut = "";
 
 		if (!docColors.contains(sl.Color))
