@@ -2195,7 +2195,7 @@ void ScImage::addProfileToCacheModifiers(ScImageCacheProxy & cache, const QStrin
 }
 
 bool ScImage::loadPicture(ScImageCacheProxy & cache, bool & fromCache, int page, const CMSettings& cmSettings,
-						  RequestType requestType, int gsRes, bool *realCMYK, bool showMsg)
+						  RequestType requestType, int gsRes, bool *realCMYK, bool showMsg, double targetPreviewDpi)
 {
 	if (cache.enabled())
 	{
@@ -2225,7 +2225,7 @@ bool ScImage::loadPicture(ScImageCacheProxy & cache, bool & fromCache, int page,
 	else
 		fromCache = false;
 
-	return loadPicture(cache.getFilename(), page, cmSettings, requestType, gsRes, realCMYK, showMsg);
+	return loadPicture(cache.getFilename(), page, cmSettings, requestType, gsRes, realCMYK, showMsg, targetPreviewDpi);
 }
 
 bool ScImage::saveCache(ScImageCacheProxy & cache)
@@ -2234,7 +2234,7 @@ bool ScImage::saveCache(ScImageCacheProxy & cache)
 }
 
 bool ScImage::loadPicture(const QString & fn, int page, const CMSettings& cmSettings,
-						  RequestType requestType, int gsRes, bool *realCMYK, bool showMsg)
+						  RequestType requestType, int gsRes, bool *realCMYK, bool showMsg, double targetPreviewDpi)
 {
 	// requestType - 0: CMYK, 1: RGB, 3 : RawData, 4: Thumbnail
 	// gsRes - is the resolution that ghostscript will render at
@@ -2333,6 +2333,9 @@ bool ScImage::loadPicture(const QString & fn, int page, const CMSettings& cmSett
 	else
 		pDataLoader.reset( new ScImgDataLoader_QT() );
 #endif
+
+	if (requestType == RGBData && targetPreviewDpi > 0.0)
+		pDataLoader->setTargetPreviewDpi(targetPreviewDpi);
 
 	if (pDataLoader->loadPicture(fn, page, gsRes, (requestType == Thumbnail)))
 	{

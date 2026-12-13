@@ -9969,8 +9969,12 @@ bool PageItem::loadImage(const QString& filename, const bool reload, const int g
 	if (!effectsInUse.isEmpty())
 		imgcache.addModifier("effectsInUse", getImageEffectsModifier());
 
+	double targetPreviewDpi = 0.0;
+	if (lowResTypeBack != 0 && effectsInUse.isEmpty())
+		targetPreviewDpi = (lowResTypeBack == 1) ? 72.0 : 36.0;
+
 	bool fromCache = false;
-	if (!pixm.loadPicture(imgcache, fromCache, pixm.imgInfo.actualPageNumber, cms, ScImage::RGBData, gsRes, &dummy, showMsg))
+	if (!pixm.loadPicture(imgcache, fromCache, pixm.imgInfo.actualPageNumber, cms, ScImage::RGBData, gsRes, &dummy, showMsg, targetPreviewDpi))
 	{
 		Pfile = fi.absoluteFilePath();
 		imageIsAvailable = false;
@@ -10042,8 +10046,8 @@ bool PageItem::loadImage(const QString& filename, const bool reload, const int g
 	}
 	else
 	{
-		OrigW = pixm.width();
-		OrigH = pixm.height();
+		OrigW = (pixm.imgInfo.origWidth > 0) ? pixm.imgInfo.origWidth : pixm.width();
+		OrigH = (pixm.imgInfo.origHeight > 0) ? pixm.imgInfo.origHeight : pixm.height();
 		imgcache.addInfo("OrigW", QString::number(OrigW));
 		imgcache.addInfo("OrigH", QString::number(OrigH));
 	}
@@ -10203,19 +10207,27 @@ bool PageItem::loadImage(const QString& filename, const bool reload, const int g
 			pixm.imgInfo.lowResType = lowResTypeBack;
 		if (pixm.imgInfo.lowResType != 0)
 		{
+			double preScale = pixm.imgInfo.lowResScale;
 			double scaling = pixm.imgInfo.xres / 36.0;
 			if (pixm.imgInfo.lowResType == 1)
 				scaling = pixm.imgInfo.xres / 72.0;
 			// Prevent exagerately large images when using low res preview modes
-			uint pixels = qRound(pixm.width() * pixm.height() / (scaling * scaling));
-			if (pixels > 3000000)
+			double pixels = (static_cast<double>(OrigW) * static_cast<double>(OrigH)) / (scaling * scaling);
+			if (pixels > 3000000.0)
 			{
 				double ratio = pixels / 3000000.0;
 				scaling *= sqrt(ratio);
 			}
-			if (pixm.createLowRes(scaling))
+			double remainingScale = scaling / preScale;
+			double minRemain = (preScale > 1.0) ? 1.02 : 1.0;
+			if (remainingScale > minRemain && pixm.createLowRes(remainingScale))
 			{
 				pixm.imgInfo.lowResScale = scaling;
+				pixm.saveCache(imgcache);
+			}
+			else if (preScale > 1.0)
+			{
+				pixm.imgInfo.lowResScale = preScale;
 				pixm.saveCache(imgcache);
 			}
 			else

@@ -7,7 +7,9 @@ for which a new license (GPL+exception) is in place.
 #include <QFile>
 #include <QFileInfo>
 #include <QObject>
+#include <cmath>
 #include <csetjmp>
+#include <utility>
 #include "scconfig.h"
 #include "colormgmt/sccolormgmtengine.h"
 #include "scimgdataloader_jpeg.h"
@@ -160,22 +162,24 @@ bool ScImgDataLoader_JPEG::loadPicture(const QString& fn, int /*page*/, int res,
 	// That case is not correctly handled by standard libjpeg, so workaround it
 	if ((cinfo.jpeg_color_space == JCS_CMYK) && (cinfo.saw_Adobe_marker) && (cinfo.Adobe_transform == 2))
 		cinfo.jpeg_color_space = JCS_YCCK;
-	jpeg_start_decompress(&cinfo);
+
+	int origWidth = static_cast<int>(cinfo.image_width);
+	int origHeight = static_cast<int>(cinfo.image_height);
 
 	bool exi = ExifInf.scan(fn);
 	if (exi && ExifInf.exifDataValid)
 	{
-		if (cinfo.output_components == 4)
+		if (cinfo.num_components == 4)
 			m_imageInfoRecord.colorspace = ColorSpaceCMYK;
-		else if (cinfo.output_components == 3)
+		else if (cinfo.num_components == 3)
 			m_imageInfoRecord.colorspace = ColorSpaceRGB;
-		else if (cinfo.output_components == 1)
+		else if (cinfo.num_components == 1)
 			m_imageInfoRecord.colorspace = ColorSpaceGray;
 		if ((!ExifInf.Thumbnail.isNull()) && thumbnail)
 		{
 			m_image = ExifInf.getThumbnail();
 			m_imageInfoRecord.exifInfo.thumbnail = ExifInf.getThumbnail();
-			if (cinfo.output_components == 4)
+			if (cinfo.num_components == 4)
 			{
 				QRgb *s;
 				unsigned char cc, cm, cy, ck;
@@ -276,14 +280,14 @@ bool ScImgDataLoader_JPEG::loadPicture(const QString& fn, int /*page*/, int res,
 	}
 	m_imageInfoRecord.xres = qRound(xres);
 	m_imageInfoRecord.yres = qRound(yres);
-	if (cinfo.output_components == 4)
+	if (cinfo.num_components == 4)
 	{
 	//	isCMYK = true;
 		m_imageInfoRecord.colorspace = ColorSpaceCMYK;
 	}
-	else if (cinfo.output_components == 3)
+	else if (cinfo.num_components == 3)
 		m_imageInfoRecord.colorspace = ColorSpaceRGB;
-	else if (cinfo.output_components == 1)
+	else if (cinfo.num_components == 1)
 		m_imageInfoRecord.colorspace = ColorSpaceGray;
 	m_imageInfoRecord.progressive = jpeg_has_multiple_scans(&cinfo);
 
@@ -301,11 +305,11 @@ bool ScImgDataLoader_JPEG::loadPicture(const QString& fn, int /*page*/, int res,
 			// and image data are not consistent, discard embedded profile.
 			eColorSpaceType colorSpace = prof.colorSpace();
 			if (colorSpace == ColorSpace_Rgb)
-				profileIsValid = (cinfo.output_components == 3);
+				profileIsValid = (cinfo.num_components == 3);
 			if (colorSpace == ColorSpace_Cmyk)
-				profileIsValid = (cinfo.output_components == 4);
+				profileIsValid = (cinfo.num_components == 4);
 			if (colorSpace == ColorSpace_Gray)
-				profileIsValid = (cinfo.output_components == 1);
+				profileIsValid = (cinfo.num_components == 1);
 		}
 		if (profileIsValid)
 		{
@@ -332,13 +336,13 @@ bool ScImgDataLoader_JPEG::loadPicture(const QString& fn, int /*page*/, int res,
 		QDataStream strPhot(&arrayPhot,QIODevice::ReadOnly);
 		strPhot.setByteOrder( QDataStream::BigEndian );
 		PSDHeader fakeHeader;
-		fakeHeader.width = cinfo.output_width;
-		fakeHeader.height = cinfo.output_height;
-		if (cinfo.output_components == 4)
+		fakeHeader.width = origWidth;
+		fakeHeader.height = origHeight;
+		if (cinfo.num_components == 4)
 			m_imageInfoRecord.colorspace = ColorSpaceCMYK;
-		else if (cinfo.output_components == 3)
+		else if (cinfo.num_components == 3)
 			m_imageInfoRecord.colorspace = ColorSpaceRGB;
-		else if (cinfo.output_components == 1)
+		else if (cinfo.num_components == 1)
 			m_imageInfoRecord.colorspace = ColorSpaceGray;
 		m_imageInfoRecord.progressive = jpeg_has_multiple_scans(&cinfo);
 		parseResourceData(strPhot, fakeHeader, PhotoshopLen);
@@ -361,9 +365,9 @@ bool ScImgDataLoader_JPEG::loadPicture(const QString& fn, int /*page*/, int res,
 		if (m_imageInfoRecord.exifDataValid && !m_imageInfoRecord.exifInfo.thumbnail.isNull() && thumbnail)
 		{
 			m_image = QImage(m_imageInfoRecord.exifInfo.width, m_imageInfoRecord.exifInfo.height, QImage::Format_ARGB32 );
-			m_imageInfoRecord.exifInfo.width = cinfo.output_width;
-			m_imageInfoRecord.exifInfo.height = cinfo.output_height;
-			if (cinfo.output_components == 4)
+			m_imageInfoRecord.exifInfo.width = origWidth;
+			m_imageInfoRecord.exifInfo.height = origHeight;
+			if (cinfo.num_components == 4)
 			{
 				QRgb *d;
 				QRgb *s;
@@ -402,6 +406,35 @@ bool ScImgDataLoader_JPEG::loadPicture(const QString& fn, int /*page*/, int res,
 		m_imageInfoRecord.exifDataValid = savEx;
 		fromPS = true;
 	}
+
+	int dctDenom = 1;
+	if (!thumbnail && m_targetPreviewDpi > 0.0 && xres > 0.0f && yres > 0.0f)
+	{
+		int ori = (exi && ExifInf.exifDataValid) ? ExifInf.getOrientation() : 1;
+		double effectiveXres = (ori >= 5 && ori <= 8) ? static_cast<double>(yres) : static_cast<double>(xres);
+		double scaling = effectiveXres / m_targetPreviewDpi;
+		if (scaling > 0.0)
+		{
+			double pixels = (static_cast<double>(origWidth) * static_cast<double>(origHeight)) / (scaling * scaling);
+			if (pixels > 3000000.0)
+				scaling *= std::sqrt(pixels / 3000000.0);
+			for (int candidate : { 8, 4, 2 })
+			{
+				if (static_cast<double>(candidate) <= scaling && (origWidth / candidate) >= 128 && (origHeight / candidate) >= 128)
+				{
+					dctDenom = candidate;
+					break;
+				}
+			}
+		}
+		if (dctDenom > 1)
+		{
+			cinfo.scale_num = 1;
+			cinfo.scale_denom = static_cast<unsigned int>(dctDenom);
+		}
+	}
+	jpeg_start_decompress(&cinfo);
+
 	if (cinfo.output_components == 3 || cinfo.output_components == 4)
 		m_image = QImage( cinfo.output_width, cinfo.output_height, QImage::Format_ARGB32 );
 	else if (cinfo.output_components == 1)
@@ -552,6 +585,7 @@ bool ScImgDataLoader_JPEG::loadPicture(const QString& fn, int /*page*/, int res,
 					oyres = m_imageInfoRecord.yres;
 					m_imageInfoRecord.xres = oyres;
 					m_imageInfoRecord.yres = oxres;
+					std::swap(origWidth, origHeight);
 					break;
 				case 7:
 					M = flip;
@@ -563,6 +597,7 @@ bool ScImgDataLoader_JPEG::loadPicture(const QString& fn, int /*page*/, int res,
 					oyres = m_imageInfoRecord.yres;
 					m_imageInfoRecord.xres = oyres;
 					m_imageInfoRecord.yres = oxres;
+					std::swap(origWidth, origHeight);
 					break;
 				default:
 					break; // should never happen
@@ -570,9 +605,15 @@ bool ScImgDataLoader_JPEG::loadPicture(const QString& fn, int /*page*/, int res,
 			m_image = m_image.transformed(M);
 		}
 	}
+	m_imageInfoRecord.origWidth = origWidth;
+	m_imageInfoRecord.origHeight = origHeight;
+	if (dctDenom > 1 && !m_image.isNull() && m_image.width() > 0 && origWidth > m_image.width())
+		m_imageInfoRecord.lowResScale = static_cast<double>(origWidth) / static_cast<double>(m_image.width());
+	else
+		m_imageInfoRecord.lowResScale = 1.0;
 	m_imageInfoRecord.layerInfo.clear();
 	m_imageInfoRecord.BBoxX = 0;
-	m_imageInfoRecord.BBoxH = m_image.height();
+	m_imageInfoRecord.BBoxH = origHeight;
 	return (!m_image.isNull());
 }
 

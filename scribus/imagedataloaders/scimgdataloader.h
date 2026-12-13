@@ -31,6 +31,8 @@ public:
 	ImageInfoRecord& imageInfoRecord() { return m_imageInfoRecord; }
 	eColorFormat     pixelFormat() { return m_pixelFormat; }
 	void             setRequest(bool valid, const QMap<int, ImageLoadRequest>& req);
+	void             setTargetPreviewDpi(double dpi) { m_targetPreviewDpi = dpi; }
+	double           targetPreviewDpi() const { return m_targetPreviewDpi; }
 
 	bool  issuedErrorMsg(void)      const { return (m_msgType == errorMsg); }
 	bool  issuedWarningMsg(void)    const { return (m_msgType == warningMsg); }
@@ -53,6 +55,7 @@ protected:
 	QByteArray      m_embeddedProfile;
 	int             m_profileComponents {0};
 	eColorFormat    m_pixelFormat {Format_Undefined};
+	double          m_targetPreviewDpi {0.0};
 
 	enum MsgType
 	{

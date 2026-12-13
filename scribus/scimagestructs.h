@@ -207,6 +207,8 @@ public:
 	bool exifDataValid { false };
 	int  lowResType { 1 }; /* 0 = full Resolution, 1 = 72 dpi, 2 = 36 dpi */
 	double lowResScale { 1.0 };
+	int origWidth { 0 };
+	int origHeight { 0 };
 	int numberOfPages { 1 };
 	int actualPageNumber { 0 };
 	QMap<QString, FPointArray> PDSpathData;

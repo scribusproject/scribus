@@ -86,6 +86,8 @@ void ImageInfoRecord::init()
 	exifDataValid = false;
 	lowResType = 1; /* 0 = full Resolution, 1 = 72 dpi, 2 = 36 dpi */
 	lowResScale = 1.0;
+	origWidth = 0;
+	origHeight = 0;
 	PDSpathData.clear();
 	RequestProps.clear();
 	numberOfPages = 1;
