@@ -2841,8 +2841,19 @@ void ScribusMainWindow::setScriptRunning(bool value)
 	}
 	else if (prevCount > 0 && m_ScriptRunning == 0)
 	{
+		if (doc)
+		{
+			while (doc->flag_Renumber)
+			{
+				doc->updateNumbers();
+				if (!doc->flag_Renumber)
+					doc->regionsChanged()->update(QRect());
+			}
+		}
 		if (ScCore->usingGUI())
 		{
+			if (doc && doc->isModified())
+				updateGUIAfterDocChange();
 			if (m_undoManager)
 				m_undoManager->setTexts();
 			if (undoPalette)
@@ -2852,10 +2863,8 @@ void ScribusMainWindow::setScriptRunning(bool value)
 	}
 }
 
-void ScribusMainWindow::slotDocCh()
+void ScribusMainWindow::updateGUIAfterDocChange()
 {
-	if (!doc->isModified())
-		doc->setModified(true);
 	updateActiveWindowCaption(doc->documentFileName() + "*");
 	if (!doc->masterPageMode())
 	{
@@ -2871,8 +2880,19 @@ void ScribusMainWindow::slotDocCh()
 		scrActions["fileClose"]->setEnabled(true);
 	}
 
-	if (outlinePalette->isVisible())
+	if (outlinePalette && outlinePalette->isVisible())
 		outlinePalette->BuildTree();
+}
+
+void ScribusMainWindow::slotDocCh()
+{
+	if (!doc->isModified())
+		doc->setModified(true);
+	// While a script runs, or without a GUI, the GUI refresh and renumbering are
+	// done once when the script ends (setScriptRunning) or before save/export
+	const bool deferGui = !ScCore->usingGUI() || scriptIsRunning();
+	if (!deferGui)
+		updateGUIAfterDocChange();
 	// Give plugins a chance to react on changes in the current document
 	PluginManager& pluginManager(PluginManager::instance());
 	QStringList pluginNames(pluginManager.pluginNames(false));
@@ -2890,11 +2910,14 @@ void ScribusMainWindow::slotDocCh()
 		doc->setupNumerations();
 		emit UpdateRequest(reqNumUpdate);
 	}
-	while (doc->flag_Renumber)
+	if (!deferGui)
 	{
-		doc->updateNumbers();
-		if (!doc->flag_Renumber)
-			doc->regionsChanged()->update(QRect());
+		while (doc->flag_Renumber)
+		{
+			doc->updateNumbers();
+			if (!doc->flag_Renumber)
+				doc->regionsChanged()->update(QRect());
+		}
 	}
 	if (m_marksCount != doc->marksList().count() || doc->notesChanged() || doc->flag_updateEndNotes || doc->flag_updateMarksLabels)
 	{

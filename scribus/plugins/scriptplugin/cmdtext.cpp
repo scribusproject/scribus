@@ -18,6 +18,21 @@ for which a new license (GPL+exception) is in place.
 #include "selection.h"
 #include "util.h"
 
+namespace
+{
+// Renumbering is deferred while a script runs. Only stories with bullets or
+// numbering contain number marks, so other stories don't need the flush
+inline void flushPendingRenumber(const PageItem* item)
+{
+	ScribusDoc* doc = item ? item->doc() : nullptr;
+	if (doc && doc->flag_Renumber && item->itemText.hasBulletOrNum())
+	{
+		while (doc->flag_Renumber)
+			doc->updateNumbers();
+	}
+}
+}
+
 
 template<typename T>
 class ApplyCharstyleHelper
@@ -250,6 +265,7 @@ PyObject *scribus_gettextlength(PyObject* /* self */, PyObject* args)
 		PyErr_SetString(WrongFrameTypeError, QObject::tr("Cannot get text size of non-text frame.","python error").toUtf8().constData());
 		return nullptr;
 	}
+	flushPendingRenumber(item);
 	return PyLong_FromLong(static_cast<long>(item->itemText.length()));
 }
 
@@ -268,6 +284,7 @@ PyObject *scribus_gettextlines(PyObject* /* self */, PyObject* args)
 		PyErr_SetString(WrongFrameTypeError, QObject::tr("Cannot get number of lines of non-text frame.","python error").toUtf8().constData());
 		return nullptr;
 	}
+	flushPendingRenumber(item);
 	return PyLong_FromLong(static_cast<long>(item->textLayout.lines()));
 }
 
@@ -523,6 +540,7 @@ PyObject *scribus_getframetext(PyObject* /* self */, PyObject* args)
 		PyErr_SetString(WrongFrameTypeError, QObject::tr("Cannot get text of non-text frame.","python error").toUtf8().constData());
 		return nullptr;
 	}
+	flushPendingRenumber(item);
 	
 	const StoryText& story = item->itemText;
 	QString text;
@@ -557,6 +575,7 @@ PyObject *scribus_getalltext(PyObject* /* self */, PyObject* args)
 		PyErr_SetString(WrongFrameTypeError, QObject::tr("Cannot get text of non-text frame.","python error").toUtf8().constData());
 		return nullptr;
 	}
+	flushPendingRenumber(item);
 
 	// collect all chars from a storytext
 	const StoryText& story = item->itemText;
@@ -687,6 +706,7 @@ PyObject *scribus_layouttext(PyObject* /* self */, PyObject* args)
 		PyErr_SetString(WrongFrameTypeError, QObject::tr("Cannot layout text of a non-text frame.", "python error").toUtf8().constData());
 		return nullptr;
 	}
+	flushPendingRenumber(item);
 	item->layout();
 
 	Py_RETURN_NONE;
@@ -707,6 +727,7 @@ PyObject *scribus_layouttextchain(PyObject* /* self */, PyObject* args)
 		PyErr_SetString(WrongFrameTypeError, QObject::tr("Cannot layout text chain for a non-text frame.", "python error").toUtf8().constData());
 		return nullptr;
 	}
+	flushPendingRenumber(item);
 
 	if (item->isPathText())
 	{
@@ -1602,6 +1623,7 @@ PyObject *scribus_outlinetext(PyObject* /* self */, PyObject* args)
 		PyErr_SetString(WrongFrameTypeError, QObject::tr("Cannot convert a non-text frame to outlines.","python error").toUtf8().constData());
 		return nullptr;
 	}
+	flushPendingRenumber(item);
 	if (item->invalid)
 		item->layout();
 	ScCore->primaryMainWindow()->view->deselectItems(true);
@@ -1653,6 +1675,7 @@ PyObject *scribus_istextoverflowing(PyObject * self, PyObject* args, PyObject* k
 	return PyLong_FromLong(static_cast<long>(chars - maxchars));
 	 */
 	// refresh overflow information
+	flushPendingRenumber(item);
 	item->invalidateLayout();
 	item->layout();
 	return PyLong_FromLong(static_cast<long>(item->frameOverflows()));

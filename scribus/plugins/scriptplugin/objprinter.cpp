@@ -433,6 +433,10 @@ static PyObject *Printer_print(Printer *self)
 	if (!checkHaveDocument())
 		return nullptr;
 
+	ScribusDoc* doc = ScCore->primaryMainWindow()->doc;
+	while (doc && doc->flag_Renumber)
+		doc->updateNumbers();
+
 //	ReOrderText(ScCore->primaryMainWindow()->doc, ScCore->primaryMainWindow()->view);
 	QString prn = PyUnicode_asQString(self->printer);
 	QString fna = PyUnicode_asQString(self->file);

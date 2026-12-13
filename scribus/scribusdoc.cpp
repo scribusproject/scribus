@@ -18007,11 +18007,10 @@ int ScribusDoc::updateLocalNums(StoryText& itemText)
 	QVector<Numeration> nums;
 	QList<int> counters;
 
-	for (int pos = 0; pos < itemText.length(); ++pos)
+	// Step from paragraph start to paragraph start. nextParagraph() searches from pos + 1,
+	// so an empty paragraph (PARSEP at pos) is stepped over by hand
+	for (int pos = 0; pos < itemText.length(); pos = (itemText.text(pos) == SpecialChars::PARSEP) ? pos + 1 : itemText.nextParagraph(pos) + 1)
 	{
-		if (pos != 0 && itemText.text(pos - 1) != SpecialChars::PARSEP)
-			continue;
-
 		const ParagraphStyle& style = itemText.paragraphStyle(pos);
 		if (!style.hasNum() || (style.numName() != "<local block>"))
 			continue;

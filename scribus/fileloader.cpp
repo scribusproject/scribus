@@ -266,6 +266,11 @@ bool FileLoader::loadFile(ScribusDoc* currDoc)
 
 bool FileLoader::saveFile(const QString& fileName, ScribusDoc *doc, QString *savedFile, uint formatID)
 {
+	if (doc)
+	{
+		while (doc->flag_Renumber)
+			doc->updateNumbers();
+	}
 	bool ret = false;
 	QList<FileFormat>::const_iterator it;
 	if (findFormat(formatID, it))

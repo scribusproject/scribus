@@ -64,6 +64,9 @@ PyObject *scribus_savepageeps(PyObject* /* self */, PyObject* args)
 		return nullptr;
 	if (!checkHaveDocument())
 		return nullptr;
+	ScribusDoc* currentDoc = ScCore->primaryMainWindow()->doc;
+	while (currentDoc && currentDoc->flag_Renumber)
+		currentDoc->updateNumbers();
 	QString epsError;
 	bool ret = ScCore->primaryMainWindow()->DoSaveAsEps(QString::fromUtf8(name.c_str()), epsError);
 	if (!ret)

@@ -148,6 +148,8 @@ static PyObject *ImageExport_save(ImageExport *self)
 		return nullptr;
 
 	ScribusDoc*  doc = ScCore->primaryMainWindow()->doc;
+	while (doc && doc->flag_Renumber)
+		doc->updateNumbers();
 	ScribusView*view = ScCore->primaryMainWindow()->view;
 	ScPage* page = doc->currentPage();
 
@@ -182,6 +184,8 @@ static PyObject *ImageExport_saveAs(ImageExport *self, PyObject *args)
 		return nullptr;
 
 	ScribusDoc*  doc = ScCore->primaryMainWindow()->doc;
+	while (doc && doc->flag_Renumber)
+		doc->updateNumbers();
 	ScribusView*view = ScCore->primaryMainWindow()->view;
 	ScPage* page = doc->currentPage();
 

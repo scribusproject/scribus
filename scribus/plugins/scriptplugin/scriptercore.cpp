@@ -162,6 +162,9 @@ void ScripterCore::finishScriptRun()
 	if (!mainWin->HaveDoc)
 		return;
 
+	while (mainWin->doc && mainWin->doc->flag_Renumber)
+		mainWin->doc->updateNumbers();
+
 	if (!ScCore->usingGUI())
 	{
 		if (mainWin->doc)

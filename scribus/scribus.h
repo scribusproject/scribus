@@ -642,6 +642,7 @@ private:
 	void setStyleSheet(); //set stylesheet for app
 	void initDefaultValues();
 	void initKeyboardShortcuts();
+	void updateGUIAfterDocChange();
 	void initPalettes();
 	void initScrapbook();
 	void updateColorMenu(QProgressBar* progressBar = nullptr);

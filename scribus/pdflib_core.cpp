@@ -636,6 +636,9 @@ bool PDFLibCore::PDF_IsPDFX(const PDFVersion& ver) const
 
 bool PDFLibCore::doExport(const QString& fn, const std::vector<int> & pageNs, const QMap<int, QImage> & thumbs)
 {
+	while (doc.flag_Renumber)
+		doc.updateNumbers();
+
 	QImage thumb;
 	bool ret = false, error = false;
 	int  pc_exportpages = 0;
