@@ -151,6 +151,9 @@ void StoryText::resetMarksCountChanged()
 
 void StoryText::setDoc(ScribusDoc *docin)
 {
+	if (m_doc == docin)
+		return;
+
 	if (m_doc)
 	{
 		m_doc->paragraphStyles().disconnect(this, SLOT(invalidateAll()));
@@ -184,20 +187,24 @@ StoryText& StoryText::operator= (const StoryText & other)
 		delete d;
 	}
 	
-	if (m_doc)
+	if (m_doc != other.m_doc)
 	{
-		m_doc->paragraphStyles().disconnect(this, SLOT(invalidateAll()));
-		m_doc->charStyles().disconnect(this, SLOT(invalidateAll()));
+		if (m_doc)
+		{
+			m_doc->paragraphStyles().disconnect(this, SLOT(invalidateAll()));
+			m_doc->charStyles().disconnect(this, SLOT(invalidateAll()));
+		}
+
+		m_doc = other.m_doc;
+
+		if (m_doc)
+		{
+			m_doc->paragraphStyles().connect(this, SLOT(invalidateAll()));
+			m_doc->charStyles().connect(this, SLOT(invalidateAll()));
+		}
 	}
-	
-	m_doc = other.m_doc; 
+
 	d = other.d;
-	
-	if (m_doc)
-	{
-		m_doc->paragraphStyles().connect(this, SLOT(invalidateAll()));
-		m_doc->charStyles().connect(this, SLOT(invalidateAll()));
-	}
 	
 	d->selFirst = 0;
 	d->selLast = -1;
