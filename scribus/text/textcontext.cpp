@@ -63,7 +63,8 @@ QString TextContext::expand(const ExpansionPoint& expansion)
 				int key = doc->getSectionKeyForPageIndex(m_frame->OwnPage);
 				if (key == -1)
 					return "%";
-				return QString("%1").arg(getStringFromSequence(doc->sections()[key].type, doc->sections()[key].toindex - doc->sections()[key].fromindex + 1));
+				const auto sec = doc->sections().value(key);
+				return QString("%1").arg(getStringFromSequence(sec.type, sec.toindex - sec.fromindex + 1));
 			}
 		case ExpansionPoint::MarkCE:
 			{

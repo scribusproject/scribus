@@ -9877,9 +9877,9 @@ QRegion PageItem::textInteractionRegion(double xOffset, double yOffset) const
 			}
 			else
 			{
-				MultiLine ml = doc()->docLineStyles[NamedLStyle];
-				int ind = ml.size()-1;
-				if ((ml[ind].Color != CommonStrings::None) && (ml[ind].Width != 0))
+				MultiLine ml = doc()->docLineStyles.value(NamedLStyle);
+				int ind = ml.size() - 1;
+				if ((ind >= 0) && (ml[ind].Color != CommonStrings::None) && (ml[ind].Width != 0))
 				{
 					QPainterPathStroker stroke;
 					stroke.setCapStyle(static_cast<Qt::PenCapStyle>(ml[ind].LineEnd));
