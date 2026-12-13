@@ -14202,6 +14202,63 @@ void ScribusDoc::invalidateRegion(const QRectF& region)
 	// for now hope that frameitems get invalidated by their parents layout() method.
 }
 
+void ScribusDoc::beginBatchLayout()
+{
+	m_flowObstacles.clear();
+	m_itemIndexCache.clear();
+	if (!Items)
+	{
+		m_hasFlowObstacleCache = true;
+		return;
+	}
+
+	const int count = Items->count();
+	for (int i = 0; i < count; ++i)
+	{
+		PageItem* item = Items->at(i);
+		if (!item || !item->textFlowAroundObject())
+			continue;
+
+		FlowObstacle obs;
+		obs.item = item;
+		obs.index = i;
+		obs.layerID = item->m_layerID;
+		obs.layerLevel = layerLevelFromID(item->m_layerID);
+		obs.layerFlow = layerFlow(item->m_layerID);
+
+		QRectF bb = item->getVisualBoundingRect();
+		if (item->textFlowUsesContourLine() && !item->ContourLine.empty())
+		{
+			QTransform pp;
+			pp.translate(item->xPos(), item->yPos());
+			pp.rotate(item->rotation());
+			bb = bb.united(pp.mapRect(item->ContourLine.boundingRect()));
+		}
+		const double margin = qMax(2.0, item->lineWidth());
+		obs.visualBBox = bb.adjusted(-margin, -margin, margin, margin);
+
+		m_flowObstacles.append(obs);
+	}
+
+	if (!m_flowObstacles.isEmpty())
+	{
+		m_itemIndexCache.reserve(count);
+		for (int i = 0; i < count; ++i)
+			m_itemIndexCache.insert(Items->at(i), i);
+	}
+
+	m_hasFlowObstacleCache = true;
+}
+
+void ScribusDoc::endBatchLayout()
+{
+	m_hasFlowObstacleCache = false;
+	m_flowObstacles.clear();
+	m_itemIndexCache.clear();
+	while (flag_Renumber)
+		updateNumbers();
+}
+
 
 ScPage* ScribusDoc::currentPage()
 {

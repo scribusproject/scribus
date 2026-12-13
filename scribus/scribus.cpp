@@ -3742,12 +3742,14 @@ bool ScribusMainWindow::loadDoc(const QString& fileName)
 		t.start();*/
 		doc->flag_Renumber = false;
 		doc->updateNumbers(true);
+		doc->beginBatchLayout();
 		for (auto iti = doc->Items->begin(); iti != doc->Items->end(); ++iti)
 		{
 			PageItem* ite = *iti;
 			if ((ite->nextInChain() == nullptr) && !ite->isNoteFrame())  //do not layout notes frames
 				ite->layout();
 		}
+		doc->endBatchLayout();
 		if (!doc->marksList().isEmpty())
 		{
 			doc->setLoading(true);

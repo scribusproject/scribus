@@ -168,6 +168,22 @@ class SCRIBUS_API ScribusDoc : public QObject, public UndoObject, public Observa
 		void invalidateLayer(int layerID);
 		void invalidateRegion(const QRectF& region);
 
+		struct FlowObstacle
+		{
+			PageItem* item { nullptr };
+			int index { -1 };
+			int layerID { -1 };
+			int layerLevel { -1 };
+			bool layerFlow { false };
+			QRectF visualBBox;
+		};
+
+		void beginBatchLayout();
+		void endBatchLayout();
+		bool hasFlowObstacleCache() const { return m_hasFlowObstacleCache; }
+		const QVector<FlowObstacle>& flowObstacles() const { return m_flowObstacles; }
+		int cachedItemIndex(const PageItem* item) const { return m_itemIndexCache.value(item, -1); }
+
 		MarginStruct* scratch() { return &m_docPrefsData.displayPrefs.scratch; }
 		MarginStruct* bleeds() { return &m_docPrefsData.docSetupPrefs.bleeds; }
 		MarginStruct& bleedsVal() { return m_docPrefsData.docSetupPrefs.bleeds; }
@@ -1628,6 +1644,9 @@ class SCRIBUS_API ScribusDoc : public QObject, public UndoObject, public Observa
 		MassObservable<ScPage*> m_pagesChanged;
 		MassObservable<QRectF> m_regionsChanged;
 		DocUpdater* m_docUpdater {nullptr};
+		bool m_hasFlowObstacleCache { false };
+		QVector<FlowObstacle> m_flowObstacles;
+		QHash<const PageItem*, int> m_itemIndexCache;
 		mutable QSet<QString> m_loadingItemNames;
 		mutable const QList<PageItem*>* m_loadingItemNamesList { nullptr };
 

@@ -110,10 +110,36 @@ void PageItem_TextFrame::setDerivedVerticalAlignment(int val)
 	verticalAlign = val;
 }
 
+static QRectF flowObstacleBBox(const PageItem* item, double xOffset = 0.0, double yOffset = 0.0)
+{
+	QRectF bb = item->getVisualBoundingRect();
+	if (item->isGroupChild())
+		bb.translate(item->gXpos - item->xPos(), item->gYpos - item->yPos());
+	else if (!item->textFlowUsesBoundingBox() && (xOffset != 0.0 || yOffset != 0.0))
+		bb.translate(-xOffset, -yOffset);
+
+	if (item->textFlowUsesContourLine() && !item->ContourLine.empty())
+	{
+		QTransform pp;
+		if (item->isGroupChild())
+			pp.translate(item->gXpos, item->gYpos);
+		else
+			pp.translate(item->xPos() - xOffset, item->yPos() - yOffset);
+		pp.rotate(item->rotation());
+		bb = bb.united(pp.mapRect(item->ContourLine.boundingRect()));
+	}
+
+	const double margin = qMax(2.0, item->lineWidth());
+	return bb.adjusted(-margin, -margin, margin, margin);
+}
+
 QRegion PageItem_TextFrame::calcAvailableRegion()
 {
 	QRegion result(this->Clip);
 	if (isEmbedded && !isGroupChild())
+		return result;
+
+	if (OnMasterPage.isEmpty() && !isGroupChild() && m_Doc->hasFlowObstacleCache() && m_Doc->flowObstacles().isEmpty())
 		return result;
 
 	bool invertible(false);
@@ -128,36 +154,37 @@ QRegion PageItem_TextFrame::calcAvailableRegion()
 	if (!invertible)
 		return QRegion();
 
-	int layerLev = m_Doc->layerLevelFromID(m_layerID);
-	int docItemsCount = m_Doc->Items->count();
-	PageItem* docItem = nullptr;
-	int layerLevItem;
-	QList<PageItem*> thisList;
+	// Obstacles whose bounding box misses this frame cannot change the available region
+	QRectF thisBBox = getVisualBoundingRect();
+	if (isGroupChild())
+		thisBBox.translate(gXpos - m_xPos, gYpos - m_yPos);
+	thisBBox.adjust(-1.0, -1.0, 1.0, 1.0);
+
+	const int layerLev = m_Doc->layerLevelFromID(m_layerID);
 	if (!OnMasterPage.isEmpty())
 	{
 		if ((savedOwnPage == -1) || (savedOwnPage >= signed(m_Doc->Pages->count())))
 			return result;
 		ScPage* Mp = m_Doc->MasterPages.at(m_Doc->MasterNames[OnMasterPage]);
 		ScPage* Dp = m_Doc->Pages->at(savedOwnPage);
-		if (isGroupChild())
-			thisList = Parent->asGroupFrame()->groupItemList;
-		else
-			thisList = m_Doc->MasterItems;
-		int thisid = thisList.indexOf(this);
-		for (int i = 0; i < m_Doc->MasterItems.count(); ++i)
+		const double dx = Mp->xOffset() - Dp->xOffset();
+		const double dy = Mp->yOffset() - Dp->yOffset();
+		const int thisid = isGroupChild() ? Parent->asGroupFrame()->groupItemList.indexOf(this) : m_Doc->MasterItems.indexOf(this);
+		const int masterItemsCount = m_Doc->MasterItems.count();
+		for (int i = 0; i < masterItemsCount; ++i)
 		{
-			docItem = m_Doc->MasterItems.at(i);
+			PageItem* docItem = m_Doc->MasterItems.at(i);
+			if (!docItem->textFlowAroundObject())
+				continue;
 			// #10642 : masterpage items interact only with items placed on same masterpage
 			if (docItem->OnMasterPage != OnMasterPage)
 				continue;
-			layerLevItem = m_Doc->layerLevelFromID(docItem->m_layerID);
-			if (((i > thisid) && (docItem->m_layerID == m_layerID)) || (layerLevItem > layerLev && m_Doc->layerFlow(docItem->m_layerID)))
+			if (((i > thisid) && (docItem->m_layerID == m_layerID)) || (m_Doc->layerLevelFromID(docItem->m_layerID) > layerLev && m_Doc->layerFlow(docItem->m_layerID)))
 			{
-				if (docItem->textFlowAroundObject())
-				{
-					QRegion itemRgn = docItem->textInteractionRegion(Mp->xOffset() - Dp->xOffset(), Mp->yOffset() - Dp->yOffset());
-					result = result.subtracted( canvasToLocalMat.map(itemRgn) );
-				}
+				if (!thisBBox.intersects(flowObstacleBBox(docItem, dx, dy)))
+					continue;
+				QRegion itemRgn = docItem->textInteractionRegion(dx, dy);
+				result = result.subtracted( canvasToLocalMat.map(itemRgn) );
 			}
 		} // for all masterItems
 		// (JG) #6009 : disable possible interaction between master text frames and normal frames
@@ -178,35 +205,53 @@ QRegion PageItem_TextFrame::calcAvailableRegion()
 	} // if (!OnMasterPage.isEmpty())
 	else
 	{
-		int thisid = 0;
 		if (isGroupChild())
 		{
-			thisid = Parent->asGroupFrame()->groupItemList.indexOf(this);
-			docItemsCount = Parent->asGroupFrame()->groupItemList.count();
-			for (int i = thisid + 1; i < docItemsCount; ++i)
+			const QList<PageItem*>& groupItems = Parent->asGroupFrame()->groupItemList;
+			const int thisid = groupItems.indexOf(this);
+			const int groupCount = groupItems.count();
+			for (int i = thisid + 1; i < groupCount; ++i)
 			{
-				docItem = Parent->asGroupFrame()->groupItemList.at(i);
-				if (docItem->textFlowAroundObject())
-				{
-					QRegion itemRgn = docItem->textInteractionRegion(0, 0);
-					result = result.subtracted( canvasToLocalMat.map(itemRgn) );
-				}
+				PageItem* docItem = groupItems.at(i);
+				if (!docItem->textFlowAroundObject())
+					continue;
+				if (!thisBBox.intersects(flowObstacleBBox(docItem)))
+					continue;
+				QRegion itemRgn = docItem->textInteractionRegion(0, 0);
+				result = result.subtracted( canvasToLocalMat.map(itemRgn) );
+			}
+		}
+		else if (m_Doc->hasFlowObstacleCache())
+		{
+			const QVector<ScribusDoc::FlowObstacle>& obstacles = m_Doc->flowObstacles();
+			const int thisIdx = m_Doc->cachedItemIndex(this);
+			for (const ScribusDoc::FlowObstacle& obs : obstacles)
+			{
+				if (obs.item == this)
+					continue;
+				if (!((obs.index > thisIdx && obs.layerID == m_layerID) || (obs.layerLevel > layerLev && obs.layerFlow)))
+					continue;
+				if (!thisBBox.intersects(obs.visualBBox))
+					continue;
+				QRegion itemRgn = obs.item->textInteractionRegion(0, 0);
+				result = result.subtracted( canvasToLocalMat.map(itemRgn) );
 			}
 		}
 		else
 		{
-			thisid = m_Doc->Items->indexOf(this);
+			const int thisid = m_Doc->Items->indexOf(this);
+			const int docItemsCount = m_Doc->Items->count();
 			for (int i = 0; i < docItemsCount; ++i)
 			{
-				docItem = m_Doc->Items->at(i);
-				layerLevItem = m_Doc->layerLevelFromID(docItem->m_layerID);
-				if (((i > thisid) && (docItem->m_layerID == m_layerID)) || (layerLevItem > layerLev && m_Doc->layerFlow(docItem->m_layerID)))
+				PageItem* docItem = m_Doc->Items->at(i);
+				if (!docItem->textFlowAroundObject())
+					continue;
+				if (((i > thisid) && (docItem->m_layerID == m_layerID)) || (m_Doc->layerLevelFromID(docItem->m_layerID) > layerLev && m_Doc->layerFlow(docItem->m_layerID)))
 				{
-					if (docItem->textFlowAroundObject())
-					{
-						QRegion itemRgn = docItem->textInteractionRegion(0, 0);
-						result = result.subtracted( canvasToLocalMat.map(itemRgn) );
-					}
+					if (!thisBBox.intersects(flowObstacleBBox(docItem)))
+						continue;
+					QRegion itemRgn = docItem->textInteractionRegion(0, 0);
+					result = result.subtracted( canvasToLocalMat.map(itemRgn) );
 				}
 			}
 		} // for all docItems
@@ -5162,7 +5207,10 @@ void PageItem_TextFrame::updateBulletsNum()
 		}
 	}
 
-	m_Doc->updateNumbers();
+	if (m_Doc->hasFlowObstacleCache())
+		m_Doc->flag_Renumber = true;
+	else
+		m_Doc->updateNumbers();
 }
 
 
