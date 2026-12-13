@@ -3185,25 +3185,32 @@ void PageItem_TextFrame::invalidateLayout(int firstChar)
 
 void PageItem_TextFrame::slotInvalidateLayout(int firstItem, int /*endItem*/)
 {
-	PageItem* firstFrame = firstInChain();
-	firstItem = itemText.prevParagraph(firstItem);
+	PageItem* firstInvalid = firstInChain();
+	if (!firstInvalid)
+		return;
 
-	PageItem_TextFrame* firstInvalid = dynamic_cast<PageItem_TextFrame*>(firstFrame);
+	// While loading, every frame is laid out afterwards anyway
+	if (m_Doc && m_Doc->isLoading())
+	{
+		for (PageItem* frame = firstInvalid; frame; frame = frame->nextInChain())
+			frame->invalid = true;
+		return;
+	}
+
+	if (!firstInvalid->invalid)
+		firstItem = itemText.prevParagraph(firstItem);
+
 	while (firstInvalid)
 	{
 		if (firstInvalid->invalid)
 			break;
-		if (firstInvalid->firstChar <= firstItem && firstItem <= firstInvalid->m_maxChars)
+		if (firstInvalid->firstInFrame() <= firstItem && firstItem <= firstInvalid->maxCharsInFrame())
 			break;
-		firstInvalid = dynamic_cast<PageItem_TextFrame*>(firstInvalid->m_nextBox);
+		firstInvalid = firstInvalid->nextInChain();
 	}
 
-	PageItem_TextFrame* invalidFrame = firstInvalid;
-	while (invalidFrame)
-	{
-		invalidFrame->invalid = true;
-		invalidFrame = dynamic_cast<PageItem_TextFrame*>(invalidFrame->m_nextBox);
-	}
+	for (PageItem* frame = firstInvalid; frame; frame = frame->nextInChain())
+		frame->invalid = true;
 }
 
 void PageItem_TextFrame::slotSpellCheckTextChanged(int /*firstItem*/, int /*endItem*/)

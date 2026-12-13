@@ -18,6 +18,7 @@ for which a new license (GPL+exception) is in place.
 #include <QList>
 #include <QRegularExpression>
 #include <QScopedPointer>
+#include <QSignalBlocker>
 #include <QStringView>
 
 #include "../../formatidlist.h"
@@ -5784,6 +5785,7 @@ bool Scribus171Format::readStoryText(ScribusDoc *doc, ScXmlStreamReader& reader,
 {
 	QString tagName(reader.nameAsString());
 	ScXmlStreamAttributes attrs = reader.scAttributes();
+	QSignalBlocker blocker(&story);
 
 	LastStyles * lastStyle = new LastStyles();
 	while (!reader.atEnd() && !reader.hasError())
@@ -5944,6 +5946,10 @@ bool Scribus171Format::readStoryText(ScribusDoc *doc, ScXmlStreamReader& reader,
 		}
 	}
 	delete lastStyle;
+
+	if (!m_Doc->isLoading())
+		blocker.unblock();
+	story.invalidateAll();
 
 	return !reader.hasError();
 }
