@@ -61,6 +61,7 @@ LayerPalette::LayerPalette(QWidget* parent) : DockPanelBase("Layers", "panel-lay
 	layout1->addWidget( textLabel1 );
 	blendMode = new ComboBlendMode( this);
 	layout1->addWidget( blendMode );
+	layout1->addSpacerItem(new QSpacerItem(12, 0, QSizePolicy::Maximum, QSizePolicy::Minimum));
 	textLabel2 = new QLabel( this);
 	textLabel2->setText( tr( "Opacity:" ) );
 	layout1->addWidget( textLabel2 );
@@ -72,6 +73,7 @@ LayerPalette::LayerPalette(QWidget* parent) : DockPanelBase("Layers", "panel-lay
 	opacitySpinBox->setSuffix( tr(" %"));
 	opacitySpinBox->setFocusPolicy(Qt::ClickFocus);
 	layout1->addWidget( opacitySpinBox );
+	layout1->addStretch(1);
 	LayerPaletteLayout->addLayout( layout1 );
 
 	IconManager& im = IconManager::instance();
@@ -84,6 +86,7 @@ LayerPalette::LayerPalette(QWidget* parent) : DockPanelBase("Layers", "panel-lay
 	Table->setHorizontalHeaderItem(5, new QTableWidgetItem(im.loadIcon("layer-outline"), ""));
 	Table->setHorizontalHeaderItem(6, new QTableWidgetItem(im.loadIcon("tool-select"), ""));
 	Table->setHorizontalHeaderItem(7, new QTableWidgetItem( tr("Name")));
+	Table->horizontalHeaderItem(7)->setTextAlignment(Qt::AlignLeft|Qt::AlignVCenter);
 
 	QHeaderView *header = Table->horizontalHeader();
 	header->setStretchLastSection(true);
