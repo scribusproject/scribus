@@ -417,8 +417,6 @@ QString getImageType(const QString& filename)
 		ret = "gif";
 	else if ((buf[0] == '\xFF') && (buf[1] == '\xD8') && (buf[2] == '\xFF'))
 		ret = "jpg";
-	else if ((buf[0] == '\xFF') && (buf[1] == '\xD8') && (buf[2] == '\xFF'))
-			ret = "jpg";
 	else if (((buf[0] == '\xFF') && (buf[1] == '\x0A')) || buf.startsWith(QByteArray("\x00\x00\x00\x0C" "JXL " "\x0D\x0A\x87\x0A", 12)))
 		ret = "jxl"; // JPEG XL
 	else if ((buf.mid(4, 4) == "ftyp") && QByteArrayList({ "heic", "heix", "heim", "heis", "hevc", "hevx", "mif1", "msf1" }).contains(buf.mid(8, 4)))
