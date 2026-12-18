@@ -49,6 +49,7 @@ for which a new license (GPL+exception) is in place.
 #include "cmsettings.h"
 #include "colorblind.h"
 #include "desaxe/saxXML.h"
+#include "documentlogmanager.h"
 #include "iconmanager.h"
 #include "marks.h"
 #include "pageitem_arc.h"
@@ -10082,11 +10083,24 @@ bool PageItem::loadImage(const QString& filename, const bool reload, const int g
 		if ((pixm.imgInfo.colorspace == ColorSpaceDuotone) && (pixm.imgInfo.duotoneColors.count() != 0) && (!reload))
 		{
 			QString efVal;
+			QStringList undefinedInks;
 			for (int cc = 0; cc < pixm.imgInfo.duotoneColors.count(); cc++)
 			{
-				if (!m_Doc->PageColors.contains(pixm.imgInfo.duotoneColors[cc].Name))
-					m_Doc->PageColors.insert(pixm.imgInfo.duotoneColors[cc].Name, pixm.imgInfo.duotoneColors[cc].Color);
-				efVal += pixm.imgInfo.duotoneColors[cc].Name + "\n";
+				const PSDDuotone_Color& duoColor = pixm.imgInfo.duotoneColors[cc];
+				if (!m_Doc->PageColors.contains(duoColor.Name))
+				{
+					m_Doc->PageColors.insert(duoColor.Name, duoColor.Color);
+					if (!duoColor.hasColorValues)
+						undefinedInks.append(duoColor.Name);
+				}
+				efVal += duoColor.Name + "\n";
+			}
+			// Library inks such as Pantone are stored by name only, the user has to define them
+			if (!undefinedInks.isEmpty())
+			{
+				DocumentLogManager::instance().addLog(m_Doc->uuidString(), DocumentLogLevel::Warning, "Image Loader",
+					tr("The duotone image %1 uses inks without color values: %2. Define them in Colors and Fills.")
+						.arg(fi.fileName(), undefinedInks.join(", ")));
 			}
 			m_Doc->scMW()->propertiesPalette->updateColorList();
 			m_Doc->scMW()->contentPalette->updateColorList();

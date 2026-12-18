@@ -131,6 +131,7 @@ struct PSDDuotone_Color
 	QString Name;
 	ScColor Color;
 	FPointArray Curve;
+	bool hasColorValues { true }; ///< False for library inks (Pantone etc.), whose values are not stored in the file
 };
 
 class ExifValues

@@ -328,10 +328,12 @@ bool ScImgDataLoader_PSD::LoadPSDResources(QDataStream& s, const PSDHeader& head
 			s >> count;
 			qint64 duodataStart = s.device()->pos();
 			bool specialColour = false;
+			QList<bool> inkHasValues;
 			for (int cda = 0; cda < count; cda++)
 			{
 				s >> signature;
 				s >> c >> m >> y >> k;
+				inkHasValues.append(true);
 				switch (signature)
 				{
 					case 0:	// RGB colour
@@ -356,10 +358,12 @@ bool ScImgDataLoader_PSD::LoadPSDResources(QDataStream& s, const PSDHeader& head
 					case 6:	// Toyo 88 colorfinder 1050
 					case 7:	// LAB colour space
 					case 10: // HKS colors
+						// Only the ink name is stored, not its color values
 						if (m_colorTableSc.count() == 0)
 							m_colorTableSc.append(ScColor(0, 0, 0, 255));
 						else
 							m_colorTableSc.append(ScColor(0, 0, 0, 0));
+						inkHasValues.last() = false;
 						specialColour = true;
 						break;
 					case 8: // Grayscale
@@ -391,6 +395,7 @@ bool ScImgDataLoader_PSD::LoadPSDResources(QDataStream& s, const PSDHeader& head
 					colSpec.Name = colName;
 					colSpec.Color = m_colorTableSc[cda];
 					colSpec.Curve = tmcu;
+					colSpec.hasColorValues = inkHasValues.value(cda, true);
 					m_imageInfoRecord.duotoneColors.append(colSpec);
 				}
 				// Initialize loading curve tables with default values
