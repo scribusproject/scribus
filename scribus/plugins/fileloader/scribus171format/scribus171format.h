@@ -14,6 +14,7 @@ for which a new license (GPL+exception) is in place.
 #include "scribusstructs.h"
 #include "styles/styleset.h"
 #include "selection.h"
+#include "scimagebatchloader.h"
 
 #include <QList>
 #include <QMap>
@@ -248,6 +249,22 @@ class PLUGIN_API Scribus171Format : public LoadSavePlugin
 		QMap<int, PageItem*> LinkID;
 		QList<PageItem*> FrameItems;
 		QMap<PageItem*, QString> itemsWeld;  //item* and master name
+
+		// Frame properties from the file, applied again once the image is loaded
+		struct DeferredImageProps
+		{
+			PageItem* item { nullptr };
+			double imageXOffset { 0.0 };
+			double imageYOffset { 0.0 };
+			QString imageProfile;
+			QString embeddedProfile;
+			bool useEmbeddedProfile { false };
+			QString clipPath;
+		};
+		void loadDeferredImages();
+		bool m_deferImageLoads { false };
+		QList<DeferredImageProps> m_deferredImages;
+		ScImageBatchLoader m_imageBatch;
 
 		QFile aFile;
 		QString clipPath;

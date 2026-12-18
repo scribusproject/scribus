@@ -17,12 +17,15 @@ for which a new license (GPL+exception) is in place.
 #include <QFileInfo>
 #include <QList>
 #include <QRegularExpression>
+#include <QScopeGuard>
 #include <QScopedPointer>
 #include <QSignalBlocker>
 #include <QStringView>
+#include <QtConcurrentMap>
 
 #include "../../formatidlist.h"
 #include "commonstrings.h"
+#include "filewatcher.h"
 #include "hyphenator.h"
 #include "langmgr.h"
 #include "notesstyles.h"
@@ -57,6 +60,29 @@ for which a new license (GPL+exception) is in place.
 #include "util_math.h"
 #include "util_printer.h"
 #include "util_text.h"
+
+namespace {
+
+void applyLoadedImageProperties(PageItem* item, double imageXOffset, double imageYOffset,
+								const QString& imageProfile, const QString& embeddedProfile,
+								bool useEmbeddedProfile, const QString& clipPath)
+{
+	item->setImageXYOffset(imageXOffset, imageYOffset);
+	item->ImageProfile = imageProfile;
+	item->EmbeddedProfile = embeddedProfile;
+	item->UseEmbedded = useEmbeddedProfile;
+	if (item->pixm.imgInfo.PDSpathData.contains(clipPath))
+	{
+		item->imageClip = item->pixm.imgInfo.PDSpathData[clipPath].copy();
+		item->pixm.imgInfo.usedPath = clipPath;
+		QTransform cl;
+		cl.translate(item->imageXOffset() * item->imageXScale(), item->imageYOffset() * item->imageYScale());
+		cl.scale(item->imageXScale(), item->imageYScale());
+		item->imageClip.map(cl);
+	}
+}
+
+} // namespace
 
 // See scplugin.h and pluginmanager.{cpp,h} for detail on what these methods
 // do. That documentatation is not duplicated here.
@@ -1703,6 +1729,16 @@ bool Scribus171Format::loadFile(const QString & fileName, const FileFormat & /* 
 	bool hasPageSets = false;
 	int  progress = 0;
 
+	m_deferredImages.clear();
+	m_imageBatch.clear();
+	m_deferImageLoads = true;
+	//if the if (reader.hasError()) is true and we are exiting early, reset these variables
+	const auto deferGuard = qScopeGuard([this]() {
+		m_deferImageLoads = false;
+		m_deferredImages.clear();
+		m_imageBatch.clear();
+	});
+
 	ScXmlStreamReader reader(ioDevice.data());
 	ScXmlStreamAttributes attrs;
 	while (!reader.atEnd() && !reader.hasError())
@@ -2074,6 +2110,9 @@ bool Scribus171Format::loadFile(const QString & fileName, const FileFormat & /* 
 		setDomParsingError(reader.errorString(), reader.lineNumber(), reader.columnNumber());
 		return false;
 	}
+
+	m_deferImageLoads = false;
+	loadDeferredImages();
 
 	for (auto it = bookmarks.begin(); it != bookmarks.end(); ++it)
 	{
@@ -5482,34 +5521,74 @@ bool Scribus171Format::readObject(ScribusDoc* doc, ScXmlStreamReader& reader, co
 			QString imageProfile = newItem->ImageProfile;
 			QString embeddedProfile = newItem->EmbeddedProfile;
 			bool useEmbeddedProfile = newItem->UseEmbedded;
-			doc->loadPict(newItem->Pfile, newItem, false);
-			newItem->setImageXYOffset(imageXOffset, imageYOffset);
-			newItem->ImageProfile = imageProfile;
-			newItem->EmbeddedProfile = embeddedProfile;
-			newItem->UseEmbedded = useEmbeddedProfile;
-			if (newItem->pixm.imgInfo.PDSpathData.contains(clipPath))
+
+			// Pattern previews are made from their items as soon as the pattern is read
+			bool canDefer = m_deferImageLoads
+				&& readObjectParams.itemKind != PageItem::PatternItem
+				&& !layerFound
+				&& ScImageBatchLoader::canLoadInParallel(newItem);
+
+			if (canDefer)
 			{
-				newItem->imageClip = newItem->pixm.imgInfo.PDSpathData[clipPath].copy();
-				newItem->pixm.imgInfo.usedPath = clipPath;
-				QTransform cl;
-				cl.translate(newItem->imageXOffset() * newItem->imageXScale(), newItem->imageYOffset() * newItem->imageYScale());
-				cl.scale(newItem->imageXScale(), newItem->imageYScale());
-				newItem->imageClip.map(cl);
+				m_imageBatch.add(newItem);
+				DeferredImageProps deferred;
+				deferred.item = newItem;
+				deferred.imageXOffset = imageXOffset;
+				deferred.imageYOffset = imageYOffset;
+				deferred.imageProfile = imageProfile;
+				deferred.embeddedProfile = embeddedProfile;
+				deferred.useEmbeddedProfile = useEmbeddedProfile;
+				deferred.clipPath = clipPath;
+				m_deferredImages.append(std::move(deferred));
 			}
-			if (layerFound)
+			else
 			{
-				newItem->pixm.imgInfo.isRequest = true;
-				doc->loadPict(newItem->Pfile, newItem, true);
-				newItem->setImageXYOffset(imageXOffset, imageYOffset);
-				newItem->ImageProfile = imageProfile;
-				newItem->EmbeddedProfile = embeddedProfile;
-				newItem->UseEmbedded = useEmbeddedProfile;
+				doc->loadPict(newItem->Pfile, newItem, false);
+				applyLoadedImageProperties(newItem, imageXOffset, imageYOffset, imageProfile, embeddedProfile, useEmbeddedProfile, clipPath);
+				if (layerFound)
+				{
+					newItem->pixm.imgInfo.isRequest = true;
+					doc->loadPict(newItem->Pfile, newItem, true);
+					newItem->setImageXYOffset(imageXOffset, imageYOffset);
+					newItem->ImageProfile = imageProfile;
+					newItem->EmbeddedProfile = embeddedProfile;
+					newItem->UseEmbedded = useEmbeddedProfile;
+				}
 			}
 		}
 	}
 	if (!readObjectParams.loadingPage)
 		doc->setMasterPageMode(savedMasterPageMode);
 	return !reader.hasError();
+}
+
+void Scribus171Format::loadDeferredImages()
+{
+	if (m_deferredImages.isEmpty())
+		return;
+	m_imageBatch.load();
+
+	for (int i = 0; i < m_deferredImages.count(); ++i)
+	{
+		const DeferredImageProps& entry = m_deferredImages.at(i);
+		PageItem* item = entry.item;
+		bool ok = m_imageBatch.finish(i, false);
+		if (m_Doc->hasGUI())
+		{
+			if (ok)
+				ScCore->fileWatcher->addFile(item->Pfile);
+			else
+			{
+				QFileInfo fi(item->Pfile);
+				ScCore->fileWatcher->addDir(fi.absolutePath());
+			}
+		}
+		applyLoadedImageProperties(item, entry.imageXOffset, entry.imageYOffset,
+								   entry.imageProfile, entry.embeddedProfile,
+								   entry.useEmbeddedProfile, entry.clipPath);
+	}
+	m_deferredImages.clear();
+	m_imageBatch.clear();
 }
 
 bool Scribus171Format::readPattern(ScribusDoc* doc, ScXmlStreamReader& reader, const QString& baseDir)

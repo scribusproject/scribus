@@ -5,11 +5,11 @@ a copyright and/or license notice that predates the release of Scribus 1.3.2
 for which a new license (GPL+exception) is in place.
 */
 /***************************************************************************
-                          pageitem.cpp  -  description
-                             -------------------
-    begin                : Sat Apr 7 2001
-    copyright            : (C) 2001 by Franz Schmid
-    email                : Franz.Schmid@altmuehlnet.de
+						  pageitem.cpp  -  description
+							 -------------------
+	begin                : Sat Apr 7 2001
+	copyright            : (C) 2001 by Franz Schmid
+	email                : Franz.Schmid@altmuehlnet.de
  ***************************************************************************/
 
 /***************************************************************************
@@ -340,7 +340,7 @@ PageItem::PageItem(const PageItem & other)
 	QString tmp;
 	m_imageVisible = m_Doc->guidesPrefs().showPic;
 	m_Doc->TotalItems++;
-	
+
 	QString oldName(m_itemName);
 	int nameNum = m_Doc->TotalItems;
 	m_itemName += tmp.setNum(m_Doc->TotalItems);
@@ -351,7 +351,7 @@ PageItem::PageItem(const PageItem & other)
 	}
 	if (m_Doc->isLoading())
 		m_Doc->updateLoadingItemName(QString(), m_itemName);
-	
+
 	uniqueNr = m_Doc->TotalItems;
 	invalid = true;
 	if (other.isInlineImage)
@@ -430,7 +430,7 @@ PageItem::PageItem(ScribusDoc *doc, ItemType newType, double x, double y, double
 	oldOwnPage = OwnPage;
 	savedOwnPage = OwnPage;
 	m_imageVisible = m_Doc->guidesPrefs().showPic;
-	
+
 	switch (m_itemType)
 	{
 		case ImageFrame:
@@ -492,7 +492,7 @@ PageItem::PageItem(ScribusDoc *doc, ItemType newType, double x, double y, double
 			break;
 	}
 	m_Doc->TotalItems++;
-	
+
 	QString oldName(m_itemName);
 	int nameNum = m_Doc->TotalItems;
 	m_itemName += tmp.setNum(m_Doc->TotalItems);
@@ -503,7 +503,7 @@ PageItem::PageItem(ScribusDoc *doc, ItemType newType, double x, double y, double
 	}
 	if (m_Doc->isLoading())
 		m_Doc->updateLoadingItemName(QString(), m_itemName);
-	
+
 	uniqueNr = m_Doc->TotalItems;
 	setUName(m_itemName);
 	m_annotation.setBorderColor(outline);
@@ -1241,13 +1241,13 @@ void PageItem::unlink(bool createUndo)
 		follow.insert(0, itemText, true);
 		// remove following text from this chain
 		itemText.removeSelection();
-		//>> 
+		//>>
 		*/
 		// update auto pointers
 		if (isAutoText)
 		{
 			PageItem* before = this;
-			while (before) 
+			while (before)
 			{
 				before->isAutoText = false;
 				before = before->m_backBox;
@@ -1292,18 +1292,18 @@ void PageItem::dropLinks()
 		return;
 
 	itemText = StoryText(m_Doc);
-	
+
 	int afterChar = 0;
 	if (before)
 	{
 		before->m_nextBox = after;
 		afterChar = qMin((int) before->m_maxChars, before->itemText.length());
 	}
-	if (after) 
+	if (after)
 	{
 		after->m_backBox = before;
 		while (after)
-		{ 
+		{
 			after->invalid = true;
 			after->firstChar = afterChar;
 			after = after->m_nextBox;
@@ -1603,7 +1603,7 @@ void PageItem::setCornerRadius(double newRadius)
 
 
 /** Paints the item.
-    CHANGE: cullingArea is in doc coordinates!
+	CHANGE: cullingArea is in doc coordinates!
  */
 void PageItem::DrawObj(ScPainter *p, QRectF cullingArea)
 {
@@ -2033,9 +2033,9 @@ void PageItem::DrawObj_Decoration(ScPainter *p)
 			double maxres = m_Doc->checkerProfiles()[m_Doc->curCheckProfile()].maxResolution;
 			bool checkres = m_Doc->checkerProfiles()[m_Doc->curCheckProfile()].checkResolution;
 			if  ((((72.0 / imageXScale()) < minres)
-				|| ((72.0 / imageYScale()) < minres) 
-				|| ((72.0 / imageXScale()) > maxres) 
-				|| ((72.0 / imageYScale()) > maxres)) 
+				|| ((72.0 / imageYScale()) < minres)
+				|| ((72.0 / imageXScale()) > maxres)
+				|| ((72.0 / imageYScale()) > maxres))
 				&& isRaster && checkres && (!m_Doc->drawAsPreview) && (PrefsManager::instance().appPrefs.displayPrefs.showVerifierWarningsOnCanvas))
 			{
 				double ofx = m_width - 22.0;
@@ -3082,29 +3082,29 @@ void PageItem::meshToShape()
 	for (qsizetype m = 0; m < mpList.count() - 1; ++m)
 	{
 		Coords.svgCurveToCubic(mpList[m].controlRight.x(), mpList[m].controlRight.y(),
-		                       mpList[m + 1].controlLeft.x(), mpList[m + 1].controlLeft.y(),
-		                       mpList[m + 1].gridPoint.x(), mpList[m + 1].gridPoint.y());
+							   mpList[m + 1].controlLeft.x(), mpList[m + 1].controlLeft.y(),
+							   mpList[m + 1].gridPoint.x(), mpList[m + 1].gridPoint.y());
 	}
 	for (qsizetype m = 0; m < rows; ++m)
 	{
 		Coords.svgCurveToCubic(meshGradientArray[m][cols].controlBottom.x(), meshGradientArray[m][cols].controlBottom.y(),
-		                       meshGradientArray[m + 1][cols].controlTop.x(), meshGradientArray[m + 1][cols].controlTop.y(),
-		                       meshGradientArray[m + 1][cols].gridPoint.x(), meshGradientArray[m + 1][cols].gridPoint.y());
+							   meshGradientArray[m + 1][cols].controlTop.x(), meshGradientArray[m + 1][cols].controlTop.y(),
+							   meshGradientArray[m + 1][cols].gridPoint.x(), meshGradientArray[m + 1][cols].gridPoint.y());
 	}
 	mpList = meshGradientArray[rows];
 	for (qsizetype m = cols; m > 0; --m)
 	{
 		Coords.svgCurveToCubic(mpList[m].controlLeft.x(), mpList[m].controlLeft.y(),
-		                       mpList[m - 1].controlRight.x(), mpList[m - 1].controlRight.y(),
-		                       mpList[m - 1].gridPoint.x(), mpList[m - 1].gridPoint.y());
+							   mpList[m - 1].controlRight.x(), mpList[m - 1].controlRight.y(),
+							   mpList[m - 1].gridPoint.x(), mpList[m - 1].gridPoint.y());
 	}
 	for (qsizetype m = rows; m > 0; --m)
 	{
 		Coords.svgCurveToCubic(meshGradientArray[m][0].controlTop.x(), meshGradientArray[m][0].controlTop.y(),
-		                       meshGradientArray[m - 1][0].controlBottom.x(), meshGradientArray[m - 1][0].controlBottom.y(),
-		                       meshGradientArray[m - 1][0].gridPoint.x(), meshGradientArray[m - 1][0].gridPoint.y());
+							   meshGradientArray[m - 1][0].controlBottom.x(), meshGradientArray[m - 1][0].controlBottom.y(),
+							   meshGradientArray[m - 1][0].gridPoint.x(), meshGradientArray[m - 1][0].gridPoint.y());
 	}
-	
+
 	UndoTransaction trans;
 	if (UndoManager::undoEnabled())
 	{
@@ -3642,7 +3642,7 @@ void PageItem::setFillColor(const QString &newColor)
 	if (UndoManager::undoEnabled())
 	{
 		auto *ss = new SimpleState(Um::SetFill, QString(Um::ColorFromTo).arg(m_fillColor, tmp),
-                                   Um::IFill);
+								   Um::IFill);
 		ss->set("FILL");
 		ss->set("OLD_FILL", m_fillColor);
 		ss->set("NEW_FILL", tmp);
@@ -3662,7 +3662,7 @@ void PageItem::setFillShade(double newShade)
 	if (UndoManager::undoEnabled())
 	{
 		auto *ss = new SimpleState(Um::SetShade, QString(Um::FromTo).arg(m_fillShade).arg(newShade),
-		                           Um::IShade);
+								   Um::IShade);
 		ss->set("SHADE");
 		ss->set("OLD_SHADE", m_fillShade);
 		ss->set("NEW_SHADE", newShade);
@@ -3679,7 +3679,7 @@ void PageItem::setFillTransparency(double newTransparency)
 	if (UndoManager::undoEnabled())
 	{
 		auto *ss = new SimpleState(Um::Transparency, QString(Um::FromTo).arg(m_fillTransparency).arg(newTransparency),
-		                           Um::ITransparency);
+								   Um::ITransparency);
 		ss->set("TRANSPARENCY");
 		ss->set("OLD_TP", m_fillTransparency);
 		ss->set("NEW_TP", newTransparency);
@@ -3741,7 +3741,7 @@ void PageItem::setLineColor(const QString &newColor)
 	if (UndoManager::undoEnabled())
 	{
 		auto *ss = new SimpleState(Um::SetLineColor, QString(Um::ColorFromTo).arg(m_lineColor, tmp),
-		                           Um::IFill);
+								   Um::IFill);
 		ss->set("LINE_COLOR");
 		ss->set("OLD_COLOR", m_lineColor);
 		ss->set("NEW_COLOR", tmp);
@@ -3761,7 +3761,7 @@ void PageItem::setLineShade(double newShade)
 	if (UndoManager::undoEnabled())
 	{
 		auto *ss = new SimpleState(Um::SetLineShade, QString(Um::FromTo).arg(m_lineShade).arg(newShade),
-		                           Um::IShade);
+								   Um::IShade);
 		ss->set("LINE_SHADE");
 		ss->set("OLD_SHADE", m_lineShade);
 		ss->set("NEW_SHADE", newShade);
@@ -3980,7 +3980,7 @@ void PageItem::setLineTransparency(double newTransparency)
 	if (UndoManager::undoEnabled())
 	{
 		auto *ss = new SimpleState(Um::LineTransparency, QString(Um::FromTo).arg(m_lineTransparency).arg(newTransparency),
-		                           Um::ITransparency);
+								   Um::ITransparency);
 		ss->set("LINE_TRANSPARENCY");
 		ss->set("OLD_TP", m_lineTransparency);
 		ss->set("NEW_TP", newTransparency);
@@ -4025,7 +4025,7 @@ void PageItem::setLineWidth(double newWidth)
 	if (UndoManager::undoEnabled())
 	{
 		auto *ss = new SimpleState(Um::LineWidth, QString(Um::FromTo).arg(m_lineWidth).arg(newWidth),
-		                           Um::ILineStyle);
+								   Um::ILineStyle);
 		ss->set("LINE_WIDTH");
 		ss->set("OLD_LINEWIDTH", m_lineWidth);
 		ss->set("NEW_LINEWIDTH", newWidth);
@@ -4523,12 +4523,12 @@ void PageItem::setTextFlowMode(TextFlowMode mode)
 		undoManager->action(this, ss);
 	}
 	m_textFlowMode = mode;
-	
+
 	checkTextFlowInteractions();
 }
 
 void PageItem::checkTextFlowInteractions(bool allItems)
-{	
+{
 	if (m_Doc->isLoading())
 		return;
 
@@ -4633,8 +4633,8 @@ void PageItem::setLayer(int newLayerID)
 	if (UndoManager::undoEnabled())
 	{
 		auto *ss = new SimpleState(Um::SendToLayer,
-		                           QString(Um::FromTo).arg(m_layerID).arg(newLayerID),
-		                           Um::ILayerAction);
+								   QString(Um::FromTo).arg(m_layerID).arg(newLayerID),
+								   Um::ILayerAction);
 		ss->set("SEND_TO_LAYER");
 		ss->set("OLD_LAYER", m_layerID);
 		ss->set("NEW_LAYER", newLayerID);
@@ -4689,7 +4689,7 @@ void PageItem::checkChanges(bool force)
 	// has the item's image been scaled
 	if (force || ((oldLocalScX != m_imageXScale || oldLocalScY != m_imageYScale) && shouldCheck()))
 		changeImageScaleUndoAction();
-	
+
 	if (spreadChanges)
 	{
 		checkTextFlowInteractions(textFlowCheckRect);
@@ -4804,7 +4804,7 @@ void PageItem::rotateUndoAction()
 	if (UndoManager::undoEnabled())
 	{
 		auto *ss = new SimpleState(Um::Rotate, QString(Um::FromTo).arg(oldRot).arg(m_rotation),
-		                           Um::IRotate);
+								   Um::IRotate);
 		ss->set("ITEM_ROTATE");
 		ss->set("OLD_ROT", oldRot);
 		ss->set("NEW_ROT", m_rotation);
@@ -7575,12 +7575,12 @@ void PageItem::restoreTextFlowing(SimpleState *state, bool isUndo)
 		m_textFlowMode = oldMode;
 	else
 		m_textFlowMode = newMode;
-	
+
 	QList<PageItem*> pList;
 	int id = m_Doc->Items->indexOf(this) - 1;
 	for (int i = id; i >= 0 ; --i)
 		pList << m_Doc->Items->at(i);
-		
+
 	QRectF baseRect(getBoundingRect());
 	for (int i = 0; i < pList.count(); ++i)
 	{
@@ -7961,7 +7961,7 @@ void PageItem::restoreSplitItem(SimpleState *state, bool isUndo)
 		qFatal("PageItem::restoreSplitItem: dynamic cast failed");
 		return;
 	}
-	
+
 	QList<int> itemsList = is->getItem();
 	select();
 	if (isUndo)
@@ -8217,19 +8217,19 @@ QString PageItem::generateUniqueCopyName(const QString& originalName, bool prepe
 void PageItem::replaceNamedResources(ResourceCollection& newNames)
 {
 	QMap<QString, QString>::ConstIterator it;
-	
+
 	it = newNames.colors().find(softShadowColor());
 	if (it != newNames.colors().end())
 		setSoftShadowColor(*it);
-	
+
 	it = newNames.colors().find(fillColor());
 	if (it != newNames.colors().end())
 		setFillColor(*it);
-	
+
 	it = newNames.colors().find(lineColor());
 	if (it != newNames.colors().end())
 		setLineColor(*it);
-	
+
 	it = newNames.colors().find(GrColorP1);
 	if (it != newNames.colors().end())
 		GrColorP1 = *it;
@@ -8439,22 +8439,22 @@ void PageItem::replaceNamedResources(ResourceCollection& newNames)
 			effectsInUse[a].effectParameters = tmpstr2;
 		}
 	}
-	
+
 	it = newNames.patterns().find(pattern());
 	if (it != newNames.patterns().end())
 		setPattern(*it);
-	
+
 	it = newNames.patterns().find(strokePattern());
 	if (it != newNames.patterns().end())
 		setStrokePattern(*it);
 	it = newNames.patterns().find(patternMask());
 	if (it != newNames.patterns().end())
 		setPatternMask(*it);
-	
+
 	it = newNames.gradients().find(strokeGradient());
 	if (it != newNames.gradients().end())
 		setStrokeGradient(*it);
-	
+
 	it = newNames.gradients().find(gradient());
 	if (it != newNames.gradients().end())
 		setGradient(*it);
@@ -9941,6 +9941,78 @@ QString PageItem::getImageEffectsModifier() const
 	return buffer;
 }
 
+bool PageItem::preloadImageWorker(const QString& filename, const int gsResolution, PreloadedImage& out) const
+{
+	out = PreloadedImage();
+	bool useImage = isImageFrame() || (isAnnotation() && annotation().UseIcons());
+	if (!useImage)
+		return false;
+
+	int lowResTypeBack = pixm.imgInfo.lowResType;
+	out.lowResTypeBack = lowResTypeBack;
+	int gsRes = gsResolution;
+	if (gsResolution == -1)
+		gsRes = PrefsManager::instance().gsResolution();
+
+	CMSettings cms(m_Doc, ImageProfile, ImageIntent);
+	cms.setUseEmbeddedProfile(UseEmbedded);
+	cms.allowSoftProofing(true);
+	cms.setNoCacheTransform(true);
+
+	out.image.imgInfo.actualPageNumber = pixm.imgInfo.actualPageNumber;
+	out.image.imgInfo.lowResType = lowResTypeBack;
+
+	double targetPreviewDpi = 0.0;
+	if (lowResTypeBack != 0 && effectsInUse.isEmpty())
+		targetPreviewDpi = (lowResTypeBack == 1) ? 72.0 : 36.0;
+
+	bool dummy = false;
+	out.loaded = out.image.loadPicture(filename, out.image.imgInfo.actualPageNumber, cms, ScImage::RGBData, gsRes, &dummy, false, targetPreviewDpi);
+	if (!out.loaded)
+		return false;
+
+	out.origW = (out.image.imgInfo.origWidth > 0) ? out.image.imgInfo.origWidth : out.image.width();
+	out.origH = (out.image.imgInfo.origHeight > 0) ? out.image.imgInfo.origHeight : out.image.height();
+
+	bool hasDuotone = (out.image.imgInfo.colorspace == ColorSpaceDuotone) && !out.image.imgInfo.duotoneColors.isEmpty();
+	if (effectsInUse.isEmpty() && !hasDuotone)
+	{
+		out.image.imgInfo.lowResType = lowResTypeBack;
+		if (out.image.imgInfo.lowResType != 0)
+			out.image.applyLowResPreview(out.origW, out.origH);
+		out.lowResApplied = true;
+	}
+	return true;
+}
+
+bool PageItem::finishLoadImage(const QString& filename, PreloadedImage& preloaded, bool reload)
+{
+	bool useImage = (asImageFrame() != nullptr);
+	useImage |= (isAnnotation() && annotation().UseIcons());
+	if (!useImage)
+		return false;
+
+	QFileInfo fi(filename);
+	QString clPath(pixm.imgInfo.usedPath);
+	pixm.imgInfo.valid = false;
+	pixm.imgInfo.clipPath.clear();
+	pixm.imgInfo.PDSpathData.clear();
+	pixm.imgInfo.layerInfo.clear();
+	pixm.imgInfo.usedPath.clear();
+	imageClip.resize(0);
+
+	if (!preloaded.loaded)
+	{
+		Pfile = fi.absoluteFilePath();
+		imageIsAvailable = false;
+		return false;
+	}
+
+	pixm = std::move(preloaded.image);
+	return finalizeLoadedImage(filename, reload, std::move(clPath), preloaded.lowResTypeBack,
+							   preloaded.origW, preloaded.origH, false, preloaded.lowResApplied, nullptr);
+}
+
 bool PageItem::loadImage(const QString& filename, const bool reload, const int gsResolution, bool showMsg)
 {
 	bool useImage = (asImageFrame() != nullptr);
@@ -9982,6 +10054,17 @@ bool PageItem::loadImage(const QString& filename, const bool reload, const int g
 		return false;
 	}
 
+	int origW = (pixm.imgInfo.origWidth > 0) ? pixm.imgInfo.origWidth : pixm.width();
+	int origH = (pixm.imgInfo.origHeight > 0) ? pixm.imgInfo.origHeight : pixm.height();
+	return finalizeLoadedImage(filename, reload, std::move(clPath), lowResTypeBack,
+							   origW, origH, fromCache, false, &imgcache);
+}
+
+bool PageItem::finalizeLoadedImage(const QString& filename, const bool reload, QString clPath,
+								   const int lowResTypeBack, const int origW, const int origH,
+								   const bool fromCache, const bool lowResApplied, ScImageCacheProxy* imgcache)
+{
+	QFileInfo fi(filename);
 	QString ext = fi.suffix().toLower();
 	if (UndoManager::undoEnabled() && !reload)
 	{
@@ -10005,7 +10088,7 @@ bool PageItem::loadImage(const QString& filename, const bool reload, const int g
 	double xres = pixm.imgInfo.xres;
 	double yres = pixm.imgInfo.yres;
 	imageIsAvailable = true;
-		
+
 	if (Pfile != filename)
 	{
 		oldLocalScX = m_imageXScale = 72.0 / xres;
@@ -10027,7 +10110,7 @@ bool PageItem::loadImage(const QString& filename, const bool reload, const int g
 			}
 		}
 	}
-		
+
 	Pfile = fi.absoluteFilePath();
 	if (reload && pixm.imgInfo.PDSpathData.contains(clPath))
 	{
@@ -10040,24 +10123,28 @@ bool PageItem::loadImage(const QString& filename, const bool reload, const int g
 	}
 	BBoxX = pixm.imgInfo.BBoxX;
 	BBoxH = pixm.imgInfo.BBoxH;
-	if (fromCache)
+	if (fromCache && imgcache)
 	{
-		OrigW = imgcache.getInfo("OrigW").toInt();
-		OrigH = imgcache.getInfo("OrigH").toInt();
+		OrigW = imgcache->getInfo("OrigW").toInt();
+		OrigH = imgcache->getInfo("OrigH").toInt();
 	}
 	else
 	{
-		OrigW = (pixm.imgInfo.origWidth > 0) ? pixm.imgInfo.origWidth : pixm.width();
-		OrigH = (pixm.imgInfo.origHeight > 0) ? pixm.imgInfo.origHeight : pixm.height();
-		imgcache.addInfo("OrigW", QString::number(OrigW));
-		imgcache.addInfo("OrigH", QString::number(OrigH));
+		OrigW = origW;
+		OrigH = origH;
+		if (imgcache)
+		{
+			imgcache->addInfo("OrigW", QString::number(OrigW));
+			imgcache->addInfo("OrigH", QString::number(OrigH));
+		}
 	}
 
 	isRaster = !(extensionIndicatesPDF(ext) || extensionIndicatesEPSorPS(ext));
 	if (!isRaster)
 	{
 		effectsInUse.clear();
-		imgcache.delModifier("effectsInUse");
+		if (imgcache)
+			imgcache->delModifier("effectsInUse");
 	}
 
 	UseEmbedded = pixm.imgInfo.isEmbedded;
@@ -10078,7 +10165,7 @@ bool PageItem::loadImage(const QString& filename, const bool reload, const int g
 	oldLocalScX = m_imageXScale;
 	oldLocalScY = m_imageYScale;
 
-	if (imageIsAvailable && !fromCache)
+	if (imageIsAvailable && !fromCache && !lowResApplied)
 	{
 		if ((pixm.imgInfo.colorspace == ColorSpaceDuotone) && (pixm.imgInfo.duotoneColors.count() != 0) && (!reload))
 		{
@@ -10214,38 +10301,16 @@ bool PageItem::loadImage(const QString& filename, const bool reload, const int g
 				ef.effectParameters = efVal;
 			}
 			effectsInUse.append(ef);
-			imgcache.addModifier("effectsInUse", getImageEffectsModifier());
+			if (imgcache)
+				imgcache->addModifier("effectsInUse", getImageEffectsModifier());
 		}
 		pixm.applyEffect(effectsInUse, m_Doc->PageColors, false);
 //		if (reload)
 			pixm.imgInfo.lowResType = lowResTypeBack;
 		if (pixm.imgInfo.lowResType != 0)
 		{
-			double preScale = pixm.imgInfo.lowResScale;
-			double scaling = pixm.imgInfo.xres / 36.0;
-			if (pixm.imgInfo.lowResType == 1)
-				scaling = pixm.imgInfo.xres / 72.0;
-			// Prevent exagerately large images when using low res preview modes
-			double pixels = (static_cast<double>(OrigW) * static_cast<double>(OrigH)) / (scaling * scaling);
-			if (pixels > 3000000.0)
-			{
-				double ratio = pixels / 3000000.0;
-				scaling *= sqrt(ratio);
-			}
-			double remainingScale = scaling / preScale;
-			double minRemain = (preScale > 1.0) ? 1.02 : 1.0;
-			if (remainingScale > minRemain && pixm.createLowRes(remainingScale))
-			{
-				pixm.imgInfo.lowResScale = scaling;
-				pixm.saveCache(imgcache);
-			}
-			else if (preScale > 1.0)
-			{
-				pixm.imgInfo.lowResScale = preScale;
-				pixm.saveCache(imgcache);
-			}
-			else
-				pixm.imgInfo.lowResScale = 1.0;
+			if (pixm.applyLowResPreview(OrigW, OrigH) && imgcache)
+				pixm.saveCache(*imgcache);
 		}
 	}
 	if (imageIsAvailable && m_Doc->viewAsPreview)
@@ -10411,7 +10476,7 @@ void PageItem::adjustPictScale()
 	double xs = m_width / static_cast<double>(OrigW);
 	double ys = m_height / static_cast<double>(OrigH);
 	double imgXOffs = m_imageXOffset;
-	double imgYOffs = m_imageYOffset; 
+	double imgYOffs = m_imageYOffset;
 	double imageRot = fmod(m_imageRotation, 360);
 	if (imageRot != 0.0)
 	{
@@ -10561,16 +10626,16 @@ QRect PageItem::getRedrawBounding(double viewScale) const
 {
 	double maxLineWidth = qMax(m_lineWidth, m_oldLineWidth);
 	QRectF boundingRect(-maxLineWidth / 2.0 - 5 / viewScale,
-	                    -maxLineWidth / 2.0 - 5 / viewScale,
-	                    BoundingW + maxLineWidth + 10 / viewScale,
-	                    BoundingH + maxLineWidth + 10 / viewScale);
+						-maxLineWidth / 2.0 - 5 / viewScale,
+						BoundingW + maxLineWidth + 10 / viewScale,
+						BoundingH + maxLineWidth + 10 / viewScale);
 	QTransform t = getTransform();
 	boundingRect = t.mapRect(boundingRect);
 
 	QRectF redrawBoundingF((boundingRect.x() - m_Doc->minCanvasCoordinate.x()) * viewScale,
-	                       (boundingRect.y() - m_Doc->minCanvasCoordinate.y()) * viewScale,
-	                        boundingRect.width() * viewScale,
-	                        boundingRect.height() * viewScale);
+						   (boundingRect.y() - m_Doc->minCanvasCoordinate.y()) * viewScale,
+							boundingRect.width() * viewScale,
+							boundingRect.height() * viewScale);
 	redrawBoundingF = redrawBoundingF.normalized();
 
 	int x = floor(redrawBoundingF.left());

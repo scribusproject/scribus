@@ -8,6 +8,7 @@ for which a new license (GPL+exception) is in place.
 #ifndef SCLCMS2COLORPROFILEIMPL_H
 #define SCLCMS2COLORPROFILEIMPL_H
 
+#include <QMutex>
 #include <QString>
 
 #include "lcms2.h"
@@ -37,6 +38,7 @@ public:
 
 protected:
 	cmsHPROFILE     m_profileHandle { nullptr };
+	mutable QMutex  m_descMutex;
 	mutable QString m_productDescription;
 
 	void closeProfile(void);

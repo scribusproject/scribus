@@ -13,6 +13,7 @@ for which a new license (GPL+exception) is in place.
 
 #include <QDir>
 #include <QFile>
+#include <QMutexLocker>
 
 #include "sclcms2colormgmtengineimpl.h"
 #include "sclcms2colorprofileimpl.h"
@@ -24,6 +25,7 @@ for which a new license (GPL+exception) is in place.
 
 QSharedPointer<ScColorProfileCache>  ScLcms2ColorMgmtEngineImpl::m_profileCache;
 QSharedPointer<ScColorTransformPool> ScLcms2ColorMgmtEngineImpl::m_transformPool;
+QMutex ScLcms2ColorMgmtEngineImpl::m_lcmsMutex;
 
 ScLcms2ColorMgmtEngineImpl::ScLcms2ColorMgmtEngineImpl()
 	: ScColorMgmtEngineData("Littlecms v2", 1)
@@ -140,6 +142,7 @@ QList<ScColorProfileInfo> ScLcms2ColorMgmtEngineImpl::getAvailableProfileInfo(co
 
 ScColorProfile ScLcms2ColorMgmtEngineImpl::openProfileFromFile(ScColorMgmtEngine& engine, const QString& filePath)
 {
+	QMutexLocker locker(&m_lcmsMutex);
 	// Search profile in profile cache first
 	ScColorProfile profile = m_profileCache->profile(filePath);
 	if (!profile.isNull())
@@ -175,6 +178,7 @@ ScColorProfile ScLcms2ColorMgmtEngineImpl::openProfileFromFile(ScColorMgmtEngine
 
 ScColorProfile ScLcms2ColorMgmtEngineImpl::openProfileFromMem(ScColorMgmtEngine& engine, const QByteArray& data)
 {
+	QMutexLocker locker(&m_lcmsMutex);
 	ScColorProfile profile;
 	cmsHPROFILE	lcmsProf = cmsOpenProfileFromMem((const void *) data.data(), data.size());
 	if (lcmsProf)
@@ -196,6 +200,7 @@ ScColorProfile ScLcms2ColorMgmtEngineImpl::openProfileFromMem(ScColorMgmtEngine&
 
 ScColorProfile ScLcms2ColorMgmtEngineImpl::createProfile_sRGB(ScColorMgmtEngine& engine)
 {
+	QMutexLocker locker(&m_lcmsMutex);
 	QString internalProfilePath("memprofile://Internal sRGB profile");
 	ScColorProfile profile = m_profileCache->profile(internalProfilePath);
 	if (!profile.isNull())
@@ -219,6 +224,7 @@ ScColorProfile ScLcms2ColorMgmtEngineImpl::createProfile_sRGB(ScColorMgmtEngine&
 
 ScColorProfile ScLcms2ColorMgmtEngineImpl::createProfile_Lab(ScColorMgmtEngine& engine)
 {
+	QMutexLocker locker(&m_lcmsMutex);
 	QString internalProfilePath("memprofile://Internal Lab profile");
 	ScColorProfile profile = m_profileCache->profile(internalProfilePath);
 	if (!profile.isNull())
@@ -266,6 +272,8 @@ ScColorTransform ScLcms2ColorMgmtEngineImpl::createTransform(ScColorMgmtEngine& 
 		strategyFlags |= Ctf_BlackPointCompensation;
 	if (m_strategy.useBlackPreservation())
 		strategyFlags |= Ctf_BlackPreservation;
+
+	QMutexLocker locker(&m_lcmsMutex);
 
 	ScColorTransformInfo transInfo;
 	transInfo.inputProfile  = inputProfile.productDescription();
@@ -342,6 +350,8 @@ ScColorTransform ScLcms2ColorMgmtEngineImpl::createProofingTransform(ScColorMgmt
 		strategyFlags |= Ctf_BlackPointCompensation;
 	if (m_strategy.useBlackPreservation())
 		strategyFlags |= Ctf_BlackPreservation;
+
+	QMutexLocker locker(&m_lcmsMutex);
 
 	ScColorTransformInfo transInfo;
 	transInfo.inputProfile    = inputProfile.productDescription();
@@ -431,6 +441,8 @@ cmsUInt32Number ScLcms2ColorMgmtEngineImpl::translateFlagsToLcmsFlags(long flags
 		lFlags |= cmsFLAGS_SOFTPROOFING;
 	if (flags & Ctf_GamutCheck)
 		lFlags |= cmsFLAGS_GAMUTCHECK;
+	if (flags & Ctf_NoCache)
+		lFlags |= cmsFLAGS_NOCACHE;
 	return lFlags;
 }
 

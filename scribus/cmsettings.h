@@ -57,6 +57,9 @@ class SCRIBUS_API CMSettings
 		bool useOutputProfile() const { return !m_outputProfile.isNull(); }
 		void setOutputProfile(const ScColorProfile& prof) { m_outputProfile = prof; }
 
+		bool noCacheTransform() const { return m_noCacheTransform; }
+		void setNoCacheTransform(bool noCache) { m_noCacheTransform = noCache; }
+
 		bool useColorManagement() const;
 
 		QString defaultMonitorProfile() const;
@@ -95,6 +98,7 @@ class SCRIBUS_API CMSettings
 		bool           m_colorManagementAllowed {true};
 		bool           m_softProofingAllowed {false};
 		bool           m_useEmbeddedProfile {false};
+		bool           m_noCacheTransform {false};
 		QString        m_ProfileName;
 		eRenderIntent  m_Intent;
 		ScColorProfile m_outputProfile;

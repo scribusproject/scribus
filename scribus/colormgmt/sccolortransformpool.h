@@ -9,6 +9,7 @@ for which a new license (GPL+exception) is in place.
 #define SCCOLORTRANSFORMPOOL_H
 
 #include <QList>
+#include <QMutex>
 #include <QWeakPointer>
 #include "sccolormgmtstructs.h"
 #include "sccolortransform.h"
@@ -28,6 +29,9 @@ public:
 	ScColorTransform findTransform(const ScColorTransformInfo& info) const;
 
 private:
+	ScColorTransform findTransformUnlocked(const ScColorTransformInfo& info) const;
+
+	mutable QMutex m_mutex;
 	int m_engineID { 0 };
 	QList< QWeakPointer<ScColorTransformData> > m_pool;
 };

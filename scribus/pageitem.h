@@ -67,6 +67,7 @@ class ResourceCollection;
 class ScPainter;
 class ScribusDoc;
 class SimpleState;
+class ScImageCacheProxy;
 class UndoManager;
 class UndoState;
 
@@ -1249,11 +1250,32 @@ public: // Start public functions
 	 */
 	void togglePrintEnabled();
 
+	struct PreloadedImage
+	{
+		ScImage image;
+		int origW { 0 };
+		int origH { 0 };
+		int lowResTypeBack { 0 };
+		bool loaded { false };
+		bool lowResApplied { false };
+	};
+
 	/**
 	 * @brief Load an image into an image frame, moved from ScribusView
 	 * @return True if load succeeded
 	 */
 	virtual bool loadImage(const QString& filename, bool reload, int gsResolution=-1, bool showMsg = false);
+
+	/**
+	 * @brief Pure CPU/I/O worker-thread image decode, ICC transform, and low-res downscale.
+	 * Does not mutate this PageItem, m_Doc, fileWatcher, or any GUI state.
+	 */
+	bool preloadImageWorker(const QString& filename, int gsResolution, PreloadedImage& out) const;
+
+	/**
+	 * @brief Finalize a preloaded image on the main thread (swaps pixm, sets metadata/scale/duotone).
+	 */
+	bool finishLoadImage(const QString& filename, PreloadedImage& preloaded, bool reload);
 
 	/**
 	 * @brief Connect the item's signals to the GUI, primarily the Properties palette, also some to ScMW
@@ -1937,6 +1959,7 @@ private:	// Start private functions
 	 * @sa loadImage()
 	 */
 	QString getImageEffectsModifier() const;
+	bool finalizeLoadedImage(const QString& filename, bool reload, QString clPath, int lowResTypeBack, int origW, int origH, bool fromCache, bool lowResApplied, ScImageCacheProxy* imgcache);
 
 			// End private functions
 

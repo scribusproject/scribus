@@ -50,7 +50,8 @@ enum eColorTransformFlags
 	Ctf_BlackPointCompensation = 1,
 	Ctf_BlackPreservation      = 2,
 	Ctf_Softproofing           = 4,
-	Ctf_GamutCheck             = 8
+	Ctf_GamutCheck             = 8,
+	Ctf_NoCache                = 16
 };
 
 enum eRenderIntent

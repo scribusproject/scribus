@@ -24,8 +24,6 @@ private:
 	bool m_useRawImage { true };
 	int layerCount { 0 };
 	
-	static inline bool gm_initialized { false };
-	
 	QString blendModeToString(int compositeOp);
 	int blendModeToInt(const QString& compositeOp);
 	

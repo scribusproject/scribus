@@ -75,6 +75,10 @@ find_package(Qt6 ${QT_MIN_VERSION} REQUIRED COMPONENTS Core)
 add_definitions(${Qt6Core_DEFINITIONS})
 include_directories(${Qt6Core_INCLUDE_DIRS})
 
+find_package(Qt6 ${QT_MIN_VERSION} REQUIRED COMPONENTS Concurrent)
+include_directories(${Qt6Concurrent_INCLUDE_DIRS})
+add_definitions(${Qt6Concurrent_DEFINITIONS})
+
 find_package(Qt6 ${QT_MIN_VERSION} REQUIRED COMPONENTS Core5Compat)
 include_directories(${Qt6Core5Compat_INCLUDE_DIRS})
 add_definitions(${Qt6Core5Compat_DEFINITIONS})

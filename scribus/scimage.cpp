@@ -1160,6 +1160,37 @@ void ScImage::swapRGBA()
 	}
 }
 
+// Scale the image down for the low resolution preview selected in imgInfo.lowResType.
+// Returns true if the image was scaled down or was already pre-scaled, so the image cache should be updated
+bool ScImage::applyLowResPreview(int origW, int origH)
+{
+	double preScale = imgInfo.lowResScale;
+	double scaling = imgInfo.xres / 36.0;
+	if (imgInfo.lowResType == 1)
+		scaling = imgInfo.xres / 72.0;
+	// Prevent exagerately large images when using low res preview modes
+	double pixels = (static_cast<double>(origW) * static_cast<double>(origH)) / (scaling * scaling);
+	if (pixels > 3000000.0)
+	{
+		double ratio = pixels / 3000000.0;
+		scaling *= sqrt(ratio);
+	}
+	double remainingScale = scaling / preScale;
+	double minRemain = (preScale > 1.0) ? 1.02 : 1.0;
+	if (remainingScale > minRemain && createLowRes(remainingScale))
+	{
+		imgInfo.lowResScale = scaling;
+		return true;
+	}
+	if (preScale > 1.0)
+	{
+		imgInfo.lowResScale = preScale;
+		return true;
+	}
+	imgInfo.lowResScale = 1.0;
+	return false;
+}
+
 bool ScImage::createLowRes(double scale)
 {
 	int w = qRound(width() / scale);
@@ -2407,7 +2438,7 @@ bool ScImage::loadPicture(const QString & fn, int page, const CMSettings& cmSett
 				{
 					imgInfo.profileName = cmSettings.profileName();
 				//	inputProfIsEmbedded = true;
-					profilePath = ScCore->InputProfilesCMYK[imgInfo.profileName].file;
+					profilePath = ScCore->InputProfilesCMYK.value(imgInfo.profileName).file;
 					inputProf =  cmSettings.doc()->colorEngine.openProfileFromFile(profilePath);
 				}
 				else
@@ -2422,7 +2453,7 @@ bool ScImage::loadPicture(const QString & fn, int page, const CMSettings& cmSett
 			else if (ScCore->InputProfiles.contains(cmSettings.profileName()) && (cmSettings.profileName() != cmSettings.doc()->cmsSettings().DefaultImageRGBProfile))
 			{
 				imgInfo.profileName = cmSettings.profileName();
-				profilePath = ScCore->InputProfiles[imgInfo.profileName].file;
+				profilePath = ScCore->InputProfiles.value(imgInfo.profileName).file;
 			//	inputProfIsEmbedded = true;
 				inputProf = cmSettings.doc()->colorEngine.openProfileFromFile(profilePath);
 			}
@@ -2473,6 +2504,8 @@ bool ScImage::loadPicture(const QString & fn, int page, const CMSettings& cmSett
 		}
 		if (!cmSettings.useColorManagement() || cmSettings.useBlackPoint())
 			cmsFlags |= Ctf_BlackPointCompensation;
+		if (cmSettings.noCacheTransform())
+			cmsFlags |= Ctf_NoCache;
 		switch (reqType)
 		{
 		case CMYKData: // CMYK
@@ -2486,7 +2519,7 @@ bool ScImage::loadPicture(const QString & fn, int page, const CMSettings& cmSett
 		case RGBData: // RGB
 			if (cmSettings.useColorManagement() && cmSettings.doSoftProofing())
 			{
-				if ((imgInfo.profileName == cmSettings.defaultImageRGBProfile()) || (imgInfo.profileName == cmSettings.defaultImageCMYKProfile()))
+				if (!cmSettings.noCacheTransform() && ((imgInfo.profileName == cmSettings.defaultImageRGBProfile()) || (imgInfo.profileName == cmSettings.defaultImageCMYKProfile())))
 				{
 					if (isCMYK && (inputProfFormat == Format_CMYK_8))
 						xform = cmSettings.cmykImageProofingTransform();

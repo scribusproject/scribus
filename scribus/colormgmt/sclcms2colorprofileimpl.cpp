@@ -5,6 +5,8 @@ a copyright and/or license notice that predates the release of Scribus 1.3.2
 for which a new license (GPL+exception) is in place.
 */
 
+#include <QMutexLocker>
+
 #include "sclcms2colorprofileimpl.h"
 #include "sclcms2colormgmtengineimpl.h"
 #include <cstdlib>
@@ -81,6 +83,7 @@ bool ScLcms2ColorProfileImpl::isSuitableForOutput() const
 
 QString ScLcms2ColorProfileImpl::productDescription() const
 {
+	QMutexLocker locker(&m_descMutex);
 	if (!m_productDescription.isEmpty())
 		return m_productDescription;
 

@@ -84,6 +84,7 @@ public:
 
 	// Generate a low res image for user preview
 	bool createLowRes(double scale);
+	bool applyLowResPreview(int origW, int origH);
 
 	// Scale this image in-place
 	void scaleImage(int width, int height);

@@ -187,6 +187,7 @@ set(SCRIBUS_SOURCES
 	scgtplugin.cpp
 	schelptreemodel.cpp
 	scimage.cpp
+	scimagebatchloader.cpp
 	scimagecacheproxy.cpp
 	scimagecachedir.cpp
 	scimagecachefile.cpp

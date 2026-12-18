@@ -28,13 +28,17 @@ void ScImgDataLoader_GMagick::initSupportedFormatList()
 }
 
 
+static bool doInitializeMagick()
+{
+	InitializeMagick(nullptr); //TODO: Get path
+	return true;
+}
+
 void ScImgDataLoader_GMagick::initGraphicsMagick()
 {
-	if (!gm_initialized)
-	{
-		InitializeMagick(0); //TODO: Get path
-		gm_initialized = true;
-	}
+	// Initialised once, even when images are loaded on several threads
+	static const bool initialized = doInitializeMagick();
+	Q_UNUSED(initialized);
 }
 
 

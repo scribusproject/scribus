@@ -25,6 +25,13 @@ static void TagExtender(TIFF *tiff)
 	TIFFMergeFieldInfo(tiff, xtiffFieldInfo, sizeof (xtiffFieldInfo) / sizeof (xtiffFieldInfo[0]));
 }
 
+static void registerTiffTagExtender()
+{
+	// Registered once, even when images are loaded on several threads
+	static const TIFFExtendProc previous = TIFFSetTagExtender(TagExtender);
+	Q_UNUSED(previous);
+}
+
 ScImgDataLoader_TIFF::ScImgDataLoader_TIFF()
 {
 	initSupportedFormatList();
@@ -44,7 +51,7 @@ void ScImgDataLoader_TIFF::loadEmbeddedProfile(const QString& fn, int /*page*/)
 	if (!QFile::exists(fn))
 		return;
 
-	TIFFSetTagExtender(TagExtender);
+	registerTiffTagExtender();
 	TIFF* tif = TIFFOpen(fn.toLocal8Bit(), "r");
 	if (!tif)
 		return;
@@ -125,7 +132,7 @@ int ScImgDataLoader_TIFF::getLayers(const QString& fn, int /*page*/)
 	int layerNum = 1;
 	int test;
 	struct PSDLayer lay;
-	TIFFSetTagExtender(TagExtender);
+	registerTiffTagExtender();
 	TIFF* tif = TIFFOpen(fn.toLocal8Bit(), "r");
 	if (!tif)
 		return layerNum;
@@ -165,7 +172,7 @@ bool ScImgDataLoader_TIFF::testAlphaChannelAvailability(const QString& fn, int /
 		fo.close();
 	}
 
-	TIFFSetTagExtender(TagExtender);
+	registerTiffTagExtender();
 	TIFF* tif = TIFFOpen(fn.toLocal8Bit(), "r");
 	if (!tif)
 		return false;
@@ -703,7 +710,7 @@ bool ScImgDataLoader_TIFF::loadPicture(const QString& fn, int page, int res, boo
 	m_imageInfoRecord.type = ImageTypeTIF;
 	getLayers(fn, page);
 
-	TIFFSetTagExtender(TagExtender);
+	registerTiffTagExtender();
 	TIFF* tif = TIFFOpen(fn.toLocal8Bit(), "r");
 	if (!tif)
 		return false;

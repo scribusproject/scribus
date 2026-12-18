@@ -93,6 +93,7 @@ for which a new license (GPL+exception) is in place.
 #include "prefsmanager.h"
 #include "resourcecollection.h"
 #include "sccolorengine.h"
+#include "scimagebatchloader.h"
 #include "scpage.h"
 #include "scraction.h"
 #include "scribusXml.h"
@@ -10829,72 +10830,84 @@ void ScribusDoc::updatePictDir(const QString& name)
 }
 
 //CB Same as updatePict apart from the name checking, this should be able to be removed
+static bool needsPictureRecalc(const PageItem* item, int recalcFlags)
+{
+	if (!item->imageIsAvailable)
+		return false;
+	if (recalcFlags & (ScribusDoc::RecalcPicRes_ImageWithEffectsOnly | ScribusDoc::RecalcPicRes_ImageWithColorEffectsOnly))
+	{
+		if (item->effectsInUse.count() <= 0)
+			return false;
+	}
+	if (recalcFlags & ScribusDoc::RecalcPicRes_ImageWithColorEffectsOnly)
+	{
+		if (!item->effectsInUse.useColorEffect())
+			return false;
+	}
+	return true;
+}
+
 void ScribusDoc::recalcPicturesRes(int recalcFlags)
 {
-	int imageCount = 0;
-	int progress = 0;
-	PageItemIterator itemIt;
 	ScGuardedPtr<ScribusDoc> docPtr = guardedPtr();
 	QList<PageItem*> frameItemList = FrameItems.values();
+	PageItemIterator itemIt;
 
+	// Same order as before: document items, master items, inline frames, pattern items
+	QList<PageItem*> items;
 	for (itemIt.begin(DocItems); *itemIt; ++itemIt)
 	{
-		const PageItem *currItem = *itemIt;
-		if (currItem->imageIsAvailable)
-			imageCount++;
+		if (needsPictureRecalc(*itemIt, recalcFlags))
+			items.append(*itemIt);
 	}
 	for (itemIt.begin(MasterItems); *itemIt; ++itemIt)
 	{
-		const PageItem *currItem = *itemIt;
-		if (currItem->imageIsAvailable)
-			imageCount++;
+		if (needsPictureRecalc(*itemIt, recalcFlags))
+			items.append(*itemIt);
 	}
 	for (itemIt.begin(frameItemList); *itemIt; ++itemIt)
 	{
-		const PageItem *currItem = *itemIt;
-		if (currItem->imageIsAvailable)
-			imageCount++;
+		if (needsPictureRecalc(*itemIt, recalcFlags))
+			items.append(*itemIt);
 	}
-	auto patternConstEnd = docPatterns.constEnd();
-	for (auto patIt = docPatterns.constBegin(); patIt != patternConstEnd; ++patIt)
+	for (auto patIt = docPatterns.begin(); patIt != docPatterns.end(); ++patIt)
 	{
-		const ScPattern& pa = patIt.value();
-		for (itemIt.begin(pa.items); *itemIt; ++itemIt)
+		for (itemIt.begin(patIt.value().items); *itemIt; ++itemIt)
 		{
-			const PageItem *currItem = *itemIt;
-			if (currItem->imageIsAvailable)
-				imageCount++;
+			if (needsPictureRecalc(*itemIt, recalcFlags))
+				items.append(*itemIt);
 		}
 	}
 
-	if (imageCount <= 0)
+	if (items.isEmpty())
 		return;
 
 	m_ScMW->mainWindowProgressBar->reset();
-	m_ScMW->mainWindowProgressBar->setMaximum((imageCount > 0) ? imageCount : 1);
+	m_ScMW->mainWindowProgressBar->setMaximum(items.count());
 
-	for (itemIt.begin(DocItems); *itemIt; ++itemIt)
+	// Decode the images that allow it in parallel, the others are reloaded one by one below
+	ScImageBatchLoader imageBatch;
+	QList<int> batchIndex(items.count(), -1);
+	for (int i = 0; i < items.count(); ++i)
 	{
-		PageItem *currItem = *itemIt;
-		if (!currItem->imageIsAvailable)
-			continue;
-		if (recalcFlags & (RecalcPicRes_ImageWithEffectsOnly | RecalcPicRes_ImageWithColorEffectsOnly))
-		{
-			if (currItem->effectsInUse.count() <= 0)
-				continue;
-		}
-		if (recalcFlags & RecalcPicRes_ImageWithColorEffectsOnly)
-		{
-			if (!currItem->effectsInUse.useColorEffect())
-				continue;
-		}
+		PageItem* currItem = items.at(i);
+		if (recalcFlags & RecalcPicRes_ApplyNewRes)
+			currItem->pixm.imgInfo.lowResType = m_docPrefsData.itemToolPrefs.imageLowResType;
+		if (ScImageBatchLoader::canLoadInParallel(currItem))
+			batchIndex[i] = imageBatch.add(currItem);
+	}
+	imageBatch.load();
+
+	for (int i = 0; i < items.count(); ++i)
+	{
+		PageItem* currItem = items.at(i);
 		bool fho = currItem->imageFlippedH();
 		bool fvo = currItem->imageFlippedV();
 		double imgX = currItem->imageXOffset();
 		double imgY = currItem->imageYOffset();
-		if (recalcFlags & RecalcPicRes_ApplyNewRes)
-			currItem->pixm.imgInfo.lowResType = m_docPrefsData.itemToolPrefs.imageLowResType;
-		if (currItem->isLatexFrame())
+		if (batchIndex.at(i) >= 0)
+			imageBatch.finish(batchIndex.at(i), true);
+		else if (currItem->isLatexFrame())
 			currItem->asLatexFrame()->rerunApplication(false);
 		else
 			loadPict(currItem->Pfile, currItem, true);
@@ -10903,125 +10916,17 @@ void ScribusDoc::recalcPicturesRes(int recalcFlags)
 		currItem->setImageXOffset(imgX);
 		currItem->setImageYOffset(imgY);
 		currItem->adjustPictScale();
-		progress++;
-		m_ScMW->mainWindowProgressBar->setValue(progress);
+		m_ScMW->mainWindowProgressBar->setValue(i + 1);
 		QApplication::processEvents(QEventLoop::ExcludeUserInputEvents);
-		if (!docPtr) return;
+		if (!docPtr)
+			return;
 	}
 
-	for (itemIt.begin(MasterItems); *itemIt; ++itemIt)
-	{
-		PageItem *currItem = *itemIt;
-		if (!currItem->imageIsAvailable)
-			continue;
-		if (recalcFlags & (RecalcPicRes_ImageWithEffectsOnly | RecalcPicRes_ImageWithColorEffectsOnly))
-		{
-			if (currItem->effectsInUse.count() <= 0)
-				continue;
-		}
-		if (recalcFlags & RecalcPicRes_ImageWithColorEffectsOnly)
-		{
-			if (!currItem->effectsInUse.useColorEffect())
-				continue;
-		}
-		bool fho = currItem->imageFlippedH();
-		bool fvo = currItem->imageFlippedV();
-		double imgX = currItem->imageXOffset();
-		double imgY = currItem->imageYOffset();
-		if (recalcFlags & RecalcPicRes_ApplyNewRes)
-			currItem->pixm.imgInfo.lowResType = m_docPrefsData.itemToolPrefs.imageLowResType;
-		if (currItem->isLatexFrame())
-			currItem->asLatexFrame()->rerunApplication(false);
-		else
-			loadPict(currItem->Pfile, currItem, true);
-		currItem->setImageFlippedH(fho);
-		currItem->setImageFlippedV(fvo);
-		currItem->setImageXOffset(imgX);
-		currItem->setImageYOffset(imgY);
-		currItem->adjustPictScale();
-		progress++;
-		m_ScMW->mainWindowProgressBar->setValue(progress);
-		QApplication::processEvents(QEventLoop::ExcludeUserInputEvents);
-		if (!docPtr) return;
-	}
-
-	for (itemIt.begin(frameItemList); *itemIt; ++itemIt)
-	{
-		PageItem *currItem = *itemIt;
-		if (!currItem->imageIsAvailable)
-			continue;
-		if (recalcFlags & (RecalcPicRes_ImageWithEffectsOnly | RecalcPicRes_ImageWithColorEffectsOnly))
-		{
-			if (currItem->effectsInUse.count() <= 0)
-				continue;
-		}
-		if (recalcFlags & RecalcPicRes_ImageWithColorEffectsOnly)
-		{
-			if (!currItem->effectsInUse.useColorEffect())
-				continue;
-		}
-		bool fho = currItem->imageFlippedH();
-		bool fvo = currItem->imageFlippedV();
-		double imgX = currItem->imageXOffset();
-		double imgY = currItem->imageYOffset();
-		if (recalcFlags & RecalcPicRes_ApplyNewRes)
-			currItem->pixm.imgInfo.lowResType = m_docPrefsData.itemToolPrefs.imageLowResType;
-		if (currItem->isLatexFrame())
-			currItem->asLatexFrame()->rerunApplication(false);
-		else
-			loadPict(currItem->Pfile, currItem, true);
-		currItem->setImageFlippedH(fho);
-		currItem->setImageFlippedV(fvo);
-		currItem->setImageXOffset(imgX);
-		currItem->setImageYOffset(imgY);
-		currItem->adjustPictScale();
-		progress++;
-		m_ScMW->mainWindowProgressBar->setValue(progress);
-		QApplication::processEvents(QEventLoop::ExcludeUserInputEvents);
-		if (!docPtr) return;
-	}
-
-	auto patternEnd = docPatterns.end();
-	for (auto patIt = docPatterns.begin(); patIt != patternEnd; ++patIt)
+	for (auto patIt = docPatterns.begin(); patIt != docPatterns.end(); ++patIt)
 	{
 		ScPattern& pa = patIt.value();
 		if (pa.items.count() <= 0)
 			continue;
-		for (itemIt.begin(pa.items); *itemIt; ++itemIt)
-		{
-			PageItem *currItem = *itemIt;
-			if (!currItem->imageIsAvailable)
-				continue;
-			if (recalcFlags & (RecalcPicRes_ImageWithEffectsOnly | RecalcPicRes_ImageWithColorEffectsOnly))
-			{
-				if (currItem->effectsInUse.count() <= 0)
-					continue;
-			}
-			if (recalcFlags & RecalcPicRes_ImageWithColorEffectsOnly)
-			{
-				if (!currItem->effectsInUse.useColorEffect())
-					continue;
-			}
-			bool fho = currItem->imageFlippedH();
-			bool fvo = currItem->imageFlippedV();
-			double imgX = currItem->imageXOffset();
-			double imgY = currItem->imageYOffset();
-			if (recalcFlags & RecalcPicRes_ApplyNewRes)
-				currItem->pixm.imgInfo.lowResType = m_docPrefsData.itemToolPrefs.imageLowResType;
-			if (currItem->isLatexFrame())
-				currItem->asLatexFrame()->rerunApplication(false);
-			else
-				loadPict(currItem->Pfile, currItem, true);
-			currItem->setImageFlippedH(fho);
-			currItem->setImageFlippedV(fvo);
-			currItem->setImageXOffset(imgX);
-			currItem->setImageYOffset(imgY);
-			currItem->adjustPictScale();
-			progress++;
-			m_ScMW->mainWindowProgressBar->setValue(progress);
-			QApplication::processEvents(QEventLoop::ExcludeUserInputEvents);
-			if (!docPtr) return;
-		}
 		PageItem *ite = pa.items.at(0);
 		double minx =  std::numeric_limits<double>::max();
 		double miny =  std::numeric_limits<double>::max();
@@ -11037,6 +10942,9 @@ void ScribusDoc::recalcPicturesRes(int recalcFlags)
 	}
 	regionsChanged()->update(QRectF());
 	changed();
+	// loadPict() does this per frame, the frames finished from the batch need it once
+	if (!imageBatch.isEmpty())
+		changedPagePreview();
 	m_ScMW->mainWindowProgressBar->reset();
 }
 

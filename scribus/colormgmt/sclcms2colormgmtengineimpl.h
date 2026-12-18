@@ -10,6 +10,8 @@ for which a new license (GPL+exception) is in place.
 
 #include <stdexcept>
 
+#include <QMutex>
+
 #include "lcms2.h"
 #include "sccolormgmtenginedata.h"
 #include "sccolorprofilecache.h"
@@ -53,6 +55,9 @@ protected:
 
 	// Color transform cache
 	static QSharedPointer<ScColorTransformPool> m_transformPool;
+
+	// Serializes profile/transform cache lookup + LCMS2 creation on shared handles
+	static QMutex m_lcmsMutex;
 
 	static cmsUInt32Number translateFlagsToLcmsFlags(long flags);
 	static cmsUInt32Number translateFormatToLcmsFormat(eColorFormat format);
