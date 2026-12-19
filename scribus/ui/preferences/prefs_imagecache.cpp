@@ -18,7 +18,7 @@ Prefs_ImageCache::Prefs_ImageCache(QWidget* parent, ScribusDoc* /*doc*/)
 	setupUi(this);
 	languageChange();
 
-	m_caption = tr("Image Cache");
+	m_caption = tr("Image Loading");
 	m_icon = "image-x-generic";
 }
 
@@ -28,6 +28,8 @@ void Prefs_ImageCache::languageChange()
 	cacheSizeLimitSpinBox->setToolTip( "<qt>"+ tr("Limit the total size of all files in the image cache directory to this amount")+"</qt>" );
 	cacheEntryLimitSpinBox->setToolTip( "<qt>" + tr( "Limit the number of cache entries to this number" ) + "</qt>" );
 	compressionLevelSpinBox->setToolTip( "<qt>" + tr( "Set the level of compression for images in the cache. Higher values result in smaller cache files but also make writes to the cache slower." ) + "</qt>" );
+	loadingThreadsSpinBox->setToolTip( "<qt>" + tr( "Maximum number of images decoded at the same time when opening documents, dropping several images or changing the preview resolution. Automatic uses one thread per CPU core." ) + "</qt>" );
+	loadingMemorySpinBox->setToolTip( "<qt>" + tr( "Limit the memory used by images while they are decoded in parallel. Fewer images are decoded at the same time when the limit is reached. This does not limit the memory used by the image previews of a document." ) + "</qt>" );
 }
 
 void Prefs_ImageCache::restoreDefaults(struct ApplicationPrefs *prefsData)
@@ -36,6 +38,8 @@ void Prefs_ImageCache::restoreDefaults(struct ApplicationPrefs *prefsData)
 	cacheSizeLimitSpinBox->setValue(prefsData->imageCachePrefs.maxCacheSizeMiB);
 	cacheEntryLimitSpinBox->setValue(prefsData->imageCachePrefs.maxCacheEntries);
 	compressionLevelSpinBox->setValue(prefsData->imageCachePrefs.compressionLevel);
+	loadingThreadsSpinBox->setValue(prefsData->imageLoadingPrefs.maxThreads);
+	loadingMemorySpinBox->setValue(prefsData->imageLoadingPrefs.memoryLimitMiB);
 }
 
 void Prefs_ImageCache::saveGuiToPrefs(struct ApplicationPrefs *prefsData) const
@@ -44,5 +48,7 @@ void Prefs_ImageCache::saveGuiToPrefs(struct ApplicationPrefs *prefsData) const
 	prefsData->imageCachePrefs.maxCacheSizeMiB = cacheSizeLimitSpinBox->value();
 	prefsData->imageCachePrefs.maxCacheEntries = cacheEntryLimitSpinBox->value();
 	prefsData->imageCachePrefs.compressionLevel = compressionLevelSpinBox->value();
+	prefsData->imageLoadingPrefs.maxThreads = loadingThreadsSpinBox->value();
+	prefsData->imageLoadingPrefs.memoryLimitMiB = loadingMemorySpinBox->value();
 }
 

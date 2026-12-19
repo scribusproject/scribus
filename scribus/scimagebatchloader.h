@@ -11,6 +11,8 @@ for which a new license (GPL+exception) is in place.
 #include <QList>
 #include <QString>
 
+class QSemaphore;
+
 #include "scribusapi.h"
 #include "pageitem.h"
 
@@ -19,6 +21,8 @@ for which a new license (GPL+exception) is in place.
  *
  * Add the frames, call load() to decode all images on worker threads, then call
  * finish(), or ScribusDoc::loadPictFromBatch(), for each frame on the main thread.
+ * The number of threads and the memory used while decoding are limited by the
+ * image loading preferences.
  */
 class SCRIBUS_API ScImageBatchLoader
 {
@@ -57,12 +61,15 @@ private:
 		PageItem* item { nullptr };
 		QString filename;
 		int gsResolution { -1 };
+		QSemaphore* memoryBudget { nullptr };
+		int memoryLimitMiB { 0 };
 		PageItem::PreloadedImage preloaded;
 
 		void preload();
 	};
 
 	static bool isParallelSafeFormat(const QString& path);
+	static int estimatedDecodeMiB(const QString& path);
 
 	QList<Entry> m_entries;
 };

@@ -6,7 +6,11 @@ for which a new license (GPL+exception) is in place.
 */
 
 #include <QFileInfo>
+#include <QImageReader>
+#include <QSemaphore>
 #include <QStringList>
+#include <QThread>
+#include <QThreadPool>
 #include <QtConcurrent/QtConcurrentMap>
 
 #include "scimagebatchloader.h"
@@ -62,10 +66,38 @@ void ScImageBatchLoader::load()
 	if (m_entries.isEmpty())
 		return;
 
-	const int gsRes = PrefsManager::instance().gsResolution();
+	const PrefsManager& prefsManager = PrefsManager::instance();
+	const ImageLoadingPrefs& loadingPrefs = prefsManager.appPrefs.imageLoadingPrefs;
+
+	// Own pool, so that the thread limit does not affect other users of the global pool
+	QThreadPool pool;
+	pool.setMaxThreadCount((loadingPrefs.maxThreads > 0) ? loadingPrefs.maxThreads : QThread::idealThreadCount());
+
+	// Shared budget in MiB for the images being decoded at the same time
+	QSemaphore memoryBudget(loadingPrefs.memoryLimitMiB);
+
+	const int gsRes = prefsManager.gsResolution();
 	for (Entry& entry : m_entries)
+	{
 		entry.gsResolution = gsRes;
-	QtConcurrent::blockingMap(m_entries, &Entry::preload);
+		entry.memoryLimitMiB = loadingPrefs.memoryLimitMiB;
+		entry.memoryBudget = (loadingPrefs.memoryLimitMiB > 0) ? &memoryBudget : nullptr;
+	}
+	QtConcurrent::blockingMap(&pool, m_entries, &Entry::preload);
+	for (Entry& entry : m_entries)
+		entry.memoryBudget = nullptr;
+}
+
+// Rough peak memory for decoding an image: the full size image plus its color converted copy.
+// Images whose size cannot be read cheaply count as 100 MiB
+int ScImageBatchLoader::estimatedDecodeMiB(const QString& path)
+{
+	QImageReader reader(path);
+	QSize size = reader.size();
+	if (!size.isValid())
+		return 100;
+	qint64 bytes = static_cast<qint64>(size.width()) * size.height() * 4 * 2;
+	return static_cast<int>(qMax<qint64>(1, (bytes + 1048575) / 1048576));
 }
 
 bool ScImageBatchLoader::finish(int index, bool reload)
@@ -80,6 +112,16 @@ bool ScImageBatchLoader::finish(int index, bool reload)
 // Runs on a worker thread
 void ScImageBatchLoader::Entry::preload()
 {
+	// Wait until enough of the memory budget is free. An image larger than the whole
+	// budget takes all of it, so it is decoded on its own
+	int reservedMiB = 0;
+	if (memoryBudget)
+	{
+		reservedMiB = qMin(estimatedDecodeMiB(filename), memoryLimitMiB);
+		memoryBudget->acquire(reservedMiB);
+	}
+	QSemaphoreReleaser releaser(memoryBudget, reservedMiB);
+
 	try
 	{
 		item->preloadImageWorker(filename, gsResolution, preloaded);

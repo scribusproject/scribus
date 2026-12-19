@@ -492,6 +492,12 @@ struct ImageCachePrefs
 	int compressionLevel; //!< Cache image compression level (see QImage)
 };
 
+struct ImageLoadingPrefs
+{
+	int maxThreads;	//!< Maximum number of threads for loading images in parallel, 0 = one per CPU core
+	int memoryLimitMiB; //!< Memory limit for images being loaded in parallel in MiB, 0 = unlimited
+};
+
 struct ExperimentalFeaturePrefs
 {
 	bool notesEnabled; //!< Enable Notes
@@ -508,6 +514,7 @@ struct ApplicationPrefs
 	HyphenatorPrefs hyphPrefs;
 	SpellCheckPrefs spellCheckPrefs;
 	ImageCachePrefs imageCachePrefs;
+	ImageLoadingPrefs imageLoadingPrefs;
 	IndexPrefs indexPrefs;
 	ItemAttrPrefs itemAttrPrefs;
 	ItemToolPrefs itemToolPrefs;

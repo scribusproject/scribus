@@ -577,6 +577,8 @@ void PrefsManager::initDefaults()
 	appPrefs.imageCachePrefs.maxCacheSizeMiB = 1000;
 	appPrefs.imageCachePrefs.maxCacheEntries = 1000;
 	appPrefs.imageCachePrefs.compressionLevel = 1;
+	appPrefs.imageLoadingPrefs.maxThreads = 0;
+	appPrefs.imageLoadingPrefs.memoryLimitMiB = 0;
 	appPrefs.activePageSizes.clear();
 	appPrefs.activePageSizes = PagePresetManager::defaultSizesList();
 
@@ -1985,6 +1987,11 @@ bool PrefsManager::writePref(const QString& filePath)
 	icElem.setAttribute("MaximumCacheEntries", appPrefs.imageCachePrefs.maxCacheEntries);
 	icElem.setAttribute("CompressionLevel", appPrefs.imageCachePrefs.compressionLevel);
 	elem.appendChild(icElem);
+	// image loading
+	QDomElement ilElem = docu.createElement("ImageLoading");
+	ilElem.setAttribute("MaximumThreads", appPrefs.imageLoadingPrefs.maxThreads);
+	ilElem.setAttribute("MemoryLimitMiB", appPrefs.imageLoadingPrefs.memoryLimitMiB);
+	elem.appendChild(ilElem);
 	// active page sizes
 	QDomElement apsElem = docu.createElement("ActivePageSizes");
 	apsElem.setAttribute("Names", appPrefs.activePageSizes.join(";"));
@@ -2858,6 +2865,12 @@ bool PrefsManager::readPref(const QString& filePath)
 			appPrefs.imageCachePrefs.maxCacheSizeMiB = dc.attribute("MaximumCacheSizeMiB", "1000").toInt();
 			appPrefs.imageCachePrefs.maxCacheEntries = dc.attribute("MaximumCacheEntries", "1000").toInt();
 			appPrefs.imageCachePrefs.compressionLevel = dc.attribute("CompressionLevel", "1").toInt();
+		}
+		// image loading
+		if (dc.tagName() == "ImageLoading")
+		{
+			appPrefs.imageLoadingPrefs.maxThreads = qMax(0, dc.attribute("MaximumThreads", "0").toInt());
+			appPrefs.imageLoadingPrefs.memoryLimitMiB = qMax(0, dc.attribute("MemoryLimitMiB", "0").toInt());
 		}
 		// active page sizes
 		if (dc.tagName() == "ActivePageSizes")
