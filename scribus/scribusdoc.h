@@ -83,6 +83,7 @@ class ScribusView;
 class ScribusMainWindow;
 class ResourceCollection;
 struct PageSizeInfo;
+class ScImageBatchLoader;
 class ScPattern;
 class Serializer;
 class QProgressBar;
@@ -1022,6 +1023,12 @@ class SCRIBUS_API ScribusDoc : public QObject, public UndoObject, public Observa
 		 */
 		bool loadPict(const QString& fn, PageItem *pageItem, bool reload = false, bool showMsg = false);
 		/**
+		 * @brief Like loadPict(), for an image decoded in parallel by an ScImageBatchLoader
+		 * @param batch The batch, after ScImageBatchLoader::load()
+		 * @param index The frame's index in the batch
+		 */
+		bool loadPictFromBatch(ScImageBatchLoader& batch, int index, bool reload = false);
+		/**
 		 * \brief Handle image with color profiles
 		 * @param Pr profile
 		   @param PrCMYK cmyk profile
@@ -1635,6 +1642,9 @@ class SCRIBUS_API ScribusDoc : public QObject, public UndoObject, public Observa
 		void itemResizeToMargin(PageItem* item, int direction); //direction reflect enum numbers from Canvas::FrameHandle
 
 	private:
+		void prepareLoadPict(PageItem* pageItem, bool reload);
+		void completeLoadPict(PageItem* pageItem, bool reload, bool loaded);
+
 		UndoTransaction m_itemCreationTransaction;
 		UndoTransaction m_alignTransaction;
 

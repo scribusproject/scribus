@@ -15,11 +15,11 @@ for which a new license (GPL+exception) is in place.
 #include "scimagecachemanager.h"
 #include "util_formats.h"
 
-bool ScImageBatchLoader::canLoadInParallel(const PageItem* item)
+bool ScImageBatchLoader::canLoadInParallel(const PageItem* item, const QString& filename)
 {
 	if (!item->isImageFrame() || item->isLatexFrame() || item->isOSGFrame())
 		return false;
-	if (item->Pfile.isEmpty())
+	if (filename.isEmpty())
 		return false;
 	// The image cache is not safe to use from several threads
 	if (ScImageCacheManager::instance().enabled())
@@ -27,7 +27,7 @@ bool ScImageBatchLoader::canLoadInParallel(const PageItem* item)
 	// Layer requests are kept in the frame's own image, the worker starts from a fresh one
 	if (item->pixm.imgInfo.isRequest || !item->pixm.imgInfo.RequestProps.isEmpty())
 		return false;
-	return isParallelSafeFormat(item->Pfile);
+	return isParallelSafeFormat(filename);
 }
 
 bool ScImageBatchLoader::isParallelSafeFormat(const QString& path)
@@ -43,11 +43,11 @@ bool ScImageBatchLoader::isParallelSafeFormat(const QString& path)
 	return parallelSafeFormats.contains(ext);
 }
 
-int ScImageBatchLoader::add(PageItem* item)
+int ScImageBatchLoader::add(PageItem* item, const QString& filename)
 {
 	Entry entry;
 	entry.item = item;
-	entry.filename = item->Pfile;
+	entry.filename = filename;
 	m_entries.append(std::move(entry));
 	return m_entries.count() - 1;
 }

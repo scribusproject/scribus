@@ -18,21 +18,23 @@ for which a new license (GPL+exception) is in place.
  * @brief Loads the images of several image frames, decoding them in parallel.
  *
  * Add the frames, call load() to decode all images on worker threads, then call
- * finish() for each frame on the main thread, in the order they were added.
+ * finish(), or ScribusDoc::loadPictFromBatch(), for each frame on the main thread.
  */
 class SCRIBUS_API ScImageBatchLoader
 {
 public:
 	/**
-	 * @brief Returns true if the frame's image can be decoded on a worker thread
+	 * @brief Returns true if the image file can be decoded for this frame on a worker thread
 	 */
-	static bool canLoadInParallel(const PageItem* item);
+	static bool canLoadInParallel(const PageItem* item, const QString& filename);
 
 	/**
-	 * @brief Adds a frame whose image (item->Pfile) is to be loaded
+	 * @brief Adds a frame and the image file to load into it
 	 * @return The index to pass to finish()
 	 */
-	int add(PageItem* item);
+	int add(PageItem* item, const QString& filename);
+
+	PageItem* item(int index) const { return m_entries.at(index).item; }
 
 	void clear();
 	int count() const { return m_entries.count(); }

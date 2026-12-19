@@ -5904,47 +5904,54 @@ void ScribusDoc::setUsesAutomaticTextFrames(bool atf)
 
 bool ScribusDoc::loadPict(const QString& fn, PageItem *pageItem, bool reload, bool showMsg)
 {
-	if (!reload)
+	prepareLoadPict(pageItem, reload);
+	bool loaded = pageItem->loadImage(fn, reload, -1, showMsg);
+	completeLoadPict(pageItem, reload, loaded);
+	return loaded;
+}
+
+bool ScribusDoc::loadPictFromBatch(ScImageBatchLoader& batch, int index, bool reload)
+{
+	PageItem* pageItem = batch.item(index);
+	prepareLoadPict(pageItem, reload);
+	bool loaded = batch.finish(index, reload);
+	completeLoadPict(pageItem, reload, loaded);
+	return loaded;
+}
+
+void ScribusDoc::prepareLoadPict(PageItem* pageItem, bool reload)
+{
+	if (reload || !pageItem->imageIsAvailable)
+		return;
+	if (ScCore->fileWatcher->isWatching(pageItem->Pfile))
+		ScCore->fileWatcher->removeFile(pageItem->Pfile);
+	if (pageItem->isTempFile)
 	{
-		if (pageItem->imageIsAvailable)
-		{
-			if (ScCore->fileWatcher->isWatching(pageItem->Pfile))
-				ScCore->fileWatcher->removeFile(pageItem->Pfile);
-			if (pageItem->isTempFile)
-			{
-				QFile::remove(pageItem->Pfile);
-				pageItem->Pfile.clear();
-			}
-			pageItem->isInlineImage = false;
-			pageItem->isTempFile = false;
-		}
+		QFile::remove(pageItem->Pfile);
+		pageItem->Pfile.clear();
 	}
-	if (!pageItem->loadImage(fn, reload, -1, showMsg))
+	pageItem->isInlineImage = false;
+	pageItem->isTempFile = false;
+}
+
+void ScribusDoc::completeLoadPict(PageItem* pageItem, bool reload, bool loaded)
+{
+	if (!reload && m_hasGUI)
 	{
-		if (!reload)
-		{
-			if (m_hasGUI)
-			{
-				QFileInfo fi(pageItem->Pfile);
-				ScCore->fileWatcher->addDir(fi.absolutePath());
-			}
-		}
-		return false;
-	}
-	if (!reload)
-	{
-		if (m_hasGUI)
-		{
+		if (loaded)
 			ScCore->fileWatcher->addFile(pageItem->Pfile);
+		else
+		{
+			QFileInfo fi(pageItem->Pfile);
+			ScCore->fileWatcher->addDir(fi.absolutePath());
 		}
 	}
-	if (!isLoading())
+	if (loaded && !isLoading())
 	{
 		pageItem->update();
 		changed();
 		changedPagePreview();
 	}
-	return true;
 }
 
 
@@ -10893,8 +10900,8 @@ void ScribusDoc::recalcPicturesRes(int recalcFlags)
 		PageItem* currItem = items.at(i);
 		if (recalcFlags & RecalcPicRes_ApplyNewRes)
 			currItem->pixm.imgInfo.lowResType = m_docPrefsData.itemToolPrefs.imageLowResType;
-		if (ScImageBatchLoader::canLoadInParallel(currItem))
-			batchIndex[i] = imageBatch.add(currItem);
+		if (ScImageBatchLoader::canLoadInParallel(currItem, currItem->Pfile))
+			batchIndex[i] = imageBatch.add(currItem, currItem->Pfile);
 	}
 	imageBatch.load();
 
@@ -10906,7 +10913,7 @@ void ScribusDoc::recalcPicturesRes(int recalcFlags)
 		double imgX = currItem->imageXOffset();
 		double imgY = currItem->imageYOffset();
 		if (batchIndex.at(i) >= 0)
-			imageBatch.finish(batchIndex.at(i), true);
+			loadPictFromBatch(imageBatch, batchIndex.at(i), true);
 		else if (currItem->isLatexFrame())
 			currItem->asLatexFrame()->rerunApplication(false);
 		else
@@ -10942,9 +10949,6 @@ void ScribusDoc::recalcPicturesRes(int recalcFlags)
 	}
 	regionsChanged()->update(QRectF());
 	changed();
-	// loadPict() does this per frame, the frames finished from the batch need it once
-	if (!imageBatch.isEmpty())
-		changedPagePreview();
 	m_ScMW->mainWindowProgressBar->reset();
 }
 

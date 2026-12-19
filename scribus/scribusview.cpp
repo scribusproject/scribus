@@ -89,6 +89,7 @@ for which a new license (GPL+exception) is in place.
 #include "pageitem_textframe.h"
 #include "prefsmanager.h"
 #include "scclipboardprocessor.h"
+#include "scimagebatchloader.h"
 #include "scmimedata.h"
 #include "scpage.h"
 #include "scpainter.h"
@@ -657,6 +658,11 @@ void ScribusView::contentsDropEvent(QDropEvent *e)
 		{
 			int dropOffsetX = 0;
 			int dropOffsetY = 0;
+			// Create all frames first, so that their images can be decoded in parallel
+			QList<PageItem*> dropItems;
+			QStringList dropFiles;
+			QList<int> batchIndex;
+			ScImageBatchLoader imageBatch;
 			QList<QUrl> fileUrls = e->mimeData()->urls();
 			for (int a = 0; a < fileUrls.count(); a++)
 			{
@@ -670,7 +676,25 @@ void ScribusView::contentsDropEvent(QDropEvent *e)
 				int z = m_doc->itemAdd(PageItem::ImageFrame, PageItem::Unspecified, dropPosDoc.x() + dropOffsetX, dropPosDoc.y() + dropOffsetY, 1, 1, m_doc->itemToolPrefs().shapeLineWidth, m_doc->itemToolPrefs().imageFillColor, m_doc->itemToolPrefs().imageStrokeColor);
 				PageItem *item = m_doc->Items->at(z);
 				item->m_layerID = m_doc->activeLayer();
-				m_doc->loadPict(url.toLocalFile(), item);
+				QString fileName = url.toLocalFile();
+				dropItems.append(item);
+				dropFiles.append(fileName);
+				if (ScImageBatchLoader::canLoadInParallel(item, fileName))
+					batchIndex.append(imageBatch.add(item, fileName));
+				else
+					batchIndex.append(-1);
+				dropOffsetX += m_doc->opToolPrefs().dispX;
+				dropOffsetY += m_doc->opToolPrefs().dispY;
+			}
+			imageBatch.load();
+
+			for (int a = 0; a < dropItems.count(); a++)
+			{
+				PageItem *item = dropItems.at(a);
+				if (batchIndex.at(a) >= 0)
+					m_doc->loadPictFromBatch(imageBatch, batchIndex.at(a));
+				else
+					m_doc->loadPict(dropFiles.at(a), item);
 				double iw = item->OrigW * (72.0 / item->pixm.imgInfo.xres);
 				double ih = item->OrigH * (72.0 / item->pixm.imgInfo.yres);
 				if (iw > ih)
@@ -698,8 +722,6 @@ void ScribusView::contentsDropEvent(QDropEvent *e)
 				item->updateClip();
 				item->adjustPictScale();
 				item->update();
-				dropOffsetX += m_doc->opToolPrefs().dispX;
-				dropOffsetY += m_doc->opToolPrefs().dispY;
 			}
 			emit DocChanged();
 			update();

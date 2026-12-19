@@ -25,7 +25,6 @@ for which a new license (GPL+exception) is in place.
 
 #include "../../formatidlist.h"
 #include "commonstrings.h"
-#include "filewatcher.h"
 #include "hyphenator.h"
 #include "langmgr.h"
 #include "notesstyles.h"
@@ -5526,11 +5525,11 @@ bool Scribus171Format::readObject(ScribusDoc* doc, ScXmlStreamReader& reader, co
 			bool canDefer = m_deferImageLoads
 				&& readObjectParams.itemKind != PageItem::PatternItem
 				&& !layerFound
-				&& ScImageBatchLoader::canLoadInParallel(newItem);
+				&& ScImageBatchLoader::canLoadInParallel(newItem, newItem->Pfile);
 
 			if (canDefer)
 			{
-				m_imageBatch.add(newItem);
+				m_imageBatch.add(newItem, newItem->Pfile);
 				DeferredImageProps deferred;
 				deferred.item = newItem;
 				deferred.imageXOffset = imageXOffset;
@@ -5571,19 +5570,8 @@ void Scribus171Format::loadDeferredImages()
 	for (int i = 0; i < m_deferredImages.count(); ++i)
 	{
 		const DeferredImageProps& entry = m_deferredImages.at(i);
-		PageItem* item = entry.item;
-		bool ok = m_imageBatch.finish(i, false);
-		if (m_Doc->hasGUI())
-		{
-			if (ok)
-				ScCore->fileWatcher->addFile(item->Pfile);
-			else
-			{
-				QFileInfo fi(item->Pfile);
-				ScCore->fileWatcher->addDir(fi.absolutePath());
-			}
-		}
-		applyLoadedImageProperties(item, entry.imageXOffset, entry.imageYOffset,
+		m_Doc->loadPictFromBatch(m_imageBatch, i);
+		applyLoadedImageProperties(entry.item, entry.imageXOffset, entry.imageYOffset,
 								   entry.imageProfile, entry.embeddedProfile,
 								   entry.useEmbeddedProfile, entry.clipPath);
 	}
