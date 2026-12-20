@@ -610,6 +610,9 @@
     <ClInclude Include="..\..\..\scribus\scimage.h">
       <Filter>Source Files</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\scribus\scimagebatchloader.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\..\scribus\scimagecacheproxy.h">
       <Filter>Source Files</Filter>
     </ClInclude>
@@ -1621,6 +1624,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\scribus\scimage.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\scribus\scimagebatchloader.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\scribus\scimagecachedir.cpp">
