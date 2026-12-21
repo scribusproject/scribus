@@ -700,13 +700,14 @@ bool ScImgDataLoader_TIFF::loadPicture(const QString& fn, int page, int res, boo
 		m_random_table[swap] = tmp;
 	}
 
-	initialize();
-
-	int test;
+	// Keep the layer request set with setRequest(), initialize() clears it
 	bool valid = m_imageInfoRecord.isRequest;
 	QMap<int, ImageLoadRequest> req = m_imageInfoRecord.RequestProps;
+	initialize();
 	m_imageInfoRecord.RequestProps = req;
 	m_imageInfoRecord.isRequest = valid;
+
+	int test;
 	m_imageInfoRecord.type = ImageTypeTIF;
 	getLayers(fn, page);
 
