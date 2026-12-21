@@ -370,57 +370,57 @@
 <context>
     <name>ActionManager</name>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1653"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1656"/>
         <source>&amp;Tabulators...</source>
         <translation>ਸਾਰਨੀਕਾਰ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1572"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1575"/>
         <source>&amp;Open...</source>
         <translation>ਖੋਲ੍ਹੋ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1573"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1576"/>
         <source>&amp;Close</source>
         <translation>&amp;ਬੰਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1574"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1577"/>
         <source>&amp;Save</source>
         <translation>&amp;ਸਾਂਭੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1575"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1578"/>
         <source>Save &amp;As...</source>
         <translation>ਸਾਂਭੋ &amp;ਬਤੌਰ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1576"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1579"/>
         <source>Re&amp;vert to Saved</source>
         <translation>ਸਾਂਭੇ ’ਤੇ ਪਰਤੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1577"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1580"/>
         <source>Collect for O&amp;utput...</source>
         <translation>ਆਊਟਪੁੱਟ ਲਈ ਇਕੱਠਾ ਕਰੋ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1578"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1581"/>
         <source>Get Text...</source>
         <translation>ਲਿਖਤ ਲਿਆਓ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1579"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1582"/>
         <source>Append &amp;Text...</source>
         <translation>ਲਿਖਤ &amp;ਵਧਾਓ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1580"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1583"/>
         <source>Get Image...</source>
         <translation>ਤਸਵੀਰ ਲਿਆਓ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1583"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1586"/>
         <source>Save &amp;Text...</source>
         <translation>ਲਿਖਤ &amp;ਸਾਂਭੋ...</translation>
     </message>
@@ -429,956 +429,961 @@
         <translation type="vanished">PDF ਵਜੋਂ ਸਾਂਭੋ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1587"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1590"/>
         <source>Document &amp;Setup...</source>
         <translation>ਦਸਤਾਵੇਜ਼ ਤਿਆਰੀ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1590"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1593"/>
         <source>&amp;Print...</source>
         <translation>&amp;ਪ੍ਰਿੰਟ ਕਰੋ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1594"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1597"/>
         <source>&amp;Quit</source>
         <translation>&amp;ਐਪ ਬੰਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1596"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1599"/>
         <source>&amp;Undo</source>
         <translation>&amp;ਆਖ਼ਰੀ ਰੱਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1597"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1600"/>
         <source>&amp;Redo</source>
         <translation>&amp;ਦੁਹਰਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1598"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1601"/>
         <source>&amp;Item Action Mode</source>
         <translation>ਨਗ ਕਾਰਵਾਈ ਮੋਡ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1599"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1602"/>
         <source>Cu&amp;t</source>
         <translation>&amp;ਕੱਟੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1600"/>
         <location filename="../../scribus/actionmanager.cpp" line="1603"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1606"/>
         <source>&amp;Copy</source>
         <translation>&amp;ਨਕਲ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1601"/>
         <location filename="../../scribus/actionmanager.cpp" line="1604"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1607"/>
         <source>&amp;Paste</source>
         <translation>&amp;ਪੇਸਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1609"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1612"/>
         <source>Select &amp;All</source>
         <translation>ਸਾਰਾ &amp;ਚੁਣੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1611"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1614"/>
         <source>&amp;Deselect All</source>
         <translation>ਸਾਰਾ &amp;ਅਨਚੁਣਿਆ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1612"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1615"/>
         <source>&amp;Search/Replace...</source>
         <translation>&amp;ਖੋਜ/ਤਬਦੀਲ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1620"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1623"/>
         <source>&amp;Master Pages...</source>
         <translation>&amp;ਮਾਸਟਰ ਸਫ਼ੇ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1589"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1592"/>
         <source>P&amp;references...</source>
         <translation>&amp;ਤਰਜੀਹਾਂ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1585"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1588"/>
         <source>Create P&amp;DF...</source>
         <translation>PDF ਬਣਾਓ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1592"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1595"/>
         <source>PDF...</source>
         <translation>ਪੀਡੀਐਫ਼...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1593"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1596"/>
         <source>PostScript...</source>
         <translation>ਪੋਸਟ-ਸਕਿ੍ਰਪਟ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1602"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1605"/>
         <source>Paste P&amp;lain Text</source>
         <translation>ਸਾਦੀ ਲਿਖਤ ਚੇਪੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1627"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1630"/>
         <source>%1 pt</source>
         <translation>%1 ਪੋਇੰਟ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1629"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1632"/>
         <source>&amp;Other...</source>
         <translation>&amp;ਹੋਰ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1631"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1634"/>
         <source>Style &amp;Search</source>
         <translation>ਅੰਦਾਜ਼ &amp;ਲੱਭੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1633"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1636"/>
         <source>&amp;Left</source>
         <translation>ਖੱਬੇ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1634"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1637"/>
         <source>&amp;Center</source>
         <translation>ਵਿਚਕਾਰ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1635"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1638"/>
         <source>&amp;Right</source>
         <translation>ਸੱਜੇ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1636"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1639"/>
         <source>&amp;Block</source>
         <translation>&amp;ਬਲਾਕ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1637"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1640"/>
         <source>&amp;Forced</source>
         <translation>&amp;ਜ਼ਬਰਦਸਤੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1639"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1642"/>
         <source>&amp;Normal</source>
         <translation>&amp;ਆਮ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1640"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1643"/>
         <source>&amp;Underline</source>
         <translation>&amp;ਹੇਠਾਂ ਲਕੀਰ ਲਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1641"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1644"/>
         <source>Underline &amp;Words</source>
         <translation>&amp;ਸ਼ਬਦਾਂ ਹੇਠ ਲਕੀਰ ਲਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1642"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1645"/>
         <source>&amp;Strike Through</source>
         <translation>&amp;ਲਕੀਰ ਨਾਲ ਕੱਟੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1643"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1646"/>
         <source>&amp;All Caps</source>
         <translation>ਆਲ ਕੈਪਸ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1644"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1647"/>
         <source>Small &amp;Caps</source>
         <translation>ਸਮਾਲ ਕੈਪਸ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1645"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1648"/>
         <source>Su&amp;perscript</source>
         <translation>ਘਾਤੀਂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1646"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1649"/>
         <source>Su&amp;bscript</source>
         <translation>ਪੈਰੀਂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1649"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1652"/>
         <source>Clear Direct Character Formatting</source>
         <translation>ਸਿੱਧੀ ਅੱਖਰ ਫ਼ਾਰਮੈਟਿੰਗ ਹਟਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1650"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1653"/>
         <source>Clear Direct Paragraph Formatting</source>
         <translation>ਸਿੱਧੀ ਪੈਰਾ ਫ਼ਾਰਮੈਟਿੰਗ ਹਟਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1656"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1659"/>
         <source>D&amp;uplicate</source>
         <translation>ਨਕਲ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1659"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1662"/>
         <source>&amp;Delete</source>
         <translation>&amp;ਮਿਟਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1660"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1663"/>
         <source>&amp;Group</source>
         <translation>ਸਮੂਹ ਬਣਾਉ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1661"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1664"/>
         <source>&amp;Ungroup</source>
         <translation>ਸਮੂਹ ਤੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1663"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1666"/>
         <source>Is &amp;Locked</source>
         <translation>ਤਾਲਾਬੱਧ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1664"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1667"/>
         <source>Si&amp;ze is Locked</source>
         <translation>ਅਕਾਰ ਤਾਲਾਬੱਧ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1665"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1668"/>
         <source>&amp;Aspect ratio is Locked</source>
         <translation>ਐਸਪੈਕਟ ਰੇਸ਼ੋ ਤਾਲਾਬੱਧ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1669"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1672"/>
         <source>Lower to &amp;Bottom</source>
         <translation>ਥੱਲੇ ਤੇ ਲਿਜਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1670"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1673"/>
         <source>Raise to &amp;Top</source>
         <translation>ਸਿਖ਼ਰ ਤੱਕ ਉਠਾਉ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1671"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1674"/>
         <source>&amp;Lower</source>
         <translation>&amp;ਹੇਠਾਂ ਭੇਜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1672"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1675"/>
         <source>&amp;Raise</source>
         <translation>&amp;ਉੱਤੇ ਉਠਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1675"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1678"/>
         <source>&amp;Attributes...</source>
         <translation>&amp;ਲੱਛਣ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1677"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1680"/>
         <source>I&amp;mage Visible</source>
         <translation>ਤਸਵੀਰ ਜ਼ਾਹਰ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1684"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1687"/>
         <source>Unmerge Cells...</source>
         <translation>ਖ਼ਾਨੇ ਨਿਖੇੜੋ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1691"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1694"/>
         <source>Adjust Row Height to Text</source>
         <translation>ਕਤਾਰ ਦੀ ਉਚਾਈ ਲਿਖਤ ਜਿੰਨੀ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1692"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1695"/>
         <source>Cell</source>
         <translation>ਖ਼ਾਨਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1693"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1696"/>
         <source>All Cells</source>
         <translation>ਸਾਰੇ ਖ਼ਾਨੇ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1694"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1697"/>
         <source>Row</source>
         <translation>ਕਤਾਰ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1695"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1698"/>
         <source>Column</source>
         <translation>ਕਾਲਮ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1697"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1700"/>
         <source>Select All in Text Chain</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1701"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1704"/>
         <source>Embed Image</source>
         <translation>ਤਸਵੀਰ ਜੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1706"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1709"/>
         <source>Is PDF &amp;Bookmark</source>
         <translation>ਪੀਡੀਐੱਫ਼ ਬੁੱਕਮਾਰਕ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1707"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1710"/>
         <source>Is PDF A&amp;nnotation</source>
         <translation>ਪੀਡੀਐੱਫ਼ ਐਨੋਟੇਸ਼ਨ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1710"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1713"/>
         <source>&amp;Edit Shape...</source>
         <translation>ਆਕਾਰ &amp;ਸੋਧੋ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1711"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1714"/>
         <source>&amp;Attach Text to Path</source>
         <translation>ਲਿਖਤ ਨੂੰ ਪਥ ਨਾਲ ਜੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1712"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1715"/>
         <source>&amp;Detach Text from Path</source>
         <translation>ਲਿਖਤ ਨੂੰ ਪਥ ਨਾਲੋਂ ਨਿਖੇੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1713"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1716"/>
         <source>&amp;Combine Polygons</source>
         <translation>ਬਹੁਭੁਜਾਂ ਨੂੰ ਇਕੱਠੇ ਜੋੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1714"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1717"/>
         <source>Split &amp;Polygons</source>
         <translation>ਬਹੁਭੁਜਾਂ ਨੂੰ ਅਲੱਗ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1715"/>
-        <location filename="../../scribus/actionmanager.cpp" line="1833"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1718"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1836"/>
         <source>&amp;Bezier Curve</source>
         <translation>ਬੈਜ਼ੀਏ ਕਮਾਨ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1716"/>
-        <location filename="../../scribus/actionmanager.cpp" line="1824"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1719"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1827"/>
         <source>&amp;Image Frame</source>
         <translation>ਤਸਵੀਰ ਫ਼ਰੇਮ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1717"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1720"/>
         <source>&amp;Outlines</source>
         <comment>Convert to outlines</comment>
         <translation>ਆਊਟ-ਲਾਇਨਾਂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1718"/>
-        <location filename="../../scribus/actionmanager.cpp" line="1828"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1721"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1831"/>
         <source>&amp;Polygon</source>
         <translation>ਬਹੁਭੁਜ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1719"/>
-        <location filename="../../scribus/actionmanager.cpp" line="1823"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1722"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1826"/>
         <source>&amp;Text Frame</source>
         <translation>&amp;ਲਿਖਤ ਫ਼ਰੇਮ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1724"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1727"/>
         <source>lowercase</source>
         <translation>ਛੋਟੀ ਅੰਗਰੇਜ਼ੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1725"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1728"/>
         <source>UPPERCASE</source>
         <translation>ਵੱਡੀ ਅੰਗਰੇਜ਼ੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1726"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1729"/>
         <source>Sentence case</source>
         <translation>ਵਾਕ ਕੇਸ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1727"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1730"/>
         <source>Capitalize</source>
         <translation>ਵੱਡੀ ਅੰਗਰੇਜ਼ੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1728"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1731"/>
         <source>tOGGLE cASE</source>
         <translation>ਟੌਗਲ ਕੇਸ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1732"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1735"/>
         <source>&amp;Glyph...</source>
         <translation>&amp;ਲਿਪੀ-ਚਿੰਨ੍ਹ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1740"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1743"/>
         <source>Index Entry</source>
         <translation>ਇੰਦਰਾਜ ਨੂੰ ਇੰਡੈਕਸ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1745"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1748"/>
         <source>&amp;Insert...</source>
         <translation>&amp; ਦਾਖ਼ਲ ਕਰੋ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1746"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1749"/>
         <source>Im&amp;port...</source>
         <translation>ਦਰਾਮਦ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1747"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1750"/>
         <source>&amp;Delete...</source>
         <translation>&amp;ਮਿਟਾਓ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1748"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1751"/>
         <source>&amp;Copy...</source>
         <translation>&amp;ਨਕਲ ਕਰੋ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1749"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1752"/>
         <source>&amp;Move...</source>
         <translation>&amp;ਜਗ੍ਹਾ ਬਦਲੋ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1750"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1753"/>
         <source>&amp;Apply Master Page...</source>
         <translation>&amp;ਮਾਸਟਰ ਸਫ਼ਾ ਲਾਗੂ ਕਰੋ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1752"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1755"/>
         <source>Manage &amp;Guides...</source>
         <translation>&amp;ਸੇਧਾਂ ਦਾ ਰੱਖ ਰਖਾਉ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1758"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1761"/>
         <source>&amp;50%</source>
         <translation>&amp;50%</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1759"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1762"/>
         <source>&amp;75%</source>
         <translation>&amp;75%</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1760"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1763"/>
         <source>&amp;100%</source>
         <translation>&amp;100%</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1761"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1764"/>
         <source>&amp;200%</source>
         <translation>&amp;200%</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1765"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1768"/>
         <source>Toggle White Space Review Mode</source>
         <translation>ਚਿੱਟੀ ਸਪੇਸ ਪੜਚੋਲ ਮੋਡ ਚਾਲੂ ਜਾਂ ਬੰਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1767"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1770"/>
         <source>Show &amp;Margins</source>
         <translation>&amp;ਹਾਸ਼ੀਏ ਵਿਖਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1769"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1772"/>
         <source>Show &amp;Frames</source>
         <translation>&amp;ਫ਼ਰੇਮ ਵਿਖਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1770"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1773"/>
         <source>Show Table Cell &amp;Outlines</source>
         <translation>ਸਾਰਨੀ ਖ਼ਾਨੇ ਦਾ ਘੇਰਾ ਵਖਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1772"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1775"/>
         <source>Show &amp;Images</source>
         <translation>ਤਸਵੀਰਾਂ ਵਿਖਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1773"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1776"/>
         <source>Show &amp;Grid</source>
         <translation>&amp;ਜਾਲ਼ ਵਿਖਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1774"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1777"/>
         <source>Show G&amp;uides</source>
         <translation>&amp;ਸੇਧਾਂ ਵਿਖਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1776"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1779"/>
         <source>Show &amp;Baseline Grid</source>
         <translation>&amp;ਬੇਸਲਾਈਨ ਜਾਲ਼ ਵਿਖਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1777"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1780"/>
         <source>Show &amp;Text Chain</source>
         <translation>ਲਿਖਤ ਕੜੀ ਵਖਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1781"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1784"/>
         <source>Rulers Relative to Each Page</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1782"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1785"/>
         <source>Sn&amp;ap to Grid</source>
         <translation>ਗਰਿੱਡ ਲਾਈਨਾਂ ਨਾਲ ਚੰਬੜਨਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1783"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1786"/>
         <source>Sna&amp;p to Guides</source>
         <translation>ਗਾਈਡਾਂ ਨਾਲ ਚੰਬੜਨਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1789"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1792"/>
         <source>&amp;Properties</source>
         <translation>ਖ਼ਾਸੀਅਤਾਂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1792"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1795"/>
         <source>&amp;Scrapbook</source>
         <translation>ਸਕ੍ਰੈਪਬੁਕ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1793"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1796"/>
         <source>&amp;Layers</source>
         <translation>ਪਰਤਾਂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1795"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1798"/>
         <source>&amp;Bookmarks</source>
         <translation>ਬੁਕਮਾਰਕ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1798"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1801"/>
         <source>&amp;Measurements</source>
         <translation>ਮਾਪ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1799"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1802"/>
         <source>Action &amp;History</source>
         <translation>ਕਾਰਵਾਈ ਇਤਿਹਾਸ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1800"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1803"/>
         <source>Preflight &amp;Verifier</source>
         <translation>ਆਖ਼ਰੀ ਤਸਦੀਕਕਾਰ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1801"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1804"/>
         <source>Document &amp;Log</source>
         <translation>ਦਸਤਾਵੇਜ਼ &amp;ਲਾਗ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1803"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1806"/>
         <source>Symbols</source>
         <translation>ਨਿਸ਼ਾਨ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1805"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1808"/>
         <source>&amp;Tools</source>
         <translation>&amp;ਸੰਦ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1806"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1809"/>
         <source>P&amp;DF Tools</source>
         <translation>&amp;ਪੀਡੀਐਫ਼ ਸੰਦ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1810"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1813"/>
         <source>Select Item</source>
         <translation>ਨਗ ਚੁਣੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1811"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1814"/>
         <source>Rotate Item</source>
         <translation>ਨਗ ਘੁਮਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1812"/>
-        <location filename="../../scribus/actionmanager.cpp" line="1924"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1815"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1927"/>
         <source>Zoom in or out</source>
         <translation>ਜ਼ੂਮ ਵਧਾਓ ਜਾਂ ਘਟਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1813"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1816"/>
         <source>Zoom in</source>
         <translation>ਜ਼ੂਮ ਵਧਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1814"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1817"/>
         <source>Zoom out</source>
         <translation>ਜ਼ੂਮ ਘਟਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1815"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1818"/>
         <source>Edit Contents of Frame</source>
         <translation>ਫ਼ਰੇਮ ਦੀ ਸਮੱਗਰੀ ਸੰਪਾਦਨ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1816"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1819"/>
         <source>Edit Text with Story Editor...</source>
         <translation>ਲਿਖਤ ਨੂੰ ਸਟੋਰੀ ਸੰਪਾਦਕ ਵਿੱਚ ਸੰਪਾਦਨ ਕਰੋ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1817"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1820"/>
         <source>Link Text Frames</source>
         <translation>ਲਿਖਤ ਫ਼ਰੇਮਾਂ ਨੂੰ ਕੜੀਬੱਧ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1818"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1821"/>
         <source>Unlink Text Frames</source>
         <translation>ਲਿਖਤ ਫ਼ਰੇਮਾਂ ਦੀ ਕੜੀ ਤੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1819"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1822"/>
         <source>Unlink Text Frames and Cut Text</source>
         <translation>ਲਿਖਤ ਫ਼ਰੇਮਾਂ ਦੀ ਕੜੀ ਤੋੜੋ ਅਤੇ ਲਿਖਤ ਕੱਟੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1820"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1823"/>
         <source>&amp;Eye Dropper</source>
         <translation>ਰੰਗ ਚੁਗਣਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1821"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1824"/>
         <source>Copy Item Properties</source>
         <translation>ਨਗ ਦੀਆਂ ਖ਼ਾਸੀਅਤਾਂ ਨਕਲ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1849"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1852"/>
         <source>&amp;Manage Images...</source>
         <translation>ਤਸਵੀਰਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1850"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1853"/>
         <source>&amp;Hyphenate Text</source>
         <translation>ਲਿਖਤ ਵਿੱਚ &amp;ਹਾਈਫ਼ਨਾਂ ਜੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1861"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1864"/>
         <source>&amp;About Scribus</source>
         <translation>ਸਕ੍ਰਾਇਬਸ &amp;ਬਾਰੇ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1863"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1866"/>
         <source>About &amp;Qt</source>
         <translation>&amp;Qt ਬਾਰੇ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1864"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1867"/>
         <source>Action &amp;Search</source>
         <translation>ਕਾਰਵਾਈ &amp;ਖੋਜ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1865"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1868"/>
         <source>Toolti&amp;ps</source>
         <translation>ਔਜ਼ਾਰ ਸੂਹੀਏ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1884"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1887"/>
         <source>Paste Unformatted</source>
         <translation>ਬਿਨਾਂ ਫ਼ਾਰਮੈਟ ਚੇਪੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1888"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1891"/>
         <source>Create a PDF from the document</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1920"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1923"/>
         <source>Display logged warnings and errors from editing activities</source>
         <translation>ਸੋਧ ਸਰਗਰਮੀਆਂ ਦੌਰਾਨ ਦਰਜ ਕੀਤੇ ਨੁਕਸ ਅਤੇ ਚਿਤਾਵਨੀਆਂ ਵਖਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1927"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1930"/>
         <source>Toggle white space review mode</source>
         <translation>ਚਿੱਟੀ ਸਪੇਸ ਪੜਚੋਲ ਮੋਡ ਚਾਲੂ ਜਾਂ ਬੰਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1948"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1951"/>
         <source>Zero Width Non-Joiner</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1949"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1952"/>
         <source>Zero Width Joiner</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1951"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1954"/>
         <source>Non Breaking Hyphen</source>
         <translation>ਅਨਿੱਖੜਵੀਂ ਜੋੜਨੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1952"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1955"/>
         <source>Non Breaking &amp;Space</source>
         <translation>ਅਨਿੱਖੜਵੀਂ ਸਪੇਸ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1954"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1957"/>
         <source>Page &amp;Number</source>
         <translation>ਸਫ਼ਾ &amp;ਨੰਬਰ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1961"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1964"/>
         <source>Copyright</source>
         <translation>ਕਾਪੀਰਾਈਟ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1962"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1965"/>
         <source>Registered Trademark</source>
         <translation>ਰਜਿਸਟਰਡ ਟ੍ਰੇਡਮਾਰਕ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1963"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1966"/>
         <source>Trademark</source>
         <translation>ਟ੍ਰੇਡਮਾਰਕ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1965"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1968"/>
         <source>Bullet</source>
         <translation>ਬਿੰਦੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1967"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1970"/>
+        <source>Ellipsis</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../scribus/actionmanager.cpp" line="1971"/>
         <source>Em Dash</source>
         <translation>ਐੱਮ ਡੈਸ਼</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1968"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1972"/>
         <source>En Dash</source>
         <translation>ਐੱਨ ਡੈਸ਼</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1969"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1973"/>
         <source>Figure Dash</source>
         <translation>ਫ਼ਿਗਰ ਡੈਸ਼</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1970"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1974"/>
         <source>Quotation Dash</source>
         <translation>ਕੋਟੇਸ਼ਨ ਡੈਸ਼</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1858"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1861"/>
         <source>Toggle Palettes</source>
         <translation>ਰੰਗਦਾਨੀਆਂ ਚਾਲੂ ਜਾਂ ਬੰਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1648"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1651"/>
         <source>S&amp;hadow</source>
         <translation>ਛਾਂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1705"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1708"/>
         <source>&amp;Low Resolution</source>
         <translation>ਘੱਟ ਕੁਆਲਿਟੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1704"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1707"/>
         <source>&amp;Normal Resolution</source>
         <translation>ਆਮ ਕੁਆਲਿਟੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1703"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1706"/>
         <source>&amp;Full Resolution</source>
         <translation>ਪੂਰੀ ਕੁਆਲਿਟੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1613"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1616"/>
         <source>Edit Image...</source>
         <translation>ਤਸਵੀਰ ਸੋਧੋ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1678"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1681"/>
         <source>&amp;Update Image</source>
         <translation>ਤਸਵੀਰ ਅਪਡੇਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1699"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1702"/>
         <source>Adjust Frame to Image</source>
         <translation>ਫ਼ਰੇਮ ਦਾ ਆਕਾਰ ਤਸਵੀਰ ਜਿੰਨਾ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1778"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1781"/>
         <source>Show Control Characters</source>
         <translation>ਕੰਟਰੋਲ ਕ੍ਰੈਕਟਰ ਵਖਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1802"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1805"/>
         <source>&amp;Align and Distribute</source>
         <translation>ਸੇਧ ਅਤੇ ਵੰਡ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1956"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1959"/>
         <source>New Line</source>
         <translation>ਨਵੀਂ ਸਤਰ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1957"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1960"/>
         <source>Frame Break</source>
         <translation>ਫ਼ਰੇਮ ਬਰੇਕ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1958"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1961"/>
         <source>Column Break</source>
         <translation>ਕਾਲਮ ਬਰੇਕ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1876"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1879"/>
         <source>Toggle Guides</source>
         <translation>ਸੇਧ-ਲੀਕਾਂ ਚਾਲੂ ਜਾਂ ਬੰਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1794"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1797"/>
         <source>&amp;Arrange Pages</source>
         <translation>&amp;ਸਫ਼ਿਆਂ ਨੂੰ ਤਰਤੀਬ ਦਿਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1851"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1854"/>
         <source>Dehyphenate Text</source>
         <translation>ਲਿਖਤ ਵਿੱਚੋਂ ਹਾਈਫ਼ਨਾਂ ਹਟਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1753"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1756"/>
         <source>Manage Page Properties...</source>
         <translation>&amp;ਮਾਸਟਰ ਸਫ਼ਾ ਖ਼ਾਸੀਅਤਾਂ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1621"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1624"/>
         <source>&amp;JavaScripts...</source>
         <translation>ਜਾਵਾ-ਸਕ੍ਰਿਪਟਾਂ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1751"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1754"/>
         <source>Convert to Master Page...</source>
         <translation>&amp;ਮਾਸਟਰ ਸਫ਼ੇ ਵਿੱਚ ਬਦਲੋ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1856"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1859"/>
         <source>&amp;Cascade</source>
         <translation>ਝਾਲਰ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1857"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1860"/>
         <source>&amp;Tile</source>
         <translation>ਟਾਈਲ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1676"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1679"/>
         <source>More Info...</source>
         <translation>ਹੋਰ ਜਾਣਕਾਰੀ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1666"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1669"/>
         <source>&amp;Printing Enabled</source>
         <translation>&amp;ਛਾਪਾ ਚਾਲੂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1667"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1670"/>
         <source>&amp;Flip Horizontally</source>
         <translation>ਲੇਟਵਾਂ &amp;ਪਲਟਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1668"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1671"/>
         <source>&amp;Flip Vertically</source>
         <translation>ਖੜ੍ਹਵਾਂ &amp;ਪਲਟਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1779"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1782"/>
         <source>Show Rulers</source>
         <translation>ਪੈਮਾਨੇ ਵਖਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1791"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1794"/>
         <source>&amp;Outline</source>
         <comment>Document Outline Palette</comment>
         <translation>ਆਊਟ-ਲਾਇਨ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1964"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1967"/>
         <source>Solidus</source>
         <translation>ਸਲੈਸ਼</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1966"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1969"/>
         <source>Middle Dot</source>
         <translation>ਮੱਧ ਬਿੰਦੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1991"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1995"/>
         <source>En Space</source>
         <translation>ਐੱਨ ਸਪੇਸ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1992"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1996"/>
         <source>Em Space</source>
         <translation>ਐੱਮ ਸਪੇਸ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1993"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1997"/>
         <source>Thin Space</source>
         <translation>ਪਤਲੀ ਸਪੇਸ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1994"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1998"/>
         <source>Thick Space</source>
         <translation>ਮੋਟੀ ਸਪੇਸ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1995"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1999"/>
         <source>Mid Space</source>
         <translation>ਦਰਮਿਆਨੀ ਸਪੇਸ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1996"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2000"/>
         <source>Hair Space</source>
         <translation>ਬਰੀਕ ਸਪੇਸ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1998"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2002"/>
         <source>ff</source>
         <translation>ff</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1999"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2003"/>
         <source>fi</source>
         <translation>fi</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="2000"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2004"/>
         <source>fl</source>
         <translation>fl</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="2001"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2005"/>
         <source>ffi</source>
         <translation>ffi</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="2002"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2006"/>
         <source>ffl</source>
         <translation>ffl</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="2003"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2007"/>
         <source>ft</source>
         <translation>ft</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="2004"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2008"/>
         <source>st</source>
         <translation>st</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1617"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1620"/>
         <source>S&amp;tyles...</source>
         <translation>&amp;ਅੰਦਾਜ਼...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1647"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1650"/>
         <source>&amp;Outline</source>
         <comment>type effect</comment>
         <translation>ਆਊਟ-ਲਾਇਨ</translation>
@@ -1389,463 +1394,463 @@
         <translation type="vanished">ਆਊਟ-ਲਾਇਨਾਂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1605"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1608"/>
         <source>Paste (&amp;Absolute)</source>
         <translation>ਚੇਪੋ (ਪੂਰਾ)</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1607"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1610"/>
         <source>C&amp;lear</source>
         <translation>&amp;ਸਾਫ਼ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1584"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1587"/>
         <source>Save as &amp;EPS...</source>
         <translation>EPS ਵਜੋਂ ਸਾਂਭੋ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1775"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1778"/>
         <source>Show Text Frame Columns</source>
         <translation>ਲਿਖਤ ਫ਼ਰੇਮ ਦੇ ਕਾਲਮ ਵਖਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1763"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1766"/>
         <source>Preview Mode</source>
         <translation>ਝਲਕ ਮੋਡ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1771"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1774"/>
         <source>Show Layer Indicators</source>
         <translation>ਪਰਤ ਸੂਚਕ ਵਖਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1734"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1737"/>
         <source>Sticky Tools</source>
         <translation>ਚੇੇਪੂ ਔਜ਼ਾਰ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1570"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1573"/>
         <source>&amp;New...</source>
         <translation>&amp;ਨਵਾਂ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1591"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1594"/>
         <source>Print Previe&amp;w...</source>
         <translation>ਛਾਪੇ ਦੀ &amp;ਝਲਕ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1652"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1655"/>
         <source>&amp;Image Effects...</source>
         <translation>ਤਸਵੀਰ ਇਫ਼ੈਕਟ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1657"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1660"/>
         <source>&amp;Multiple Duplicate...</source>
         <translation>ਕਈ ਨਕਲਾਂ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1658"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1661"/>
         <source>&amp;Transform...</source>
         <translation>ਰੂਪਾਂਤਰ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1702"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1705"/>
         <source>Extended Image Properties...</source>
         <translation>ਵਧਾਈਆਂ ਤਸਵੀਰ ਖ਼ਾਸੀਅਤਾਂ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1708"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1711"/>
         <source>Annotation P&amp;roperties...</source>
         <translation>ਐਨੋਟੇਸ਼ਨ ਖ਼ਾਸੀਅਤਾਂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1709"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1712"/>
         <source>Field P&amp;roperties...</source>
         <translation>ਖੇਤਰ ਖ਼ਾਸੀਅਤਾਂ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1733"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1736"/>
         <source>Sample Text...</source>
         <translation>ਨਮੂਨਾ ਲਿਖਤ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1756"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1759"/>
         <source>&amp;Fit to Height</source>
         <translation>ਉਚਾਈ ਜਿੰਨਾ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1757"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1760"/>
         <source>Fit to Width</source>
         <translation>ਚੌੜਾਈ ਜਿੰਨਾ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1768"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1771"/>
         <source>Show Bleeds</source>
         <translation>ਕਤਰਨਯੋਗ ਵਾਧੇ ਵਖਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1950"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1953"/>
         <source>Soft &amp;Hyphen</source>
         <translation>ਨਰਮ ਹਾਇਫ਼ਨ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1953"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1956"/>
         <source>Narrow No-Break Space</source>
         <translation>ਤੰਗ ਅਨਿੱਖੜਵੀਂ ਸਪੇਸ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1959"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1962"/>
         <source>&amp;Zero Width Space</source>
         <translation>ਬਿਨਾਂ ਚੌੜਾਈ ਦੀ ਸਪੇਸ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1960"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1963"/>
         <source>Zero Width NB Space</source>
         <translation>ਬਿਨਾਂ ਚੌੜਾਈ ਦੀ ਅਨਿੱਖੜਵੀਂ ਸਪੇਸ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1972"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1976"/>
         <source>Apostrophe</source>
         <comment>Unicode 0x0027</comment>
         <translation>ਛੁੱਟ-ਮਰੋੜੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1973"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1977"/>
         <source>Straight Double</source>
         <comment>Unicode 0x0022</comment>
         <translation>ਸਿੱਧੇ ਦੂਹਰੇ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1974"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1978"/>
         <source>Single Left</source>
         <comment>Unicode 0x2018</comment>
         <translation>ਇਕਹਿਰਾ ਖੱਬਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1975"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1979"/>
         <source>Single Right</source>
         <comment>Unicode 0x2019</comment>
         <translation>ਇਕਹਿਰਾ ਸੱਜਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1976"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1980"/>
         <source>Double Left</source>
         <comment>Unicode 0x201C</comment>
         <translation>ਦੂਹਰਾ ਖੱਬਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1977"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1981"/>
         <source>Double Right</source>
         <comment>Unicode 0x201D</comment>
         <translation>ਦੂਹਰਾ ਸੱਜਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1978"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1982"/>
         <source>Single Reversed</source>
         <comment>Unicode 0x201B</comment>
         <translation>ਇਕਹਿਰਾ ਉਲਟਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1979"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1983"/>
         <source>Double Reversed</source>
         <comment>Unicode 0x201F</comment>
         <translation>ਦੂਹਰੇ ਉਲਟੇ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1980"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1984"/>
         <source>Single Left Guillemet</source>
         <comment>Unicode 0x2039</comment>
         <translation>ਇਕਹਿਰਾ ਖੱਬਾ ਗਿਲਾਮੈੱਤ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1981"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1985"/>
         <source>Single Right Guillemet</source>
         <comment>Unicode 0x203A</comment>
         <translation>ਇਕਹਿਰਾ ਸੱਜਾ ਗਿਲਾਮੈੱਤ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1982"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1986"/>
         <source>Double Left Guillemet</source>
         <comment>Unicode 0x00AB</comment>
         <translation>ਦੂਹਰਾ ਖੱਬਾ ਗਿਲਾਮੈੱਤ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1983"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1987"/>
         <source>Double Right Guillemet</source>
         <comment>Unicode 0x00BB</comment>
         <translation>ਦੂਹਰਾ ਸੱਜਾ ਗਿਲਾਮੈੱਤ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1984"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1988"/>
         <source>Low Single Comma</source>
         <comment>Unicode 0x201A</comment>
         <translation>ਹੇਠਲਾ ਇਕਹਿਰਾ ਕਾਮਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1985"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1989"/>
         <source>Low Double Comma</source>
         <comment>Unicode 0x201E</comment>
         <translation>ਹੇਠਲਾ ਦੂਹਰਾ ਕਾਮਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1986"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1990"/>
         <source>CJK Single Left</source>
         <comment>Unicode 0x300C</comment>
         <translation>ਚਜਕ ਇਕਹਿਰਾ ਖੱਬਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1987"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1991"/>
         <source>CJK Single Right</source>
         <comment>Unicode 0x300D</comment>
         <translation>ਚਜਕ ਇਕਹਿਰਾ ਸੱਜਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1988"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1992"/>
         <source>CJK Double Left</source>
         <comment>Unicode 0x300E</comment>
         <translation>ਚਜਕ ਦੂਹਰਾ ਖੱਬਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1989"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1993"/>
         <source>CJK Double Right</source>
         <comment>Unicode 0x300F</comment>
         <translation>ਚਜਕ ਦੂਹਰਾ ਸੱਜਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1762"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1765"/>
         <source>&amp;400%</source>
         <translation>&amp;400%</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1868"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1871"/>
         <source>Scribus Homepage</source>
         <translation>ਸਕ੍ਰਾਇਬਸ ਦਾ ਮੁੱਖ ਸਫ਼ਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1869"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1872"/>
         <source>Scribus Online Documentation</source>
         <translation>ਸਕ੍ਰਾਇਬਸ ਆਨਲਾਇਨ ਦਸਤਾਵੇਜ਼ੀਕਰਨ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1870"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1873"/>
         <source>Scribus Wiki</source>
         <translation>ਸਕ੍ਰਾਇਬਸ ਵਿਕੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1871"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1874"/>
         <source>Getting Started with Scribus</source>
         <translation>ਸਕ੍ਰਾਇਬਸ ਵਰਤਣਾ ਸਿੱਖੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1785"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1788"/>
         <source>Show Context Menu</source>
         <translation>ਹਵਾਲਾ ਮੈਨਿਊ ਵਖਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1862"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1865"/>
         <source>&amp;About Plugins</source>
         <translation>ਪਲੱਗ-ਇਨਾਂ ਬਾਰੇ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1877"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1880"/>
         <source>Insert Unicode Character Begin Sequence</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1581"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1584"/>
         <source>Get Vector File...</source>
         <translation>ਵੈਕਟਰ ਮਿਸਲ ਲਿਆਓ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1610"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1613"/>
         <source>Advanced Select All...</source>
         <translation>ਉੱਚ-ਦਰਜਾ ਸਭ ਚੁਣੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1614"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1617"/>
         <source>Edit Source...</source>
         <translation>ਸਰੋਤ ਸੰਪਾਦਨ ਕਰੋ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1616"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1619"/>
         <source>Replace Colors...</source>
         <translation>ਰੰਗ ਬਦਲੇ ਵਟਾਓ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1780"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1783"/>
         <source>Rulers Relative to Page</source>
         <translation>ਸਫ਼ੇ ਮੁਤਾਬਕ ਪੈਮਾਨੇ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1872"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1875"/>
         <source>Check for Updates</source>
         <translation>ਅਪਡੇਟਾਂ ਵੇਖੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1955"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1958"/>
         <source>Number of Pages</source>
         <translation>ਸਫ਼ਿਆਂ ਦੀ ਗਿਣਤੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1700"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1703"/>
         <source>Adjust Image to Frame</source>
         <translation>ਤਸਵੀਰ ਦਾ ਆਕਾਰ ਫ਼ਰੇਮ ਜਿੰਨਾ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="2137"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2141"/>
         <source>File</source>
         <translation>ਮਿਸਲ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="2137"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2141"/>
         <source>&amp;File</source>
         <translation>&amp;ਮਿਸਲ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="2139"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2143"/>
         <source>Edit</source>
         <translation>ਸੰਪਾਦਨ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="2139"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2143"/>
         <source>&amp;Edit</source>
         <translation>&amp;ਸੰਪਾਦਨ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="2141"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2145"/>
         <source>Style</source>
         <translation>ਅੰਦਾਜ਼</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="2141"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2145"/>
         <source>&amp;Style</source>
         <translation>&amp;ਅੰਦਾਜ਼</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="2143"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2147"/>
         <source>Item</source>
         <translation>ਨਗ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="2143"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2147"/>
         <source>&amp;Item</source>
         <translation>&amp;ਨਗ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="2145"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2149"/>
         <source>Insert</source>
         <translation>ਦਾਖ਼ਲ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="2145"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2149"/>
         <source>I&amp;nsert</source>
         <translation>&amp;ਦਾਖ਼ਲ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="2147"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2151"/>
         <source>Page</source>
         <translation>ਸਫ਼ਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="2147"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2151"/>
         <source>&amp;Page</source>
         <translation>&amp;ਸਫ਼ਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="2149"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2153"/>
         <source>View</source>
         <translation>ਦਿੱਖ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="2149"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2153"/>
         <source>&amp;View</source>
         <translation>&amp;ਦਿੱਖ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="2153"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2157"/>
         <source>Extras</source>
         <translation>ਵਾਧੂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="2153"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2157"/>
         <source>E&amp;xtras</source>
         <translation>&amp;ਵਾਧੂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="2155"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2159"/>
         <source>Windows</source>
         <translation>ਵਿੰਡੋਆਂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="2155"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2159"/>
         <source>&amp;Windows</source>
         <translation>&amp;ਵਿੰਡੋਆਂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="2157"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2161"/>
         <source>Help</source>
         <translation>ਮਦਦ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="2157"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2161"/>
         <source>&amp;Help</source>
         <translation>ਮਦਦ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="2545"/>
-        <location filename="../../scribus/actionmanager.cpp" line="2545"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2549"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2549"/>
         <source>Plugin Menu Items</source>
         <translation>ਪਲੱਗ-ਇਨ ਮੈਨਿਊ ਨਗ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="2547"/>
-        <location filename="../../scribus/actionmanager.cpp" line="2547"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2551"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2551"/>
         <source>Others</source>
         <translation>ਹੋਰ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="2549"/>
-        <location filename="../../scribus/actionmanager.cpp" line="2549"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2553"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2553"/>
         <source>Unicode Characters</source>
         <translation>ਯੂਨੀਕੋਡ ਅੱਖਰ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1866"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1869"/>
         <source>Move/Resize Value Indicator</source>
         <translation>ਮੁੱਲ ਸੂਚਕ ਦਾ ਸਥਾਨੰਤਰ ਕਰੋ ਜਾਂ ਮਾਪ ਬਦਲੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1571"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1574"/>
         <source>New &amp;from Template...</source>
         <translation>ਨਵਾਂ ਨਮੂਨੇ ਤੋਂ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1606"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1609"/>
         <source>Paste Image from Clipboard</source>
         <translation>ਕਲਿੱਪ-ਬੋਰਡ ਤੋਂ ਤਸਵੀਰ ਚੇਪੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1679"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1682"/>
         <source>Insert Rows...</source>
         <translation>ਕਤਾਰਾਂ ਜੋੜੋ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1680"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1683"/>
         <source>Insert Columns...</source>
         <translation>ਕਾਲਮ ਜੋੜੋ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1681"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1684"/>
         <source>Delete Rows</source>
         <translation>ਕਤਾਰਾਂ ਮਿਟਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1682"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1685"/>
         <source>Delete Columns</source>
         <translation>ਕਾਲਮ ਮਿਟਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1683"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1686"/>
         <source>Merge Cells</source>
         <translation>ਖ਼ਾਨੇ ਰਲ਼ਾਓ</translation>
     </message>
@@ -1854,179 +1859,179 @@
         <translation type="vanished">ਖ਼ਾਨੇ ਨਿਖੇੜੋ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1685"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1688"/>
         <source>Set Row Heights...</source>
         <translation>ਕਤਾਰਾਂ ਦੀ ਉਚਾਈ ਸੈੱਟ ਕਰੋ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1686"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1689"/>
         <source>Set Column Widths...</source>
         <translation>ਕਾਲਮਾਂ ਦੀ ਚੌੜਾਈ ਸੈੱਟ ਕਰੋ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1687"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1690"/>
         <source>Distribute Rows Evenly</source>
         <translation>ਕਤਾਰਾਂ ਨੂੰ ਬਰਾਬਰ ਵੰਡੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1688"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1691"/>
         <source>Distribute Columns Evenly</source>
         <translation>ਕਾਲਮਾਂ ਨੂੰ ਬਰਾਬਰ ਵੰਡੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1689"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1692"/>
         <source>Adjust Frame to Table</source>
         <translation>ਫ਼ਰੇਮ ਦਾ ਆਕਾਰ ਸਾਰਨੀ ਜਿੰਨਾ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1690"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1693"/>
         <source>Adjust Table to Frame</source>
         <translation>ਸਾਰਨੀ ਦਾ ਆਕਾਰ ਫ਼ਰੇਮ ਜਿੰਨਾ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1731"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1734"/>
         <source>&amp;Frames...</source>
         <translation>ਫ਼ਰੇਮ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1698"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1701"/>
         <source>Adjust Frame Height to Text</source>
         <translation>ਫ਼ਰੇਮ ਦੀ ਉਚਾਈ ਲਿਖਤ ਜਿਨਿ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1618"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1621"/>
         <source>Marks...</source>
         <translation>ਮਾਰਕ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1619"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1622"/>
         <source>Notes Styles...</source>
         <translation>ਨੋਟਸ ਦੇ ਅੰਦਾਜ਼...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1662"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1665"/>
         <source>Adjust Group</source>
         <translation>ਸਮੂਹ ਵਿੱਚ ਫੇਰ-ਬਦਲ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1735"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1738"/>
         <source>Anchor Mark</source>
         <translation>ਐਂਕਰ ਮਾਰਕ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1736"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1739"/>
         <source>Variable Text</source>
         <translation>ਚੰਚਲ ਲਿਖਤ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1737"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1740"/>
         <source>Reference to Item</source>
         <translation>ਨਗ ਦੇ ਹਵਾਲੇ ਨਾਲ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1738"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1741"/>
         <source>Reference to Mark</source>
         <translation>ਮਾਰਕ ਦਾ ਹਵਾਲਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1739"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1742"/>
         <source>Foot/Endnote</source>
         <translation>ਫ਼ੁੱਟ-ਨੋਟ / ਐਂੱਡ-ਨੋਟ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1741"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1744"/>
         <source>Edit Mark</source>
         <translation>ਮਾਰਕ ਸੋਧੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1742"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1745"/>
         <source>Update Marks</source>
         <translation>ਮਾਰਕਾਂ ਨੂੰ ਅਪਡੇਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1784"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1787"/>
         <source>Snap to Items</source>
         <translation>ਨਗਾਂ ਨਾਲ ਚੰਬੜਨਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1615"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1618"/>
         <source>Colors and Fills...</source>
         <translation>ਰੰਗ ਅਤੇ ਭਰਤੀਆਂ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1673"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1676"/>
         <source>Patterns</source>
         <translation>ਤਰਜ਼ਾਂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1674"/>
-        <location filename="../../scribus/actionmanager.cpp" line="1804"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1677"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1807"/>
         <source>Inline Items</source>
         <translation>ਅੱਖਰੀਂ ਜੜੇ ਨਗ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1720"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1723"/>
         <source>&amp;Symbol</source>
         <translation>&amp;ਨਿਸ਼ਾਨ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1853"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1856"/>
         <source>&amp;Update Document</source>
         <translation>ਦਸਤਾਵੇਜ਼ ਅਪਡੇਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1696"/>
-        <location filename="../../scribus/actionmanager.cpp" line="2151"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1699"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2155"/>
         <source>Table</source>
         <translation>ਸਾਰਨੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="2151"/>
+        <location filename="../../scribus/actionmanager.cpp" line="2155"/>
         <source>&amp;Table</source>
         <translation>&amp;ਸਾਰਨੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1881"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1884"/>
         <source>Copy</source>
         <translation>ਨਕਲ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1790"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1793"/>
         <source>Content Properties</source>
         <translation>ਸਮੱਗਰੀ ਖ਼ਾਸੀਅਤਾਂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1852"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1855"/>
         <source>&amp;Generate Table Of Contents and Indexes</source>
         <translation>&amp;ਤਤਕਰਾ ਅਤੇ ਇੰਡੈਕਸ ਬਣਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1867"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1870"/>
         <source>Scribus &amp;Help...</source>
         <translation>ਸਕ੍ਰਾਇਬਸ &amp;ਮਦਦ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1882"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1885"/>
         <source>Cut</source>
         <translation>ਕੱਟੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1883"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1886"/>
         <source>Paste</source>
         <translation>ਚੇਪੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1885"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1888"/>
         <source>Redo</source>
         <translation>ਦੁਹਰਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1886"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1889"/>
         <source>Undo</source>
         <translation>ਆਖ਼ਰੀ ਰੱਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1887"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1890"/>
         <source>Close the current document</source>
         <translation>ਮੌਜੂਦਾ ਦਸਤਾਵੇਜ਼ ਬੰਦ ਕਰੋ</translation>
     </message>
@@ -2035,327 +2040,327 @@
         <translation type="vanished">ਦਸਤਾਵੇਜ਼ ਨੂੰ ਪੀਡੀਐਫ਼ ਵਿੱਚ ਬਰਾਮਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1889"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1892"/>
         <source>Create a new document</source>
         <translation>ਨਵਾਂ ਦਸਤਾਵੇਜ਼ ਬਣਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1890"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1893"/>
         <source>Open an existing document</source>
         <translation>ਮੌਜੂਦ ਦਸਤਾਵੇਜ਼ ਖੋਲ੍ਹੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1891"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1894"/>
         <source>Print the document</source>
         <translation>ਦਸਤਾਵੇਜ਼ ਛਾਪੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1892"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1895"/>
         <source>Save the current document</source>
         <translation>ਮੌਜੂਦਾ ਦਸਤਾਵੇਜ਼ ਸਾਂਭੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1893"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1896"/>
         <source>Copy item properties</source>
         <translation>ਨਗ ਦੀਆਂ ਖ਼ਾਸੀਅਤਾਂ ਨਕਲ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1894"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1897"/>
         <source>Edit contents of a frame</source>
         <translation>ਫ਼ਰੇਮ ਦੀ ਸਮੱਗਰੀ ਸੰਪਾਦਨ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1896"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1899"/>
         <source>Eye Dropper</source>
         <translation>ਰੰਗ ਚੁਗਣਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1897"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1900"/>
         <source>Insert an arc</source>
         <translation>ਮਿਹਰਾਬ ਜੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1898"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1901"/>
         <source>Insert a bezier curve</source>
         <translation>ਬੈਜ਼ੀਏ ਮਿਹਰਾਬ ਜੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1899"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1902"/>
         <source>Insert a calligraphic line</source>
         <translation>ਸੁਲੇਖੀ ਲਾਈਨ ਦਾਖ਼ਲ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1900"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1903"/>
         <source>Insert a freehand line</source>
         <translation>ਹੱਥੀਂ ਵਾਹੀ ਲਾਈਨ ਦਾਖ਼ਲ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1901"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1904"/>
         <source>Insert an image frame</source>
         <translation>ਤਸਵੀਰ ਫ਼ਰੇਮ ਦਾਖ਼ਲ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1902"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1905"/>
         <source>Insert a line</source>
         <translation>ਲਾਈਨ ਜੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1903"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1906"/>
         <source>Insert a polygon</source>
         <translation>ਬਹੁਭੁਜ ਜੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1904"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1907"/>
         <source>Insert a render frame</source>
         <translation>ਰੈਂਡਰ ਫ਼ਰੇਮ ਜੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1905"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1908"/>
         <source>Insert a shape</source>
         <translation>ਅਕਾਰ ਜੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1906"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1909"/>
         <source>Insert a spiral</source>
         <translation>ਚੂੜੀਦਾਰ ਕੁੰਡਲ ਜੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1907"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1910"/>
         <source>Insert a table</source>
         <translation>ਸਾਰਨੀ ਜੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1908"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1911"/>
         <source>Insert a text frame</source>
         <translation>ਲਿਖਤ ਫ਼ਰੇਮ ਜੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1909"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1912"/>
         <source>Link text frames</source>
         <translation>ਲਿਖਤ ਫ਼ਰੇਮਾਂ ਦੀ ਕੜੀ ਜੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1910"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1913"/>
         <source>Measurements</source>
         <translation>ਮਾਪ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1911"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1914"/>
         <source>Insert link annotation</source>
         <translation>ਲਿੰਕ ਵਿਆਖਿਆ ਦਾਖ਼ਲ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1912"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1915"/>
         <source>Insert text annotation</source>
         <translation>ਲਿਖਤ ਵਿਆਖਿਆ ਦਾਖ਼ਲ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1913"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1916"/>
         <source>Insert PDF check box</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1914"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1917"/>
         <source>Insert PDF combo box</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1915"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1918"/>
         <source>Insert PDF list box</source>
         <translation>PDF ਲਿਸਟ ਬਕਸ ਜੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1916"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1919"/>
         <source>Insert PDF push button</source>
         <translation>PDF ਪੁਸ਼ ਬਟਨ ਜੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1917"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1920"/>
         <source>Insert PDF radio button</source>
         <translation>PDF ਰੇਡੀਓ ਬਟਨ ਜੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1918"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1921"/>
         <source>Insert PDF text field</source>
         <translation>PDF ਲਿਖਤ ਖੇਤਰ ਜੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1919"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1922"/>
         <source>Analyse the document for issues prior to exporting to PDF</source>
         <translation>PDF ਬਰਾਮਦ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਦਸਤਾਵੇਜ਼ ਦੀ ਨੁਕਸਾਂ ਲਈ ਪੜਚੋਲ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1921"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1924"/>
         <source>Rotate an item</source>
         <translation>ਕੋਈ ਨਗ ਘੁਮਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1922"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1925"/>
         <source>Select an item</source>
         <translation>ਕੋਈ ਨਗ ਚੁਣੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1923"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1926"/>
         <source>Unlink text frames</source>
         <translation>ਲਿਖਤ ਫ਼ਰੇਮਾਂ ਦੀ ਕੜੀ ਤੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1930"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1933"/>
         <source>Insert 3D annotation</source>
         <translation>3D ਵਿਆਖਿਆ ਦਾਖ਼ਲ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1721"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1724"/>
         <source>Unweld Items</source>
         <translation>ਨਗਾਂ ਦੀ ਵੈੱਲਡਿੰਗ ਤੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1722"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1725"/>
         <source>Weld Items</source>
         <translation>ਨਗਾਂ ਨੂੰ ਵੈੱਲਡ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1608"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1611"/>
         <source>T&amp;runcate</source>
         <translation>ਛਾਂਗੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1764"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1767"/>
         <source>Edit in Preview Mode</source>
         <translation>ਝਲਕ ਮੋਡ ਵਿੱਚੋਂ ਸੰਪਾਦਨ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1766"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1769"/>
         <source>Toggle Color Management System</source>
         <translation>ਰੰਗ ਪ੍ਰਬੰਧਕ ਢਾਂਚਾ ਚਾਲੂ ਜਾਂ ਬੰਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1807"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1810"/>
         <source>&amp;View Tools</source>
         <translation>ਔਜ਼ਾਰ ਵੇਖੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1825"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1828"/>
         <source>&amp;Render Frame</source>
         <translation>ਰੈਂਡਰ ਫ਼ਰੇਮ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1826"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1829"/>
         <source>T&amp;able</source>
         <translation>ਸਾਰਨੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1827"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1830"/>
         <source>&amp;Shape</source>
         <translation>ਅਕਾਰ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1829"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1832"/>
         <source>Arc</source>
         <translation>ਮਿਹਰਾਬ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1830"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1833"/>
         <source>Spiral</source>
         <translation>ਚੂੜੀਦਾਰ ਕੁੰਡਲ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1831"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1834"/>
         <source>&amp;Line</source>
         <translation>ਲਾਈਨ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1832"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1835"/>
         <source>Calligraphic Line</source>
         <translation>ਸੁਲੇਖੀ ਲਾਈਨ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1834"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1837"/>
         <source>&amp;Freehand Line</source>
         <translation>ਹੱਥੀਂ ਵਾਹੀ ਲਾਈਨ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1836"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1839"/>
         <source>PDF Push Button</source>
         <translation>PDF ਪੁਸ਼ ਬਟਨ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1837"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1840"/>
         <source>PDF Radio Button</source>
         <translation>PDF ਰੇਡੀਓ ਬਟਨ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1838"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1841"/>
         <source>PDF Text Field</source>
         <translation>ਪੀਡੀਐੱਫ਼ ਲਿਖਤ ਖ਼ਾਨਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1839"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1842"/>
         <source>PDF Check Box</source>
         <translation>ਪੀਡੀਐੱਫ਼ ਨਿਸ਼ਾਨ ਡੱਬਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1840"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1843"/>
         <source>PDF Combo Box</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1841"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1844"/>
         <source>PDF List Box</source>
         <translation>ਪੀਡੀਐੱਫ਼ ਸੂਚੀ ਖ਼ਾਨਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1842"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1845"/>
         <source>Text Annotation</source>
         <translation>ਲਿਖਤ ਦੀ ਵਿਆਖਿਆ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1843"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1846"/>
         <source>Link Annotation</source>
         <translation>ਲਿੰਕ ਦੀ ਵਿਆਖਿਆ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1845"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1848"/>
         <source>3D Annotation</source>
         <translation>3D ਵਿਆਖਿਆ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1895"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1898"/>
         <source>Edit text in story editor</source>
         <translation>ਲਿਖਤ ਨੂੰ ਸਟੋਰੀ ਸੰਪਾਦਕ ਵਿੱਚ ਸੋਧੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1925"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1928"/>
         <source>Enable preview mode</source>
         <translation>ਝਲਕ ਮੋਡ ਚਾਲੂ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1926"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1929"/>
         <source>Enable editing in preview mode</source>
         <translation>ਝਲਕ ਮੋਡ ਵਿੱਚ ਸੰਪਾਦਨ ਚਾਲੂ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1928"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1931"/>
         <source>Toggle color management system</source>
         <translation>ਰੰਗ ਪ੍ਰਬੰਧਕ ਸਿਸਟਮ ਚਾਲੂ ਜਾਂ ਬੰਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1723"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1726"/>
         <source>Edit Weld</source>
         <translation>ਵੈੱਲਡ ਸੋਧੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1796"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1799"/>
         <source>&amp;Downloads</source>
         <translation>ਡਾਊਨਲੋਡ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1797"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1800"/>
         <source>&amp;Resources</source>
         <translation>ਵਸੀਲੇ</translation>
     </message>
     <message>
-        <location filename="../../scribus/actionmanager.cpp" line="1873"/>
+        <location filename="../../scribus/actionmanager.cpp" line="1876"/>
         <source>Chat with the Community</source>
         <translation>ਭਾਈਚਾਰੇ ਨਾਲ ਗੱਲ ਕਰੋ</translation>
     </message>
@@ -4409,40 +4414,40 @@ Please choose another one.</source>
 <context>
     <name>Canvas</name>
     <message>
-        <location filename="../../scribus/canvas.cpp" line="2479"/>
-        <location filename="../../scribus/canvas.cpp" line="2514"/>
+        <location filename="../../scribus/canvas.cpp" line="2482"/>
+        <location filename="../../scribus/canvas.cpp" line="2517"/>
         <source>X: %1
 Y: %2</source>
         <translation>X: %1
 Y: %2</translation>
     </message>
     <message>
-        <location filename="../../scribus/canvas.cpp" line="2495"/>
+        <location filename="../../scribus/canvas.cpp" line="2498"/>
         <source>X: %1</source>
         <translation>X: %1</translation>
     </message>
     <message>
-        <location filename="../../scribus/canvas.cpp" line="2502"/>
+        <location filename="../../scribus/canvas.cpp" line="2505"/>
         <source>Y: %1</source>
         <translation>Y: %1</translation>
     </message>
     <message>
-        <location filename="../../scribus/canvas.cpp" line="2526"/>
+        <location filename="../../scribus/canvas.cpp" line="2529"/>
         <source>Length: %1
 Angle: %2</source>
         <translation>ਲੰਬਾਈ: %1
 ਕੋਣ: %2</translation>
     </message>
     <message>
-        <location filename="../../scribus/canvas.cpp" line="2528"/>
+        <location filename="../../scribus/canvas.cpp" line="2531"/>
         <source>Width: %1
 Height: %2</source>
         <translation>ਚੌੜਾਈ: %1
 ਉਚਾਈ: %2</translation>
     </message>
     <message>
-        <location filename="../../scribus/canvas.cpp" line="2543"/>
-        <location filename="../../scribus/canvas.cpp" line="2553"/>
+        <location filename="../../scribus/canvas.cpp" line="2546"/>
+        <location filename="../../scribus/canvas.cpp" line="2556"/>
         <source>Angle: %1</source>
         <translation>ਕੋਣ: %1</translation>
     </message>
@@ -9068,12 +9073,12 @@ Document Liberation Project https://www.documentliberation.org</source>
 <context>
     <name>FileLoader</name>
     <message>
-        <location filename="../../scribus/fileloader.cpp" line="475"/>
+        <location filename="../../scribus/fileloader.cpp" line="480"/>
         <source>Some fonts used by this document have been substituted:</source>
         <translation>ਇਸ ਦਸਤਾਵੇਜ਼ ਦੁਆਰਾ ਵਰਤੇ ਗਏ ਕੁਝ ਫ਼ੌਂਟ ਵਟਾ ਦਿੱਤੇ ਗਏ ਹਨ:</translation>
     </message>
     <message>
-        <location filename="../../scribus/fileloader.cpp" line="478"/>
+        <location filename="../../scribus/fileloader.cpp" line="483"/>
         <source> was replaced by: </source>
         <translation>ਨੂੰ ਇਸ ਨਾਲ ਵਟਾ ਦਿੱਤਾ ਗਿਆ:</translation>
     </message>
@@ -12134,117 +12139,117 @@ converting their vector data into Scribus objects.</source>
 <context>
     <name>LayerPalette</name>
     <message>
-        <location filename="../../scribus/ui/layers.cpp" line="719"/>
+        <location filename="../../scribus/ui/layers.cpp" line="722"/>
         <source>Layers</source>
         <translation>ਪਰਤਾਂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/layers.cpp" line="369"/>
-        <location filename="../../scribus/ui/layers.cpp" line="734"/>
+        <location filename="../../scribus/ui/layers.cpp" line="372"/>
+        <location filename="../../scribus/ui/layers.cpp" line="737"/>
         <source>Delete Layer</source>
         <translation>ਪਰਤ ਮਿਟਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/layers.cpp" line="86"/>
-        <location filename="../../scribus/ui/layers.cpp" line="724"/>
+        <location filename="../../scribus/ui/layers.cpp" line="88"/>
+        <location filename="../../scribus/ui/layers.cpp" line="727"/>
         <source>Name</source>
         <translation>ਨਾਮ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/layers.cpp" line="370"/>
+        <location filename="../../scribus/ui/layers.cpp" line="373"/>
         <source>Do you want to delete all objects on this layer too?</source>
         <translation>ਤੁਸੀਂ ਇਸ ਪਰਤ ’ਤੇ ਮੌਜੂਦ ਸਾਰੀਆਂ ਚੀਜ਼ਾਂ ਵੀ ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/layers.cpp" line="65"/>
-        <location filename="../../scribus/ui/layers.cpp" line="722"/>
+        <location filename="../../scribus/ui/layers.cpp" line="66"/>
+        <location filename="../../scribus/ui/layers.cpp" line="725"/>
         <source>Opacity:</source>
         <translation>ਅਪਾਰਦਰਸ਼ਤਾ:</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/layers.cpp" line="72"/>
-        <location filename="../../scribus/ui/layers.cpp" line="723"/>
+        <location filename="../../scribus/ui/layers.cpp" line="73"/>
+        <location filename="../../scribus/ui/layers.cpp" line="726"/>
         <source> %</source>
         <translation> %</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/layers.cpp" line="247"/>
-        <location filename="../../scribus/ui/layers.cpp" line="750"/>
+        <location filename="../../scribus/ui/layers.cpp" line="250"/>
+        <location filename="../../scribus/ui/layers.cpp" line="753"/>
         <source>Change layer indicator color</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/layers.cpp" line="720"/>
+        <location filename="../../scribus/ui/layers.cpp" line="723"/>
         <source>Blend Mode:</source>
         <translation>ਰਲ਼ਾਓ ਦਾ ਢੰਗ:</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/layers.cpp" line="737"/>
+        <location filename="../../scribus/ui/layers.cpp" line="740"/>
         <source>Selects the Blendmode, works only in PDF 1.4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/layers.cpp" line="738"/>
+        <location filename="../../scribus/ui/layers.cpp" line="741"/>
         <source>Layer Transparency, works only in PDF 1.4 and SVG</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/layers.cpp" line="732"/>
+        <location filename="../../scribus/ui/layers.cpp" line="735"/>
         <source>Add a New Layer</source>
         <translation>ਨਵਾਂ ਪਰਤ ਜੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/layers.cpp" line="733"/>
+        <location filename="../../scribus/ui/layers.cpp" line="736"/>
         <source>Duplicate the Current Layer</source>
         <translation>ਮੌਜੂਦਾ ਪਰਤ ਦੀ ਨਕਲ ਬਣਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/layers.cpp" line="735"/>
+        <location filename="../../scribus/ui/layers.cpp" line="738"/>
         <source>Raise Layer</source>
         <translation>ਪਰਤ ਉੱਪਰ ਉਠਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/layers.cpp" line="736"/>
+        <location filename="../../scribus/ui/layers.cpp" line="739"/>
         <source>Lower Layer</source>
         <translation>ਪਰਤ ਹੇਠਾਂ ਲਿਜਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/layers.cpp" line="739"/>
+        <location filename="../../scribus/ui/layers.cpp" line="742"/>
         <source>Each layer&apos;s indicator color appears on the canvas when layer indicators are enabled. Click a layer&apos;s swatch to change its indicator color.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/layers.cpp" line="740"/>
+        <location filename="../../scribus/ui/layers.cpp" line="743"/>
         <source>Make Layer Visible. Uncheck to hide the layer from the display.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/layers.cpp" line="741"/>
+        <location filename="../../scribus/ui/layers.cpp" line="744"/>
         <source>Print Layer. Uncheck to disable printing.</source>
         <translation>ਪਰਤ ਛਾਪੋ। ਪਰਤ ਦਾ ਛਪਣਾ ਬੰਦ ਕਰਨ ਲਈ ਸਹੀ ਦਾ ਨਿਸ਼ਾਨ ਹਟਾਓ।</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/layers.cpp" line="742"/>
+        <location filename="../../scribus/ui/layers.cpp" line="745"/>
         <source>Lock or Unlock Layer. Unchecked is unlocked.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/layers.cpp" line="743"/>
+        <location filename="../../scribus/ui/layers.cpp" line="746"/>
         <source>Make text in lower layers flow around objects. Enabling this forces text in lower layers to flow around objects of the layer for which this option has been enabled.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/layers.cpp" line="744"/>
+        <location filename="../../scribus/ui/layers.cpp" line="747"/>
         <source>Outline Mode. Toggles the &apos;wireframe&apos; display of objects to speed the display of very complex objects.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/layers.cpp" line="745"/>
+        <location filename="../../scribus/ui/layers.cpp" line="748"/>
         <source>Select Objects on Layer. Check to enable selecting.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/layers.cpp" line="746"/>
+        <location filename="../../scribus/ui/layers.cpp" line="749"/>
         <source>Name of the Layer. Double click on the name of a layer to edit the name.</source>
         <translation>ਪਰਤ ਦਾ ਨਾਮ। ਨਾਮ ਬਦਲਣ ਲਈ ਨਾਮ ਉੱਤੇ ਦੂਹਰੀ ਕਲਿੱਕ ਕਰੋ।</translation>
     </message>
@@ -12467,63 +12472,63 @@ converting their vector data into Scribus objects.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/loremipsum.cpp" line="218"/>
+        <location filename="../../scribus/ui/loremipsum.cpp" line="219"/>
         <source>Author:</source>
         <translation>ਲੇਖਕ:</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/loremipsum.cpp" line="220"/>
+        <location filename="../../scribus/ui/loremipsum.cpp" line="221"/>
         <source>Get More:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/loremipsum.cpp" line="222"/>
+        <location filename="../../scribus/ui/loremipsum.cpp" line="223"/>
         <source>XML File:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../scribus/ui/loremipsum.cpp" line="134"/>
-        <location filename="../../scribus/ui/loremipsum.cpp" line="256"/>
+        <location filename="../../scribus/ui/loremipsum.cpp" line="257"/>
         <source>Lorem Ipsum</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/loremipsum.cpp" line="257"/>
+        <location filename="../../scribus/ui/loremipsum.cpp" line="258"/>
         <source>Paragraphs:</source>
         <translation>ਪੈਰੇ:</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/loremipsum.cpp" line="261"/>
+        <location filename="../../scribus/ui/loremipsum.cpp" line="262"/>
         <source>Alt+O</source>
         <translation>Alt+O</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/loremipsum.cpp" line="263"/>
+        <location filename="../../scribus/ui/loremipsum.cpp" line="264"/>
         <source>Alt+C</source>
         <translation>Alt+C</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/loremipsum.cpp" line="264"/>
+        <location filename="../../scribus/ui/loremipsum.cpp" line="265"/>
         <source>Standard Lorem Ipsum</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/loremipsum.cpp" line="258"/>
+        <location filename="../../scribus/ui/loremipsum.cpp" line="259"/>
         <source>Random Paragraphs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/loremipsum.cpp" line="265"/>
+        <location filename="../../scribus/ui/loremipsum.cpp" line="266"/>
         <source>Number of paragraphs of selected sample text to insert</source>
         <translation>ਚੁਣੇ ਹੋਏ ਨਮੂਨਾ ਲਿਖਤ ਦੇ ਪੈਰਿਆਂ ਦੀ ਗਿਣਤੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/loremipsum.cpp" line="266"/>
+        <location filename="../../scribus/ui/loremipsum.cpp" line="267"/>
         <source>List of languages available to insert sample text in</source>
         <translation>ਨਮੂਨਾ ਲਿਖਤ ਦਾਖ਼ਲੇ ਲਈ ਉਪਲਬਧ ਭਾਸ਼ਾਵਾਂ ਦੀ ਸੂਚੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/loremipsum.cpp" line="259"/>
+        <location filename="../../scribus/ui/loremipsum.cpp" line="260"/>
         <source>Append to existing text</source>
         <translation>ਮੌਜੂਦਾ ਲਿਖਤ ਵਿੱਚ ਜੋੜੋ</translation>
     </message>
@@ -15009,48 +15014,48 @@ Please check it and try again.</source>
         <translation>ਮੌਜੂਦਾ ਸਫ਼ੇ ਦੇ ਨਗ ਦਰਾਮਦ ਹੋ ਰਹੇ ਰਨ:</translation>
     </message>
     <message>
-        <location filename="../../scribus/pdflib_core.cpp" line="651"/>
+        <location filename="../../scribus/pdflib_core.cpp" line="654"/>
         <source>Qt build miss both &quot;UTF-16&quot; and &quot;ISO-10646-UCS-2&quot; text codecs, pdf export is not possible</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/pdflib_core.cpp" line="3483"/>
+        <location filename="../../scribus/pdflib_core.cpp" line="3486"/>
         <source>Page:</source>
         <translation>ਸਫ਼ਾ:</translation>
     </message>
     <message>
-        <location filename="../../scribus/pdflib_core.cpp" line="3493"/>
+        <location filename="../../scribus/pdflib_core.cpp" line="3496"/>
         <source>Date:</source>
         <translation>ਮਿਤੀ:</translation>
     </message>
     <message>
-        <location filename="../../scribus/pdflib_core.cpp" line="10681"/>
+        <location filename="../../scribus/pdflib_core.cpp" line="10684"/>
         <source>Failed to embed the PDF file : %1.
 Please disable experimental PDF and PS embedding and try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/pdflib_core.cpp" line="11970"/>
+        <location filename="../../scribus/pdflib_core.cpp" line="11973"/>
         <source>Failed to load an image : %1</source>
         <translation>ਤਸਵੀਰ ਲੋਡ ਕਰਨੀ ਨਾਕਾਮ ਰਹੀ: %1</translation>
     </message>
     <message>
-        <location filename="../../scribus/pdflib_core.cpp" line="11975"/>
+        <location filename="../../scribus/pdflib_core.cpp" line="11978"/>
         <source>Failed to write an image : %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/pdflib_core.cpp" line="11980"/>
+        <location filename="../../scribus/pdflib_core.cpp" line="11983"/>
         <source>Failed to load an image mask : %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/pdflib_core.cpp" line="11985"/>
+        <location filename="../../scribus/pdflib_core.cpp" line="11988"/>
         <source>Insufficient memory for processing an image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/pdflib_core.cpp" line="11965"/>
+        <location filename="../../scribus/pdflib_core.cpp" line="11968"/>
         <source>A write error occurred, please check available disk space</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15122,68 +15127,73 @@ Please disable experimental PDF and PS embedding and try again.</source>
 <context>
     <name>PageItem</name>
     <message>
-        <location filename="../../scribus/pageitem.cpp" line="440"/>
+        <location filename="../../scribus/pageitem.cpp" line="443"/>
         <source>Image</source>
         <translation>ਤਸਵੀਰ</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem.cpp" line="444"/>
+        <location filename="../../scribus/pageitem.cpp" line="447"/>
         <source>Text</source>
         <translation>ਲਿਖਤ</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem.cpp" line="448"/>
+        <location filename="../../scribus/pageitem.cpp" line="451"/>
         <source>Line</source>
         <translation>ਲਾਈਨ</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem.cpp" line="452"/>
+        <location filename="../../scribus/pageitem.cpp" line="455"/>
         <source>Polygon</source>
         <translation>ਬਹੁਭੁਜੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem.cpp" line="456"/>
+        <location filename="../../scribus/pageitem.cpp" line="459"/>
         <source>Polyline</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem.cpp" line="460"/>
+        <location filename="../../scribus/pageitem.cpp" line="463"/>
         <source>PathText</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem.cpp" line="464"/>
+        <location filename="../../scribus/pageitem.cpp" line="467"/>
         <source>Symbol</source>
         <translation type="unfinished">ਚਿੰਨ੍ਹ</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem.cpp" line="8141"/>
-        <location filename="../../scribus/pageitem.cpp" line="8142"/>
+        <location filename="../../scribus/pageitem.cpp" line="8180"/>
+        <location filename="../../scribus/pageitem.cpp" line="8181"/>
         <source>Copy of</source>
         <translation>ਦੀ ਨਕਲ</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem.cpp" line="468"/>
+        <location filename="../../scribus/pageitem.cpp" line="10189"/>
+        <source>The duotone image %1 uses inks without color values: %2. Define them in Colors and Fills.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../scribus/pageitem.cpp" line="471"/>
         <source>Group</source>
         <translation>ਗਰੁੱਪ</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem.cpp" line="472"/>
+        <location filename="../../scribus/pageitem.cpp" line="475"/>
         <source>RegularPolygon</source>
         <translation>ਆਮ-ਬਹੁਭੁਜ</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem.cpp" line="476"/>
+        <location filename="../../scribus/pageitem.cpp" line="479"/>
         <source>Arc</source>
         <translation>ਮਿਹਰਾਬ</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem.cpp" line="480"/>
+        <location filename="../../scribus/pageitem.cpp" line="483"/>
         <source>Spiral</source>
         <translation>ਚੂੜੀਦਾਰ ਕੁੰਡਲ</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem.cpp" line="484"/>
+        <location filename="../../scribus/pageitem.cpp" line="487"/>
         <source>Table</source>
         <translation type="unfinished">ਸਾਰਨੀ</translation>
     </message>
@@ -15421,109 +15431,109 @@ Please disable experimental PDF and PS embedding and try again.</source>
 <context>
     <name>PageItem_LatexFrame</name>
     <message>
-        <location filename="../../scribus/pageitem_latexframe.cpp" line="259"/>
-        <location filename="../../scribus/pageitem_latexframe.cpp" line="277"/>
-        <location filename="../../scribus/pageitem_latexframe.cpp" line="447"/>
-        <location filename="../../scribus/pageitem_latexframe.cpp" line="452"/>
-        <location filename="../../scribus/pageitem_latexframe.cpp" line="615"/>
+        <location filename="../../scribus/pageitem_latexframe.cpp" line="262"/>
+        <location filename="../../scribus/pageitem_latexframe.cpp" line="280"/>
+        <location filename="../../scribus/pageitem_latexframe.cpp" line="450"/>
+        <location filename="../../scribus/pageitem_latexframe.cpp" line="455"/>
+        <location filename="../../scribus/pageitem_latexframe.cpp" line="618"/>
         <source>Error</source>
         <translation type="unfinished">ਨੁਕਸ</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_latexframe.cpp" line="204"/>
-        <location filename="../../scribus/pageitem_latexframe.cpp" line="222"/>
+        <location filename="../../scribus/pageitem_latexframe.cpp" line="207"/>
+        <location filename="../../scribus/pageitem_latexframe.cpp" line="225"/>
         <source>Running the external application failed!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_latexframe.cpp" line="260"/>
-        <location filename="../../scribus/pageitem_latexframe.cpp" line="264"/>
+        <location filename="../../scribus/pageitem_latexframe.cpp" line="263"/>
+        <location filename="../../scribus/pageitem_latexframe.cpp" line="267"/>
         <source>Could not create a temporary file to run the application!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_latexframe.cpp" line="459"/>
+        <location filename="../../scribus/pageitem_latexframe.cpp" line="462"/>
         <source>Running the application &quot;%1&quot; failed!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_latexframe.cpp" line="620"/>
+        <location filename="../../scribus/pageitem_latexframe.cpp" line="623"/>
         <source>Running</source>
         <translation type="unfinished">ਚੱਲ ਰਿਹਾ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_latexframe.cpp" line="453"/>
+        <location filename="../../scribus/pageitem_latexframe.cpp" line="456"/>
         <source>The application &quot;%1&quot; crashed!</source>
         <translation>ਐਪਸੀਕੇਸ਼ਨ “%1” ਕ੍ਰੈਸ਼ ਹੋ ਗਈ!</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_latexframe.cpp" line="609"/>
+        <location filename="../../scribus/pageitem_latexframe.cpp" line="612"/>
         <source>Application</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_latexframe.cpp" line="610"/>
+        <location filename="../../scribus/pageitem_latexframe.cpp" line="613"/>
         <source>DPI</source>
         <translation type="unfinished">DPI</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_latexframe.cpp" line="612"/>
+        <location filename="../../scribus/pageitem_latexframe.cpp" line="615"/>
         <source>State</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_latexframe.cpp" line="617"/>
+        <location filename="../../scribus/pageitem_latexframe.cpp" line="620"/>
         <source>Finished</source>
         <translation type="unfinished">ਖ਼ਤਮ</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_latexframe.cpp" line="47"/>
+        <location filename="../../scribus/pageitem_latexframe.cpp" line="48"/>
         <source>Render</source>
         <translation>ਰੈਂਡਰ</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_latexframe.cpp" line="205"/>
+        <location filename="../../scribus/pageitem_latexframe.cpp" line="208"/>
         <source>This is usually a problem with your input. Please check the program&apos;s output.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_latexframe.cpp" line="207"/>
+        <location filename="../../scribus/pageitem_latexframe.cpp" line="210"/>
         <source>Do you want to open the editor to fix the problem?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_latexframe.cpp" line="278"/>
-        <location filename="../../scribus/pageitem_latexframe.cpp" line="282"/>
+        <location filename="../../scribus/pageitem_latexframe.cpp" line="281"/>
+        <location filename="../../scribus/pageitem_latexframe.cpp" line="285"/>
         <source>The config file didn&apos;t specify a executable path!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_latexframe.cpp" line="448"/>
+        <location filename="../../scribus/pageitem_latexframe.cpp" line="451"/>
         <source>The application &quot;%1&quot; failed to start! Please check the path: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_latexframe.cpp" line="608"/>
+        <location filename="../../scribus/pageitem_latexframe.cpp" line="611"/>
         <source>Render Frame</source>
         <translation>ਰੈਂਡਰ ਫ਼ਰੇਮ</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_latexframe.cpp" line="248"/>
+        <location filename="../../scribus/pageitem_latexframe.cpp" line="251"/>
         <source>No configuration defined to run the application!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_latexframe.cpp" line="466"/>
+        <location filename="../../scribus/pageitem_latexframe.cpp" line="469"/>
         <source>No application defined</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_latexframe.cpp" line="133"/>
+        <location filename="../../scribus/pageitem_latexframe.cpp" line="136"/>
         <source>Rendering...</source>
         <translation>ਪੇਸ਼ਕਾਰੀ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_latexframe.cpp" line="144"/>
+        <location filename="../../scribus/pageitem_latexframe.cpp" line="147"/>
         <source>Render Error</source>
         <translation>ਰੈਂਡਰ ਨੁਕਸ</translation>
     </message>
@@ -15531,21 +15541,21 @@ Please disable experimental PDF and PS embedding and try again.</source>
 <context>
     <name>PageItem_NoteFrame</name>
     <message>
-        <location filename="../../scribus/pageitem_noteframe.cpp" line="24"/>
-        <location filename="../../scribus/pageitem_noteframe.cpp" line="57"/>
+        <location filename="../../scribus/pageitem_noteframe.cpp" line="25"/>
+        <location filename="../../scribus/pageitem_noteframe.cpp" line="61"/>
         <source>Endnote frame </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_noteframe.cpp" line="24"/>
-        <location filename="../../scribus/pageitem_noteframe.cpp" line="57"/>
+        <location filename="../../scribus/pageitem_noteframe.cpp" line="25"/>
+        <location filename="../../scribus/pageitem_noteframe.cpp" line="61"/>
         <source>Footnote frame </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_noteframe.cpp" line="30"/>
-        <location filename="../../scribus/pageitem_noteframe.cpp" line="63"/>
-        <location filename="../../scribus/pageitem_noteframe.cpp" line="149"/>
+        <location filename="../../scribus/pageitem_noteframe.cpp" line="33"/>
+        <location filename="../../scribus/pageitem_noteframe.cpp" line="69"/>
+        <location filename="../../scribus/pageitem_noteframe.cpp" line="158"/>
         <source>No Style</source>
         <translation>ਕੋਈ ਅੰਦਾਜ਼ ਨਹੀਂ</translation>
     </message>
@@ -15553,25 +15563,25 @@ Please disable experimental PDF and PS embedding and try again.</source>
 <context>
     <name>PageItem_OSGFrame</name>
     <message>
-        <location filename="../../scribus/pageitem_osgframe.cpp" line="48"/>
+        <location filename="../../scribus/pageitem_osgframe.cpp" line="49"/>
         <source>OSG</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_osgframe.cpp" line="63"/>
-        <location filename="../../scribus/pageitem_osgframe.cpp" line="64"/>
-        <location filename="../../scribus/pageitem_osgframe.cpp" line="140"/>
-        <location filename="../../scribus/pageitem_osgframe.cpp" line="141"/>
+        <location filename="../../scribus/pageitem_osgframe.cpp" line="66"/>
+        <location filename="../../scribus/pageitem_osgframe.cpp" line="67"/>
+        <location filename="../../scribus/pageitem_osgframe.cpp" line="143"/>
+        <location filename="../../scribus/pageitem_osgframe.cpp" line="144"/>
         <source>Default</source>
         <translation>ਡਿਫ਼ਾਲਟ</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_osgframe.cpp" line="161"/>
+        <location filename="../../scribus/pageitem_osgframe.cpp" line="164"/>
         <source>3D Model</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_osgframe.cpp" line="163"/>
+        <location filename="../../scribus/pageitem_osgframe.cpp" line="166"/>
         <source>File:</source>
         <translation>ਮਿਸਲ:</translation>
     </message>
@@ -15602,32 +15612,32 @@ Please disable experimental PDF and PS embedding and try again.</source>
 <context>
     <name>PageItem_TextFrame</name>
     <message>
-        <location filename="../../scribus/pageitem_textframe.cpp" line="5228"/>
+        <location filename="../../scribus/pageitem_textframe.cpp" line="5372"/>
         <source>Linked Text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_textframe.cpp" line="5230"/>
+        <location filename="../../scribus/pageitem_textframe.cpp" line="5374"/>
         <source>Text Frame</source>
         <translation>ਲਿਖਤ ਫ਼ਰੇਮ</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_textframe.cpp" line="5234"/>
+        <location filename="../../scribus/pageitem_textframe.cpp" line="5378"/>
         <source>Paragraphs: </source>
         <translation type="unfinished">ਪੈਰੇ:</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_textframe.cpp" line="5242"/>
+        <location filename="../../scribus/pageitem_textframe.cpp" line="5386"/>
         <source>Lines: </source>
         <translation>ਲਾਈਨਾਂ:</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_textframe.cpp" line="5248"/>
+        <location filename="../../scribus/pageitem_textframe.cpp" line="5392"/>
         <source>Words: </source>
         <translation type="unfinished">ਸ਼ਬਦ:</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem_textframe.cpp" line="5256"/>
+        <location filename="../../scribus/pageitem_textframe.cpp" line="5400"/>
         <source>Chars: </source>
         <translation type="unfinished">ਅੱਖਰ:</translation>
     </message>
@@ -15779,22 +15789,22 @@ Please disable experimental PDF and PS embedding and try again.</source>
         <translation>ਤੁਸੀਂ ਵਾਕਿਆ ਹੀ ਇਸ ਸਫ਼ੇ ਨੂੰ ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/pagepalette_pages.cpp" line="615"/>
+        <location filename="../../scribus/ui/pagepalette_pages.cpp" line="614"/>
         <source>Duplicate the selected page</source>
         <translation>ਚੁਣੇ ਸਫ਼ੇ ਦੀ ਨਕਲ ਬਣਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/pagepalette_pages.cpp" line="616"/>
+        <location filename="../../scribus/ui/pagepalette_pages.cpp" line="615"/>
         <source>Move the selected page</source>
         <translation>ਚੁਣੇ ਸਫ਼ੇ ਦੀ ਥਾਂ ਬਦਲੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/pagepalette_pages.cpp" line="617"/>
+        <location filename="../../scribus/ui/pagepalette_pages.cpp" line="616"/>
         <source>Add a new page</source>
         <translation>ਨਵਾਂ ਸਫ਼ਾ ਜੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/pagepalette_pages.cpp" line="618"/>
+        <location filename="../../scribus/ui/pagepalette_pages.cpp" line="617"/>
         <source>Import pages from another document</source>
         <translation>ਕਿਸੇ ਹੋਰ ਦਸਤਾਵੇਜ਼ ਵਿੱਚੋਂ ਅੰਦਾਜ਼ ਦਰਾਮਦ ਕਰੋ</translation>
     </message>
@@ -18184,71 +18194,71 @@ Document Liberation Project https://www.documentliberation.org</source>
 <context>
     <name>PrefsManager</name>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="2533"/>
-        <location filename="../../scribus/prefsmanager.cpp" line="2542"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="2540"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="2549"/>
         <source>Postscript</source>
         <translation>ਪੋਸਟ-ਸਕ੍ਰਿਪਟ</translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="955"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="957"/>
         <source>Migrate Old Scribus Settings?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="956"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="958"/>
         <source>Scribus has detected existing Scribus 1.6.0 preferences files.
 Do you want to migrate them to the new Scribus version?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="2532"/>
-        <location filename="../../scribus/prefsmanager.cpp" line="2542"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="2539"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="2549"/>
         <source>PostScript</source>
         <translation>ਪੋਸਟ-ਸਕ੍ਰਿਪਟ</translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="2031"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="2038"/>
         <source>Could not open preferences file &quot;%1&quot; for writing: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="2041"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="2048"/>
         <source>Writing to preferences file &quot;%1&quot; failed: QIODevice status code %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="2054"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="2061"/>
         <source>Failed to open prefs file &quot;%1&quot;: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="2064"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="2071"/>
         <source>Failed to read prefs XML from &quot;%1&quot;: %2 at line %3, col %4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="3034"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="3047"/>
         <source>Error Writing Preferences</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="3036"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="3049"/>
         <source>Scribus was not able to save its preferences:&lt;br&gt;%1&lt;br&gt;Please check file and directory permissions and available disk space.</source>
         <comment>scribus app error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="3051"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="3064"/>
         <source>Error Loading Preferences</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="3053"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="3066"/>
         <source>Scribus was not able to load its preferences:&lt;br&gt;%1&lt;br&gt;Default settings will be loaded.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="2652"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="2659"/>
         <source>No valid renderframe config found. Using defaults!</source>
         <translation type="unfinished"></translation>
     </message>
@@ -19996,35 +20006,76 @@ Do you want to use this?</source>
         <translation>ਕੈਸ਼ ਵਿਚਲੀਆਂ ਤਸਵੀਰਾਂ ਲਈ ਨਪੀੜਨ ਦਾ ਦਰਜਾ ਸੈੱਟ ਕਰੋ। ਉੱਚਾ ਮੁੱਲ ਸੈੱਟ ਕਰਨ ਨਾਲ ਤਸਵੀਰਾਂ ਦਾ ਕੈਸ਼ ਛੋਟਾ ਤਾਂ ਹੋ ਜਾਂਦਾ ਹੈ ਪਰ ਇਸ ਨਾਲ ਕੈਸ਼ ਨੂੰ ਲਿਖਣਾ ਹੌਲ਼ੀ ਹੋ ਜਾਂਦਾ ਹੈ।</translation>
     </message>
     <message>
+        <location filename="../../scribus/ui/preferences/prefs_imagecache.cpp" line="31"/>
+        <source>Maximum number of images decoded at the same time when opening documents, dropping several images or changing the preview resolution. Automatic uses one thread per CPU core.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../scribus/ui/preferences/prefs_imagecache.cpp" line="32"/>
+        <source>Limit the memory used by images while they are decoded in parallel. Fewer images are decoded at the same time when the limit is reached. Automatic uses a quarter of the installed memory. This does not limit the memory used by the image previews of a document.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="36"/>
         <location filename="../../scribus/ui/preferences/prefs_imagecache.cpp" line="21"/>
+        <source>Image Loading</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="80"/>
         <source>Image Cache</source>
         <translation>ਤਸਵੀਰ ਕੈਸ਼</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="80"/>
+        <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="86"/>
         <source>Enable Image Cache</source>
         <translation>ਤਸਵੀਰ ਕੈਸ਼ ਚਾਲੂ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="92"/>
+        <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="98"/>
         <source>Cache Size Limit:</source>
         <translation>ਕੈਸ਼ ਦੀ ਅਕਾਰ ਹੱਦ:</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="123"/>
+        <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="129"/>
         <source> Mb</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="142"/>
+        <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="148"/>
         <source>Cache Entry Limit:</source>
         <translation>ਕੈਸ਼ ਦੀ ਇੰਦਰਾਜ ਹੱਦ:</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="186"/>
+        <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="192"/>
         <source>Compression Level:</source>
         <translation>ਨਪੀੜਨ ਦਾ ਦਰਜਾ:</translation>
+    </message>
+    <message>
+        <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="235"/>
+        <source>Parallel Loading</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="244"/>
+        <source>Maximum Threads:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="269"/>
+        <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="310"/>
+        <source>Automatic</source>
+        <translation type="unfinished">ਖ਼ੁਦਮੁਖ਼ਤਾਰ</translation>
+    </message>
+    <message>
+        <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="285"/>
+        <source>Memory Limit:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="313"/>
+        <source> MiB</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_imagecache.cpp" line="28"/>
@@ -29823,117 +29874,117 @@ External Links
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="64"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="79"/>
         <source>Cannot get font size of non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="89"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="104"/>
         <source>Cannot get font of non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="114"/>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="141"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="129"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="156"/>
         <source>Cannot get text color of non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="168"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="183"/>
         <source>Cannot get tracking of non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="195"/>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="222"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="210"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="237"/>
         <source>Cannot get word tracking of non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="250"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="265"/>
         <source>Cannot get text size of non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="286"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="303"/>
         <source>Cannot get vertical alignment of non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="304"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="321"/>
         <source>Cannot get column count of non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="340"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="357"/>
         <source>Cannot get fontfeatures of non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="365"/>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="384"/>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="403"/>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="425"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="382"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="401"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="420"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="442"/>
         <source>Cannot get linked frames of non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="447"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="464"/>
         <source>Cannot get first line offset of non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="465"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="482"/>
         <source>Cannot get line space of non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="322"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="339"/>
         <source>Cannot get column gap of non-text frame.</source>
         <comment>python error</comment>
         <translation>ਬੇ-ਲਿਖਤ ਫ਼ਰੇਮ ਦੀ ਕਾਲਮ ਵਿੱਥ ਹਾਸਲ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ।</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="483"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="500"/>
         <source>Cannot get line spacing mode of non-text frame.</source>
         <comment>python error</comment>
         <translation>ਬੇ-ਲਿਖਤ ਫ਼ਰੇਮ ਲਈ ਲਾਈਨ ਵਿੱਥ ਦਾ ਢੰਗ ਹਾਸਲ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="523"/>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="557"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="540"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="575"/>
         <source>Cannot get text of non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="593"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="612"/>
         <source>Cannot set text of non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="621"/>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="661"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="640"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="680"/>
         <source>Cannot insert text into non-text frame.</source>
         <comment>python error</comment>
         <translation>ਬੇ-ਲਿਖਤ ਫ਼ਰੇਮ ਵਿੱਚ ਲਿਖਤ ਦਾਖ਼ਲ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ।</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1228"/>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1265"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1249"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1286"/>
         <source>Selection index out of bounds</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
@@ -30094,8 +30145,8 @@ External Links
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/objimageexport.cpp" line="170"/>
-        <location filename="../../scribus/plugins/scriptplugin/objimageexport.cpp" line="204"/>
+        <location filename="../../scribus/plugins/scriptplugin/objimageexport.cpp" line="172"/>
+        <location filename="../../scribus/plugins/scriptplugin/objimageexport.cpp" line="208"/>
         <source>Failed to export image</source>
         <comment>python error</comment>
         <translation>ਤਸਵੀਰ ਬਰਾਮਦੀ ਨਾਕਾਮ ਰਹੀ</translation>
@@ -30159,7 +30210,7 @@ External Links
     </message>
     <message>
         <location filename="../../scribus/plugins/scriptplugin/cmdmisc.cpp" line="104"/>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="884"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="905"/>
         <source>Font not found.</source>
         <comment>python error</comment>
         <translation>ਫ਼ੌਂਟ ਨਹੀਂ ਲੱਭਿਆ।</translation>
@@ -30217,255 +30268,255 @@ External Links
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="630"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="649"/>
         <source>Insert index out of bounds.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="687"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="706"/>
         <source>Cannot layout text of a non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="707"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="727"/>
         <source>Cannot layout text chain for a non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="738"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="759"/>
         <source>Alignment out of range. Use one of the scribus.ALIGN_* constants.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="746"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="767"/>
         <source>Cannot set text alignment on a non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="773"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="794"/>
         <source>direction out of range. Use one of the scribus.DIRECTION* constants.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="781"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="802"/>
         <source>Cannot set text direction on a non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="808"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="829"/>
         <source>Font size out of bounds - must be 1 &lt;= size &lt;= 512.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="817"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="838"/>
         <source>Cannot set font size on a non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="849"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="870"/>
         <source>Cannot set font feature on a non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="879"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="900"/>
         <source>Cannot set font on a non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="911"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="932"/>
         <source>First line offset out of bounds, Use one of the scribus.FLOP_* constants.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="919"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="940"/>
         <source>Cannot set first line offset on a non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="938"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="959"/>
         <source>Line space out of bounds, must be &gt;= 0.1.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="946"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="967"/>
         <source>Cannot set line spacing on a non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="976"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="997"/>
         <source>Cannot set tracking on a non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1006"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1027"/>
         <source>Cannot set word tracking on a non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1033"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1054"/>
         <source>Minimum word out of bounds, must be &gt;= 1 and &lt;= 100</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1041"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1062"/>
         <source>Cannot set minimum word tracking on a non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1073"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1094"/>
         <source>Line space mode invalid, must be 0, 1 or 2</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1081"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1102"/>
         <source>Cannot set line spacing mode on a non-text frame.</source>
         <comment>python error</comment>
         <translation>ਬੇ-ਲਿਖਤ ਫ਼ਰੇਮ ’ਤੇ ਲਾਈਨ ਵਿੱਥ ਦਾ ਢੰਗ ਸੈੱਟ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1134"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1155"/>
         <source>Column gap out of bounds, must be positive.</source>
         <comment>python error</comment>
         <translation>ਕਲਮ ਵਿੱਥ ਹੱਦੋਂ ਬਾਹਰ ਹੈ, ਸਿਫ਼ਰ ਨਾਲੋਂ ਵੱਧ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1142"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1163"/>
         <source>Cannot set column gap on a non-text frame.</source>
         <comment>python error</comment>
         <translation>ਬੇਲਿਖਤ ਫ਼ਰੇਮ ਲਈ ਕਲਮ ਵਿੱਥ ਸੈੱਟ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ।</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1160"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1181"/>
         <source>Column count out of bounds, must be &gt; 1.</source>
         <comment>python error</comment>
         <translation>ਕਾਲਮਾਂ ਦੀ ਗਿਣਤੀ ਹੱਦੋਂ ਬਾਹਰ ਹੈ, 1 ਤੋਂ ਵੱਧ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1168"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1189"/>
         <source>Cannot set number of columns on a non-text frame.</source>
         <comment>python error</comment>
         <translation>ਕਿਸੇ ਬੇ-ਲਿਖਤ ਫ਼ਰੇਮ ਲਈ ਕਾਲਮਾਂ ਦੀ ਗਿਣਤੀ ਸੈੱਟ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ।</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1186"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1207"/>
         <source>Vertical alignment out of bounds, Use one of the scribus.ALIGNV_* constants.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1194"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1215"/>
         <source>Cannot set vertical alignment on a non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1217"/>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1270"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1238"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1291"/>
         <source>Cannot select text in a non-text frame</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1222"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1243"/>
         <source>Count must be positive, 0 or -1</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1294"/>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1312"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1315"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1333"/>
         <source>Cannot get text selection for non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1331"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1352"/>
         <source>Cannot delete text from a non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1364"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1385"/>
         <source>Cannot set text fill on a non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1384"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1405"/>
         <source>Cannot set text stroke on a non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1479"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1500"/>
         <source>Cannot set text shade on a non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1504"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1525"/>
         <source>Can only link text frames.</source>
         <comment>python error</comment>
         <translation>ਸਿਰਫ਼ ਲਿਖਤ ਫ਼ਰੇਮ ਹੀ ਕੜੀ ਵਿੱਚ ਜੋੜੇ ਜਾ ਸਕਦੇ ਹਨ।</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1509"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1530"/>
         <source>Source frame is linked to another frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1514"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1535"/>
         <source>Target frame is linked to by another frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1519"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1540"/>
         <source>Source and target are the same object.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1544"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1565"/>
         <source>Cannot unlink a non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1602"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1623"/>
         <source>Cannot convert a non-text frame to outlines.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1720"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1743"/>
         <source>Can&apos;t set bookmark on a non-text frame</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1749"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1772"/>
         <source>Can&apos;t get info from a non-text frame</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
@@ -30572,52 +30623,52 @@ External Links
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/units.cpp" line="156"/>
+        <location filename="../../scribus/units.cpp" line="159"/>
         <source>pt</source>
         <translation>ਪੋਇੰਟ</translation>
     </message>
     <message>
-        <location filename="../../scribus/units.cpp" line="157"/>
+        <location filename="../../scribus/units.cpp" line="160"/>
         <source>mm</source>
         <translation>ਮਿਲੀਮੀਟਰ</translation>
     </message>
     <message>
-        <location filename="../../scribus/units.cpp" line="158"/>
+        <location filename="../../scribus/units.cpp" line="161"/>
         <source>in</source>
         <translation>ਇੰਚ</translation>
     </message>
     <message>
-        <location filename="../../scribus/units.cpp" line="159"/>
+        <location filename="../../scribus/units.cpp" line="162"/>
         <source>p</source>
         <translation>ਪੀਕਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/units.cpp" line="160"/>
+        <location filename="../../scribus/units.cpp" line="163"/>
         <source>cm</source>
         <translation>ਸੈਂਟੀਮੀਟਰ</translation>
     </message>
     <message>
-        <location filename="../../scribus/units.cpp" line="208"/>
+        <location filename="../../scribus/units.cpp" line="211"/>
         <source>Points (pt)</source>
         <translation>ਪੋਇੰਟ (pt)</translation>
     </message>
     <message>
-        <location filename="../../scribus/units.cpp" line="209"/>
+        <location filename="../../scribus/units.cpp" line="212"/>
         <source>Millimeters (mm)</source>
         <translation>ਮਿਲੀਮੀਟਰ (mm)</translation>
     </message>
     <message>
-        <location filename="../../scribus/units.cpp" line="210"/>
+        <location filename="../../scribus/units.cpp" line="213"/>
         <source>Inches (in)</source>
         <translation>ਇੰਚ (in)</translation>
     </message>
     <message>
-        <location filename="../../scribus/units.cpp" line="211"/>
+        <location filename="../../scribus/units.cpp" line="214"/>
         <source>Picas (p)</source>
         <translation>ਪੀਕਾ (p)</translation>
     </message>
     <message>
-        <location filename="../../scribus/units.cpp" line="212"/>
+        <location filename="../../scribus/units.cpp" line="215"/>
         <source>Centimeters (cm)</source>
         <translation>ਸੈਂਟੀਮੀਟਰ (cm)</translation>
     </message>
@@ -30627,18 +30678,18 @@ External Links
         <translation>ਮਿਸਲ ਮੌਜੂਦ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="915"/>
+        <location filename="../../scribus/scribus.cpp" line="917"/>
         <source>Document Version Warning</source>
         <translation>ਦਸਤਾਵੇਜ਼ ਵਰਜਨ ਚਿਤਾਵਨੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="916"/>
+        <location filename="../../scribus/scribus.cpp" line="918"/>
         <source>The document you are working with was created by a previous version of Scribus. Saving the current file under a newer version will render it unable to be edited by that older version. To preserve the ability to edit the file with the older version, save this file under a different name and further edit the newly named file and the original will be untouched. Are you sure you wish to proceed with this operation?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="2128"/>
-        <location filename="../../scribus/scribus.cpp" line="2367"/>
+        <location filename="../../scribus/scribus.cpp" line="2132"/>
+        <location filename="../../scribus/scribus.cpp" line="2371"/>
         <source>Document Template: </source>
         <translation>ਦਸਤਾਵੇਜ਼ ਨਮੂਨਾ:</translation>
     </message>
@@ -30785,68 +30836,68 @@ External Links
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="71"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="74"/>
         <source>Failed to save EPS.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="54"/>
-        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="91"/>
-        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="109"/>
-        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="161"/>
-        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="247"/>
-        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="271"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="94"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="112"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="164"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="250"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="274"/>
         <source>Page number out of range.</source>
         <comment>python error</comment>
         <translation>ਸਫ਼ਾ ਨੰਬਰ ਰੇਂਜ ਤੋਂ ਬਾਹਰ ਹੈ: ‘%1’</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="347"/>
-        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="397"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="350"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="400"/>
         <source>argument is not list: must be list of float values.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="357"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="360"/>
         <source>argument contains non-numeric values: must be list of float values.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="407"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="410"/>
         <source>argument contains no-numeric values: must be list of float values.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="505"/>
-        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="554"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="508"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="557"/>
         <source>refer_to=0|1|2.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="514"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="517"/>
         <source>setColumnGuides() with refer_to=2 needs a selection.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="563"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="566"/>
         <source>setRowGuides() with refer_to=2 needs a selection.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="665"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="668"/>
         <source>second argument is not tuple: must be tuple of integer values.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="677"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="680"/>
         <source>second argument contains non-numeric values: must be list of integer values.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
@@ -30882,55 +30933,55 @@ External Links
         <translation>ਲਾਈਨ ਅੰਦਾਜ਼ ਨਹੀਂ ਲੱਭਿਆ।</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1550"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1571"/>
         <source>Object is not a linked text frame, can&apos;t unlink.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1628"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1650"/>
         <source>Only text frames can be checked for overflowing</source>
         <comment>python error</comment>
         <translation>ਸਿਰਫ਼ ਲਿਖਤ ਫ਼ਰੇਮ ਹੀ ਲਿਖਤ ਦੇ ਉਛਾਲ਼ੇ ਲਈ ਜਾਂਚੇ ਜਾ ਸਕਦੇ ਹਨ</translation>
     </message>
     <message>
         <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="50"/>
-        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="617"/>
+        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="628"/>
         <source>&amp;Execute Script...</source>
         <translation>ਸਕ੍ਰਿਪਟ ਅਮਲ ਚਲਾਓ...</translation>
     </message>
     <message>
         <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="51"/>
-        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="618"/>
+        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="629"/>
         <source>Show &amp;Console</source>
         <translation>ਕਨਸੋਲ ਵਖਾਓ</translation>
     </message>
     <message>
         <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="52"/>
-        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="619"/>
+        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="630"/>
         <source>&amp;About Script...</source>
         <translation>ਸਕ੍ਰਿਪਟ ਬਾਰੇ...</translation>
     </message>
     <message>
         <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="86"/>
-        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="621"/>
+        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="632"/>
         <source>&amp;Script</source>
         <translation>ਸਕ੍ਰਿਪਟ</translation>
     </message>
     <message>
         <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="88"/>
-        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="622"/>
+        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="633"/>
         <source>&amp;Scribus Scripts</source>
         <translation>ਸਕ੍ਰਾਇਬਸ ਸਕ੍ਰਿਪਟਾਂ</translation>
     </message>
     <message>
         <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="91"/>
-        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="623"/>
+        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="634"/>
         <source>&amp;Recent Scripts</source>
         <translation>ਹਾਲੀਆ ਸਕ੍ਰਿਪਟਾਂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="589"/>
+        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="599"/>
         <source>About Script</source>
         <translation>ਸਕ੍ਰਿਪਟ ਬਾਰੇ</translation>
     </message>
@@ -31073,12 +31124,12 @@ is not exhaustive due to exceptions from called functions.
         <translation>ਚੋਣ ਵਿੱਚ ਸਿਰਫ਼ ਅਕਾਰ ਅਤੇ ਬੈਜ਼ੀਏ ਵਕਰ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ।</translation>
     </message>
     <message>
-        <location filename="../../scribus/units.cpp" line="161"/>
+        <location filename="../../scribus/units.cpp" line="164"/>
         <source>c</source>
         <translation>ਸਿਸਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/units.cpp" line="213"/>
+        <location filename="../../scribus/units.cpp" line="216"/>
         <source>Cicero (c)</source>
         <translation>ਸਿਸਰੋ (c)</translation>
     </message>
@@ -31226,7 +31277,7 @@ is not exhaustive due to exceptions from called functions.
         <translation>ਫ਼ੌਂਟਾਂ ਲਈ ਖੋਜ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="4107"/>
+        <location filename="../../scribus/scribus.cpp" line="4158"/>
         <source>The changes to your document have not been saved and you have requested to revert them. Do you wish to continue?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -31301,7 +31352,7 @@ is not exhaustive due to exceptions from called functions.
         <translation>ਜਪਾਨੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="151"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdpage.cpp" line="154"/>
         <source>Given master page name does not match any existing.</source>
         <comment>python error</comment>
         <translation>ਦਿੱਤਾ ਗਿਆ ਮਾਸਟਰ ਸਫ਼ੇ ਦਾ ਨਾਮ ਕਿਸੇ ਮੌਜੂਦਾ ਨਾਲ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ।</translation>
@@ -31446,17 +31497,17 @@ is not exhaustive due to exceptions from called functions.
         <translation type="vanished">ਸ਼ਾਹੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/imagedataloaders/scimgdataloader_tiff.cpp" line="291"/>
+        <location filename="../../scribus/imagedataloaders/scimgdataloader_tiff.cpp" line="298"/>
         <source>This image uses an unsupported non integer sample format</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/imagedataloaders/scimgdataloader_tiff.cpp" line="298"/>
+        <location filename="../../scribus/imagedataloaders/scimgdataloader_tiff.cpp" line="305"/>
         <source>This image uses an unsupported bit depth: %1 bits per sample.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/imagedataloaders/scimgdataloader_tiff.cpp" line="944"/>
+        <location filename="../../scribus/imagedataloaders/scimgdataloader_tiff.cpp" line="951"/>
         <source>%1 may be corrupted : missing resolution tags</source>
         <translation type="unfinished"></translation>
     </message>
@@ -31491,7 +31542,7 @@ is not exhaustive due to exceptions from called functions.
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="268"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="284"/>
         <source>Cannot get number of lines of non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
@@ -31502,9 +31553,9 @@ is not exhaustive due to exceptions from called functions.
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/imagedataloaders/scimgdataloader_jpeg.cpp" line="230"/>
-        <location filename="../../scribus/imagedataloaders/scimgdataloader_jpeg.cpp" line="274"/>
-        <location filename="../../scribus/imagedataloaders/scimgdataloader_jpeg.cpp" line="358"/>
+        <location filename="../../scribus/imagedataloaders/scimgdataloader_jpeg.cpp" line="234"/>
+        <location filename="../../scribus/imagedataloaders/scimgdataloader_jpeg.cpp" line="278"/>
+        <location filename="../../scribus/imagedataloaders/scimgdataloader_jpeg.cpp" line="362"/>
         <source>%1 may be corrupted : missing or wrong resolution tags</source>
         <translation type="unfinished"></translation>
     </message>
@@ -31534,7 +31585,7 @@ is not exhaustive due to exceptions from called functions.
         <translation>ਸਕ੍ਰਾਇਬਸ 1.3.0-&gt;1.3.3.7 ਸਮਰਥਨ</translation>
     </message>
     <message>
-        <location filename="../../scribus/units.cpp" line="163"/>
+        <location filename="../../scribus/units.cpp" line="166"/>
         <source>%</source>
         <translation>%</translation>
     </message>
@@ -31564,7 +31615,7 @@ is not exhaustive due to exceptions from called functions.
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/units.cpp" line="162"/>
+        <location filename="../../scribus/units.cpp" line="165"/>
         <source>°</source>
         <comment>degrees, unicode 0xB0</comment>
         <translation>°</translation>
@@ -31739,13 +31790,13 @@ is not exhaustive due to exceptions from called functions.
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1677"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1700"/>
         <source>Can only hyphenate text frame</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1700"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1723"/>
         <source>Can only dehyphenate text frame</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
@@ -31807,19 +31858,19 @@ is not exhaustive due to exceptions from called functions.
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="501"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="518"/>
         <source>Cannot get text distances of non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1108"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1129"/>
         <source>Text distances out of bounds, must be positive.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1116"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1137"/>
         <source>Cannot set text distances on a non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
@@ -31889,15 +31940,15 @@ Therefore the image may be not correct</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1402"/>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1438"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1423"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1459"/>
         <source>Character scaling out of bounds, must be &gt;= 10</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1410"/>
-        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1446"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1431"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdtext.cpp" line="1467"/>
         <source>Cannot set character scaling on a non-text frame.</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
@@ -31933,19 +31984,19 @@ Therefore the image may be not correct</source>
         <translation>ਤਸਵੀਰ ਬ੍ਰਾਊਜ਼ਰ</translation>
     </message>
     <message>
-        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="69"/>
-        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="117"/>
+        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="73"/>
+        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="121"/>
         <source>Could not get pixel data!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="79"/>
+        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="83"/>
         <source>Could not get alpha channel data!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="87"/>
-        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="124"/>
+        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="91"/>
+        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="128"/>
         <source>Could not allocate output buffer!</source>
         <translation type="unfinished"></translation>
     </message>
@@ -32341,20 +32392,20 @@ Therefore the image may be not correct</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdutil.cpp" line="174"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdutil.cpp" line="218"/>
         <source>%1 is not a valid page number.</source>
         <comment>python error</comment>
         <translation>%1 ਇਕ ਜਾਇਜ਼ ਸਫ਼ਾ ਨੰਬਰ ਨਹੀਂ ਹੈ।</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdutil.cpp" line="219"/>
-        <location filename="../../scribus/plugins/scriptplugin/cmdutil.cpp" line="228"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdutil.cpp" line="255"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdutil.cpp" line="264"/>
         <source>Expected a list of border lines</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdutil.cpp" line="250"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdutil.cpp" line="286"/>
         <source>Border line width must be &gt; 0.0</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
@@ -32365,7 +32416,7 @@ Therefore the image may be not correct</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/cmdutil.cpp" line="244"/>
+        <location filename="../../scribus/plugins/scriptplugin/cmdutil.cpp" line="280"/>
         <source>Border lines are specified as (width,style,color,shade) tuples</source>
         <comment>python error</comment>
         <translation type="unfinished"></translation>
@@ -32451,12 +32502,12 @@ Therefore the image may be not correct</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="3284"/>
+        <location filename="../../scribus/scribus.cpp" line="3333"/>
         <source>&lt;p&gt;You are trying to import more pages than there are available in the current document counting from the active page.&lt;/p&gt;Choose one of the following:&lt;ul&gt;&lt;li&gt;&lt;b&gt;Create&lt;/b&gt; missing pages&lt;/li&gt;&lt;li&gt;&lt;b&gt;Import&lt;/b&gt; pages until the last page&lt;/li&gt;&lt;li&gt;&lt;b&gt;Cancel&lt;/b&gt;&lt;/li&gt;&lt;/ul&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="19304"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="19334"/>
         <source>Unacceptable settings for note style</source>
         <translation type="unfinished"></translation>
     </message>
@@ -32825,7 +32876,7 @@ Therefore the image may be not correct</source>
         <translation>ਸਕ੍ਰਾਇਬਸ 1.7.0 ਸਮਰਥਨ</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/fileloader/scribus171format/scribus171format.cpp" line="87"/>
+        <location filename="../../scribus/plugins/fileloader/scribus171format/scribus171format.cpp" line="113"/>
         <source>Scribus 1.7.1+ Support</source>
         <translation>ਸਕ੍ਰਾਇਬਸ 1.7.1+ ਸਮਰਥਨ</translation>
     </message>
@@ -34724,9 +34775,9 @@ A value of 0 means unlimited hyphenations.</source>
     <name>SMScComboBox</name>
     <message>
         <location filename="../../scribus/ui/smsccombobox.cpp" line="41"/>
-        <location filename="../../scribus/ui/smsccombobox.cpp" line="70"/>
-        <location filename="../../scribus/ui/smsccombobox.cpp" line="106"/>
-        <location filename="../../scribus/ui/smsccombobox.cpp" line="183"/>
+        <location filename="../../scribus/ui/smsccombobox.cpp" line="73"/>
+        <location filename="../../scribus/ui/smsccombobox.cpp" line="113"/>
+        <location filename="../../scribus/ui/smsccombobox.cpp" line="191"/>
         <source>Use Parent Value</source>
         <translation>ਪਿਤਰੀ ਮੁੱਲ ਵਰਤੋ</translation>
     </message>
@@ -36764,23 +36815,23 @@ If you save it in this version, it will no longer be readable by older Scribus v
 <context>
     <name>Scribus171Format</name>
     <message>
-        <location filename="../../scribus/plugins/fileloader/scribus171format/scribus171format.cpp" line="81"/>
-        <location filename="../../scribus/plugins/fileloader/scribus171format/scribus171format.cpp" line="115"/>
+        <location filename="../../scribus/plugins/fileloader/scribus171format/scribus171format.cpp" line="107"/>
+        <location filename="../../scribus/plugins/fileloader/scribus171format/scribus171format.cpp" line="141"/>
         <source>Scribus 1.7.1+ Document</source>
         <translation>ਸਕ੍ਰਾਇਬਸ 1.7.1+ ਦਸਤਾਵੇਜ਼</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/fileloader/scribus171format/scribus171format.cpp" line="97"/>
+        <location filename="../../scribus/plugins/fileloader/scribus171format/scribus171format.cpp" line="123"/>
         <source>Scribus 1.7.1+ File Format Support</source>
         <translation>ਸਕ੍ਰਾਇਬਸ 1.7.1+ ਮਿਸਲ ਫ਼ਾਰਮੈਟ ਸਮਰਥਨ</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/fileloader/scribus171format/scribus171format.cpp" line="98"/>
+        <location filename="../../scribus/plugins/fileloader/scribus171format/scribus171format.cpp" line="124"/>
         <source>Allows Scribus to read Scribus 1.7.1 and higher formatted files.</source>
         <translation>ਸਕ੍ਰਾਇਬਸ ਨੂੰ ਵਰਜਨ 1.7.1 ਅਤੇ ਇਸ ਤੋਂ ਉੱਚੇ ਦੀਆਂ ਫ਼ਾਰਮੈਟ ਕੀਤੀਆਂ ਮਿਸਲਾਂ ਪੜ੍ਹਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ।</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/fileloader/scribus171format/scribus171format.cpp" line="9101"/>
+        <location filename="../../scribus/plugins/fileloader/scribus171format/scribus171format.cpp" line="9202"/>
         <source>Copy #%1 of </source>
         <translation>ਦੀ ਨਕਲ #%1</translation>
     </message>
@@ -36841,10 +36892,10 @@ If you save it in this version, it will no longer be readable by older Scribus v
 <context>
     <name>ScribusDoc</name>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="213"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="219"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="249"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="17699"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="214"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="220"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="250"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="17730"/>
         <source>Document</source>
         <translation>ਦਸਤਾਵੇਜ਼</translation>
     </message>
@@ -36853,54 +36904,54 @@ If you save it in this version, it will no longer be readable by older Scribus v
         <translation type="vanished">ਪਿਛੋਕੜ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="12086"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="12060"/>
         <source>Cannot Delete In-Use Item</source>
         <translation>ਵਰਤੋਂ ਅਧੀਨ ਨਗ ਨੂੰ ਮਿਟਾਇਆ ਨਹੀਂ ਜਾ ਸਕਦਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="12086"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="12060"/>
         <source>The item %1 is currently being edited by Story Editor. The delete operation will be cancelled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="12899"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="12873"/>
         <source>Some objects are locked.</source>
         <translation>ਕੁਝ ਚੀਜ਼ਾਂ ਤਾਲਾਬੱਧ ਹਨ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="12895"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="12869"/>
         <source>&amp;Unlock All</source>
         <translation>ਸਭ ਨੂੰ ਤਾਲਾ-ਮੁਕਤ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="12896"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="12870"/>
         <source>&amp;Skip locked objects</source>
         <translation>ਤਾਲਾਬੱਧ ਚੀਜ਼ਾਂ ਨੂੰ ਛੱਡੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="975"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="978"/>
         <source>An error occurred while opening ICC profiles, color management is not enabled.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="984"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="17371"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="987"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="17402"/>
         <source>Adjusting Colors</source>
         <translation>ਰੰਗਾਂ ਵਿੱਚ ਫੇਰ-ਬਦਲ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="9781"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="9901"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="9841"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="9966"/>
         <source>remove direct paragraph formatting</source>
         <translation>ਸਿੱਧੀ ਪੈਰਾ ਫ਼ਾਰਮੈਟਿੰਗ ਹਟਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="10301"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="10371"/>
         <source>remove direct char formatting</source>
         <translation>ਸਿੱਧੀ ਅੱਖਰ ਫ਼ਾਰਮੈਟਿੰਗ ਹਟਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="14430"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="14461"/>
         <source>Number of copies: %1
 Horizontal shift: %2
 Vertical shift: %3
@@ -36908,7 +36959,7 @@ Rotation: %4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="14464"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="14495"/>
         <source>Number of rows: %1
 Number of columns: %2
 Horizontal gap: %3
@@ -36919,41 +36970,41 @@ Vertical gap: %4</source>
 ਖੜ੍ਹਵੀਂ ਵਿੱਥ: %4</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="15913"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="15968"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="16130"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="15944"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="15999"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="16161"/>
         <source>Group%1</source>
         <translation>ਗਰੁੱਪ%1</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="1736"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="1739"/>
         <source>Imported </source>
         <comment>Prefix of imported default style</comment>
         <translation>ਦਰਾਮਦਸ਼ੁਦਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="14593"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="14624"/>
         <source>Copied %1 item(s) on %2 page(s)</source>
         <translation>%1 ਨਗ %2 ਸਫ਼ੇ (ਸਫ਼ਿਆਂ) ’ਤੇ ਨਕਲ ਕੀਤਾ (ਕੀਤੇ)</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="17715"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="17746"/>
         <source>File %1 autosaved</source>
         <translation>ਮਿਸਲ %1 ਖ਼ੁਦਮੁਖ਼ਤਾਰ ਸਾਂਭੀ ਗਈ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="18933"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="18970"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="18963"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="19000"/>
         <source>No Style</source>
         <translation>ਕੋਈ ਅੰਦਾਜ਼ ਨਹੀਂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="19298"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="19328"/>
         <source>%1 note style has document as range and provide same numbering style as set %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="11982"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="11956"/>
         <source>Do you really want to clear the content of all selected frames?</source>
         <translation>ਤੁਸੀਂ ਵਾਕਈ ਸਾਰੇ ਚੁਣੇ ਹੋਏ ਫ਼ਰੇਮਾਂ ਦੀ ਸਾਰੀ ਸਮੱਗਰੀ ਸਾਫ਼ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
     </message>
@@ -36971,33 +37022,33 @@ Vertical gap: %4</source>
         <translation>ਕੱਚੀ ਕਾਪੀ ਪੜ੍ਹੀ ਜਾ ਰਹੀ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="3453"/>
+        <location filename="../../scribus/scribus.cpp" line="3502"/>
         <source>Fatal Error</source>
         <translation>ਖ਼ਤਰਨਾਕ ਨੁਕਸ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="950"/>
+        <location filename="../../scribus/scribus.cpp" line="952"/>
         <source>Open &amp;Recent</source>
         <translation>&amp;ਹਾਲੀਆ ਖੋਲ੍ਹੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="958"/>
-        <location filename="../../scribus/scribus.cpp" line="3289"/>
+        <location filename="../../scribus/scribus.cpp" line="960"/>
+        <location filename="../../scribus/scribus.cpp" line="3338"/>
         <source>&amp;Import</source>
         <translation>ਦਰਾਮਦ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="965"/>
+        <location filename="../../scribus/scribus.cpp" line="967"/>
         <source>&amp;Export</source>
         <translation>ਬਰਾਮਦ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1090"/>
+        <location filename="../../scribus/scribus.cpp" line="1092"/>
         <source>Preview Settings</source>
         <translation>ਝਲਕ ਸੈਟਿੰਗਾਂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1047"/>
+        <location filename="../../scribus/scribus.cpp" line="1049"/>
         <source>Level</source>
         <translation>ਦਰਜਾ</translation>
     </message>
@@ -37007,267 +37058,267 @@ Vertical gap: %4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1053"/>
+        <location filename="../../scribus/scribus.cpp" line="1055"/>
         <source>Send to La&amp;yer</source>
         <translation>ਪਰਤ ’ਤੇ ਭੇਜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1326"/>
+        <location filename="../../scribus/scribus.cpp" line="1329"/>
         <source>Select</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="2156"/>
-        <location filename="../../scribus/scribus.cpp" line="2194"/>
-        <location filename="../../scribus/scribus.cpp" line="3768"/>
-        <location filename="../../scribus/scribus.cpp" line="4203"/>
-        <location filename="../../scribus/scribus.cpp" line="4283"/>
-        <location filename="../../scribus/scribus.cpp" line="4445"/>
-        <location filename="../../scribus/scribus.cpp" line="6752"/>
-        <location filename="../../scribus/scribus.cpp" line="8726"/>
+        <location filename="../../scribus/scribus.cpp" line="2160"/>
+        <location filename="../../scribus/scribus.cpp" line="2198"/>
+        <location filename="../../scribus/scribus.cpp" line="3819"/>
+        <location filename="../../scribus/scribus.cpp" line="4254"/>
+        <location filename="../../scribus/scribus.cpp" line="4334"/>
+        <location filename="../../scribus/scribus.cpp" line="4496"/>
+        <location filename="../../scribus/scribus.cpp" line="6803"/>
+        <location filename="../../scribus/scribus.cpp" line="8777"/>
         <source>Ready</source>
         <translation>ਤਿਆਰ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="3114"/>
-        <location filename="../../scribus/scribus.cpp" line="3230"/>
-        <location filename="../../scribus/scribus.cpp" line="3860"/>
+        <location filename="../../scribus/scribus.cpp" line="3163"/>
+        <location filename="../../scribus/scribus.cpp" line="3279"/>
+        <location filename="../../scribus/scribus.cpp" line="3911"/>
         <source>Open</source>
         <translation>ਖੋਲ੍ਹੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="3251"/>
+        <location filename="../../scribus/scribus.cpp" line="3300"/>
         <source>Importing Pages...</source>
         <translation>ਸਫ਼ੇ ਦਰਾਮਦ ਹੋ ਰਹੇ ਹਨ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="3282"/>
+        <location filename="../../scribus/scribus.cpp" line="3331"/>
         <source>Import Page(s)</source>
         <translation>ਸਫ਼ਾ (ਸਫ਼ੇ) ਦਰਾਮਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="3328"/>
+        <location filename="../../scribus/scribus.cpp" line="3377"/>
         <source>Import done</source>
         <translation>ਦਰਾਮਦ ਪੂਰੀ ਹੋਈ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="3332"/>
+        <location filename="../../scribus/scribus.cpp" line="3381"/>
         <source>Found nothing to import</source>
         <translation>ਦਰਾਮਦੀ ਲਈ ਕੁਝ ਵੀ ਨਹੀਂ ਮਿਲਿਆ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="3407"/>
+        <location filename="../../scribus/scribus.cpp" line="3456"/>
         <source>File does not exist on the specified path :
 %1</source>
         <translation>ਮਿਸਲ ਦੱਸੇ ਹੋਏ ਪਥ ਤੇ ਮੌਜੂਦ ਨਹੀਂ ਹੈ:
 %1</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="3454"/>
+        <location filename="../../scribus/scribus.cpp" line="3503"/>
         <source>File %1 is not in an acceptable format</source>
         <translation>ਮਿਸਲ %1 ਇਕ ਕਬੂਲੇ ਫ਼ਾਰਮੈਟ ਵਿੱਚ ਨਹੀਂ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="3489"/>
+        <location filename="../../scribus/scribus.cpp" line="3538"/>
         <source>Loading...</source>
         <translation>ਲੋਡਿੰਗ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="3653"/>
+        <location filename="../../scribus/scribus.cpp" line="3702"/>
         <source> was replaced by: </source>
         <translation>ਨਾਲ ਵਟਾਇਆ ਗਿਆ:</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="3683"/>
+        <location filename="../../scribus/scribus.cpp" line="3732"/>
         <source>(converted)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="3701"/>
+        <location filename="../../scribus/scribus.cpp" line="3750"/>
         <source>Document Loader</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="3702"/>
+        <location filename="../../scribus/scribus.cpp" line="3751"/>
         <source>Removed local numbering overrides added by an earlier version of Scribus. Paragraphs repaired: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="4046"/>
+        <location filename="../../scribus/scribus.cpp" line="4097"/>
         <source>Filename and Path for Image</source>
         <translation>ਤਸਵੀਰ ਲਈ ਮਿਸਲ-ਨਾਮ ਅਤੇ ਪਥ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="4046"/>
+        <location filename="../../scribus/scribus.cpp" line="4097"/>
         <source>All Files (*)</source>
         <translation>ਸਾਰੀਆਂ ਮਿਸਲਾਂ (*)</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="4139"/>
-        <location filename="../../scribus/scribus.cpp" line="4198"/>
-        <location filename="../../scribus/scribus.cpp" line="7201"/>
-        <location filename="../../scribus/scribus.cpp" line="7365"/>
-        <location filename="../../scribus/scribus.cpp" line="7379"/>
+        <location filename="../../scribus/scribus.cpp" line="4190"/>
+        <location filename="../../scribus/scribus.cpp" line="4249"/>
+        <location filename="../../scribus/scribus.cpp" line="7252"/>
+        <location filename="../../scribus/scribus.cpp" line="7416"/>
+        <location filename="../../scribus/scribus.cpp" line="7430"/>
         <source>Cannot write the file: 
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="4183"/>
-        <location filename="../../scribus/scribus.cpp" line="7190"/>
+        <location filename="../../scribus/scribus.cpp" line="4234"/>
+        <location filename="../../scribus/scribus.cpp" line="7241"/>
         <source>Save As</source>
         <translation>ਸਾਂਭੋ ਬਤੌਰ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="4214"/>
+        <location filename="../../scribus/scribus.cpp" line="4265"/>
         <source>Saving...</source>
         <translation>ਸਾਂਭਿਆ ਜਾ ਰਿਹਾ ਹੈ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="4348"/>
-        <location filename="../../scribus/scribus.cpp" line="6869"/>
-        <location filename="../../scribus/scribus.cpp" line="6946"/>
-        <location filename="../../scribus/scribus.cpp" line="7018"/>
+        <location filename="../../scribus/scribus.cpp" line="4399"/>
+        <location filename="../../scribus/scribus.cpp" line="6920"/>
+        <location filename="../../scribus/scribus.cpp" line="6997"/>
+        <location filename="../../scribus/scribus.cpp" line="7069"/>
         <source>Scribus has detected some errors. Consider using the Preflight Verifier to correct them</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="4383"/>
+        <location filename="../../scribus/scribus.cpp" line="4434"/>
         <source>Printing...</source>
         <translation>ਛਾਪਿਆ ਜਾ ਰਿਹਾ ਹੈ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1309"/>
-        <location filename="../../scribus/scribus.cpp" line="2217"/>
-        <location filename="../../scribus/scribus.cpp" line="4387"/>
-        <location filename="../../scribus/scribus.cpp" line="7169"/>
-        <location filename="../../scribus/scribus.cpp" line="8448"/>
+        <location filename="../../scribus/scribus.cpp" line="1312"/>
+        <location filename="../../scribus/scribus.cpp" line="2221"/>
+        <location filename="../../scribus/scribus.cpp" line="4438"/>
+        <location filename="../../scribus/scribus.cpp" line="7220"/>
+        <location filename="../../scribus/scribus.cpp" line="8499"/>
         <source>Document</source>
         <translation>ਦਸਤਾਵੇਜ਼</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="4433"/>
+        <location filename="../../scribus/scribus.cpp" line="4484"/>
         <source>Printing failed!</source>
         <translation>ਪ੍ਰਿੰਟਿੰਗ ਨਾਕਾਮ ਹੋ ਗਈ!</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="4523"/>
+        <location filename="../../scribus/scribus.cpp" line="4574"/>
         <source>Cannot Cut In-Use Item</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="4523"/>
+        <location filename="../../scribus/scribus.cpp" line="4574"/>
         <source>The item %1 is currently being edited by Story Editor. The cut operation will be cancelled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="5164"/>
+        <location filename="../../scribus/scribus.cpp" line="5215"/>
         <source>About Qt</source>
         <translation>Qt ਬਾਰੇ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="5195"/>
+        <location filename="../../scribus/scribus.cpp" line="5246"/>
         <source>Scribus Manual</source>
         <translation>ਸਕ੍ਰਾਇਬਸ ਵਰਤੋਂ ਦਸਤਾਵੇਜ਼</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="6318"/>
+        <location filename="../../scribus/scribus.cpp" line="6369"/>
         <source>&amp;Size:</source>
         <translation>ਮਾਪ:</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1649"/>
-        <location filename="../../scribus/scribus.cpp" line="6318"/>
+        <location filename="../../scribus/scribus.cpp" line="1653"/>
+        <location filename="../../scribus/scribus.cpp" line="6369"/>
         <source>Size</source>
         <translation>ਮਾਪ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="6734"/>
+        <location filename="../../scribus/scribus.cpp" line="6785"/>
         <source>An error occurred while opening monitor profile.
 Former monitor profile will be used.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="7136"/>
+        <location filename="../../scribus/scribus.cpp" line="7187"/>
         <source>Scribus detected some errors.
 Consider using the Preflight Verifier  to correct them.</source>
         <translation>ਸਕ੍ਰਾਇਬਸ ਨੇ ਕੁਝ ਨੁਕਸ ਮਿਲੇ ਹਨ।
 ਪ੍ਰੀਫ਼ਲਾਈਟ ਵੈਰੀਫ਼ਾਇਰ ਵਰਤਦਿਆਂ ਉਹਨਾਂ ਨੂੰ ਸਹੀ ਕਰਨ ਲਈ ਸੋਚੋ।</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="7232"/>
+        <location filename="../../scribus/scribus.cpp" line="7283"/>
         <source>Detected some errors.
 Consider using the Preflight Verifier to correct them</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="7361"/>
+        <location filename="../../scribus/scribus.cpp" line="7412"/>
         <source>-Page%1</source>
         <translation>-ਸਫ਼ਾ %1</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="7921"/>
+        <location filename="../../scribus/scribus.cpp" line="7972"/>
         <source>Some objects are locked.</source>
         <translation>ਕੁਝ ਚੀਜ਼ਾਂ ਤਾਲਾਬੱਧ ਹਨ।</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="7917"/>
+        <location filename="../../scribus/scribus.cpp" line="7968"/>
         <source>&amp;Lock All</source>
         <translation>ਸਭ ਨੂੰ ਤਾਲਾਬੱਧ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="7393"/>
+        <location filename="../../scribus/scribus.cpp" line="7444"/>
         <source>Locate your PDF viewer</source>
         <translation>ਆਪਣੇ PDF ਵਿਊਅਰ ਦਾ ਟਿਕਾਣਾ ਲੱਭੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="7918"/>
+        <location filename="../../scribus/scribus.cpp" line="7969"/>
         <source>&amp;Unlock All</source>
         <translation>ਸਭ ਨੂੰ ਤਾਲਾ-ਮੁਕਤ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="3968"/>
-        <location filename="../../scribus/scribus.cpp" line="8923"/>
+        <location filename="../../scribus/scribus.cpp" line="4019"/>
+        <location filename="../../scribus/scribus.cpp" line="8974"/>
         <source>Do you really want to replace your existing image?</source>
         <translation>ਤੁਸੀਂ ਵਾਕਈ ਆਪਣੀ ਮੌਜੂਦਾ ਤਸਵੀਰ ਨੂੰ ਵਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1002"/>
+        <location filename="../../scribus/scribus.cpp" line="1004"/>
         <source>Contents</source>
         <translation>ਸਮੱਗਰੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1177"/>
+        <location filename="../../scribus/scribus.cpp" line="1179"/>
         <source>&amp;Character</source>
         <translation>ਅੱਖਰ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1198"/>
+        <location filename="../../scribus/scribus.cpp" line="1201"/>
         <source>&amp;Quote</source>
         <translation>ਬਚਨ ਹਵਾਲਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1240"/>
+        <location filename="../../scribus/scribus.cpp" line="1243"/>
         <source>Liga&amp;ture</source>
         <translation>ਅੱਖਰ-ਜੋੜਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1000"/>
+        <location filename="../../scribus/scribus.cpp" line="1002"/>
         <source>Paste Recent</source>
         <translation>ਹਲੀਆ ਚੇਪੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="3882"/>
+        <location filename="../../scribus/scribus.cpp" line="3933"/>
         <source>Do you really want to clear all your text?</source>
         <translation>ਤੁਸੀਂ ਵਾਕਿਆ ਹੀ ਆਪਣੀ ਸਾਰੀ ਲਿਖਤ ਸਾਫ਼ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="3650"/>
+        <location filename="../../scribus/scribus.cpp" line="3699"/>
         <source>Some color profiles used by this document are not installed:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="7190"/>
+        <location filename="../../scribus/scribus.cpp" line="7241"/>
         <source>%1;;All Files (*)</source>
         <translation>%1;;ਸਾਰੀਆਂ ਮਿਸਲਾਂ (*)</translation>
     </message>
@@ -37277,66 +37328,66 @@ Consider using the Preflight Verifier to correct them</source>
         <translation>ਵਰਤੋਂਕਾਰ ਸ਼ੌਟਕੱਟ ਲਾਗੂ ਕੀਤੇ ਜਾ ਰਹੇ ਹਨ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="6774"/>
+        <location filename="../../scribus/scribus.cpp" line="6825"/>
         <source>Updating Images</source>
         <translation>ਤਸਵੀਰਾਂ ਅਪਡੇਟ ਕੀਤੀਆਂ ਜਾ ਰਹੀਆਂ ਹਨ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="4137"/>
-        <location filename="../../scribus/scribus.cpp" line="4196"/>
+        <location filename="../../scribus/scribus.cpp" line="4188"/>
+        <location filename="../../scribus/scribus.cpp" line="4247"/>
         <source>Your document was saved to a temporary file and could not be moved: 
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="4496"/>
+        <location filename="../../scribus/scribus.cpp" line="4547"/>
         <source>Print engine initialization failed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="3087"/>
+        <location filename="../../scribus/scribus.cpp" line="3136"/>
         <source>All Supported Formats</source>
         <translation>ਸਾਰੇ ਸਮਰਥਤ ਫ਼ਾਰਮੈਟ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="9200"/>
-        <location filename="../../scribus/scribus.cpp" line="9279"/>
+        <location filename="../../scribus/scribus.cpp" line="9251"/>
+        <location filename="../../scribus/scribus.cpp" line="9330"/>
         <source>&amp;Name:</source>
         <translation>&amp;ਨਾਮ:</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="9200"/>
-        <location filename="../../scribus/scribus.cpp" line="9279"/>
+        <location filename="../../scribus/scribus.cpp" line="9251"/>
+        <location filename="../../scribus/scribus.cpp" line="9330"/>
         <source>New Entry</source>
         <translation>ਨਵਾਂ ਇੰਦਰਾਜ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="6910"/>
+        <location filename="../../scribus/scribus.cpp" line="6961"/>
         <source>Ghostscript is missing : PostScript Print Preview is not available</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="3438"/>
+        <location filename="../../scribus/scribus.cpp" line="3487"/>
         <source>Document is already opened</source>
         <translation>ਦਸਤਾਵੇਜ਼ ਪਹਿਲਾਂ ਹੀ ਖੁਲ੍ਹਿਆ ਹੋਇਆ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="3455"/>
+        <location filename="../../scribus/scribus.cpp" line="3504"/>
         <source>The file may be damaged or may have been produced in a later version of Scribus.</source>
         <translation>ਮਿਸਲ ਖ਼ਰਾਬ ਜਾਂ ਸਕ੍ਰਾਇਬਸ ਦੇ ਕਿਸੇ ਪਿਛਲੇ ਵਰਜਨ ਨਾਲ ਬਣਾਈ ਹੋ ਸਕਦੀ ਹੈ।</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="7672"/>
+        <location filename="../../scribus/scribus.cpp" line="7723"/>
         <source>Editing Symbol: %1</source>
         <translation>ਸੋਧ ਚਿੰਨ੍ਹ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1603"/>
+        <location filename="../../scribus/scribus.cpp" line="1607"/>
         <source>Unknown</source>
         <translation>ਅਗਿਆਤ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1654"/>
+        <location filename="../../scribus/scribus.cpp" line="1658"/>
         <source>%1 Objects selected, Selection Size = %2 x %3</source>
         <translation>%1 ਚੀਜ਼ਾਂ ਚੁਣੀਆਂ, ਚੋਣ ਦਾ ਮਾਪ = %2 x %3</translation>
     </message>
@@ -37346,42 +37397,42 @@ Consider using the Preflight Verifier to correct them</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="701"/>
+        <location filename="../../scribus/scribus.cpp" line="702"/>
         <source>All Supported Formats (%1);;%2All Files (*)</source>
         <translation>ਸਾਰੇ ਸਮਰਥਤ ਫ਼ਾਰਮੈਟ (%1);;%2ਸਾਰੀਆਂ ਮਿਸਲਾਂ (*)</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1147"/>
-        <location filename="../../scribus/scribus.cpp" line="1253"/>
+        <location filename="../../scribus/scribus.cpp" line="1149"/>
+        <location filename="../../scribus/scribus.cpp" line="1256"/>
         <source>Marks</source>
         <translation>ਨਿਸ਼ਾਨ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="9695"/>
-        <location filename="../../scribus/scribus.cpp" line="9960"/>
+        <location filename="../../scribus/scribus.cpp" line="9746"/>
+        <location filename="../../scribus/scribus.cpp" line="10011"/>
         <source>Anchor mark</source>
         <translation>ਐਂਕਰ ਮਾਰਕ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="9703"/>
-        <location filename="../../scribus/scribus.cpp" line="9973"/>
+        <location filename="../../scribus/scribus.cpp" line="9754"/>
+        <location filename="../../scribus/scribus.cpp" line="10024"/>
         <source>Mark with &lt;%1&gt; variable text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="9711"/>
-        <location filename="../../scribus/scribus.cpp" line="10012"/>
+        <location filename="../../scribus/scribus.cpp" line="9762"/>
+        <location filename="../../scribus/scribus.cpp" line="10063"/>
         <source>Mark to %1 item</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="9721"/>
-        <location filename="../../scribus/scribus.cpp" line="10033"/>
+        <location filename="../../scribus/scribus.cpp" line="9772"/>
+        <location filename="../../scribus/scribus.cpp" line="10084"/>
         <source>Mark to %1 mark</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1032"/>
+        <location filename="../../scribus/scribus.cpp" line="1034"/>
         <source>Duplicate/Transform</source>
         <translation>ਨਕਲ/ਰੂਪਾਂਤਰ</translation>
     </message>
@@ -37391,47 +37442,47 @@ Consider using the Preflight Verifier to correct them</source>
         <translation>ਵਰਕਸਪੇਸਾਂ ਸ਼ੁਰੂ ਕੀਤੀਆਂ ਜਾ ਰਹੀਆਂ ਹਨ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="980"/>
+        <location filename="../../scribus/scribus.cpp" line="982"/>
         <source>&amp;Output Preview</source>
         <translation>ਆਊਟ-ਪੁਟ ਝਲਕ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1037"/>
+        <location filename="../../scribus/scribus.cpp" line="1039"/>
         <source>Grouping</source>
         <translation>ਸਮੂਹੀਕਰਨ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1042"/>
+        <location filename="../../scribus/scribus.cpp" line="1044"/>
         <source>Locking</source>
         <translation>ਤਾਲਾਬੱਧੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1055"/>
+        <location filename="../../scribus/scribus.cpp" line="1057"/>
         <source>Send to</source>
         <translation>ਇੱਥੇ ਭੇਜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1057"/>
+        <location filename="../../scribus/scribus.cpp" line="1059"/>
         <source>Scrapbook</source>
         <translation>ਕੱਚੀ ਕਾਪੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1071"/>
+        <location filename="../../scribus/scribus.cpp" line="1073"/>
         <source>Adjust</source>
         <translation>ਫੇਰ-ਬਦਲ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1084"/>
+        <location filename="../../scribus/scribus.cpp" line="1086"/>
         <source>Image</source>
         <translation>ਤਸਵੀਰ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1134"/>
+        <location filename="../../scribus/scribus.cpp" line="1136"/>
         <source>P&amp;DF Options</source>
         <translation>PDF ਆਪਸ਼ਨਾਂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1120"/>
+        <location filename="../../scribus/scribus.cpp" line="1122"/>
         <source>Text Frame Links</source>
         <translation>ਲਿਖਤ ਫ਼ਰੇਮ ਕੜੀਆਂ</translation>
     </message>
@@ -37440,53 +37491,53 @@ Consider using the Preflight Verifier to correct them</source>
         <translation type="vanished">ਪਥ ਔਜ਼ਾਰ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1142"/>
+        <location filename="../../scribus/scribus.cpp" line="1144"/>
         <source>Welding</source>
         <translation>ਵੈੱਲਡਿੰਗ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1097"/>
+        <location filename="../../scribus/scribus.cpp" line="1099"/>
         <source>Text Features</source>
         <comment>Item</comment>
         <translation>ਲਿਖਤ ਫ਼ੀਚਰ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1076"/>
+        <location filename="../../scribus/scribus.cpp" line="1078"/>
         <source>Shape &amp;&amp; Paths</source>
         <translation>ਅਕਾਰ &amp;&amp; ਪਥ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1127"/>
+        <location filename="../../scribus/scribus.cpp" line="1129"/>
         <source>Text Transformation</source>
         <translation>ਲਿਖਤ ਬਦਲਾਅ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1224"/>
+        <location filename="../../scribus/scribus.cpp" line="1227"/>
         <source>S&amp;paces &amp;&amp; Breaks</source>
         <translation>ਸਪੇਸਾਂ &amp;&amp; ਬ੍ਰੇਕਾਂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1281"/>
+        <location filename="../../scribus/scribus.cpp" line="1284"/>
         <source>Zoom</source>
         <translation>ਜ਼ੂਮ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1290"/>
+        <location filename="../../scribus/scribus.cpp" line="1293"/>
         <source>Preview</source>
         <translation>ਝਲਕ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1300"/>
+        <location filename="../../scribus/scribus.cpp" line="1303"/>
         <source>Text Frames</source>
         <translation>ਲਿਖਤ ਫ਼ਰੇਮ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1306"/>
+        <location filename="../../scribus/scribus.cpp" line="1309"/>
         <source>Image Frames</source>
         <translation>ਤਸਵੀਰ ਫ਼ਰੇਮ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1316"/>
+        <location filename="../../scribus/scribus.cpp" line="1319"/>
         <source>Grids and Guides</source>
         <translation>ਸੇਧ-ਜੰਗਲੇ ਅਤੇ ਸੇਧ-ਲੀਕਾਂ</translation>
     </message>
@@ -37495,119 +37546,119 @@ Consider using the Preflight Verifier to correct them</source>
         <translation type="vanished"> %</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1518"/>
-        <location filename="../../scribus/scribus.cpp" line="8722"/>
+        <location filename="../../scribus/scribus.cpp" line="1522"/>
+        <location filename="../../scribus/scribus.cpp" line="8773"/>
         <source>X:</source>
         <translation>X:</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1520"/>
-        <location filename="../../scribus/scribus.cpp" line="8723"/>
+        <location filename="../../scribus/scribus.cpp" line="1524"/>
+        <location filename="../../scribus/scribus.cpp" line="8774"/>
         <source>Y:</source>
         <translation>Y:</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="3438"/>
+        <location filename="../../scribus/scribus.cpp" line="3487"/>
         <source>This document is already open. It will be set as the active document.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="5272"/>
+        <location filename="../../scribus/scribus.cpp" line="5323"/>
         <source>Text Files (*.txt);;All Files (*)</source>
         <translation>ਲਿਖਤ ਮਿਸਲਾਂ (*.txt);; ਸਾਰੀਆਂ ਮਿਸਲਾਂ (*)</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="5272"/>
+        <location filename="../../scribus/scribus.cpp" line="5323"/>
         <source>Save as</source>
         <translation>ਸਾਂਭੋ ਬਤੌਰ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="6331"/>
+        <location filename="../../scribus/scribus.cpp" line="6382"/>
         <source>&amp;Language:</source>
         <translation>&amp;ਭਾਸ਼ਾ:</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="6331"/>
+        <location filename="../../scribus/scribus.cpp" line="6382"/>
         <source>Language</source>
         <translation>ਭਾਸ਼ਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="7723"/>
+        <location filename="../../scribus/scribus.cpp" line="7774"/>
         <source>Editing Inline Item</source>
         <translation>ਅੱਖਰੀਂ ਜੜਿਆ ਨਗ ਸੋਧਣਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="8548"/>
+        <location filename="../../scribus/scribus.cpp" line="8599"/>
         <source>The program %1 is missing or failed to open</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="8632"/>
+        <location filename="../../scribus/scribus.cpp" line="8683"/>
         <source>Generate Table of Contents and Indexes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="8716"/>
+        <location filename="../../scribus/scribus.cpp" line="8767"/>
         <source>Current zoom level</source>
         <translation>ਮੌਜੂਦਾ ਜ਼ੂਮ ਲੈਵਲ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="8717"/>
+        <location filename="../../scribus/scribus.cpp" line="8768"/>
         <source>Zoom to 100%</source>
         <translation>ਜ਼ੂਮ 100% ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="8718"/>
+        <location filename="../../scribus/scribus.cpp" line="8769"/>
         <source>Zoom out by the stepping value in Tools preferences</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="8719"/>
+        <location filename="../../scribus/scribus.cpp" line="8770"/>
         <source>Zoom in by the stepping value in Tools preferences</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="8720"/>
+        <location filename="../../scribus/scribus.cpp" line="8771"/>
         <source>Select the current layer</source>
         <translation>ਮੌਜੂਦਾ ਪਰਤ ਚੁਣੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="8721"/>
+        <location filename="../../scribus/scribus.cpp" line="8772"/>
         <source>Select the current unit</source>
         <translation>ਮੌਜੂਦਾ ਇਕਾਈ ਚੁਣੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="9669"/>
+        <location filename="../../scribus/scribus.cpp" line="9720"/>
         <source>Insert New </source>
         <translation>ਨਵਾਂ ਜੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="9744"/>
+        <location filename="../../scribus/scribus.cpp" line="9795"/>
         <source>Index mark</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="9940"/>
+        <location filename="../../scribus/scribus.cpp" line="9991"/>
         <source>Edit %1</source>
         <translation>%1 ਨੂੰ ਸੋਧੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1063"/>
+        <location filename="../../scribus/scribus.cpp" line="1065"/>
         <source>C&amp;onvert to</source>
         <translation>ਇਸ ਵਿੱਚ ਤਬਦੀਲ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1649"/>
+        <location filename="../../scribus/scribus.cpp" line="1653"/>
         <source>%1 selected</source>
         <translation>%1 ਚੁਣੇ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="3288"/>
+        <location filename="../../scribus/scribus.cpp" line="3337"/>
         <source>C&amp;reate</source>
         <translation>ਬਣਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribus.cpp" line="1294"/>
+        <location filename="../../scribus/scribus.cpp" line="1297"/>
         <source>Measurement</source>
         <translation>ਮਾਪ</translation>
     </message>
@@ -37615,155 +37666,155 @@ Consider using the Preflight Verifier to correct them</source>
 <context>
     <name>ScribusQApp</name>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="288"/>
-        <location filename="../../scribus/scribusapp.cpp" line="303"/>
+        <location filename="../../scribus/scribusapp.cpp" line="291"/>
+        <location filename="../../scribus/scribusapp.cpp" line="306"/>
         <source>File %1 does not exist, aborting.</source>
         <translation>ਮਿਸਲ %1 ਮੌਜੂਦ ਨਹੀਂ ਹੈ, ਛੱਡ ਰਹੇ ਹਨ।</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="590"/>
+        <location filename="../../scribus/scribusapp.cpp" line="596"/>
         <source>Options:</source>
         <translation>ਆਪਸ਼ਨਾਂ:</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="592"/>
+        <location filename="../../scribus/scribusapp.cpp" line="598"/>
         <source>Print help (this message) and exit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="593"/>
+        <location filename="../../scribus/scribusapp.cpp" line="599"/>
         <source>Uses xx as shortcut for a language, eg `en&apos; or `de&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="594"/>
+        <location filename="../../scribus/scribusapp.cpp" line="600"/>
         <source>List the currently installed interface languages</source>
         <translation>ਮੌਜੂਦਾ ਸਥਾਪਤ ਇੰਟਰਫ਼ੇਸ ਭਾਸ਼ਾਵਾਂ ਦੀ ਸੂਚੀ ਪੇਸ਼ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="591"/>
+        <location filename="../../scribus/scribusapp.cpp" line="597"/>
         <source>Show information on the console when fonts are being loaded</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="595"/>
+        <location filename="../../scribus/scribusapp.cpp" line="601"/>
         <source>Do not show the splashscreen on startup</source>
         <translation>ਸ਼ੁਰੂ ਵਿੱਚ ਸਪਲੈਸ਼-ਸਕਰੀਨ ਨਾ ਵਖਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="596"/>
+        <location filename="../../scribus/scribusapp.cpp" line="602"/>
         <source>Stop showing the splashscreen on startup. Writes an empty file called .neversplash in ~/.config/scribus</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="597"/>
+        <location filename="../../scribus/scribusapp.cpp" line="603"/>
         <source>path</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="597"/>
+        <location filename="../../scribus/scribusapp.cpp" line="603"/>
         <source>Use path for user given preferences location</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="600"/>
+        <location filename="../../scribus/scribusapp.cpp" line="606"/>
         <source>Output version information and exit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="263"/>
+        <location filename="../../scribus/scribusapp.cpp" line="266"/>
         <source>Preferences directory %1 does not exist, aborting.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="629"/>
+        <location filename="../../scribus/scribusapp.cpp" line="635"/>
         <source>Installed interface languages for Scribus are as follows:</source>
         <translation>ਸ੍ਰਕਾਇਬਸ ਲਈ ਸਥਾਪਤ ਇੰਟਰਫ਼ੇਮ ਭਾਸ਼ਾਵਾਂ ਇਹ ਹਨ:</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="635"/>
+        <location filename="../../scribus/scribusapp.cpp" line="641"/>
         <source>To override the default language choice:</source>
         <translation>ਡਿਫ਼ਾਲਟ ਭਾਸ਼ਾ ਦੀ ਚੋਣ ਲਤਾੜਨ ਲਈ:</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="636"/>
+        <location filename="../../scribus/scribusapp.cpp" line="642"/>
         <source>scribus -l xx or scribus --lang xx, where xx is the language of choice.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="641"/>
+        <location filename="../../scribus/scribusapp.cpp" line="647"/>
         <source>Scribus Version</source>
         <translation>ਸਕ੍ਰਾਇਬਸ ਵਰਜਨ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="652"/>
+        <location filename="../../scribus/scribusapp.cpp" line="658"/>
         <source>Scribus, Open Source Desktop Publishing</source>
         <translation>ਸਕ੍ਰਾਇਬਸ, ਖੁੱਲ੍ਹਾ ਸਰੋਤ ਡੈਸਕਟਾਪ ਪ੍ਰਕਾਸ਼ਨ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="660"/>
+        <location filename="../../scribus/scribusapp.cpp" line="666"/>
         <source>Homepage</source>
         <translation>ਮੁੱਖ ਸਫ਼ਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="661"/>
+        <location filename="../../scribus/scribusapp.cpp" line="667"/>
         <source>Documentation</source>
         <translation>ਦਸਤਾਵੇਜ਼ੀਕਰਨ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="662"/>
+        <location filename="../../scribus/scribusapp.cpp" line="668"/>
         <source>Wiki</source>
         <translation>ਵਿਕੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="663"/>
+        <location filename="../../scribus/scribusapp.cpp" line="669"/>
         <source>Issues</source>
         <translation>ਸਮੱਸਿਆਵਾਂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="606"/>
+        <location filename="../../scribus/scribusapp.cpp" line="612"/>
         <source>Display a console window</source>
         <translation>ਕਨਸੋਲ ਖਿੜਕੀ ਵਖਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="282"/>
+        <location filename="../../scribus/scribusapp.cpp" line="285"/>
         <source>Invalid argument: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="610"/>
+        <location filename="../../scribus/scribusapp.cpp" line="616"/>
         <source>Run unit tests and exit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="602"/>
+        <location filename="../../scribus/scribusapp.cpp" line="608"/>
         <source>Do not start GUI</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="598"/>
+        <location filename="../../scribus/scribusapp.cpp" line="604"/>
         <source>Show location of ICC profile information on console while starting</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="599"/>
+        <location filename="../../scribus/scribusapp.cpp" line="605"/>
         <source>Download a file from the Scribus website and show the latest available version</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="589"/>
+        <location filename="../../scribus/scribusapp.cpp" line="595"/>
         <source>Usage: scribus [options] [files]</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="603"/>
+        <location filename="../../scribus/scribusapp.cpp" line="609"/>
         <source>Explicit end of command line options</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../scribus/scribusapp.cpp" line="158"/>
         <location filename="../../scribus/scribusapp.cpp" line="186"/>
-        <location filename="../../scribus/scribusapp.cpp" line="255"/>
+        <location filename="../../scribus/scribusapp.cpp" line="258"/>
         <source>Option %1 requires an argument.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -37773,17 +37824,17 @@ Consider using the Preflight Verifier to correct them</source>
         <translation>ਪਾਇਥਨ ਸਕ੍ਰਿਪਟ %1 ਮੌਜੂਦ ਨਹੀਂ ਹੈ, ਬੰਦ ਹੋ ਰਿਹਾ ਹੈ।</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="601"/>
+        <location filename="../../scribus/scribusapp.cpp" line="607"/>
         <source>script</source>
         <translation>ਸਕ੍ਰਿਪਟ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="601"/>
+        <location filename="../../scribus/scribusapp.cpp" line="607"/>
         <source>arguments ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusapp.cpp" line="601"/>
+        <location filename="../../scribus/scribusapp.cpp" line="607"/>
         <source>Run script in Python [with optional arguments]. This option must be last option used</source>
         <translation type="unfinished"></translation>
     </message>
@@ -37791,72 +37842,72 @@ Consider using the Preflight Verifier to correct them</source>
 <context>
     <name>ScribusView</name>
     <message>
-        <location filename="../../scribus/scribusview.cpp" line="311"/>
+        <location filename="../../scribus/scribusview.cpp" line="313"/>
         <source>Out of gamut colors display is active. Therefore the color display may not match the perception by visually impaired. Disable the option &quot;Mark colors out of gamut&quot; in Document Setup &gt; Color Management if this function is not required.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusview.cpp" line="921"/>
+        <location filename="../../scribus/scribusview.cpp" line="944"/>
         <source>Do you really want to clear all your text?</source>
         <translation>ਤੁਸੀਂ ਵਾਕਿਆ ਹੀ ਆਪਣੀ ਸਾਰੀ ਲਿਖਤ ਸਾਫ਼ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusview.cpp" line="1049"/>
+        <location filename="../../scribus/scribusview.cpp" line="1072"/>
         <source>Copy Here</source>
         <translation>ਇੱਥੇ ਨਕਲ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusview.cpp" line="1050"/>
+        <location filename="../../scribus/scribusview.cpp" line="1073"/>
         <source>Move Here</source>
         <translation>ਇੱਥੇ ਸਥਾਨੰਤਰ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusview.cpp" line="1051"/>
+        <location filename="../../scribus/scribusview.cpp" line="1074"/>
         <source>Cancel</source>
         <translation>ਰੱਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem.cpp" line="11110"/>
+        <location filename="../../scribus/pageitem.cpp" line="11262"/>
         <source>Print: </source>
         <translation>ਛਾਪੋ:</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem.cpp" line="11112"/>
+        <location filename="../../scribus/pageitem.cpp" line="11264"/>
         <source>Enabled</source>
         <translation>ਚਾਲੂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/pageitem.cpp" line="11114"/>
+        <location filename="../../scribus/pageitem.cpp" line="11266"/>
         <source>Disabled</source>
         <translation>ਬੰਦ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusview.cpp" line="3107"/>
+        <location filename="../../scribus/scribusview.cpp" line="3195"/>
         <source>Cannot Convert In-Use Item</source>
         <translation>ਵਰਤੋਂ ਅਧੀਨ ਨਗ ਨੂੰ ਤਬਦੀਲ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusview.cpp" line="3107"/>
+        <location filename="../../scribus/scribusview.cpp" line="3195"/>
         <source>The item %1 is currently being edited by Story Editor. The convert to outlines operation for this item will be skipped</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusview.cpp" line="2014"/>
+        <location filename="../../scribus/scribusview.cpp" line="2037"/>
         <source>Page %1 to %2</source>
         <translation>ਸਫ਼ਾ %1 ਤੋਂ %2</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusview.cpp" line="310"/>
+        <location filename="../../scribus/scribusview.cpp" line="312"/>
         <source>Preview Mode</source>
         <translation>ਝਲਕ ਮੋਡ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusview.cpp" line="190"/>
+        <location filename="../../scribus/scribusview.cpp" line="192"/>
         <source>End Edit</source>
         <translation>ਸੋਧ ਖ਼ਤਮ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusview.cpp" line="248"/>
+        <location filename="../../scribus/scribusview.cpp" line="250"/>
         <source>Click here to leave this special edit mode</source>
         <translation>ਇਸ ਖ਼ਾਸ ਸੋਧ ਮੋਡ ਵਿੱਚੋਂ ਨਿਕਲਣ ਲਈ ਇੱਥੇ ਕਲਿੱਕ ਕਰੋ</translation>
     </message>
@@ -38009,9 +38060,9 @@ Consider using the Preflight Verifier to correct them</source>
 <context>
     <name>ScripterCore</name>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="375"/>
-        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="479"/>
-        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="644"/>
+        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="385"/>
+        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="489"/>
+        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="655"/>
         <source>Script error</source>
         <translation>ਸਕ੍ਰਿਪਟ ਦਾ ਨੁਕਸ</translation>
     </message>
@@ -38020,57 +38071,57 @@ Consider using the Preflight Verifier to correct them</source>
         <translation type="vanished">ਜੇ ਤੁਸੀਂ ਅਧਿਕਾਰਤ ਸਕ੍ਰਿਪਟ ਚਲਾ ਰਹੇ ਹੋ ਤਾਂ ਕਿਰਪਾ ਕਰਕੇ ਇਸਦੀ ਰਿਪੋਰਟ &lt;a href=&quot;http://bugs.scribus.net&quot;&gt;bugs.scribus.net&lt;/a&gt; ’ਤੇ ਕਰੋ।</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="379"/>
+        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="389"/>
         <source>This message is in your clipboard too. Use Ctrl+V to paste it into bug tracker.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="566"/>
+        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="576"/>
         <source>Examine Script</source>
         <translation>ਸਕ੍ਰਿਪਟ ਦੀ ਪੜਤਾਲ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="480"/>
+        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="490"/>
         <source>There was an internal error while trying the command you entered. Details were printed to stderr. </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="610"/>
+        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="621"/>
         <source>Startup Script error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="611"/>
+        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="622"/>
         <source>Could not find script: %1.</source>
         <translation>ਸਕ੍ਰਿਪਟ ਨਹੀਂ ਮਿਲੀ:</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="645"/>
+        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="656"/>
         <source>Setting up the Python plugin failed. Error details were printed to stderr. </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="579"/>
+        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="589"/>
         <source>Documentation for:</source>
         <translation>ਇਸ ਲਈ ਦਸਤਾਵੇਜ਼ੀਕਰਨ:</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="377"/>
+        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="387"/>
         <source>If you are running an official script, please report it at &lt;a href=&quot;https://bugs.scribus.net&quot;&gt;bugs.scribus.net&lt;/a&gt;.</source>
         <translation>ਜੇ ਤੁਸੀਂ ਅਧਿਕਾਰਤ ਸਕ੍ਰਿਪਟ ਚਲਾ ਰਹੇ ਹੋ ਤਾਂ ਕਿਰਪਾ ਕਰਕੇ ਇਸਦੀ ਰਿਪੋਰਟ &lt;a href=&quot;http://bugs.scribus.net&quot;&gt;bugs.scribus.net&lt;/a&gt; ’ਤੇ ਕਰੋ।</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="584"/>
+        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="594"/>
         <source>Script</source>
         <translation>ਸਕ੍ਰਿਪਟ</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="584"/>
+        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="594"/>
         <source> doesn&apos;t contain any docstring!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="566"/>
+        <location filename="../../scribus/plugins/scriptplugin/scriptercore.cpp" line="576"/>
         <source>Python Scripts (*.py *.PY);;All Files (*)</source>
         <translation>ਪਾਇਥਨ ਸਕ੍ਰਿਪਟਾਂ (*.py *.PY);; ਸਾਰੀਆਂ ਮਿਸਲਾਂ (*)</translation>
     </message>
@@ -38742,222 +38793,222 @@ Consider using the Preflight Verifier to correct them</source>
 <context>
     <name>StoryEditor</name>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="1996"/>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2141"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="1997"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2142"/>
         <source>Story Editor</source>
         <translation>ਸਟੋਰੀ ਸੰਪਾਦਕ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2026"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2027"/>
         <source>&amp;Sample Text...</source>
         <translation>ਨਮੂਨਾ ਲਿਖਤ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2031"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2032"/>
         <source>&amp;Smart Text Selection</source>
         <translation>ਸਮਝਦਾਰ ਲਿਖਤ ਚੋਣ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2039"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2040"/>
         <source>Current Paragraph:</source>
         <translation>ਮੌਜੂਦਾ ਪੈਰਾ:</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2040"/>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2044"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2041"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2045"/>
         <source>Words: </source>
         <translation>ਸ਼ਬਦ:</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2041"/>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2045"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2042"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2046"/>
         <source>Chars: </source>
         <translation>ਅੱਖਰ:</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2042"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2043"/>
         <source>Totals:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2043"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2044"/>
         <source>Paragraphs: </source>
         <translation>ਪੈਰੇ:</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="3321"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="3322"/>
         <source>Open</source>
         <translation>ਖੋਲ੍ਹੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="3356"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="3357"/>
         <source>Save as</source>
         <translation>ਸਾਂਭੋ ਬਤੌਰ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2185"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2186"/>
         <source>Do you want to save your changes?</source>
         <translation>ਤੁਸੀਂ ਆਪਣੇ ਬਦਲਾਅ ਸਾਂਭਣਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2001"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2002"/>
         <source>&amp;Reload Text from Frame</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2002"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2003"/>
         <source>&amp;Save to File...</source>
         <translation>ਮਿਸਲ ਵਿੱਚ &amp;ਸਾਂਭੋ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2003"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2004"/>
         <source>&amp;Load from File...</source>
         <translation>ਹੋਰ ਥਾਓਂ ਮਿਸਲ &amp;ਲੋਡ ਕਰੋ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2004"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2005"/>
         <source>Save &amp;Document</source>
         <translation>&amp;ਦਸਤਾਵੇਜ਼ ਸਾਂਭੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2005"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2006"/>
         <source>&amp;Update Text Frame and Exit</source>
         <translation>ਲਿਖਤ ਫ਼ਰੇਮ ਅਪਡੇਟ ਕਰੋ ਅਤੇ ਬਾਹਰ ਨਿਕਲੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2006"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2007"/>
         <source>&amp;Exit Without Updating Text Frame</source>
         <translation>ਲਿਖਤ ਫ਼ਰੇਮ ਅਪਡੇਟ ਕਰੇ ਬਿਨਾਂ ਬਾਹਰ ਨਿਕਲੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2010"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2011"/>
         <source>Cu&amp;t</source>
         <translation>ਕੱਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2011"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2012"/>
         <source>&amp;Copy</source>
         <translation>ਨਕਲ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2012"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2013"/>
         <source>&amp;Paste</source>
         <translation>ਚੇਪੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2013"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2014"/>
         <source>C&amp;lear</source>
         <translation>ਸਾਫ਼ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2018"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2019"/>
         <source>&amp;Update Text Frame</source>
         <translation>ਲਿਖਤ ਫ਼ਰੇਮ ਅਪਡੇਟ ਕਰੋ</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/storyeditor.cpp" line="1714"/>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="1999"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2000"/>
         <source>&amp;File</source>
         <translation>ਮਿਸਲ</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/storyeditor.cpp" line="1724"/>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2009"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2010"/>
         <source>&amp;Edit</source>
         <translation>ਸੋਧੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2014"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2015"/>
         <source>Select &amp;All</source>
         <translation>ਸਭ ਨੂੰ ਚੁਣੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2037"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2038"/>
         <source>File</source>
         <translation>ਮਿਸਲ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2015"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2016"/>
         <source>&amp;Search/Replace...</source>
         <translation>&amp;ਲੱਭੋ/ਵਟਾਓ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2017"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2018"/>
         <source>&amp;Fonts Preview...</source>
         <translation>ਫ਼ੌਂਟ &amp;ਝਲਕ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2030"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2031"/>
         <source>&amp;Display Font...</source>
         <translation>ਵਖਾਵੇ ਵਾਲਾ ਫ਼ੌਂਟ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="1810"/>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2029"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="1811"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2030"/>
         <source>&amp;Settings</source>
         <translation>ਸੈਟਿੰਗਾਂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2000"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2001"/>
         <source>Clear All Text</source>
         <translation>ਸਾਰੀ ਲਿਖਤ ਸਾਫ਼ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2124"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2125"/>
         <source>Story Editor - %1</source>
         <translation>ਸਟੋਰੀ ਸੰਪਾਦਕ - %1</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2762"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2763"/>
         <source>Do you really want to lose all your changes?</source>
         <translation>ਤੁਸੀਂ ਸੱਚਮੁੱਚ ਆਪਣੇ ਸਾਰੇ ਬਦਲਾਅ ਗੁਆਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2793"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2794"/>
         <source>Do you really want to clear all your text?</source>
         <translation>ਤੁਸੀਂ ਸੱਚਮੁੱਚ ਆਪਣੀ ਸਾਰੀ ਲਿਖਤ ਸਾਫ਼ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/storyeditor.cpp" line="1738"/>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2022"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2023"/>
         <source>&amp;Insert</source>
         <translation>ਜੋੜੋ</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/storyeditor.cpp" line="1740"/>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2023"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2024"/>
         <source>Character</source>
         <translation>ਅੱਖਰ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="1760"/>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2024"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="1761"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2025"/>
         <source>Quote</source>
         <translation>ਬਚਨ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="1785"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="1786"/>
         <source>Spaces &amp;&amp; Breaks</source>
         <translation>ਸਪੇਸਾਂ &amp;&amp; ਬ੍ਰੇਕਾਂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="1799"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="1800"/>
         <source>Ligature</source>
         <translation>ਅੱਖਰ-ਜੋੜਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2025"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2026"/>
         <source>Space</source>
         <translation>ਸਪੇਸ</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="3321"/>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="3356"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="3322"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="3357"/>
         <source>Text Files (*.txt);;All Files (*)</source>
         <translation>ਲਿਖਤ ਮਿਸਲਾਂ (*.txt);;ਸਾਰੀਆਂ ਮਿਸਲਾਂ (*)</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2021"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2022"/>
         <source>&amp;Glyph...</source>
         <translation>&amp;ਲਿਪੀ-ਚਿੰਨ੍ਹ...</translation>
     </message>
@@ -41069,1497 +41120,1497 @@ when PDF document is opened:</source>
 <context>
     <name>UndoManager</name>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="567"/>
+        <location filename="../../scribus/undomanager.cpp" line="571"/>
         <source>Add vertical guide</source>
         <translation>ਖੜ੍ਹਵੀਂ ਸੇਧ-ਲੀਕ ਜੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="568"/>
+        <location filename="../../scribus/undomanager.cpp" line="572"/>
         <source>Add horizontal guide</source>
         <translation>ਲੇਟਵੀਂ ਸੇਧ-ਲੀਕ ਜੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="569"/>
+        <location filename="../../scribus/undomanager.cpp" line="573"/>
         <source>Remove vertical guide</source>
         <translation>ਖੜ੍ਹਵੀਂ ਸੇਧ-ਲੀਕ ਹਟਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="570"/>
+        <location filename="../../scribus/undomanager.cpp" line="574"/>
         <source>Remove horizontal guide</source>
         <translation>ਲੇਟਵੀਂ ਸੇਧ-ਲੀਕ ਹਟਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="573"/>
+        <location filename="../../scribus/undomanager.cpp" line="577"/>
         <source>Move vertical guide</source>
         <translation>ਖੜ੍ਹਵੀਂ ਸੇਧ-ਲੀਕ ਹਿਲਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="574"/>
+        <location filename="../../scribus/undomanager.cpp" line="578"/>
         <source>Move horizontal guide</source>
         <translation>ਲੇਟਵੀਂ ਸੇਧ-ਲੀਕ ਹਿਲਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="575"/>
+        <location filename="../../scribus/undomanager.cpp" line="579"/>
         <source>Lock guides</source>
         <translation>ਸੇਧ-ਲੀਕਾਂ ਤਾਲਾਬੱਧ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="576"/>
+        <location filename="../../scribus/undomanager.cpp" line="580"/>
         <source>Unlock guides</source>
         <translation>ਸੇਧ-ਲੀਕਾਂ ਤਾਲਾ-ਮੁਕਤ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="580"/>
+        <location filename="../../scribus/undomanager.cpp" line="584"/>
         <source>Move</source>
         <translation>ਸਥਾਨੰਤਰ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="589"/>
+        <location filename="../../scribus/undomanager.cpp" line="593"/>
         <source>Resize</source>
         <translation>ਅਕਾਰ ਬਦਲੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="590"/>
+        <location filename="../../scribus/undomanager.cpp" line="594"/>
         <source>Rotate</source>
         <translation>ਘੁੰਮਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="591"/>
+        <location filename="../../scribus/undomanager.cpp" line="595"/>
         <source>X1: %1, Y1: %2, %3
 X2: %4, Y2: %5, %6</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="592"/>
+        <location filename="../../scribus/undomanager.cpp" line="596"/>
         <source>W1: %1, H1: %2
 W2: %3, H2: %4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="597"/>
+        <location filename="../../scribus/undomanager.cpp" line="601"/>
         <source>Selection</source>
         <translation>ਚੋਣ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="598"/>
+        <location filename="../../scribus/undomanager.cpp" line="602"/>
         <source>Group</source>
         <translation>ਗਰੁੱਪ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="599"/>
+        <location filename="../../scribus/undomanager.cpp" line="603"/>
         <source>Selection/Group</source>
         <translation>ਚੋਣ / ਗਰੁੱਪ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="600"/>
+        <location filename="../../scribus/undomanager.cpp" line="604"/>
         <source>Create</source>
         <translation>ਬਣਾਈ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="605"/>
+        <location filename="../../scribus/undomanager.cpp" line="609"/>
         <source>X: %1, Y: %2
 W: %3, H: %4</source>
         <translation>X: %1, Y: %2
 ਚੌੜਾਈ: %3, ਉਚਾਈ: %4</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="606"/>
+        <location filename="../../scribus/undomanager.cpp" line="610"/>
         <source>Align/Distribute</source>
         <translation>ਸੇਧ/ਵੰਡ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="607"/>
+        <location filename="../../scribus/undomanager.cpp" line="611"/>
         <source>Items involved</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="609"/>
+        <location filename="../../scribus/undomanager.cpp" line="613"/>
         <source>Cancel</source>
         <translation>ਰੱਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="610"/>
+        <location filename="../../scribus/undomanager.cpp" line="614"/>
         <source>Set fill color</source>
         <translation>ਭਰਨ ਰੰਗ ਸੈੱਟ ਕੀਤਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="612"/>
+        <location filename="../../scribus/undomanager.cpp" line="616"/>
         <source>Color1: %1, Color2: %2</source>
         <translation>ਰੰਗ1: %1, ਰੰਗ2: %2</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="613"/>
+        <location filename="../../scribus/undomanager.cpp" line="617"/>
         <source>Set fill color shade</source>
         <translation>ਲਾਈਨ ਦੇ ਰੰਗ ਦੀ ਰੰਗਤ ਸੈੱਟ ਕੀਤੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="614"/>
+        <location filename="../../scribus/undomanager.cpp" line="618"/>
         <source>Set line color</source>
         <translation>ਲਾਈਨ ਦਾ ਰੰਗ ਸੈੱਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="615"/>
+        <location filename="../../scribus/undomanager.cpp" line="619"/>
         <source>Set line color shade</source>
         <translation>ਲਾਈਨ ਦੇ ਰੰਗ ਦੀ ਸ਼ੇਡ ਸੈੱਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="616"/>
+        <location filename="../../scribus/undomanager.cpp" line="620"/>
         <source>Flip horizontally</source>
         <translation>ਲੇਟਵਾਂ ਪਲਟਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="617"/>
+        <location filename="../../scribus/undomanager.cpp" line="621"/>
         <source>Flip vertically</source>
         <translation>ਖੜ੍ਹਵਾਂ ਪਲਟਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="618"/>
+        <location filename="../../scribus/undomanager.cpp" line="622"/>
         <source>Lock</source>
         <translation>ਜੰਦਰਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="620"/>
+        <location filename="../../scribus/undomanager.cpp" line="624"/>
         <source>Unlock</source>
         <translation>ਤਾਲਾ-ਮੁਕਤ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="621"/>
+        <location filename="../../scribus/undomanager.cpp" line="625"/>
         <source>Lock size</source>
         <translation>ਅਕਾਰ ਤਾਲਾਬੱਧ ਕੀਤਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="622"/>
+        <location filename="../../scribus/undomanager.cpp" line="626"/>
         <source>Unlock size</source>
         <translation>ਅਕਾਰ ਤਾਲਾ-ਮੁਕਤ ਕੀਤਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="628"/>
+        <location filename="../../scribus/undomanager.cpp" line="632"/>
         <source>Ungroup</source>
         <translation>ਗਰੁੱਪ ਤੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="629"/>
+        <location filename="../../scribus/undomanager.cpp" line="633"/>
         <source>Delete</source>
         <translation>ਮਿਟਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="630"/>
+        <location filename="../../scribus/undomanager.cpp" line="634"/>
         <source>Rename</source>
         <translation>ਨਾਂ ਬਦਲੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="631"/>
+        <location filename="../../scribus/undomanager.cpp" line="635"/>
         <source>From %1
 to %2</source>
         <translation>%1 ਤੋਂ
 %2 ਤੱਕ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="585"/>
+        <location filename="../../scribus/undomanager.cpp" line="589"/>
         <source>Apply Master Page</source>
         <translation>ਮਾਸਟਰ ਸਫ਼ਾ ਲਾਗੂ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="632"/>
+        <location filename="../../scribus/undomanager.cpp" line="636"/>
         <source>Paste</source>
         <translation>ਚੇਪੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="633"/>
+        <location filename="../../scribus/undomanager.cpp" line="637"/>
         <source>Cut</source>
         <translation>ਕੱਟੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="635"/>
+        <location filename="../../scribus/undomanager.cpp" line="639"/>
         <source>Set fill color transparency</source>
         <translation>ਭਰਨ ਰੰਗ ਦੀ ਪਾਰਦਰਸ਼ਤਾ ਸੈੱਟ ਕੀਤੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="636"/>
+        <location filename="../../scribus/undomanager.cpp" line="640"/>
         <source>Set line color transparency</source>
         <translation>ਲਾਈਨ ਦੇ ਰੰਗ ਦੀ ਪਾਰਦਰਸ਼ਤਾ ਸੈੱਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="637"/>
+        <location filename="../../scribus/undomanager.cpp" line="641"/>
         <source>Set line style</source>
         <translation>ਲਾਈਨ ਦਾ ਅੰਦਾਜ਼ ਸੈੱਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="638"/>
+        <location filename="../../scribus/undomanager.cpp" line="642"/>
         <source>Set the style of line end</source>
         <translation>ਲਾਈਨ ਦੇ ਅਖ਼ੀਰ ਦਾ ਅੰਦਾਜ਼ ਸੈੱਟ ਕੀਤਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="639"/>
+        <location filename="../../scribus/undomanager.cpp" line="643"/>
         <source>Set the style of line join</source>
         <translation>ਲਾਈਨ ਦੇ ਜੋੜ ਦਾ ਅੰਦਾਜ਼ ਸੈੱਟ ਕੀਤਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="640"/>
+        <location filename="../../scribus/undomanager.cpp" line="644"/>
         <source>Set line width</source>
         <translation>ਲਾਈਨ ਦੀ ਚੌੜਾਈ ਸੈੱਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="641"/>
+        <location filename="../../scribus/undomanager.cpp" line="645"/>
         <source>No style</source>
         <translation>ਕੋਈ ਅੰਦਾਜ਼ ਨਹੀਂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="642"/>
+        <location filename="../../scribus/undomanager.cpp" line="646"/>
         <source>Set custom line style</source>
         <translation>ਅਪਣਾ ਖ਼ਾਸ ਲਾਈਨ ਅੰਦਾਜ਼ ਸੈੱਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="643"/>
+        <location filename="../../scribus/undomanager.cpp" line="647"/>
         <source>Do not use custom line style</source>
         <translation>ਅਪਣਾ ਖ਼ਾਸ ਲਾਈਨ ਅੰਦਾਜ਼ ਨਾ ਵਰਤੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="644"/>
+        <location filename="../../scribus/undomanager.cpp" line="648"/>
         <source>Set start arrow</source>
         <translation>ਸ਼ੁਰੂ ਦਾ ਤੀਰ ਸੈੱਟ ਕੀਤਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="645"/>
+        <location filename="../../scribus/undomanager.cpp" line="649"/>
         <source>Set end arrow</source>
         <translation>ਅਖ਼ੀਰ ਦਾ ਤੀਰ ਸੈੱਟ ਕੀਤਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="647"/>
+        <location filename="../../scribus/undomanager.cpp" line="651"/>
         <source>Create table</source>
         <translation>ਸਾਰਨੀ ਬਣਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="648"/>
+        <location filename="../../scribus/undomanager.cpp" line="652"/>
         <source>Rows: %1, Cols: %2</source>
         <translation>ਕਤਾਰਾਂ: %1, ਕਾਲਮ: %2</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="677"/>
+        <location filename="../../scribus/undomanager.cpp" line="681"/>
         <source>Set font</source>
         <translation>ਫ਼ੌਂਟ ਸੈੱਟ ਕੀਤਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="678"/>
-        <location filename="../../scribus/undomanager.cpp" line="681"/>
+        <location filename="../../scribus/undomanager.cpp" line="682"/>
+        <location filename="../../scribus/undomanager.cpp" line="685"/>
         <source>Set font size</source>
         <translation>ਫ਼ੌਂਟ ਅਕਾਰ ਸੈੱਟ ਕੀਤਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="682"/>
+        <location filename="../../scribus/undomanager.cpp" line="686"/>
         <source>Set font width</source>
         <translation>ਫ਼ੌਂਟ ਦੀ ਚੌੜਾਈ ਸੈੱਟ ਕੀਤੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="698"/>
+        <location filename="../../scribus/undomanager.cpp" line="702"/>
         <source>Set font fill color</source>
         <translation>ਫ਼ੌਂਟ ਦਾ ਭਰਨ ਰੰਗ ਸੈੱਟ ਕੀਤਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="699"/>
+        <location filename="../../scribus/undomanager.cpp" line="703"/>
         <source>Set font stroke color</source>
         <translation>ਫ਼ੌਂਟ ਦੀ ਕਿਨਾਰੀ ਰੰਗ ਸੈੱਟ ਕੀਤਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="700"/>
+        <location filename="../../scribus/undomanager.cpp" line="704"/>
         <source>Set font fill color shade</source>
         <translation>ਲਾਈਨ ਦੇ ਭਰਤੀ ਰੰਗ ਦੀ ਰੰਗਤ ਸੈੱਟ ਕੀਤੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="701"/>
+        <location filename="../../scribus/undomanager.cpp" line="705"/>
         <source>Set font stroke color shade</source>
         <translation>ਫ਼ੌਂਟ ਦੀ ਕਿਨਾਰੀ ਦੇ ਰੰਗ ਦੀ ਰੰਗਤ ਸੈੱਟ ਕੀਤੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="702"/>
+        <location filename="../../scribus/undomanager.cpp" line="706"/>
         <source>Set kerning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="703"/>
+        <location filename="../../scribus/undomanager.cpp" line="707"/>
         <source>Set line spacing</source>
         <translation>ਲਾਈਨਾਂ ਦੀ ਵਿੱਥ ਸੈੱਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="704"/>
+        <location filename="../../scribus/undomanager.cpp" line="708"/>
         <source>Set paragraph style</source>
         <translation>ਪੈਰੇ ਦਾ ਅੰਦਾਜ਼ ਸੈੱਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="705"/>
+        <location filename="../../scribus/undomanager.cpp" line="709"/>
         <source>Set language</source>
         <translation>ਭਾਸ਼ਾ ਸੈੱਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="706"/>
+        <location filename="../../scribus/undomanager.cpp" line="710"/>
         <source>Align text</source>
         <translation>ਲਿਖਤ ਸੇਧੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="707"/>
+        <location filename="../../scribus/undomanager.cpp" line="711"/>
         <source>Set font effect</source>
         <translation>ਫ਼ੌਂਟ ਇਫ਼ੈਕਟ ਸੈੱਟ ਕੀਤਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="708"/>
+        <location filename="../../scribus/undomanager.cpp" line="712"/>
         <source>Image frame</source>
         <translation>ਤਸਵੀਰ ਫ਼ਰੇਮ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="709"/>
+        <location filename="../../scribus/undomanager.cpp" line="713"/>
         <source>Text frame</source>
         <translation>ਲਿਖਤ ਫ਼ਰੇਮ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="712"/>
+        <location filename="../../scribus/undomanager.cpp" line="716"/>
         <source>Polygon</source>
         <translation>ਬਹੁਭੁਜ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="716"/>
+        <location filename="../../scribus/undomanager.cpp" line="720"/>
         <source>Bezier curve</source>
         <translation>ਬੈਜ਼ੀਏ ਵਕਰ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="717"/>
+        <location filename="../../scribus/undomanager.cpp" line="721"/>
         <source>Polyline</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="719"/>
+        <location filename="../../scribus/undomanager.cpp" line="723"/>
         <source>Convert to</source>
         <translation>ਇਸ ਵਿੱਚ ਤਬਦੀਲ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="739"/>
+        <location filename="../../scribus/undomanager.cpp" line="743"/>
         <source>Import SVG image</source>
         <translation>SVG ਤਸਵੀਰ ਦਰਾਮਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="741"/>
+        <location filename="../../scribus/undomanager.cpp" line="745"/>
         <source>Import Uniconvertor image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="728"/>
+        <location filename="../../scribus/undomanager.cpp" line="732"/>
         <source>Import EPS image</source>
         <translation>EPS ਤਸਵੀਰ ਦਰਾਮਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="753"/>
+        <location filename="../../scribus/undomanager.cpp" line="757"/>
         <source>Scratch space</source>
         <translation>ਕੱਚੇ ਕੰਮ ਲਈ ਥਾਂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="754"/>
+        <location filename="../../scribus/undomanager.cpp" line="758"/>
         <source>Text flows around the frame</source>
         <translation>ਫ਼ਰੇਮ ਦੇ ਦੁਆਲੇ ਘੁੰਮਦੀ ਲਿਖਤ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="755"/>
+        <location filename="../../scribus/undomanager.cpp" line="759"/>
         <source>Text flows around bounding box</source>
         <translation>ਹੱਦ-ਬਕਸੇ ਦੇ ਦੁਆਲੇ ਘੁੰਮਦੀ ਲਿਖਤ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="756"/>
+        <location filename="../../scribus/undomanager.cpp" line="760"/>
         <source>Text flows around contour line</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="758"/>
+        <location filename="../../scribus/undomanager.cpp" line="762"/>
         <source>No text flow</source>
         <translation>ਕੋਈ ਲਿਖਤ ਵਹਾਓ ਨਹੀਂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="760"/>
+        <location filename="../../scribus/undomanager.cpp" line="764"/>
         <source>No bounding box</source>
         <translation>ਕੋਈ ਹੱਦ-ਬਕਸਾ ਨਹੀਂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="761"/>
+        <location filename="../../scribus/undomanager.cpp" line="765"/>
         <source>No contour line</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="763"/>
+        <location filename="../../scribus/undomanager.cpp" line="767"/>
         <source>Page %1</source>
         <translation>ਸਫ਼ਾ %1</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="764"/>
+        <location filename="../../scribus/undomanager.cpp" line="768"/>
         <source>Set image scaling</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="765"/>
+        <location filename="../../scribus/undomanager.cpp" line="769"/>
         <source>Frame size</source>
         <translation>ਫ਼ਰੇਮ ਦਾ ਅਕਾਰ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="769"/>
+        <location filename="../../scribus/undomanager.cpp" line="773"/>
         <source>Free scaling</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="770"/>
+        <location filename="../../scribus/undomanager.cpp" line="774"/>
         <source>Keep aspect ratio</source>
         <translation>ਐਸਪੈਕਟ ਰੇਸ਼ੋ ਬਣਾਈ ਰੱਖੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="771"/>
+        <location filename="../../scribus/undomanager.cpp" line="775"/>
         <source>Break aspect ratio</source>
         <translation>ਐਸਪੈਕਟ ਰੇਸ਼ੋ ਤੋੜੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="772"/>
-        <location filename="../../scribus/undomanager.cpp" line="827"/>
+        <location filename="../../scribus/undomanager.cpp" line="776"/>
+        <location filename="../../scribus/undomanager.cpp" line="831"/>
         <source>Edit contour line</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="773"/>
+        <location filename="../../scribus/undomanager.cpp" line="777"/>
         <source>Edit shape</source>
         <translation>ਆਕਾਰ ਸੋਧੋ...</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="775"/>
+        <location filename="../../scribus/undomanager.cpp" line="779"/>
         <source>Reset contour line</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="776"/>
+        <location filename="../../scribus/undomanager.cpp" line="780"/>
         <source>Add page</source>
         <translation>ਸਫ਼ਾ ਜੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="777"/>
+        <location filename="../../scribus/undomanager.cpp" line="781"/>
         <source>Add pages</source>
         <translation>ਸਫ਼ੇ ਜੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="796"/>
+        <location filename="../../scribus/undomanager.cpp" line="800"/>
         <source>Delete page</source>
         <translation>ਸਫ਼ਾ ਮਿਟਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="797"/>
+        <location filename="../../scribus/undomanager.cpp" line="801"/>
         <source>Delete pages</source>
         <translation>ਸਫ਼ੇ ਮਿਟਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="799"/>
+        <location filename="../../scribus/undomanager.cpp" line="803"/>
         <source>Add layer</source>
         <translation>ਪਰਤ ਜੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="801"/>
+        <location filename="../../scribus/undomanager.cpp" line="805"/>
         <source>Delete layer</source>
         <translation>ਪਰਤ ਮਿਟਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="802"/>
+        <location filename="../../scribus/undomanager.cpp" line="806"/>
         <source>Rename layer</source>
         <translation>ਪਰਤ ਦਾ ਨਾਮ ਬਦਲੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="803"/>
+        <location filename="../../scribus/undomanager.cpp" line="807"/>
         <source>Raise layer</source>
         <translation>ਪਰਤ ਉੱਪਰ ਉਠਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="805"/>
+        <location filename="../../scribus/undomanager.cpp" line="809"/>
         <source>Lower layer</source>
         <translation>ਪਰਤ ਹੇਠਾਂ ਲਿਜਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="806"/>
+        <location filename="../../scribus/undomanager.cpp" line="810"/>
         <source>Send to layer</source>
         <translation>ਪਰਤ ’ਤੇ ਭੇਜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="807"/>
+        <location filename="../../scribus/undomanager.cpp" line="811"/>
         <source>Enable printing of layer</source>
         <translation>ਪਰਤ ਦਾ ਛਪਣਾ ਚਾਲੂ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="808"/>
+        <location filename="../../scribus/undomanager.cpp" line="812"/>
         <source>Disable printing of layer</source>
         <translation>ਪਰਤ ਦਾ ਛਪਣਾ ਬੰਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="809"/>
+        <location filename="../../scribus/undomanager.cpp" line="813"/>
         <source>Change name of the layer</source>
         <translation>ਪਰਤ ਦਾ ਨਾਮ ਬਦਲੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="816"/>
+        <location filename="../../scribus/undomanager.cpp" line="820"/>
         <source>Get image</source>
         <translation>ਤਸਵੀਰ ਲਿਆਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="731"/>
+        <location filename="../../scribus/undomanager.cpp" line="735"/>
         <source>Import OpenOffice.org Draw image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="683"/>
+        <location filename="../../scribus/undomanager.cpp" line="687"/>
         <source>Set font height</source>
         <translation>ਫ਼ੌਂਟ ਦੀ ਉਚਾਈ ਸੈੱਟ ਕੀਤੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="718"/>
+        <location filename="../../scribus/undomanager.cpp" line="722"/>
         <source>Text on a Path</source>
         <translation>ਲਿਖਤ ਪਥ ’ਤੇ ਪਾਈ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="626"/>
+        <location filename="../../scribus/undomanager.cpp" line="630"/>
         <source>Enable Item Printing</source>
         <translation>ਨਗ ਦਾ ਛਪਣਾ ਚਾਲੂ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="627"/>
+        <location filename="../../scribus/undomanager.cpp" line="631"/>
         <source>Disable Item Printing</source>
         <translation>ਨਗ ਦਾ ਛਪਣਾ ਬੰਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="819"/>
+        <location filename="../../scribus/undomanager.cpp" line="823"/>
         <source>Multiple duplicate</source>
         <translation>ਕਈ ਨਕਲਾਂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="593"/>
+        <location filename="../../scribus/undomanager.cpp" line="597"/>
         <source>Change Image Offset</source>
         <translation>ਤਸਵੀਰ ਦਾ ਔਫ਼ਸੈੱਟ ਬਦਲੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="594"/>
+        <location filename="../../scribus/undomanager.cpp" line="598"/>
         <source>Change Image Scale</source>
         <translation>ਤਸਵੀਰ ਦਾ ਅਕਾਰ ਬਦਲੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="595"/>
+        <location filename="../../scribus/undomanager.cpp" line="599"/>
         <source>X1: %1, Y1: %2
 X2: %4, Y2: %5</source>
         <translation>X1: %1, Y1: %2
 X2: %4, Y2: %5</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="596"/>
+        <location filename="../../scribus/undomanager.cpp" line="600"/>
         <source>X: %1, Y: %2
 X: %4, Y: %5</source>
         <translation>X: %1, Y: %2
 X: %4, Y: %5</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="821"/>
+        <location filename="../../scribus/undomanager.cpp" line="825"/>
         <source>Apply text style</source>
         <translation>ਲਿਖਤ ਅੰਦਾਜ਼ ਲਾਗੂ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="823"/>
+        <location filename="../../scribus/undomanager.cpp" line="827"/>
         <source>&amp;Undo: %1</source>
         <comment>f.e. Undo: Move</comment>
         <translation>&amp;ਅਣਕੀਤਾ ਕਰੋ: %1</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="824"/>
+        <location filename="../../scribus/undomanager.cpp" line="828"/>
         <source>&amp;Undo</source>
         <translation>&amp;ਅਣਕੀਤਾ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="825"/>
+        <location filename="../../scribus/undomanager.cpp" line="829"/>
         <source>&amp;Redo: %1</source>
         <comment>f.e. Redo: Move</comment>
         <translation>&amp;ਦੁਬਾਰਾ ਕਰੋ: %1</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="826"/>
+        <location filename="../../scribus/undomanager.cpp" line="830"/>
         <source>&amp;Redo</source>
         <translation>&amp;ਦੁਬਾਰਾ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="759"/>
+        <location filename="../../scribus/undomanager.cpp" line="763"/>
         <source>No object frame</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="828"/>
+        <location filename="../../scribus/undomanager.cpp" line="832"/>
         <source>Reset control point</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="829"/>
+        <location filename="../../scribus/undomanager.cpp" line="833"/>
         <source>Reset control points</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="830"/>
+        <location filename="../../scribus/undomanager.cpp" line="834"/>
         <source>Apply image effects</source>
         <translation>ਤਸਵੀਰ ਇਫ਼ੈਕਟ ਲਾਗੂ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="831"/>
+        <location filename="../../scribus/undomanager.cpp" line="835"/>
         <source>Insert frame</source>
         <translation>ਫ਼ਰੇਮ ਜੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="832"/>
+        <location filename="../../scribus/undomanager.cpp" line="836"/>
         <source>Adjust frame to the image size</source>
         <translation>ਫ਼ਰੇਮ ਦਾ ਆਕਾਰ ਤਸਵੀਰ ਜਿੰਨਾ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="646"/>
+        <location filename="../../scribus/undomanager.cpp" line="650"/>
         <source>Set start and end arrows</source>
         <translation>ਸਿਰ ਅਤੇ ਪੂਛ ਦੇ ਤੀਰ ਸੈੱਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="833"/>
+        <location filename="../../scribus/undomanager.cpp" line="837"/>
         <source>Remove all guides</source>
         <translation>ਸਾਰੀਆਂ ਸੇਧ-ਲੀਕਾਂ ਹਟਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="837"/>
+        <location filename="../../scribus/undomanager.cpp" line="841"/>
         <source>Copy</source>
         <translation>ਨਕਲ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="838"/>
+        <location filename="../../scribus/undomanager.cpp" line="842"/>
         <source>Copy page</source>
         <translation>ਸਫ਼ਾ ਨਕਲ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="571"/>
+        <location filename="../../scribus/undomanager.cpp" line="575"/>
         <source>Remove vertical auto guide</source>
         <translation>ਖੜ੍ਹਵੀਂ ਖ਼ੁਦਮੁਖ਼ਤਾਰ ਸੇਧ-ਲੀਕ ਹਟਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="572"/>
+        <location filename="../../scribus/undomanager.cpp" line="576"/>
         <source>Remove horizontal auto guide</source>
         <translation>ਲੇਟਵੀਂ ਖ਼ੁਦਮੁਖ਼ਤਾਰ ਸੇਧ-ਲੀਕ ਹਟਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="757"/>
+        <location filename="../../scribus/undomanager.cpp" line="761"/>
         <source>Text flows around image clipping path</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="834"/>
+        <location filename="../../scribus/undomanager.cpp" line="838"/>
         <source>Remove page guides</source>
         <translation>ਸਫ਼ਾ ਸੇਧ-ਲੀਕਾਂ ਹਟਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="842"/>
+        <location filename="../../scribus/undomanager.cpp" line="846"/>
         <source>Convert to outlines</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="817"/>
+        <location filename="../../scribus/undomanager.cpp" line="821"/>
         <source>Change formula</source>
         <translation>ਫ਼ਾਮੂਲਾ ਬਦਲੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="720"/>
+        <location filename="../../scribus/undomanager.cpp" line="724"/>
         <source>Import AI drawing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="747"/>
+        <location filename="../../scribus/undomanager.cpp" line="751"/>
         <source>Import XFig drawing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="711"/>
+        <location filename="../../scribus/undomanager.cpp" line="715"/>
         <source>Render frame</source>
         <translation>ਰੈਂਡਰ ਫ਼ਰੇਮ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="722"/>
+        <location filename="../../scribus/undomanager.cpp" line="726"/>
         <source>Import Barcode</source>
         <translation>ਬਾਰਕੋਡ ਦਰਾਮਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="800"/>
+        <location filename="../../scribus/undomanager.cpp" line="804"/>
         <source>Duplicate layer %1</source>
         <translation>ਪਰਤ %1 ਦੀ ਨਕਲ ਬਣਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="608"/>
+        <location filename="../../scribus/undomanager.cpp" line="612"/>
         <source>More than 20 items involved</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="744"/>
+        <location filename="../../scribus/undomanager.cpp" line="748"/>
         <source>Import WMF drawing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="774"/>
+        <location filename="../../scribus/undomanager.cpp" line="778"/>
         <source>Change shape type</source>
         <translation>ਅਕਾਰ ਦੀ ਕਿਸਮ ਬਦਲੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="798"/>
+        <location filename="../../scribus/undomanager.cpp" line="802"/>
         <source>Change page properties</source>
         <translation>ਸਫ਼ਾ ਖ਼ਾਸੀਅਤਾਂ ਬਦਲੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="810"/>
+        <location filename="../../scribus/undomanager.cpp" line="814"/>
         <source>Enable text flow around for lower layers</source>
         <translation>ਹੇਠਲੀਆਂ ਪਰਤਾਂ ਲਈ ਲਿਖਤ ਦਾ ਪਾਸਿਆਂ ਤੋਂ ਵਹਿਣਾ ਚਾਲੂ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="811"/>
+        <location filename="../../scribus/undomanager.cpp" line="815"/>
         <source>Disable text flow around for lower layers</source>
         <translation>ਹੇਠਲੀਆਂ ਪਰਤਾਂ ਲਈ ਲਿਖਤ ਦਾ ਪਾਸਿਆਂ ਤੋਂ ਵਹਿਣਾ ਬੰਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="812"/>
+        <location filename="../../scribus/undomanager.cpp" line="816"/>
         <source>Set layer blend mode</source>
         <translation>ਪਰਤ ਦਾ ਰਲ਼ਾਓ-ਢੰਗ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="813"/>
+        <location filename="../../scribus/undomanager.cpp" line="817"/>
         <source>Set layer opacity</source>
         <translation>ਪਰਤ ਦੀ ਅਪਾਰਦਰਸ਼ਤਾ ਸੈੱਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="814"/>
+        <location filename="../../scribus/undomanager.cpp" line="818"/>
         <source>Lock layer</source>
         <translation>ਪਰਤ ਤਾਲਾਬੱਧ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="815"/>
+        <location filename="../../scribus/undomanager.cpp" line="819"/>
         <source>Unlock layer</source>
         <translation>ਪਰਤ ਤਾਲਾ-ਮੁਕਤ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="843"/>
+        <location filename="../../scribus/undomanager.cpp" line="847"/>
         <source>Link text frame</source>
         <translation>ਲਿਖਤ ਫ਼ਰੇਮ ਦੀ ਕੜੀ ਜੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="844"/>
+        <location filename="../../scribus/undomanager.cpp" line="848"/>
         <source>Unlink text frame</source>
         <translation>ਲਿਖਤ ਫ਼ਰੇਮ ਦੀ ਕੜੀ ਤੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="839"/>
+        <location filename="../../scribus/undomanager.cpp" line="843"/>
         <source>Move page</source>
         <translation>ਸਫ਼ੇ ਦੀ ਥਾਂ ਬਦਲੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="845"/>
+        <location filename="../../scribus/undomanager.cpp" line="849"/>
         <source>Clear image frame content</source>
         <translation>ਤਸਵੀਰ ਫ਼ਰੇਮ ਦੀ ਸਮੱਗਰੀ ਸਾਫ਼ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="846"/>
+        <location filename="../../scribus/undomanager.cpp" line="850"/>
         <source>Path Operation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="566"/>
+        <location filename="../../scribus/undomanager.cpp" line="570"/>
         <source>Connect path</source>
         <translation>ਪਥ ਜੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="577"/>
+        <location filename="../../scribus/undomanager.cpp" line="581"/>
         <source>Change overprint</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="578"/>
+        <location filename="../../scribus/undomanager.cpp" line="582"/>
         <source>Change blend mode</source>
         <translation>ਰਲ਼ਾਓ-ਢੰਗ ਬਦਲੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="579"/>
+        <location filename="../../scribus/undomanager.cpp" line="583"/>
         <source>Change action PDF</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="581"/>
+        <location filename="../../scribus/undomanager.cpp" line="585"/>
         <source>Add master page</source>
         <translation>ਮਾਸਟਰ ਸਫ਼ਾ ਜੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="582"/>
+        <location filename="../../scribus/undomanager.cpp" line="586"/>
         <source>Del master page</source>
         <translation>ਮਾਸਟਰ ਸਫ਼ਾ ਮਿਟਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="583"/>
+        <location filename="../../scribus/undomanager.cpp" line="587"/>
         <source>Import master page</source>
         <translation>ਮਾਸਟਰ ਸਫ਼ਾ ਦਰਾਮਦ ਕਰੋ:</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="584"/>
+        <location filename="../../scribus/undomanager.cpp" line="588"/>
         <source>Duplicate master page</source>
         <translation>ਮਾਸਟਰ ਸਫ਼ੇ ਦੀ ਨਕਲ ਬਣਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="587"/>
+        <location filename="../../scribus/undomanager.cpp" line="591"/>
         <source>Combine Polygons</source>
         <translation>ਬਹੁਭੁਜਾਂ ਨੂੰ ਇਕੱਠੇ ਜੋੋੜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="588"/>
+        <location filename="../../scribus/undomanager.cpp" line="592"/>
         <source>Split Polygons</source>
         <translation>ਬਹੁਭੁਜਾਂ ਨੂੰ ਅਲੱਗ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="601"/>
+        <location filename="../../scribus/undomanager.cpp" line="605"/>
         <source>Level up</source>
         <translation>ਦਰਜਾ ਵਧਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="602"/>
+        <location filename="../../scribus/undomanager.cpp" line="606"/>
         <source>Level down</source>
         <translation>ਦਰਜਾ ਘਟਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="603"/>
+        <location filename="../../scribus/undomanager.cpp" line="607"/>
         <source>Send to front</source>
         <translation>ਬਿਲਕੁਲ ਸਾਹਮਣੇ ਭੇਜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="604"/>
+        <location filename="../../scribus/undomanager.cpp" line="608"/>
         <source>Send to bottom</source>
         <translation>ਬਿਸਕੁਲ ਥੱਲੇ ਭੇਜੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="611"/>
+        <location filename="../../scribus/undomanager.cpp" line="615"/>
         <source>Set fill rule</source>
         <translation>ਭਰਨ ਦਾ ਨੇਮ ਸੈੱਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="619"/>
+        <location filename="../../scribus/undomanager.cpp" line="623"/>
         <source>Change image resolution</source>
         <translation>ਤਸਵੀਰ ਦੀ ਕਵਾਲਿਟੀ ਬਦਲੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="623"/>
+        <location filename="../../scribus/undomanager.cpp" line="627"/>
         <source>Lock aspect ratio</source>
         <translation>ਐਸਪੈਕਟ ਰੇਸ਼ੋ ਤਾਲਾਬੱਧ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="624"/>
+        <location filename="../../scribus/undomanager.cpp" line="628"/>
         <source>Unlock aspect ratio</source>
         <translation>ਐਸਪੈਕਟ ਰੇਸ਼ੋ ਤਾਲਾ-ਮੁਕਤ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="625"/>
+        <location filename="../../scribus/undomanager.cpp" line="629"/>
         <source>Set mask gradient type</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="634"/>
+        <location filename="../../scribus/undomanager.cpp" line="638"/>
         <source>Change round corner</source>
         <translation>ਕੋਨਿਆਂ ਦੀ ਗੋਲਾਈ ਬਦਲੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="649"/>
+        <location filename="../../scribus/undomanager.cpp" line="653"/>
         <source>Set cell borders</source>
         <translation>ਖ਼ਾਨਿਆਂ ਦੀ ਕਿਨਾਰੀ ਸੈੱਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="650"/>
+        <location filename="../../scribus/undomanager.cpp" line="654"/>
         <source>Set cell fill color</source>
         <translation>ਖ਼ਾਨਿਆਂ ਵਿੱਚ ਭਰਨ ਵਾਲ਼ਾ ਰੰਗ ਸੈੱਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="651"/>
+        <location filename="../../scribus/undomanager.cpp" line="655"/>
         <source>Set cell fill shade</source>
         <translation>ਖ਼ਾਨਿਆਂ ਵਿੱਚ ਭਰਨ ਵਾਲ਼ੀ ਛਾਂ ਸੈੱਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="652"/>
+        <location filename="../../scribus/undomanager.cpp" line="656"/>
         <source>Set cell style</source>
         <translation>ਖ਼ਾਨਿਆਂ ਦਾ ਅੰਦਾਜ਼ ਸੈੱਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="653"/>
+        <location filename="../../scribus/undomanager.cpp" line="657"/>
         <source>Distribute table columns</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="654"/>
+        <location filename="../../scribus/undomanager.cpp" line="658"/>
         <source>Distribute table rows</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="655"/>
+        <location filename="../../scribus/undomanager.cpp" line="659"/>
         <source>Set table fill color</source>
         <translation>ਸਾਰਨੀ ਵਿੱਚ ਭਰਨ ਵਾਲ਼ਾ ਰੰਗ ਸੈੱਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="656"/>
+        <location filename="../../scribus/undomanager.cpp" line="660"/>
         <source>Reset table fill color</source>
         <translation>ਸਾਰਨੀ ਦਾ ਭਰਤੀ ਰੰਗ ਰੀਸੈੱਟ ਕੀਤਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="657"/>
+        <location filename="../../scribus/undomanager.cpp" line="661"/>
         <source>Set table fill shade</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="658"/>
+        <location filename="../../scribus/undomanager.cpp" line="662"/>
         <source>Reset table fill shade</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="659"/>
+        <location filename="../../scribus/undomanager.cpp" line="663"/>
         <source>Set table borders</source>
         <translation>ਸਾਰਨੀ ਦੀ ਕਿਨਾਰੀ ਸੈੱਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="660"/>
+        <location filename="../../scribus/undomanager.cpp" line="664"/>
         <source>Set table left border</source>
         <translation>ਸਾਰਨੀ ਦੀ ਖੱਬੀ ਕਿਨਾਰੀ ਸੈੱਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="661"/>
+        <location filename="../../scribus/undomanager.cpp" line="665"/>
         <source>Reset table left border</source>
         <translation>ਸਾਰਨੀ ਦੀ ਖੱਬੀ ਕਿਨਾਰੀ ਰੀਸੈੱਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="662"/>
+        <location filename="../../scribus/undomanager.cpp" line="666"/>
         <source>Set table right border</source>
         <translation>ਸਾਰਨੀ ਦੀ ਸੱਜੀ ਕਿਨਾਰੀ ਸੈੱਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="663"/>
+        <location filename="../../scribus/undomanager.cpp" line="667"/>
         <source>Reset table right border</source>
         <translation>ਸਾਰਨੀ ਦੀ ਸੱਜੀ ਕਿਨਾਰੀ ਰੀਸੈੱਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="664"/>
+        <location filename="../../scribus/undomanager.cpp" line="668"/>
         <source>Set table bottom border</source>
         <translation>ਸਾਰਨੀ ਦੀ ਹੇਠਲੀ ਕਿਨਾਰੀ ਸੈੱਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="665"/>
+        <location filename="../../scribus/undomanager.cpp" line="669"/>
         <source>Reset table bottom border</source>
         <translation>ਸਾਰਨੀ ਦੀ ਹੇਠਲੀ ਕਿਨਾਰੀ ਰੀਸੈੱਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="666"/>
+        <location filename="../../scribus/undomanager.cpp" line="670"/>
         <source>Set table top border</source>
         <translation>ਸਾਰਨੀ ਦੀ ਸਿਖ਼ਰਲੀ ਕਿਨਾਰੀ ਸੈੱਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="667"/>
+        <location filename="../../scribus/undomanager.cpp" line="671"/>
         <source>Reset table top border</source>
         <translation>ਸਾਰਨੀ ਦੀ ਸਿਖ਼ਰਲੀ ਕਿਨਾਰੀ ਰੀਸੈੱਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="668"/>
+        <location filename="../../scribus/undomanager.cpp" line="672"/>
         <source>Set table style</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="669"/>
+        <location filename="../../scribus/undomanager.cpp" line="673"/>
         <source>Set height of table row</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="670"/>
+        <location filename="../../scribus/undomanager.cpp" line="674"/>
         <source>Set width of table column</source>
         <translation>ਸਾਰਨੀ ਦੇ ਕਾਲਮਾਂ ਦੀ ਚੌੜਾਈ ਸੈੱਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="671"/>
+        <location filename="../../scribus/undomanager.cpp" line="675"/>
         <source>Merge table cells</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="672"/>
+        <location filename="../../scribus/undomanager.cpp" line="676"/>
         <source>Unmerge table cells</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="673"/>
+        <location filename="../../scribus/undomanager.cpp" line="677"/>
         <source>Insert table row</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="674"/>
+        <location filename="../../scribus/undomanager.cpp" line="678"/>
         <source>Delete table row</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="675"/>
+        <location filename="../../scribus/undomanager.cpp" line="679"/>
         <source>Insert table column</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="676"/>
+        <location filename="../../scribus/undomanager.cpp" line="680"/>
         <source>Delete table column</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="679"/>
+        <location filename="../../scribus/undomanager.cpp" line="683"/>
         <source>Set start arrow scale</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="680"/>
+        <location filename="../../scribus/undomanager.cpp" line="684"/>
         <source>Set end arrow scale</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="684"/>
+        <location filename="../../scribus/undomanager.cpp" line="688"/>
         <source>Change fill gradient type</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="685"/>
+        <location filename="../../scribus/undomanager.cpp" line="689"/>
         <source>Change fill gradient values</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="686"/>
+        <location filename="../../scribus/undomanager.cpp" line="690"/>
         <source>Change stroke gradient values</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="687"/>
+        <location filename="../../scribus/undomanager.cpp" line="691"/>
         <source>Change mask gradient values</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="688"/>
+        <location filename="../../scribus/undomanager.cpp" line="692"/>
         <source>Change gradient color</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="689"/>
+        <location filename="../../scribus/undomanager.cpp" line="693"/>
         <source>Change stroke gradient type</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="690"/>
+        <location filename="../../scribus/undomanager.cpp" line="694"/>
         <source>Change gradient extent</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="691"/>
+        <location filename="../../scribus/undomanager.cpp" line="695"/>
         <source>Change stroke gradient extent</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="692"/>
+        <location filename="../../scribus/undomanager.cpp" line="696"/>
         <source>Change fill pattern</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="693"/>
+        <location filename="../../scribus/undomanager.cpp" line="697"/>
         <source>Change stroke pattern</source>
         <translation>ਕਿਨਾਰੀ ਦੀ ਤਰਜ਼ ਬਦਲੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="694"/>
+        <location filename="../../scribus/undomanager.cpp" line="698"/>
         <source>Change mask pattern</source>
         <translation>ਮਾਸਕ ਦੀ ਤਰਜ਼ ਬਦਲੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="695"/>
+        <location filename="../../scribus/undomanager.cpp" line="699"/>
         <source>Change pattern follows path</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="696"/>
+        <location filename="../../scribus/undomanager.cpp" line="700"/>
         <source>Change pattern flip</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="697"/>
+        <location filename="../../scribus/undomanager.cpp" line="701"/>
         <source>Change pattern transform</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="710"/>
+        <location filename="../../scribus/undomanager.cpp" line="714"/>
         <source>Layer</source>
         <translation>ਪਰਤ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="713"/>
+        <location filename="../../scribus/undomanager.cpp" line="717"/>
         <source>Edit polygon</source>
         <translation>ਬਹੁਭੁਜ ਸੋਧੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="714"/>
+        <location filename="../../scribus/undomanager.cpp" line="718"/>
         <source>Edit arc</source>
         <translation>ਮਿਹਰਾਬ ਸੋਧੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="715"/>
+        <location filename="../../scribus/undomanager.cpp" line="719"/>
         <source>Edit spiral</source>
         <translation>ਚੂੜੀਦਾਰ ਕੁੰਡਲ ਸੋਧੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="721"/>
+        <location filename="../../scribus/undomanager.cpp" line="725"/>
         <source>Import Apple Pages document</source>
         <translation>ਐਪਲ ਪੇਜਜ਼ ਦਸਤਾਵੇਜ਼ ਦਰਾਮਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="723"/>
+        <location filename="../../scribus/undomanager.cpp" line="727"/>
         <source>Import CorelDraw drawing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="724"/>
+        <location filename="../../scribus/undomanager.cpp" line="728"/>
         <source>Import CGM drawing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="725"/>
+        <location filename="../../scribus/undomanager.cpp" line="729"/>
         <source>Import Calamus CVG drawing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="726"/>
+        <location filename="../../scribus/undomanager.cpp" line="730"/>
         <source>Import Micrografx Draw drawing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="727"/>
+        <location filename="../../scribus/undomanager.cpp" line="731"/>
         <source>Import EMF drawing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="729"/>
+        <location filename="../../scribus/undomanager.cpp" line="733"/>
         <source>Import FreeHand document</source>
         <translation>FreeHand ਦਸਤਾਵੇਜ਼ ਦਰਾਮਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="730"/>
+        <location filename="../../scribus/undomanager.cpp" line="734"/>
         <source>Import IDML document</source>
         <translation>IDML ਦਸਤਾਵੇਜ਼ ਦਰਾਮਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="732"/>
+        <location filename="../../scribus/undomanager.cpp" line="736"/>
         <source>Import PageMaker document</source>
         <translation>PageMaker ਦਸਤਾਵੇਜ਼ ਦਰਾਮਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="733"/>
+        <location filename="../../scribus/undomanager.cpp" line="737"/>
         <source>Import PDF document</source>
         <translation>PDF ਦਸਤਾਵੇਜ਼ ਦਰਾਮਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="734"/>
+        <location filename="../../scribus/undomanager.cpp" line="738"/>
         <source>Import Macintosh Pict drawing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="735"/>
+        <location filename="../../scribus/undomanager.cpp" line="739"/>
         <source>Import MS Publisher document</source>
         <translation>MS Publisher ਦਸਤਾਵੇਜ਼ ਦਰਾਮਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="736"/>
+        <location filename="../../scribus/undomanager.cpp" line="740"/>
         <source>Import QuarkXPress document</source>
         <translation>QuarkXPress ਦਸਤਾਵੇਜ਼ ਦਰਾਮਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="737"/>
+        <location filename="../../scribus/undomanager.cpp" line="741"/>
         <source>Import Shape drawing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="738"/>
+        <location filename="../../scribus/undomanager.cpp" line="742"/>
         <source>Import Kivio stencil</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="740"/>
+        <location filename="../../scribus/undomanager.cpp" line="744"/>
         <source>Import SVM image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="742"/>
+        <location filename="../../scribus/undomanager.cpp" line="746"/>
         <source>Import Viva Designer document</source>
         <translation>Viva Designer ਦਸਤਾਵੇਜ਼ ਦਰਾਮਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="743"/>
+        <location filename="../../scribus/undomanager.cpp" line="747"/>
         <source>Import Visio document</source>
         <translation>Visio ਦਸਤਾਵੇਜ਼ ਦਰਾਮਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="745"/>
+        <location filename="../../scribus/undomanager.cpp" line="749"/>
         <source>Import WordPerfect graphic</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="746"/>
+        <location filename="../../scribus/undomanager.cpp" line="750"/>
         <source>Import Xara image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="748"/>
+        <location filename="../../scribus/undomanager.cpp" line="752"/>
         <source>Import XPS document</source>
         <translation>XPS ਦਸਤਾਵੇਜ਼ ਦਰਾਮਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="749"/>
+        <location filename="../../scribus/undomanager.cpp" line="753"/>
         <source>Import Zoner Draw image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="750"/>
+        <location filename="../../scribus/undomanager.cpp" line="754"/>
         <source>Change columns</source>
         <translation>ਕਾਲਮ ਬਦਲੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="751"/>
+        <location filename="../../scribus/undomanager.cpp" line="755"/>
         <source>Change columns gap</source>
         <translation>ਕਾਲਮਾਂ ਦੀ ਵਿੱਥ ਬਦਲੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="752"/>
+        <location filename="../../scribus/undomanager.cpp" line="756"/>
         <source>Change text to frame distance</source>
         <translation>ਲਿਖਤ ਦੀ ਫ਼ਰੇਮ ਨਾਲੋਂ ਵਿੱਥ ਬਦਲੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="762"/>
+        <location filename="../../scribus/undomanager.cpp" line="766"/>
         <source>Show image</source>
         <translation>ਤਸਵੀਰ ਵਖਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="766"/>
+        <location filename="../../scribus/undomanager.cpp" line="770"/>
         <source>Create mesh gradient</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="767"/>
+        <location filename="../../scribus/undomanager.cpp" line="771"/>
         <source>Change mesh gradient</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="768"/>
+        <location filename="../../scribus/undomanager.cpp" line="772"/>
         <source>Change Mode</source>
         <translation>ਮੋਡ ਬਦਲੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="778"/>
+        <location filename="../../scribus/undomanager.cpp" line="782"/>
         <source>Replace text</source>
         <translation>ਲਿਖਤ ਵਟਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="779"/>
+        <location filename="../../scribus/undomanager.cpp" line="783"/>
         <source>Change First Line Offset</source>
         <translation>ਪਹਿਲੀ ਸਤਰ ਦਾ ਔਫ਼ਸੈੱਟ ਬਦਲੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="780"/>
+        <location filename="../../scribus/undomanager.cpp" line="784"/>
         <source>Delete text</source>
         <translation>ਲਿਖਤ ਮਿਟਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="781"/>
+        <location filename="../../scribus/undomanager.cpp" line="785"/>
         <source>Insert text</source>
         <translation>ਲਿਖਤ ਦਾਖ਼ਲ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="782"/>
+        <location filename="../../scribus/undomanager.cpp" line="786"/>
         <source>Append text</source>
         <translation>ਲਿਖਤ ਵਧਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="783"/>
+        <location filename="../../scribus/undomanager.cpp" line="787"/>
         <source>Import text</source>
         <translation>ਲਿਖਤ ਦਰਾਮਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="784"/>
+        <location filename="../../scribus/undomanager.cpp" line="788"/>
         <source>Clear text</source>
         <translation>ਲਿਖਤ ਸਾਫ਼ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="786"/>
+        <location filename="../../scribus/undomanager.cpp" line="790"/>
         <source>Add Lorem Ipsum</source>
         <translation>ਨਮੂਨਾ ਲਿਖਤ ਜੋੜੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="787"/>
+        <location filename="../../scribus/undomanager.cpp" line="791"/>
         <source>Insert mark</source>
         <translation>ਨਿਸ਼ਾਨ ਦਾਖ਼ਲ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="788"/>
+        <location filename="../../scribus/undomanager.cpp" line="792"/>
         <source>Insert note</source>
         <translation>ਨੋਟ ਦਾਖ਼ਲ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="789"/>
+        <location filename="../../scribus/undomanager.cpp" line="793"/>
         <source>Edit mark</source>
         <translation>ਨਿਸ਼ਾਨ ਸੋਧੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="790"/>
+        <location filename="../../scribus/undomanager.cpp" line="794"/>
         <source>Delete mark</source>
         <translation>ਨਿਸ਼ਾਨ ਮਿਟਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="791"/>
+        <location filename="../../scribus/undomanager.cpp" line="795"/>
         <source>Delete note</source>
         <translation>ਨੋਟ ਮਿਟਾਇਆ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="792"/>
+        <location filename="../../scribus/undomanager.cpp" line="796"/>
         <source>Add note style</source>
         <translation>ਨੋਟ ਅੰਦਾਜ਼ ਜੋੜਿਆ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="793"/>
+        <location filename="../../scribus/undomanager.cpp" line="797"/>
         <source>Edit note style</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="794"/>
-        <location filename="../../scribus/undomanager.cpp" line="795"/>
+        <location filename="../../scribus/undomanager.cpp" line="798"/>
+        <location filename="../../scribus/undomanager.cpp" line="799"/>
         <source>Delete note style</source>
         <translation>ਨੋਟ ਅੰਦਾਜ਼ ਮਿਟਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="804"/>
+        <location filename="../../scribus/undomanager.cpp" line="808"/>
         <source>Change gradient position</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="818"/>
+        <location filename="../../scribus/undomanager.cpp" line="822"/>
         <source>Duplicate</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="820"/>
+        <location filename="../../scribus/undomanager.cpp" line="824"/>
         <source>Remove mesh patch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="822"/>
+        <location filename="../../scribus/undomanager.cpp" line="826"/>
         <source>Remove text style</source>
         <translation>ਲਿਖਤ ਅੰਦਾਜ਼ ਹਟਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="835"/>
+        <location filename="../../scribus/undomanager.cpp" line="839"/>
         <source>Remove horizontal guides</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="836"/>
+        <location filename="../../scribus/undomanager.cpp" line="840"/>
         <source>Remove vertical guides</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="840"/>
+        <location filename="../../scribus/undomanager.cpp" line="844"/>
         <source>Swap pages</source>
         <translation>ਸਫ਼ੇ ਵਟਾਓ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="841"/>
+        <location filename="../../scribus/undomanager.cpp" line="845"/>
         <source>Import page</source>
         <translation>ਸਫ਼ਾ ਦਰਾਮਦ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="847"/>
+        <location filename="../../scribus/undomanager.cpp" line="851"/>
         <source>Change Page Attributes</source>
         <translation>ਸਫ਼ੇ ਦੇ ਗੁਣ ਬਦਲੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="848"/>
+        <location filename="../../scribus/undomanager.cpp" line="852"/>
         <source>Transform</source>
         <translation>ਰੂਪਾਂਤਰ ਕੀਤਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="849"/>
+        <location filename="../../scribus/undomanager.cpp" line="853"/>
         <source>Weld Items</source>
         <translation>ਨਗਾਂ ਨੂੰ ਵੈੱਲਡ ਕੀਤਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="859"/>
+        <location filename="../../scribus/undomanager.cpp" line="863"/>
         <source>Apply spelling corrections</source>
         <translation>ਸ਼ਬਦਜੋੜ ਦਰੁਸਤੀਆਂ ਲਾਗੂ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="860"/>
+        <location filename="../../scribus/undomanager.cpp" line="864"/>
         <source>Convert to lower case</source>
         <translation>ਲੋਅਰ ਕੇਸ ਵਿੱਚ ਤਬਦੀਲ ਕੀਤਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="861"/>
+        <location filename="../../scribus/undomanager.cpp" line="865"/>
         <source>Convert to upper case</source>
         <translation>ਅਪਰ ਕੇਸ ਵਿੱਚ ਤਬਦੀਲ ਕੀਤਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="862"/>
+        <location filename="../../scribus/undomanager.cpp" line="866"/>
         <source>Convert to sentence case</source>
         <translation>ਵਾਕ ਕੇਸ ਵਿੱਚ ਤਬਦੀਲ ਕੀਤਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="863"/>
+        <location filename="../../scribus/undomanager.cpp" line="867"/>
         <source>Capitalize</source>
         <translation type="unfinished">ਵੱਡੀ ਅੰਗਰੇਜ਼ੀ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="864"/>
+        <location filename="../../scribus/undomanager.cpp" line="868"/>
         <source>Toggle case</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="586"/>
+        <location filename="../../scribus/undomanager.cpp" line="590"/>
         <source>Rename Master Page</source>
         <translation>ਮਾਸਟਰ ਸਫ਼ੇ ਦਾ ਨਾਮ ਬਦਲੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="785"/>
+        <location filename="../../scribus/undomanager.cpp" line="789"/>
         <source>Truncate text</source>
         <translation>ਲਿਖਤ ਨੂੰ ਕਤਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="851"/>
+        <location filename="../../scribus/undomanager.cpp" line="855"/>
         <source>Drop Shadow</source>
         <translation>ਪਰਛਾਵਾਂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="852"/>
+        <location filename="../../scribus/undomanager.cpp" line="856"/>
         <source>Drop Shadow Color</source>
         <translation>ਪਰਛਾਵੇਂ ਦਾ ਰੰਗ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="853"/>
+        <location filename="../../scribus/undomanager.cpp" line="857"/>
         <source>Drop Shadow Shade</source>
         <translation>ਪਰਛਾਵੇਂ ਦੀ ਛਾਂ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="854"/>
+        <location filename="../../scribus/undomanager.cpp" line="858"/>
         <source>Drop Shadow Blur Radius</source>
         <translation>ਪਰਛਾਵੇਂ ਦਾ ਧੁੰਦਲਾ ਘੇਰਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="855"/>
+        <location filename="../../scribus/undomanager.cpp" line="859"/>
         <source>Drop Shadow X Offset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="856"/>
+        <location filename="../../scribus/undomanager.cpp" line="860"/>
         <source>Drop Shadow Y Offset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="857"/>
+        <location filename="../../scribus/undomanager.cpp" line="861"/>
         <source>Drop Shadow Opacity</source>
         <translation>ਪਰਛਾਵੇਂ ਦੀ ਅਪਾਰਦਰਸ਼ਤਾ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="858"/>
+        <location filename="../../scribus/undomanager.cpp" line="862"/>
         <source>Drop Shadow Blend Mode</source>
         <translation>ਪਰਛਾਵੇਂ ਦਾ ਰਲ਼ਾਓ-ਢੰਗ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undomanager.cpp" line="850"/>
+        <location filename="../../scribus/undomanager.cpp" line="854"/>
         <source>Unweld Items</source>
         <translation type="unfinished">ਨਗਾਂ ਦੀ ਵੈੱਲਡਿੰਗ ਤੋੜੋ</translation>
     </message>
@@ -42567,42 +42618,42 @@ X: %4, Y: %5</translation>
 <context>
     <name>UndoPalette</name>
     <message>
-        <location filename="../../scribus/undogui.cpp" line="235"/>
+        <location filename="../../scribus/undogui.cpp" line="237"/>
         <source>Initial State</source>
         <translation>ਸ਼ੁਰੂਆਤੀ ਹਾਲਤ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undogui.cpp" line="260"/>
+        <location filename="../../scribus/undogui.cpp" line="262"/>
         <source>&amp;Undo</source>
         <translation>&amp;ਅਣਕੀਤਾ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undogui.cpp" line="261"/>
+        <location filename="../../scribus/undogui.cpp" line="263"/>
         <source>&amp;Redo</source>
         <translation>&amp;ਦੁਬਾਰਾ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../../scribus/undogui.cpp" line="263"/>
+        <location filename="../../scribus/undogui.cpp" line="265"/>
         <source>Show the action history for the selected item only. This changes the effect of the undo/redo buttons to act on the object or document.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undogui.cpp" line="264"/>
+        <location filename="../../scribus/undogui.cpp" line="266"/>
         <source>Undo the last action for either the current object or the document</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undogui.cpp" line="265"/>
+        <location filename="../../scribus/undogui.cpp" line="267"/>
         <source>Redo the last action for either the current object or the document</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undogui.cpp" line="259"/>
+        <location filename="../../scribus/undogui.cpp" line="261"/>
         <source>Show Selected Object Only</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/undogui.cpp" line="441"/>
+        <location filename="../../scribus/undogui.cpp" line="461"/>
         <source>%1 - %2
 %3</source>
         <translation>%1 - %2
