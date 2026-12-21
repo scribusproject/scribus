@@ -2517,6 +2517,11 @@ bool ScImage::loadPicture(const QString & fn, int page, const CMSettings& cmSett
 			break;
 		case Thumbnail:
 		case RGBData: // RGB
+		{
+			// Input and screen profiles are the same, so the transform would be a null transform.
+			// lcms would still unpack and repack every pixel, so take the direct path below instead.
+			const bool rgbNullTransform = !isCMYK && (inputProf.productDescription() == screenProf.productDescription()) &&
+										  (pDataLoader->useRawImage() ? (inputProfFormat == Format_RGBA_8) : (inputProfFormat == Format_BGRA_8));
 			if (cmSettings.useColorManagement() && cmSettings.doSoftProofing())
 			{
 				if (!cmSettings.noCacheTransform() && ((imgInfo.profileName == cmSettings.defaultImageRGBProfile()) || (imgInfo.profileName == cmSettings.defaultImageCMYKProfile())))
@@ -2532,7 +2537,7 @@ bool ScImage::loadPicture(const QString & fn, int page, const CMSettings& cmSett
 									 cmSettings.intent(), Intent_Relative_Colorimetric, cmsFlags | cmsProofFlags);
 				}
 			}
-			else if (cmSettings.softProofingAllowed() || isCMYK)
+			else if (!rgbNullTransform && (cmSettings.softProofingAllowed() || isCMYK))
 				xform = inputCSpace.createTransform(screenCSpace, cmSettings.intent(), cmsFlags);
 			else
 			{
@@ -2551,6 +2556,7 @@ bool ScImage::loadPicture(const QString & fn, int page, const CMSettings& cmSett
 			outputProfColorSpace = ColorSpace_Rgb;
 			outputCSpace = screenCSpace;
 			break;
+		}
 		case RawData: // no Conversion just raw Data
 			xform = nullptr;
 			if (pDataLoader->useRawImage())
