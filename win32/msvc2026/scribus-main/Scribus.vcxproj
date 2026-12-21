@@ -924,6 +924,7 @@
     <ClInclude Include="..\..\..\scribus\util_layer.h" />
     <ClInclude Include="..\..\..\scribus\util_math.h" />
     <ClInclude Include="..\..\..\scribus\util_printer.h" />
+    <ClInclude Include="..\..\..\scribus\util_system.h" />
     <ClInclude Include="..\..\..\scribus\util_text.h" />
     <ClInclude Include="..\..\..\scribus\vgradient.h" />
     <ClInclude Include="..\..\..\scribus\vgradientex.h" />
@@ -1684,6 +1685,7 @@
     <ClCompile Include="..\..\..\scribus\util_layer.cpp" />
     <ClCompile Include="..\..\..\scribus\util_math.cpp" />
     <ClCompile Include="..\..\..\scribus\util_printer.cpp" />
+    <ClCompile Include="..\..\..\scribus\util_system.cpp" />
     <ClCompile Include="..\..\..\scribus\util_text.cpp" />
     <ClCompile Include="..\..\..\scribus\vgradient.cpp" />
     <ClCompile Include="..\..\..\scribus\vgradientex.cpp" />
