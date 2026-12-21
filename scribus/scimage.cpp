@@ -2592,21 +2592,23 @@ bool ScImage::loadPicture(const QString & fn, int page, const CMSettings& cmSett
 				// JG : this line overwrite image profile info and should not be needed here!!!!
 				// imgInfo = pDataLoader->imageInfoRecord();
 			}
+			const int imgWidth = width();
+			const int imgHeight = height();
 			uchar* ptr2 = nullptr;
-			for (int i = 0; i < height(); i++)
+			for (int i = 0; i < imgHeight; i++)
 			{
 				uchar* ptr = scanLine(i);
 				ptr2 = pDataLoader->useRawImage() ? pDataLoader->r_image.scanLine(i) : nullptr;
 				if ((inputProfFormat == Format_GRAY_8) && (outputProfColorSpace != ColorSpace_Cmyk))
 				{
 					unsigned char* ucs = ptr2 ? (ptr2 + 1) : (ptr + 1);
-					unsigned char* uc = new unsigned char[width()];
-					for (int uci = 0; uci < width(); ++uci)
+					unsigned char* uc = new unsigned char[imgWidth];
+					for (int uci = 0; uci < imgWidth; ++uci)
 					{
 						uc[uci] = *ucs;
 						ucs += 4;
 					}
-					xform.apply(uc, ptr, width());
+					xform.apply(uc, ptr, imgWidth);
 					delete[] uc;
 				}
 				else if ((inputProfFormat == Format_GRAY_8) && (outputProfColorSpace == ColorSpace_Cmyk))
@@ -2614,7 +2616,7 @@ bool ScImage::loadPicture(const QString & fn, int page, const CMSettings& cmSett
 					unsigned char  value;
 					unsigned char* ucs = ptr2 ? ptr2 : ptr;
 					unsigned char* uc  = ptr;
-					for (int uci = 0; uci < width(); ++uci, uc += 4)
+					for (int uci = 0; uci < imgWidth; ++uci, uc += 4)
 					{
 						value = 255 - *(ucs + 1);
 						uc[0] = uc[1] = uc[2] = 0;
@@ -2624,7 +2626,7 @@ bool ScImage::loadPicture(const QString & fn, int page, const CMSettings& cmSett
 				}
 				else
 				{
-					inputCSpace.convert(outputCSpace, (eRenderIntent) 0, 0, ptr2 ? ptr2 : ptr, ptr, width(), &xform);
+					inputCSpace.convert(outputCSpace, (eRenderIntent) 0, 0, ptr2 ? ptr2 : ptr, ptr, imgWidth, &xform);
 				}
 				if (pDataLoader->useRawImage())
 				{
@@ -2634,7 +2636,7 @@ bool ScImage::loadPicture(const QString & fn, int page, const CMSettings& cmSett
 						QRgb alphaFF;
 						QRgb *p;
 						p = (QRgb *) ptr;
-						for (int j = 0; j < width(); j++, p++)
+						for (int j = 0; j < imgWidth; j++, p++)
 						{
 							alphaFF = qRgba(0,0,0,ptr2[3]);
 							*p |= alphaFF;
@@ -2650,7 +2652,7 @@ bool ScImage::loadPicture(const QString & fn, int page, const CMSettings& cmSett
 						uint outputBytes  = outputCSpace.bytesPerChannel() * outputCSpace.numChannels();
 						uchar* in  = ptr2 + inputAlphaI  * inputCSpace.bytesPerChannel();
 						uchar* out = ptr  + outputAlphaI * outputCSpace.bytesPerChannel();
-						for (int j = 0; j < width(); ++j)
+						for (int j = 0; j < imgWidth; ++j)
 						{
 							*out = *in;
 							in  += inputBytes;
