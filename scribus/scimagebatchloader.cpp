@@ -163,7 +163,7 @@ void ScImageBatchLoader::logReducedMemoryLimit() const
 	if (!doc)
 		return;
 	const int peakDecodes = m_peakDecodes.loadRelaxed();
-	const QString message = QObject::tr("Little memory was free while loading %n image(s): %1 MiB available, so the memory limit for loading "
+	const QString message = QObject::tr("Available memory was low while loading %n image(s): %1 MiB available, so the memory limit for loading "
 										"was reduced from %2 MiB to %3 MiB. At most %4 of %5 threads decoded images at the same time.", nullptr, m_entries.count())
 								.arg(m_lowestAvailableMiB).arg(m_configuredLimitMiB).arg(m_lowestLimitMiB).arg(peakDecodes).arg(m_threadCount);
 	const qint64 installedBytes = physicalMemorySize();
