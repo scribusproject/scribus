@@ -264,6 +264,7 @@ set(SCRIBUS_SOURCES
 	util_math.cpp
 	util_os.cpp
 	util_printer.cpp
+	util_system.cpp
 	util_text.cpp
 	vgradient.cpp
 	vgradientex.cpp

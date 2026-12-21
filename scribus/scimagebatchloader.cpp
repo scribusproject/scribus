@@ -18,6 +18,7 @@ for which a new license (GPL+exception) is in place.
 #include "prefsmanager.h"
 #include "scimagecachemanager.h"
 #include "util_formats.h"
+#include "util_system.h"
 
 bool ScImageBatchLoader::canLoadInParallel(const PageItem* item, const QString& filename)
 {
@@ -74,18 +75,40 @@ void ScImageBatchLoader::load()
 	pool.setMaxThreadCount((loadingPrefs.maxThreads > 0) ? loadingPrefs.maxThreads : QThread::idealThreadCount());
 
 	// Shared budget in MiB for the images being decoded at the same time
-	QSemaphore memoryBudget(loadingPrefs.memoryLimitMiB);
+	const int limitMiB = effectiveMemoryLimitMiB();
+	QSemaphore memoryBudget(limitMiB);
 
 	const int gsRes = prefsManager.gsResolution();
 	for (Entry& entry : m_entries)
 	{
 		entry.gsResolution = gsRes;
-		entry.memoryLimitMiB = loadingPrefs.memoryLimitMiB;
-		entry.memoryBudget = (loadingPrefs.memoryLimitMiB > 0) ? &memoryBudget : nullptr;
+		entry.memoryLimitMiB = limitMiB;
+		entry.memoryBudget = &memoryBudget;
 	}
 	QtConcurrent::blockingMap(&pool, m_entries, &Entry::preload);
 	for (Entry& entry : m_entries)
 		entry.memoryBudget = nullptr;
+}
+
+// The memory limit from the preferences, or the automatic limit
+int ScImageBatchLoader::effectiveMemoryLimitMiB()
+{
+	const int prefsLimitMiB = PrefsManager::instance().appPrefs.imageLoadingPrefs.memoryLimitMiB;
+	if (prefsLimitMiB > 0)
+		return prefsLimitMiB;
+	// The installed memory does not change, work it out once
+	static const int automaticLimitMiB = automaticMemoryLimitMiB();
+	return automaticLimitMiB;
+}
+
+// A quarter of the installed memory, at least 512 MiB, or 2 GiB if the installed memory is unknown
+int ScImageBatchLoader::automaticMemoryLimitMiB()
+{
+	const qint64 totalBytes = physicalMemorySize();
+	if (totalBytes <= 0)
+		return 2048;
+	const qint64 quarterMiB = totalBytes / 4 / (1024 * 1024);
+	return static_cast<int>(qBound(qint64(512), quarterMiB, qint64(1000000)));
 }
 
 // Rough peak memory for decoding an image: the full size image plus its color converted copy.

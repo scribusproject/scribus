@@ -70,6 +70,8 @@ private:
 
 	static bool isParallelSafeFormat(const QString& path);
 	static int estimatedDecodeMiB(const QString& path);
+	static int effectiveMemoryLimitMiB();
+	static int automaticMemoryLimitMiB();
 
 	QList<Entry> m_entries;
 };
