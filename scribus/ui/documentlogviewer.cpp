@@ -94,11 +94,7 @@ void DocumentLogViewer::addEntryRow(const DocumentLogEntry& entry)
 {
 	int row = logTableWidget->rowCount();
 	logTableWidget->insertRow(row);
-
-	logTableWidget->setItem(row, 0, new QTableWidgetItem(entry.timestamp.toString("yyyy-MM-dd hh:mm:ss")));
-	logTableWidget->setItem(row, 1, new QTableWidgetItem(entry.source));
-	logTableWidget->setItem(row, 2, new QTableWidgetItem(textForLevel(entry.level)));
-	logTableWidget->setItem(row, 3, new QTableWidgetItem(entry.message));
+	setEntryRow(row, entry);
 	logTableWidget->scrollToBottom();
 
 	if (!clearPushButton->isEnabled())
@@ -169,14 +165,26 @@ void DocumentLogViewer::filterLogView(const QString& sourceFilter, DocumentLogLe
 			continue;
 
 		logTableWidget->insertRow(row);
-		logTableWidget->setItem(row, 0, new QTableWidgetItem(entry.timestamp.toString("yyyy-MM-dd hh:mm:ss")));
-		logTableWidget->setItem(row, 1, new QTableWidgetItem(entry.source));
-		logTableWidget->setItem(row, 2, new QTableWidgetItem(textForLevel(entry.level)));
-		logTableWidget->setItem(row, 3, new QTableWidgetItem(entry.message));
+		setEntryRow(row, entry);
 		row++;
 	}
 	logTableWidget->scrollToBottom();
 	clearPushButton->setEnabled(logTableWidget->rowCount() > 0);
+}
+
+void DocumentLogViewer::setEntryRow(int row, const DocumentLogEntry& entry)
+{
+	logTableWidget->setItem(row, 0, new QTableWidgetItem(entry.timestamp.toString("yyyy-MM-dd hh:mm:ss")));
+	logTableWidget->setItem(row, 1, new QTableWidgetItem(entry.source));
+	logTableWidget->setItem(row, 2, new QTableWidgetItem(textForLevel(entry.level)));
+
+	// Long messages do not fit in the column, so show the whole message and its details as a tooltip
+	auto* messageItem = new QTableWidgetItem(entry.message);
+	QString toolTip = entry.message.toHtmlEscaped();
+	if (!entry.details.isEmpty())
+		toolTip += "<br><br>" + entry.details.toHtmlEscaped().replace('\n', "<br>");
+	messageItem->setToolTip("<qt>" + toolTip + "</qt>");
+	logTableWidget->setItem(row, 3, messageItem);
 }
 
 QString DocumentLogViewer::textForLevel(DocumentLogLevel level)

@@ -41,6 +41,7 @@ class DocumentLogViewer : public ScrPaletteBase, public Ui::DocumentLogViewerBas
 
 	private:
 		void addEntryRow(const DocumentLogEntry& entry);
+		void setEntryRow(int row, const DocumentLogEntry& entry);
 		void filterLogView(const QString& sourceFilter, DocumentLogLevel levelFilter);
 		QString textForLevel(DocumentLogLevel level);
 
