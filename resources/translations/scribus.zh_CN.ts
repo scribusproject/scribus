@@ -20247,7 +20247,7 @@ Do you want to use this?</source>
     </message>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_imagecache.cpp" line="32"/>
-        <source>Limit the memory used by images while they are decoded in parallel. Fewer images are decoded at the same time when the limit is reached. Automatic uses a quarter of the installed memory. This does not limit the memory used by the image previews of a document.</source>
+        <source>Limit the memory used by images while they are loaded in parallel, including decoded images waiting to be placed in their frames. Fewer images are decoded at the same time when the limit is reached, or when the computer runs short of free memory. Automatic uses a quarter of the installed memory. This does not limit the memory used by the image previews of a document.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -31873,7 +31873,7 @@ is not exhaustive due to exceptions from called functions.
         <translation>此图像使用不受支持的色深：每个样本 %1 位。</translation>
     </message>
     <message>
-        <location filename="../../scribus/imagedataloaders/scimgdataloader_tiff.cpp" line="951"/>
+        <location filename="../../scribus/imagedataloaders/scimgdataloader_tiff.cpp" line="952"/>
         <source>%1 may be corrupted : missing resolution tags</source>
         <translation>%1 可能被破坏：缺失分辨率标记</translation>
     </message>

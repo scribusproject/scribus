@@ -20264,7 +20264,7 @@ Vuoi usarlo?</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_imagecache.cpp" line="32"/>
-        <source>Limit the memory used by images while they are decoded in parallel. Fewer images are decoded at the same time when the limit is reached. Automatic uses a quarter of the installed memory. This does not limit the memory used by the image previews of a document.</source>
+        <source>Limit the memory used by images while they are loaded in parallel, including decoded images waiting to be placed in their frames. Fewer images are decoded at the same time when the limit is reached, or when the computer runs short of free memory. Automatic uses a quarter of the installed memory. This does not limit the memory used by the image previews of a document.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -31855,7 +31855,7 @@ forniti nella documentazione delle funzioni.
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/imagedataloaders/scimgdataloader_tiff.cpp" line="951"/>
+        <location filename="../../scribus/imagedataloaders/scimgdataloader_tiff.cpp" line="952"/>
         <source>%1 may be corrupted : missing resolution tags</source>
         <translation>è possibile che %1 sia danneggiato : mancano i tag di risoluzione</translation>
     </message>

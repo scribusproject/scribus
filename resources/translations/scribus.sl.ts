@@ -214,7 +214,7 @@
     <message>
         <location filename="../../scribus/ui/about.cpp" line="202"/>
         <source>Unable to open license file. Please check your install directory or the Scribus website for licensing information.</source>
-        <translation type="unfinished"></translation>
+        <translation>Datoteke dovoljenja ni mogoče odpreti. Informacije o dovoljenju preverite v svoji namestitveni mapi ali na spletišču Scribus.</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/about.cpp" line="319"/>
@@ -1144,7 +1144,7 @@
     <message>
         <location filename="../../scribus/actionmanager.cpp" line="1970"/>
         <source>Ellipsis</source>
-        <translation type="unfinished"></translation>
+        <translation>Tropičje</translation>
     </message>
     <message>
         <location filename="../../scribus/actionmanager.cpp" line="1971"/>
@@ -13878,12 +13878,12 @@ Prosimo, vnesite prednastavljeno ime.</translation>
     <message>
         <location filename="../../scribus/ui/nodeeditpalette.cpp" line="925"/>
         <source>Move Control Points Asymetrically</source>
-        <translation type="unfinished"></translation>
+        <translation>Premikaj krmilne točke nesomerno</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/nodeeditpalette.cpp" line="926"/>
         <source>Move Control Points Symmetrically</source>
-        <translation type="unfinished"></translation>
+        <translation>Premikaj krmilne točke somerno</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/nodeeditpalette.cpp" line="939"/>
@@ -15387,7 +15387,7 @@ Onemogočite delovno različico PDF in PS vdelave ter poskusite ponovno.</transl
     <message>
         <location filename="../../scribus/pageitem.cpp" line="10189"/>
         <source>The duotone image %1 uses inks without color values: %2. Define them in Colors and Fills.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dvobarvna slika %1 uporablja črnila brez barvnih vrednosti: %2. Določite jih v Barvah in Polnilih.</translation>
     </message>
     <message>
         <location filename="../../scribus/pageitem.cpp" line="471"/>
@@ -15902,7 +15902,7 @@ Onemogočite delovno različico PDF in PS vdelave ter poskusite ponovno.</transl
         <location filename="../../scribus/ui/pagepalette.cpp" line="221"/>
         <location filename="../../scribus/ui/pagepalette.cpp" line="256"/>
         <source>Manage Master Pages</source>
-        <translation type="unfinished"></translation>
+        <translation>Upravljaj vzorčne strani</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/pagepalette.cpp" line="239"/>
@@ -20245,18 +20245,24 @@ Ali ga želite uporabiti?</translation>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_imagecache.cpp" line="31"/>
         <source>Maximum number of images decoded at the same time when opening documents, dropping several images or changing the preview resolution. Automatic uses one thread per CPU core.</source>
-        <translation type="unfinished"></translation>
+        <translation>Največje število slik, ki se hkrati odkodirajo ob odpiranju dokumentov, dodajanju več slik ali spreminjanju ločljivosti predogleda. Pri samodejni nastavitvi se uporabi ena nit na jedro procesorja.</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_imagecache.cpp" line="32"/>
-        <source>Limit the memory used by images while they are decoded in parallel. Fewer images are decoded at the same time when the limit is reached. Automatic uses a quarter of the installed memory. This does not limit the memory used by the image previews of a document.</source>
+        <source>Limit the memory used by images while they are loaded in parallel, including decoded images waiting to be placed in their frames. Fewer images are decoded at the same time when the limit is reached, or when the computer runs short of free memory. Automatic uses a quarter of the installed memory. This does not limit the memory used by the image previews of a document.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Limit the memory used by images while they are decoded in parallel. Fewer images are decoded at the same time when the limit is reached. Automatic uses a quarter of the installed memory. This does not limit the memory used by the image previews of a document.</source>
+        <translation type="vanished">Omejite pomnilnik, ki ga slike zasedajo med vzporednim odkodiranjem. Ko je dosežena omejitev, se hkrati odkodira manj slik. Pri samodejni nastavitvi se uporabi četrtina nameščenega pomnilnika. To ne omejuje pomnilnika, ki ga zasedajo predogledi slik v dokumentu. 
+&#xa0;
+&#xa0;</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="36"/>
         <location filename="../../scribus/ui/preferences/prefs_imagecache.cpp" line="21"/>
         <source>Image Loading</source>
-        <translation type="unfinished"></translation>
+        <translation>Nalaganje slik</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="80"/>
@@ -20291,28 +20297,28 @@ Ali ga želite uporabiti?</translation>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="235"/>
         <source>Parallel Loading</source>
-        <translation type="unfinished"></translation>
+        <translation>Vzporedno nalaganje</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="244"/>
         <source>Maximum Threads:</source>
-        <translation type="unfinished"></translation>
+        <translation>Največ niti:</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="269"/>
         <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="310"/>
         <source>Automatic</source>
-        <translation type="unfinished"></translation>
+        <translation>Samodejno</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="285"/>
         <source>Memory Limit:</source>
-        <translation type="unfinished"></translation>
+        <translation>Omejitev spomina:</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="313"/>
         <source> MiB</source>
-        <translation type="unfinished"></translation>
+        <translation> MiB</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_imagecache.cpp" line="28"/>
@@ -31843,7 +31849,7 @@ ni povsem izčrpen zaradi izjem klicanih funkcij.
         <translation>Barvna globina te slike, %1 bitov na vzorec, ni podprta.</translation>
     </message>
     <message>
-        <location filename="../../scribus/imagedataloaders/scimgdataloader_tiff.cpp" line="951"/>
+        <location filename="../../scribus/imagedataloaders/scimgdataloader_tiff.cpp" line="952"/>
         <source>%1 may be corrupted : missing resolution tags</source>
         <translation>%1 je morda okvarjena : manjkajo oznake ločljivosti</translation>
     </message>
@@ -37957,7 +37963,7 @@ Uporabite Predpregled, da jih odpravite</translation>
     <message>
         <location filename="../../scribus/scribus.cpp" line="8683"/>
         <source>Generate Table of Contents and Indexes</source>
-        <translation type="unfinished"></translation>
+        <translation>Ustvari Kazalo vsebine in Sezname</translation>
     </message>
     <message>
         <location filename="../../scribus/scribus.cpp" line="8767"/>

@@ -1144,7 +1144,7 @@
     <message>
         <location filename="../../scribus/actionmanager.cpp" line="1970"/>
         <source>Ellipsis</source>
-        <translation type="unfinished"></translation>
+        <translation>Ellipsis</translation>
     </message>
     <message>
         <location filename="../../scribus/actionmanager.cpp" line="1971"/>
@@ -1956,7 +1956,7 @@
     <message>
         <location filename="../../scribus/actionmanager.cpp" line="1618"/>
         <source>Colors and Fills...</source>
-        <translation>Kleuren en opvulling…</translation>
+        <translation>Kleuren en vulling…</translation>
     </message>
     <message>
         <location filename="../../scribus/actionmanager.cpp" line="1676"/>
@@ -15386,7 +15386,7 @@ Schakel experimentele insluiting van PDF en EPS uit en probeer het opnieuw.</tra
     <message>
         <location filename="../../scribus/pageitem.cpp" line="10189"/>
         <source>The duotone image %1 uses inks without color values: %2. Define them in Colors and Fills.</source>
-        <translation type="unfinished"></translation>
+        <translation>De duotone afbeelding %1 gebruikt inkten zonder kleurwaarden: %2. Definieer ze in Kleuren en vulling.</translation>
     </message>
     <message>
         <location filename="../../scribus/pageitem.cpp" line="471"/>
@@ -20244,18 +20244,22 @@ Wilt u deze gebruiken?</translation>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_imagecache.cpp" line="31"/>
         <source>Maximum number of images decoded at the same time when opening documents, dropping several images or changing the preview resolution. Automatic uses one thread per CPU core.</source>
-        <translation type="unfinished"></translation>
+        <translation>Maximaal aantal afbeeldingen dat tegelijkertijd wordt gedecodeerd bij het openen van documenten, het laten vallen van meerdere afbeeldingen of het wijzigen van de voorbeeldresolutie. Automatisch gebruikt één thread per CPU-kern.</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_imagecache.cpp" line="32"/>
-        <source>Limit the memory used by images while they are decoded in parallel. Fewer images are decoded at the same time when the limit is reached. Automatic uses a quarter of the installed memory. This does not limit the memory used by the image previews of a document.</source>
+        <source>Limit the memory used by images while they are loaded in parallel, including decoded images waiting to be placed in their frames. Fewer images are decoded at the same time when the limit is reached, or when the computer runs short of free memory. Automatic uses a quarter of the installed memory. This does not limit the memory used by the image previews of a document.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Limit the memory used by images while they are decoded in parallel. Fewer images are decoded at the same time when the limit is reached. Automatic uses a quarter of the installed memory. This does not limit the memory used by the image previews of a document.</source>
+        <translation type="vanished">Beperk het geheugen dat door afbeeldingen wordt gebruikt terwijl ze parallel worden gedecodeerd. Wanneer de limiet wordt bereikt, worden minder afbeeldingen tegelijkertijd gedecodeerd. Automatisch gebruikt een kwart van het geïnstalleerde geheugen. Dit beperkt niet het geheugen dat wordt gebruikt door de afbeeldingsvoorbeelden van een document.</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="36"/>
         <location filename="../../scribus/ui/preferences/prefs_imagecache.cpp" line="21"/>
         <source>Image Loading</source>
-        <translation type="unfinished"></translation>
+        <translation>Afbeelding laden</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="80"/>
@@ -20290,28 +20294,28 @@ Wilt u deze gebruiken?</translation>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="235"/>
         <source>Parallel Loading</source>
-        <translation type="unfinished"></translation>
+        <translation>Parallel laden</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="244"/>
         <source>Maximum Threads:</source>
-        <translation type="unfinished"></translation>
+        <translation>Maximum aantal threads</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="269"/>
         <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="310"/>
         <source>Automatic</source>
-        <translation type="unfinished">Automatisch</translation>
+        <translation>Automatisch</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="285"/>
         <source>Memory Limit:</source>
-        <translation type="unfinished"></translation>
+        <translation>Geheugenlimiet:</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="313"/>
         <source> MiB</source>
-        <translation type="unfinished"></translation>
+        <translation> MiB</translation>
     </message>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_imagecache.cpp" line="28"/>
@@ -31842,7 +31846,7 @@ aangeroepen functies.
         <translation>Deze afbeelding gebruikt een niet-ondersteunde bitbreedte: %1 bits per monster.</translation>
     </message>
     <message>
-        <location filename="../../scribus/imagedataloaders/scimgdataloader_tiff.cpp" line="951"/>
+        <location filename="../../scribus/imagedataloaders/scimgdataloader_tiff.cpp" line="952"/>
         <source>%1 may be corrupted : missing resolution tags</source>
         <translation>%1 kan beschadigd zijn: ontbrekende resolutie labels</translation>
     </message>
