@@ -970,6 +970,8 @@ bool ScImgDataLoader_TIFF::loadPicture(const QString& fn, int page, int res, boo
 			return false;
 		}
 		r_image.fill(0);
+		// Layer thumbnails are only kept for multi-directory or CMYK+alpha images, see below
+		const bool keepLayerThumbs = (m_imageInfoRecord.layerInfo.count() > 1) || (chans > 4);
 		int layerNum = 0;
 		do
 		{
@@ -1005,22 +1007,25 @@ bool ScImgDataLoader_TIFF::loadPicture(const QString& fn, int page, int res, boo
 				else
 					blendOntoTarget(&tmpImg, layOpa, layBlend, isCMYK, useMask);
 			}
-			//JG Copy should not be necessary as QImage is implicitly shared in Qt4
-			QImage imt; //QImage imt = tmpImg.copy();
-			double sx = tmpImg.width() / 40.0;
-			double sy = tmpImg.height() / 40.0;
-			imt = tmpImg.convertToQImage(chans > 4);
-			imt = sy < sx ?	imt.scaled(qRound(imt.width() / sx), qRound(imt.height() / sx), Qt::IgnoreAspectRatio, Qt::SmoothTransformation) :
-										imt.scaled(qRound(imt.width() / sy), qRound(imt.height() / sy), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
-			m_imageInfoRecord.layerInfo[layerNum].thumb = imt.copy();
-			if (chans > 4)
+			// Converting and scaling the full image for a 40px thumbnail is expensive for large images,
+			// so skip it when the layer info is discarded anyway
+			if (keepLayerThumbs && (layerNum < m_imageInfoRecord.layerInfo.count()))
 			{
-				QImage imt2 = imt.createAlphaMask();
-				imt2.invertPixels();
-				m_imageInfoRecord.layerInfo[layerNum].thumb_mask = imt2.copy();
+				QImage imt = tmpImg.convertToQImage(chans > 4);
+				double sx = tmpImg.width() / 40.0;
+				double sy = tmpImg.height() / 40.0;
+				imt = sy < sx ?	imt.scaled(qRound(imt.width() / sx), qRound(imt.height() / sx), Qt::IgnoreAspectRatio, Qt::SmoothTransformation) :
+											imt.scaled(qRound(imt.width() / sy), qRound(imt.height() / sy), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+				m_imageInfoRecord.layerInfo[layerNum].thumb = imt.copy();
+				if (chans > 4)
+				{
+					QImage imt2 = imt.createAlphaMask();
+					imt2.invertPixels();
+					m_imageInfoRecord.layerInfo[layerNum].thumb_mask = imt2.copy();
+				}
+				else
+					m_imageInfoRecord.layerInfo[layerNum].thumb_mask = QImage();
 			}
-			else
-				m_imageInfoRecord.layerInfo[layerNum].thumb_mask = QImage();
 			layerNum++;
 
 			if ((m_imageInfoRecord.layerInfo.count() == 1) && (chans < 5))
