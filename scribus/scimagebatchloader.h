@@ -19,10 +19,11 @@ class QSemaphore;
 /**
  * @brief Loads the images of several image frames, decoding them in parallel.
  *
- * Add the frames, call load() to decode all images on worker threads, then call
- * finish(), or ScribusDoc::loadPictFromBatch(), for each frame on the main thread.
- * The number of threads and the memory used while decoding are limited by the
- * image loading preferences.
+ * Add the frames, call load(), then call finish(), or ScribusDoc::loadPictFromBatch(),
+ * for each frame in order on the main thread. The images are decoded on worker threads
+ * in chunks: finish() decodes the next chunk when it reaches a frame whose image is
+ * not decoded yet. The number of threads and the memory used by images being decoded
+ * and by decoded images waiting for finish() are limited by the image loading preferences.
  */
 class SCRIBUS_API ScImageBatchLoader
 {
@@ -45,12 +46,13 @@ public:
 	bool isEmpty() const { return m_entries.isEmpty(); }
 
 	/**
-	 * @brief Decodes all added images in parallel and waits for them to finish
+	 * @brief Decodes the first chunk of images in parallel and waits for it to finish
 	 */
 	void load();
 
 	/**
-	 * @brief Puts a decoded image into its frame. Must be called on the main thread
+	 * @brief Puts a decoded image into its frame, decoding the next chunk first if needed.
+	 * Must be called on the main thread, with increasing indexes
 	 * @return True if the image was loaded
 	 */
 	bool finish(int index, bool reload);
@@ -62,18 +64,24 @@ private:
 		QString filename;
 		int gsResolution { -1 };
 		QSemaphore* memoryBudget { nullptr };
-		int memoryLimitMiB { 0 };
+		int decodeLimitMiB { 0 };
+		int decodeMiB { 0 };	//!< Estimated peak memory while decoding
+		int retainedMiB { 0 };	//!< Estimated memory of the decoded image until finish()
 		PageItem::PreloadedImage preloaded;
 
 		void preload();
 	};
 
 	static bool isParallelSafeFormat(const QString& path);
-	static int estimatedDecodeMiB(const QString& path);
+	static void estimateMemory(Entry& entry);
 	static int effectiveMemoryLimitMiB();
 	static int automaticMemoryLimitMiB();
 
+	void loadNextChunk();
+
 	QList<Entry> m_entries;
+	int m_decodedCount { 0 };	//!< Entries before this index have been decoded
+	bool m_loadStarted { false };
 };
 
 #endif
