@@ -8,6 +8,7 @@ for which a new license (GPL+exception) is in place.
 #ifndef SCIMAGEBATCHLOADER_H
 #define SCIMAGEBATCHLOADER_H
 
+#include <QAtomicInt>
 #include <QList>
 #include <QString>
 
@@ -60,6 +61,7 @@ public:
 private:
 	struct Entry
 	{
+		ScImageBatchLoader* loader { nullptr };
 		PageItem* item { nullptr };
 		QString filename;
 		int gsResolution { -1 };
@@ -78,10 +80,21 @@ private:
 	static int automaticMemoryLimitMiB();
 
 	void loadNextChunk();
+	void decodeStarted();
+	void decodeFinished();
+	void logReducedMemoryLimit() const;
 
 	QList<Entry> m_entries;
 	int m_decodedCount { 0 };	//!< Entries before this index have been decoded
 	bool m_loadStarted { false };
+
+	// For the document log when little memory was free
+	int m_configuredLimitMiB { 0 };
+	int m_lowestLimitMiB { 0 };	//!< Lowest limit used because of the free memory, 0 if never reduced
+	int m_lowestAvailableMiB { 0 };	//!< Free memory when the lowest limit was set
+	int m_threadCount { 0 };
+	QAtomicInt m_activeDecodes { 0 };
+	QAtomicInt m_peakDecodes { 0 };
 };
 
 #endif

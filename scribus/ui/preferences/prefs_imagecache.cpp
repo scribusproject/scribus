@@ -29,7 +29,7 @@ void Prefs_ImageCache::languageChange()
 	cacheEntryLimitSpinBox->setToolTip( "<qt>" + tr( "Limit the number of cache entries to this number" ) + "</qt>" );
 	compressionLevelSpinBox->setToolTip( "<qt>" + tr( "Set the level of compression for images in the cache. Higher values result in smaller cache files but also make writes to the cache slower." ) + "</qt>" );
 	loadingThreadsSpinBox->setToolTip( "<qt>" + tr( "Maximum number of images decoded at the same time when opening documents, dropping several images or changing the preview resolution. Automatic uses one thread per CPU core." ) + "</qt>" );
-	loadingMemorySpinBox->setToolTip( "<qt>" + tr( "Limit the memory used by images while they are decoded in parallel. Fewer images are decoded at the same time when the limit is reached. Automatic uses a quarter of the installed memory. This does not limit the memory used by the image previews of a document." ) + "</qt>" );
+	loadingMemorySpinBox->setToolTip( "<qt>" + tr( "Limit the memory used by images while they are loaded in parallel, including decoded images waiting to be placed in their frames. Fewer images are decoded at the same time when the limit is reached, or when the computer runs short of free memory. Automatic uses a quarter of the installed memory. This does not limit the memory used by the image previews of a document." ) + "</qt>" );
 }
 
 void Prefs_ImageCache::restoreDefaults(struct ApplicationPrefs *prefsData)

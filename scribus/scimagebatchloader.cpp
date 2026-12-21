@@ -15,7 +15,9 @@ for which a new license (GPL+exception) is in place.
 
 #include "scimagebatchloader.h"
 
+#include "documentlogmanager.h"
 #include "prefsmanager.h"
+#include "scribusdoc.h"
 #include "scimagecachemanager.h"
 #include "util_formats.h"
 #include "util_system.h"
@@ -69,6 +71,9 @@ void ScImageBatchLoader::load()
 {
 	m_decodedCount = 0;
 	m_loadStarted = true;
+	m_lowestLimitMiB = 0;
+	m_lowestAvailableMiB = 0;
+	m_peakDecodes.storeRelaxed(0);
 	loadNextChunk();
 }
 
@@ -82,7 +87,20 @@ void ScImageBatchLoader::loadNextChunk()
 	const PrefsManager& prefsManager = PrefsManager::instance();
 	const ImageLoadingPrefs& loadingPrefs = prefsManager.appPrefs.imageLoadingPrefs;
 
-	const int limitMiB = effectiveMemoryLimitMiB();
+	// Never plan for more than half of the memory that is free right now, so that loading
+	// slows down instead of running out of memory when other applications or the document
+	// already use most of it. Checked for each chunk, after the previous one was placed
+	const int configuredLimitMiB = effectiveMemoryLimitMiB();
+	int limitMiB = configuredLimitMiB;
+	const qint64 availableBytes = availableMemorySize();
+	if (availableBytes >= 0)
+		limitMiB = static_cast<int>(qMin<qint64>(limitMiB, qMax<qint64>(2, availableBytes / 2 / 1048576)));
+	m_configuredLimitMiB = configuredLimitMiB;
+	if ((limitMiB < configuredLimitMiB) && ((m_lowestLimitMiB == 0) || (limitMiB < m_lowestLimitMiB)))
+	{
+		m_lowestLimitMiB = limitMiB;
+		m_lowestAvailableMiB = static_cast<int>(availableBytes / 1048576);
+	}
 	const int decodeLimitMiB = qMax(1, limitMiB / 2);
 	const int retainedLimitMiB = qMax(1, limitMiB - decodeLimitMiB);
 
@@ -100,13 +118,15 @@ void ScImageBatchLoader::loadNextChunk()
 
 	// Own pool, so that the thread limit does not affect other users of the global pool
 	QThreadPool pool;
-	pool.setMaxThreadCount((loadingPrefs.maxThreads > 0) ? loadingPrefs.maxThreads : QThread::idealThreadCount());
+	m_threadCount = (loadingPrefs.maxThreads > 0) ? loadingPrefs.maxThreads : QThread::idealThreadCount();
+	pool.setMaxThreadCount(m_threadCount);
 	QSemaphore memoryBudget(decodeLimitMiB);
 
 	const int gsRes = prefsManager.gsResolution();
 	for (int i = first; i < last; ++i)
 	{
 		Entry& entry = m_entries[i];
+		entry.loader = this;
 		entry.gsResolution = gsRes;
 		entry.decodeLimitMiB = decodeLimitMiB;
 		entry.memoryBudget = &memoryBudget;
@@ -115,6 +135,44 @@ void ScImageBatchLoader::loadNextChunk()
 	for (int i = first; i < last; ++i)
 		m_entries[i].memoryBudget = nullptr;
 	m_decodedCount = last;
+
+	if (m_decodedCount == m_entries.count())
+		logReducedMemoryLimit();
+}
+
+// Runs on worker threads, keeps track of the most images decoded at the same time
+void ScImageBatchLoader::decodeStarted()
+{
+	const int active = m_activeDecodes.fetchAndAddRelaxed(1) + 1;
+	int peak = m_peakDecodes.loadRelaxed();
+	while ((active > peak) && !m_peakDecodes.testAndSetRelaxed(peak, active))
+		peak = m_peakDecodes.loadRelaxed();
+}
+
+void ScImageBatchLoader::decodeFinished()
+{
+	m_activeDecodes.fetchAndSubRelaxed(1);
+}
+
+// Tells the user in the document log when loading was slowed down because little memory was free
+void ScImageBatchLoader::logReducedMemoryLimit() const
+{
+	if ((m_lowestLimitMiB == 0) || m_entries.isEmpty())
+		return;
+	ScribusDoc* doc = m_entries.first().item->doc();
+	if (!doc)
+		return;
+	const int peakDecodes = m_peakDecodes.loadRelaxed();
+	const QString message = QObject::tr("Little memory was free while loading %n image(s): %1 MiB available, so the memory limit for loading "
+										"was reduced from %2 MiB to %3 MiB. At most %4 of %5 threads decoded images at the same time.", nullptr, m_entries.count())
+								.arg(m_lowestAvailableMiB).arg(m_configuredLimitMiB).arg(m_lowestLimitMiB).arg(peakDecodes).arg(m_threadCount);
+	const qint64 installedBytes = physicalMemorySize();
+	const QString details = QObject::tr("Installed memory: %1 MiB\nAvailable memory: %2 MiB\nConfigured memory limit: %3 MiB\n"
+										"Reduced memory limit: %4 MiB\nThreads: %5\nMost images decoded at the same time: %6\nImages: %7")
+								.arg((installedBytes > 0) ? QString::number(installedBytes / 1048576) : QObject::tr("unknown"))
+								.arg(m_lowestAvailableMiB).arg(m_configuredLimitMiB).arg(m_lowestLimitMiB)
+								.arg(m_threadCount).arg(peakDecodes).arg(m_entries.count());
+	DocumentLogManager::instance().addLog(doc->uuidString(), DocumentLogLevel::Warning, "Image Loader", message, details);
 }
 
 // The memory limit from the preferences, or the automatic limit
@@ -186,6 +244,8 @@ void ScImageBatchLoader::Entry::preload()
 	}
 	QSemaphoreReleaser releaser(memoryBudget, reservedMiB);
 
+	if (loader)
+		loader->decodeStarted();
 	try
 	{
 		item->preloadImageWorker(filename, gsResolution, preloaded);
@@ -194,4 +254,6 @@ void ScImageBatchLoader::Entry::preload()
 	{
 		preloaded.loaded = false;
 	}
+	if (loader)
+		loader->decodeFinished();
 }
