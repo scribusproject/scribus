@@ -496,6 +496,7 @@ struct ImageLoadingPrefs
 {
 	int maxThreads;	//!< Maximum number of threads for loading images in parallel, 0 = one per CPU core
 	int memoryLimitMiB; //!< Memory limit for images being loaded in parallel in MiB, 0 = automatic (a quarter of the installed memory)
+	bool dynamicMemory; //!< Lower the memory limit while loading when little memory is free
 };
 
 struct ExperimentalFeaturePrefs

@@ -579,6 +579,7 @@ void PrefsManager::initDefaults()
 	appPrefs.imageCachePrefs.compressionLevel = 1;
 	appPrefs.imageLoadingPrefs.maxThreads = 0;
 	appPrefs.imageLoadingPrefs.memoryLimitMiB = 0;
+	appPrefs.imageLoadingPrefs.dynamicMemory = true;
 	appPrefs.activePageSizes.clear();
 	appPrefs.activePageSizes = PagePresetManager::defaultSizesList();
 
@@ -1991,6 +1992,7 @@ bool PrefsManager::writePref(const QString& filePath)
 	QDomElement ilElem = docu.createElement("ImageLoading");
 	ilElem.setAttribute("MaximumThreads", appPrefs.imageLoadingPrefs.maxThreads);
 	ilElem.setAttribute("MemoryLimitMiB", appPrefs.imageLoadingPrefs.memoryLimitMiB);
+	ilElem.setAttribute("DynamicMemory", static_cast<int>(appPrefs.imageLoadingPrefs.dynamicMemory));
 	elem.appendChild(ilElem);
 	// active page sizes
 	QDomElement apsElem = docu.createElement("ActivePageSizes");
@@ -2871,6 +2873,7 @@ bool PrefsManager::readPref(const QString& filePath)
 		{
 			appPrefs.imageLoadingPrefs.maxThreads = qMax(0, dc.attribute("MaximumThreads", "0").toInt());
 			appPrefs.imageLoadingPrefs.memoryLimitMiB = qMax(0, dc.attribute("MemoryLimitMiB", "0").toInt());
+			appPrefs.imageLoadingPrefs.dynamicMemory = static_cast<bool>(dc.attribute("DynamicMemory", "1").toInt());
 		}
 		// active page sizes
 		if (dc.tagName() == "ActivePageSizes")

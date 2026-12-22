@@ -87,12 +87,13 @@ void ScImageBatchLoader::loadNextChunk()
 	const PrefsManager& prefsManager = PrefsManager::instance();
 	const ImageLoadingPrefs& loadingPrefs = prefsManager.appPrefs.imageLoadingPrefs;
 
-	// Never plan for more than half of the memory that is free right now, so that loading
-	// slows down instead of running out of memory when other applications or the document
-	// already use most of it. Checked for each chunk, after the previous one was placed
+	// With dynamic memory sizing, never plan for more than half of the memory that is free
+	// right now, so that loading slows down instead of running out of memory when other
+	// applications or the document already use most of it. Checked for each chunk, after
+	// the previous one was placed
 	const int configuredLimitMiB = effectiveMemoryLimitMiB();
 	int limitMiB = configuredLimitMiB;
-	const qint64 availableBytes = availableMemorySize();
+	const qint64 availableBytes = loadingPrefs.dynamicMemory ? availableMemorySize() : -1;
 	if (availableBytes >= 0)
 		limitMiB = static_cast<int>(qMin<qint64>(limitMiB, qMax<qint64>(2, availableBytes / 2 / 1048576)));
 	m_configuredLimitMiB = configuredLimitMiB;

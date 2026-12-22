@@ -29,7 +29,8 @@ void Prefs_ImageCache::languageChange()
 	cacheEntryLimitSpinBox->setToolTip( "<qt>" + tr( "Limit the number of cache entries to this number" ) + "</qt>" );
 	compressionLevelSpinBox->setToolTip( "<qt>" + tr( "Set the level of compression for images in the cache. Higher values result in smaller cache files but also make writes to the cache slower." ) + "</qt>" );
 	loadingThreadsSpinBox->setToolTip( "<qt>" + tr( "Maximum number of images decoded at the same time when opening documents, dropping several images or changing the preview resolution. Automatic uses one thread per CPU core." ) + "</qt>" );
-	loadingMemorySpinBox->setToolTip( "<qt>" + tr( "Limit the memory used by images while they are loaded in parallel, including decoded images waiting to be placed in their frames. Fewer images are decoded at the same time when the limit is reached, or when the computer runs short of free memory. Automatic uses a quarter of the installed memory. This does not limit the memory used by the image previews of a document." ) + "</qt>" );
+	loadingMemorySpinBox->setToolTip( "<qt>" + tr( "Limit the memory used by images while they are loaded in parallel, including decoded images waiting to be placed in their frames. Fewer images are decoded at the same time when the limit is reached. Automatic uses a quarter of the installed memory. This does not limit the memory used by the image previews of a document." ) + "</qt>" );
+	dynamicMemoryCheckBox->setToolTip( "<qt>" + tr( "Check how much memory is free while loading images, and use less than the memory limit when available memory is low. Loading speed is reduced, but Scribus is less likely to run out of memory. A message is added to the Document Log when this happens with details of available memory. When disabled, the memory limit set above is used." ) + "</qt>" );
 }
 
 void Prefs_ImageCache::restoreDefaults(struct ApplicationPrefs *prefsData)
@@ -40,6 +41,7 @@ void Prefs_ImageCache::restoreDefaults(struct ApplicationPrefs *prefsData)
 	compressionLevelSpinBox->setValue(prefsData->imageCachePrefs.compressionLevel);
 	loadingThreadsSpinBox->setValue(prefsData->imageLoadingPrefs.maxThreads);
 	loadingMemorySpinBox->setValue(prefsData->imageLoadingPrefs.memoryLimitMiB);
+	dynamicMemoryCheckBox->setChecked(prefsData->imageLoadingPrefs.dynamicMemory);
 }
 
 void Prefs_ImageCache::saveGuiToPrefs(struct ApplicationPrefs *prefsData) const
@@ -50,5 +52,6 @@ void Prefs_ImageCache::saveGuiToPrefs(struct ApplicationPrefs *prefsData) const
 	prefsData->imageCachePrefs.compressionLevel = compressionLevelSpinBox->value();
 	prefsData->imageLoadingPrefs.maxThreads = loadingThreadsSpinBox->value();
 	prefsData->imageLoadingPrefs.memoryLimitMiB = loadingMemorySpinBox->value();
+	prefsData->imageLoadingPrefs.dynamicMemory = dynamicMemoryCheckBox->isChecked();
 }
 

@@ -326,6 +326,16 @@
             </property>
            </widget>
           </item>
+          <item row="2" column="0" colspan="2">
+           <widget class="QCheckBox" name="dynamicMemoryCheckBox">
+            <property name="text">
+             <string>Use dynamic memory sizing for image loading</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
          </layout>
         </widget>
        </item>
@@ -356,6 +366,7 @@
   <tabstop>compressionLevelSpinBox</tabstop>
   <tabstop>loadingThreadsSpinBox</tabstop>
   <tabstop>loadingMemorySpinBox</tabstop>
+  <tabstop>dynamicMemoryCheckBox</tabstop>
  </tabstops>
  <resources/>
  <connections/>
