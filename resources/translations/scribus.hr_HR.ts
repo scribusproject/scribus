@@ -18428,72 +18428,72 @@ Document Liberation Project https://www.documentliberation.org</translation>
 <context>
     <name>PrefsManager</name>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="2540"/>
-        <location filename="../../scribus/prefsmanager.cpp" line="2549"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="2542"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="2551"/>
         <source>Postscript</source>
         <translation>PostScript</translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="957"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="958"/>
         <source>Migrate Old Scribus Settings?</source>
         <translation>Migrirati stare Scribus postavke?</translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="958"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="959"/>
         <source>Scribus has detected existing Scribus 1.6.0 preferences files.
 Do you want to migrate them to the new Scribus version?</source>
         <translation>Scribus je ustanovio postojeće datoteke za postavke od Scribusa&#xa0;1.3.5.
 Želiš li ih promijeniti u novu Scribusovu verziju? {1.6.0 ?}</translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="2539"/>
-        <location filename="../../scribus/prefsmanager.cpp" line="2549"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="2541"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="2551"/>
         <source>PostScript</source>
         <translation>PostScript</translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="2038"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="2040"/>
         <source>Could not open preferences file &quot;%1&quot; for writing: %2</source>
         <translation>Nije bilo moguće otvoriti datoteku „%1”, koja je potrebna za zapisivanje: %2</translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="2048"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="2050"/>
         <source>Writing to preferences file &quot;%1&quot; failed: QIODevice status code %2</source>
         <translation>Pisanje postavaka u datoteku „%1” nije uspjelo: kod stanja za QIO uređaj %2</translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="2061"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="2063"/>
         <source>Failed to open prefs file &quot;%1&quot;: %2</source>
         <translation>Otvaranje datoteke postavaka „%1” nije uspjelo: %2</translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="2071"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="2073"/>
         <source>Failed to read prefs XML from &quot;%1&quot;: %2 at line %3, col %4</source>
         <translation>Neuspjelo čitanje postavaka XML iz „%1”: %2 i %3. redu, %4. stupcu</translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="3047"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="3050"/>
         <source>Error Writing Preferences</source>
         <translation>Greška prilikom pisanja postavaka</translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="3049"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="3052"/>
         <source>Scribus was not able to save its preferences:&lt;br&gt;%1&lt;br&gt;Please check file and directory permissions and available disk space.</source>
         <comment>scribus app error</comment>
         <translation>Scribus nije mogao spremiti svoje postavke: &lt;br&gt;%1&lt;br&gt;Provjeri korisnička prava za datoteke i direktorije, kao i količinu slobodnog prostora na disku.</translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="3064"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="3067"/>
         <source>Error Loading Preferences</source>
         <translation>Greška prilikom učitavanja postavaka</translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="3066"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="3069"/>
         <source>Scribus was not able to load its preferences:&lt;br&gt;%1&lt;br&gt;Default settings will be loaded.</source>
         <translation>Scribus nije bio u stanju učitati svoje postavke:&lt;br&gt;%1&lt;br&gt;Učitat će se standardne postavke.</translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="2659"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="2661"/>
         <source>No valid renderframe config found. Using defaults!</source>
         <translation>Nijedna valjana konfiguracija iscrtavajućeg okvira nije nađena. Koristi se standardna!</translation>
     </message>
@@ -20249,7 +20249,12 @@ Do you want to use this?</source>
     </message>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_imagecache.cpp" line="32"/>
-        <source>Limit the memory used by images while they are loaded in parallel, including decoded images waiting to be placed in their frames. Fewer images are decoded at the same time when the limit is reached, or when the computer runs short of free memory. Automatic uses a quarter of the installed memory. This does not limit the memory used by the image previews of a document.</source>
+        <source>Limit the memory used by images while they are loaded in parallel, including decoded images waiting to be placed in their frames. Fewer images are decoded at the same time when the limit is reached. Automatic uses a quarter of the installed memory. This does not limit the memory used by the image previews of a document.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../scribus/ui/preferences/prefs_imagecache.cpp" line="33"/>
+        <source>Check how much memory is free while loading images, and use less than the memory limit when available memory is low. Loading speed is reduced, but Scribus is less likely to run out of memory. A message is added to the Document Log when this happens with details of available memory. When disabled, the memory limit set above is used.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -20312,6 +20317,11 @@ Do you want to use this?</source>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="313"/>
         <source> MiB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="332"/>
+        <source>Use dynamic memory sizing for image loading</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -27329,7 +27339,7 @@ Provjeri stazu i ime datoteke.</translation>
         <location filename="../../scribus/plugins/import/qxp/importqxpplugin.cpp" line="124"/>
         <location filename="../../scribus/plugins/import/shape/importshapeplugin.cpp" line="125"/>
         <location filename="../../scribus/plugins/import/sml/importsmlplugin.cpp" line="124"/>
-        <location filename="../../scribus/plugins/import/svg/svgplugin.cpp" line="158"/>
+        <location filename="../../scribus/plugins/import/svg/svgplugin.cpp" line="170"/>
         <location filename="../../scribus/plugins/import/svm/importsvmplugin.cpp" line="129"/>
         <location filename="../../scribus/plugins/import/viva/importvivaplugin.cpp" line="131"/>
         <location filename="../../scribus/plugins/import/vsd/importvsdplugin.cpp" line="126"/>
@@ -31470,7 +31480,7 @@ Pojedinosti o iznimkama koje svaka funkcija može prouzročiti, nalaze se u doku
         <translation>SVG izvoz</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/import/svg/svgplugin.cpp" line="98"/>
+        <location filename="../../scribus/plugins/import/svg/svgplugin.cpp" line="110"/>
         <source>SVG Import</source>
         <translation>SVG uvoz</translation>
     </message>
@@ -32311,19 +32321,19 @@ Zbog toga tvoja slika možda neće odgovarati originalu</translation>
         <translation>Preglednik za slike</translation>
     </message>
     <message>
-        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="73"/>
-        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="121"/>
+        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="79"/>
+        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="127"/>
         <source>Could not get pixel data!</source>
         <translation>Nije bilo moguće dobiti podatke o pikselima!</translation>
     </message>
     <message>
-        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="83"/>
+        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="89"/>
         <source>Could not get alpha channel data!</source>
         <translation>Nije bilo moguće dobiti podatke o alfa kanalu!</translation>
     </message>
     <message>
-        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="91"/>
-        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="128"/>
+        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="97"/>
+        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="134"/>
         <source>Could not allocate output buffer!</source>
         <translation>Nije bilo moguće alocirati međuspremnik izrade!</translation>
     </message>
@@ -32834,7 +32844,7 @@ Zbog toga tvoja slika možda neće odgovarati originalu</translation>
         <translation>&lt;p&gt;Pokušavaš uvesti više stranica, nego što ih trenutačno ima, brojeći od aktivne stranice nadalje.&lt;/p&gt;Odaberi sljedeće mogućnosti:&lt;ul&gt;&lt;li&gt;&lt;b&gt;Stvori&lt;/b&gt; stranice koje nedostaju&lt;/li&gt;&lt;li&gt;&lt;b&gt;Uvezi&lt;/b&gt; stranice, sve do zadnje stranice&lt;/li&gt;&lt;li&gt;&lt;b&gt;Odustani&lt;/b&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="19334"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="19340"/>
         <source>Unacceptable settings for note style</source>
         <translation>Neprihvatljie postavke za stil napomena</translation>
     </message>
@@ -35559,22 +35569,22 @@ Oprez: ovime se povećava veličina datoteke!</translation>
 <context>
     <name>SVGImportPlugin</name>
     <message>
-        <location filename="../../scribus/plugins/import/svg/svgplugin.cpp" line="90"/>
+        <location filename="../../scribus/plugins/import/svg/svgplugin.cpp" line="102"/>
         <source>Import &amp;SVG...</source>
         <translation>Uvezi &amp;SVG …</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/import/svg/svgplugin.cpp" line="105"/>
+        <location filename="../../scribus/plugins/import/svg/svgplugin.cpp" line="117"/>
         <source>Imports SVG Files</source>
         <translation>Uvozi SVG datoteke</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/import/svg/svgplugin.cpp" line="106"/>
+        <location filename="../../scribus/plugins/import/svg/svgplugin.cpp" line="118"/>
         <source>Imports most SVG files into the current document, converting their vector data into Scribus objects.</source>
         <translation>Uvozi večinu SVG datoteka u trenutačni dokument, konvertirajući njihove vektorske podatke u Scribus objekte.</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/import/svg/svgplugin.cpp" line="193"/>
+        <location filename="../../scribus/plugins/import/svg/svgplugin.cpp" line="205"/>
         <source>The file could not be imported</source>
         <translation>Nije bilo moguće uvesti datoteku</translation>
     </message>
@@ -35582,7 +35592,7 @@ Oprez: ovime se povećava veličina datoteke!</translation>
 <context>
     <name>SVGPlug</name>
     <message>
-        <location filename="../../scribus/plugins/import/svg/svgplugin.cpp" line="1343"/>
+        <location filename="../../scribus/plugins/import/svg/svgplugin.cpp" line="1355"/>
         <source>Group%1</source>
         <translation>Grupa%1</translation>
     </message>
@@ -37238,7 +37248,7 @@ Ako je spremiš s ovom verzijom, više je nećeš moći učitati u starije Scrib
         <location filename="../../scribus/scribusdoc.cpp" line="214"/>
         <location filename="../../scribus/scribusdoc.cpp" line="220"/>
         <location filename="../../scribus/scribusdoc.cpp" line="250"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="17730"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="17736"/>
         <source>Document</source>
         <translation>Dokument</translation>
     </message>
@@ -37247,27 +37257,27 @@ Ako je spremiš s ovom verzijom, više je nećeš moći učitati u starije Scrib
         <translation type="vanished">Pozadina</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="12060"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="12066"/>
         <source>Cannot Delete In-Use Item</source>
         <translation>Nije moguće ukloniti elemente koji se koriste</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="12060"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="12066"/>
         <source>The item %1 is currently being edited by Story Editor. The delete operation will be cancelled</source>
         <translation>Element %1 se upravo uređuje. Operacija za brisanje se prekida</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="12873"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="12879"/>
         <source>Some objects are locked.</source>
         <translation>Neki su objekti zaključani.</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="12869"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="12875"/>
         <source>&amp;Unlock All</source>
         <translation>&amp;Otključaj sve</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="12870"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="12876"/>
         <source>&amp;Skip locked objects</source>
         <translation>&amp;Zanemari zaključane objekte</translation>
     </message>
@@ -37278,7 +37288,7 @@ Ako je spremiš s ovom verzijom, više je nećeš moći učitati u starije Scrib
     </message>
     <message>
         <location filename="../../scribus/scribusdoc.cpp" line="987"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="17402"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="17408"/>
         <source>Adjusting Colors</source>
         <translation>Prilagođavanje boja</translation>
     </message>
@@ -37294,7 +37304,7 @@ Ako je spremiš s ovom verzijom, više je nećeš moći učitati u starije Scrib
         <translation>ukloni direktno formatiranje pismovnih znakova</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="14461"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="14467"/>
         <source>Number of copies: %1
 Horizontal shift: %2
 Vertical shift: %3
@@ -37305,7 +37315,7 @@ Okomiti pomak: %3
 Okretanje: %4</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="14495"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="14501"/>
         <source>Number of rows: %1
 Number of columns: %2
 Horizontal gap: %3
@@ -37316,9 +37326,9 @@ Vodoravni razmak: %3
 Okomiti razmak: %4</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="15944"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="15999"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="16161"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="15950"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="16005"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="16167"/>
         <source>Group%1</source>
         <translation>Grupa%1</translation>
     </message>
@@ -37329,23 +37339,23 @@ Okomiti razmak: %4</translation>
         <translation>Uvezeno</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="14624"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="14630"/>
         <source>Copied %1 item(s) on %2 page(s)</source>
         <translation>Kopirano – broj elemenata: %1,  broj stranica: %2</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="17746"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="17752"/>
         <source>File %1 autosaved</source>
         <translation>Datoteka %1 je automatski spremljena</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="18963"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="19000"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="18969"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="19006"/>
         <source>No Style</source>
         <translation>Bez stila</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="19328"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="19334"/>
         <source>%1 note style has document as range and provide same numbering style as set %2</source>
         <translation>Stil nepomene %1 ima dokument zadan kao raspon i pruža isti stil numeriranja, kao i postavljen %2</translation>
     </message>
@@ -39190,17 +39200,17 @@ Ispravi greške pomoću gumba „Digitalna provjera”</translation>
         <translation>Odlomci: </translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="3322"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="3328"/>
         <source>Open</source>
         <translation>Otvori</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="3357"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="3363"/>
         <source>Save as</source>
         <translation>Spremi kao</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2186"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2192"/>
         <source>Do you want to save your changes?</source>
         <translation>Želiš li spremiti tvoje promjene?</translation>
     </message>
@@ -39313,12 +39323,12 @@ Ispravi greške pomoću gumba „Digitalna provjera”</translation>
         <translation>Uređivač teksta – %1</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2763"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2769"/>
         <source>Do you really want to lose all your changes?</source>
         <translation>Zaista želiš izgubiti sav tekst?</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2794"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2800"/>
         <source>Do you really want to clear all your text?</source>
         <translation>Zaista želiš ukloniti sav tekst?</translation>
     </message>
@@ -39356,8 +39366,8 @@ Ispravi greške pomoću gumba „Digitalna provjera”</translation>
         <translation>Razmak</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="3322"/>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="3357"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="3328"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="3363"/>
         <source>Text Files (*.txt);;All Files (*)</source>
         <translation>Tekstualne datoteke (*.txt);;Sve datoteke (*)</translation>
     </message>

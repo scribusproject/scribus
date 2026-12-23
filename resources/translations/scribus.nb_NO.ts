@@ -18298,71 +18298,71 @@ positiv verdi vil gjøre den konveks (buler ut).</translation>
 <context>
     <name>PrefsManager</name>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="2540"/>
-        <location filename="../../scribus/prefsmanager.cpp" line="2549"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="2542"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="2551"/>
         <source>Postscript</source>
         <translation>Postscript</translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="957"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="958"/>
         <source>Migrate Old Scribus Settings?</source>
         <translation>Vil du overfør innstillingene fra tidligere scribusversjoner?</translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="958"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="959"/>
         <source>Scribus has detected existing Scribus 1.6.0 preferences files.
 Do you want to migrate them to the new Scribus version?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="2539"/>
-        <location filename="../../scribus/prefsmanager.cpp" line="2549"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="2541"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="2551"/>
         <source>PostScript</source>
         <translation>Postscript</translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="2038"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="2040"/>
         <source>Could not open preferences file &quot;%1&quot; for writing: %2</source>
         <translation>Klarte ikke å åpne og skrive til oppsettsfila «%1»: %2</translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="2048"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="2050"/>
         <source>Writing to preferences file &quot;%1&quot; failed: QIODevice status code %2</source>
         <translation>Klarte ikke å skrive til oppsettsfila «%1»: QIODevice, statuskode %2</translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="2061"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="2063"/>
         <source>Failed to open prefs file &quot;%1&quot;: %2</source>
         <translation>Klarte ikke å åpne oppsettsfila «%1»: %2</translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="2071"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="2073"/>
         <source>Failed to read prefs XML from &quot;%1&quot;: %2 at line %3, col %4</source>
         <translation>Klarte ikke å åpne XML-oppsettsfila «%1»: %2 på linje %3, kolonne %4</translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="3047"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="3050"/>
         <source>Error Writing Preferences</source>
         <translation>Klarte ikke å lagre innstillingene</translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="3049"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="3052"/>
         <source>Scribus was not able to save its preferences:&lt;br&gt;%1&lt;br&gt;Please check file and directory permissions and available disk space.</source>
         <comment>scribus app error</comment>
         <translation>Scribus klarte ikke å lagre innstillingene:&lt;br&gt;%1&lt;br&gt; Sjekk fila, rettighetene til mappa og om det er nok diskplass.</translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="3064"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="3067"/>
         <source>Error Loading Preferences</source>
         <translation>Klarte ikke å laste inn innstillingene</translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="3066"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="3069"/>
         <source>Scribus was not able to load its preferences:&lt;br&gt;%1&lt;br&gt;Default settings will be loaded.</source>
         <translation>Scribus klarte ikke å laste inn innstillingene:&lt;br&gt;%1&lt;br&gt; Bruker derfor standardinnstillingene.</translation>
     </message>
     <message>
-        <location filename="../../scribus/prefsmanager.cpp" line="2659"/>
+        <location filename="../../scribus/prefsmanager.cpp" line="2661"/>
         <source>No valid renderframe config found. Using defaults!</source>
         <translation>Fant ingen gyldig oppsettsfil for å behandle ramma. Bruker derfor standardinnstillingene.</translation>
     </message>
@@ -20116,7 +20116,12 @@ Do you want to use this?</source>
     </message>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_imagecache.cpp" line="32"/>
-        <source>Limit the memory used by images while they are loaded in parallel, including decoded images waiting to be placed in their frames. Fewer images are decoded at the same time when the limit is reached, or when the computer runs short of free memory. Automatic uses a quarter of the installed memory. This does not limit the memory used by the image previews of a document.</source>
+        <source>Limit the memory used by images while they are loaded in parallel, including decoded images waiting to be placed in their frames. Fewer images are decoded at the same time when the limit is reached. Automatic uses a quarter of the installed memory. This does not limit the memory used by the image previews of a document.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../scribus/ui/preferences/prefs_imagecache.cpp" line="33"/>
+        <source>Check how much memory is free while loading images, and use less than the memory limit when available memory is low. Loading speed is reduced, but Scribus is less likely to run out of memory. A message is added to the Document Log when this happens with details of available memory. When disabled, the memory limit set above is used.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -20179,6 +20184,11 @@ Do you want to use this?</source>
     <message>
         <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="313"/>
         <source> MiB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../scribus/ui/preferences/prefs_imagecachebase.ui" line="332"/>
+        <source>Use dynamic memory sizing for image loading</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -27140,7 +27150,7 @@ Sjekk stien og filnavnet.</translation>
         <location filename="../../scribus/plugins/import/qxp/importqxpplugin.cpp" line="124"/>
         <location filename="../../scribus/plugins/import/shape/importshapeplugin.cpp" line="125"/>
         <location filename="../../scribus/plugins/import/sml/importsmlplugin.cpp" line="124"/>
-        <location filename="../../scribus/plugins/import/svg/svgplugin.cpp" line="158"/>
+        <location filename="../../scribus/plugins/import/svg/svgplugin.cpp" line="170"/>
         <location filename="../../scribus/plugins/import/svm/importsvmplugin.cpp" line="129"/>
         <location filename="../../scribus/plugins/import/viva/importvivaplugin.cpp" line="131"/>
         <location filename="../../scribus/plugins/import/vsd/importvsdplugin.cpp" line="126"/>
@@ -31263,7 +31273,7 @@ is not exhaustive due to exceptions from called functions.
         <translation>SVG-eksport</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/import/svg/svgplugin.cpp" line="98"/>
+        <location filename="../../scribus/plugins/import/svg/svgplugin.cpp" line="110"/>
         <source>SVG Import</source>
         <translation>SVG-import</translation>
     </message>
@@ -32052,19 +32062,19 @@ Therefore the image may be not correct</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="73"/>
-        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="121"/>
+        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="79"/>
+        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="127"/>
         <source>Could not get pixel data!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="83"/>
+        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="89"/>
         <source>Could not get alpha channel data!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="91"/>
-        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="128"/>
+        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="97"/>
+        <location filename="../../scribus/imagedataloaders/scimgdataloader_gmagick.cpp" line="134"/>
         <source>Could not allocate output buffer!</source>
         <translation type="unfinished"></translation>
     </message>
@@ -32575,7 +32585,7 @@ Therefore the image may be not correct</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="19334"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="19340"/>
         <source>Unacceptable settings for note style</source>
         <translation type="unfinished"></translation>
     </message>
@@ -35291,22 +35301,22 @@ Caution: this will increase the file size!</source>
 <context>
     <name>SVGImportPlugin</name>
     <message>
-        <location filename="../../scribus/plugins/import/svg/svgplugin.cpp" line="90"/>
+        <location filename="../../scribus/plugins/import/svg/svgplugin.cpp" line="102"/>
         <source>Import &amp;SVG...</source>
         <translation>Importer &amp;SVG …</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/import/svg/svgplugin.cpp" line="105"/>
+        <location filename="../../scribus/plugins/import/svg/svgplugin.cpp" line="117"/>
         <source>Imports SVG Files</source>
         <translation>Importerer SVG-filer</translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/import/svg/svgplugin.cpp" line="106"/>
+        <location filename="../../scribus/plugins/import/svg/svgplugin.cpp" line="118"/>
         <source>Imports most SVG files into the current document, converting their vector data into Scribus objects.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/plugins/import/svg/svgplugin.cpp" line="193"/>
+        <location filename="../../scribus/plugins/import/svg/svgplugin.cpp" line="205"/>
         <source>The file could not be imported</source>
         <translation>Klarte ikke å importere fila</translation>
     </message>
@@ -35314,7 +35324,7 @@ Caution: this will increase the file size!</source>
 <context>
     <name>SVGPlug</name>
     <message>
-        <location filename="../../scribus/plugins/import/svg/svgplugin.cpp" line="1343"/>
+        <location filename="../../scribus/plugins/import/svg/svgplugin.cpp" line="1355"/>
         <source>Group%1</source>
         <translation>Gruppa %1</translation>
     </message>
@@ -36967,7 +36977,7 @@ If you save it in this version, it will no longer be readable by older Scribus v
         <location filename="../../scribus/scribusdoc.cpp" line="214"/>
         <location filename="../../scribus/scribusdoc.cpp" line="220"/>
         <location filename="../../scribus/scribusdoc.cpp" line="250"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="17730"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="17736"/>
         <source>Document</source>
         <translation>Dokument</translation>
     </message>
@@ -36976,27 +36986,27 @@ If you save it in this version, it will no longer be readable by older Scribus v
         <translation type="vanished">Bakgrunn</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="12060"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="12066"/>
         <source>Cannot Delete In-Use Item</source>
         <translation>Kan ikke slette elementer som er i bruk</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="12060"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="12066"/>
         <source>The item %1 is currently being edited by Story Editor. The delete operation will be cancelled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="12873"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="12879"/>
         <source>Some objects are locked.</source>
         <translation>Noen elementer er låst.</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="12869"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="12875"/>
         <source>&amp;Unlock All</source>
         <translation>&amp;Lås opp alt</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="12870"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="12876"/>
         <source>&amp;Skip locked objects</source>
         <translation>&amp;Hopp over låste elementer</translation>
     </message>
@@ -37007,7 +37017,7 @@ If you save it in this version, it will no longer be readable by older Scribus v
     </message>
     <message>
         <location filename="../../scribus/scribusdoc.cpp" line="987"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="17402"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="17408"/>
         <source>Adjusting Colors</source>
         <translation>Tilpasser fargene</translation>
     </message>
@@ -37023,7 +37033,7 @@ If you save it in this version, it will no longer be readable by older Scribus v
         <translation>fjern direkte tegnformatering</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="14461"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="14467"/>
         <source>Number of copies: %1
 Horizontal shift: %2
 Vertical shift: %3
@@ -37034,7 +37044,7 @@ Loddrett forskyvning: %3
 Rotasjon: %4</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="14495"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="14501"/>
         <source>Number of rows: %1
 Number of columns: %2
 Horizontal gap: %3
@@ -37042,9 +37052,9 @@ Vertical gap: %4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="15944"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="15999"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="16161"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="15950"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="16005"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="16167"/>
         <source>Group%1</source>
         <translation>Gruppa %1</translation>
     </message>
@@ -37055,23 +37065,23 @@ Vertical gap: %4</source>
         <translation>Importert</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="14624"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="14630"/>
         <source>Copied %1 item(s) on %2 page(s)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="17746"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="17752"/>
         <source>File %1 autosaved</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="18963"/>
-        <location filename="../../scribus/scribusdoc.cpp" line="19000"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="18969"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="19006"/>
         <source>No Style</source>
         <translation>Ingen stil</translation>
     </message>
     <message>
-        <location filename="../../scribus/scribusdoc.cpp" line="19328"/>
+        <location filename="../../scribus/scribusdoc.cpp" line="19334"/>
         <source>%1 note style has document as range and provide same numbering style as set %2</source>
         <translation type="unfinished"></translation>
     </message>
@@ -38912,17 +38922,17 @@ Du kan bruke forhåndssjekken for å rette dem.</translation>
         <translation>Avsnitt: </translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="3322"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="3328"/>
         <source>Open</source>
         <translation>Åpne</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="3357"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="3363"/>
         <source>Save as</source>
         <translation>Lagre som</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2186"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2192"/>
         <source>Do you want to save your changes?</source>
         <translation>Vil du lagre endringene?</translation>
     </message>
@@ -39035,12 +39045,12 @@ Du kan bruke forhåndssjekken for å rette dem.</translation>
         <translation>Tekstbehandler – %1</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2763"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2769"/>
         <source>Do you really want to lose all your changes?</source>
         <translation>Vil du virkelig miste alle dine endringer?</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="2794"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="2800"/>
         <source>Do you really want to clear all your text?</source>
         <translation>Er du sikker på at du vil slette all tekst?</translation>
     </message>
@@ -39078,8 +39088,8 @@ Du kan bruke forhåndssjekken for å rette dem.</translation>
         <translation>Mellomrom</translation>
     </message>
     <message>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="3322"/>
-        <location filename="../../scribus/ui/storyeditor.cpp" line="3357"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="3328"/>
+        <location filename="../../scribus/ui/storyeditor.cpp" line="3363"/>
         <source>Text Files (*.txt);;All Files (*)</source>
         <translation type="unfinished"></translation>
     </message>
