@@ -13,6 +13,12 @@ for which a new license (GPL+exception) is in place.
 #include "scconfig.h"
 
 
+// GraphicsMagick stores the file name in a buffer of fixed size
+static bool canReadFile(const QString& fn)
+{
+	return QFile::exists(fn) && (fn.toUtf8().size() < MaxTextExtent);
+}
+
 bool ScImgDataLoader_GMagick::gm_initialized = false;
 
 ScImgDataLoader_GMagick::ScImgDataLoader_GMagick()
@@ -147,7 +153,7 @@ bool ScImgDataLoader_GMagick::readRGB(Image *input, QImage *output, int width, i
 
 bool ScImgDataLoader_GMagick::loadPicture(const QString& fn, int /*page*/, int res, bool thumbnail)
 {
-	if (!QFile::exists(fn))
+	if (!canReadFile(fn))
 		return false;
 	bool valid = m_imageInfoRecord.isRequest;
 	QMap<int, ImageLoadRequest> req = m_imageInfoRecord.RequestProps;
@@ -319,7 +325,7 @@ bool ScImgDataLoader_GMagick::preloadAlphaChannel(const QString& fn, int /*page*
 	initialize();
 	hasAlpha = false;
 
-	if (!QFile::exists(fn))
+	if (!canReadFile(fn))
 		return false;
 
 	ExceptionInfo exception;
@@ -347,7 +353,7 @@ void ScImgDataLoader_GMagick::loadEmbeddedProfile(const QString& fn, int /*page*
 	initGraphicsMagick();
 	m_embeddedProfile.resize(0);
 	m_profileComponents = 0;
-	if (!QFile::exists(fn)) return;
+	if (!canReadFile(fn)) return;
 
 	ExceptionInfo exception;
 	GetExceptionInfo(&exception);
