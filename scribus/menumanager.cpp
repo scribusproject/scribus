@@ -5,9 +5,9 @@ a copyright and/or license notice that predates the release of Scribus 1.3.2
 for which a new license (GPL+exception) is in place.
 */
 /***************************************************************************
-    begin                : Jan 2005
-    copyright            : (C) 2005 by Craig Bradney
-    email                : cbradney@scribus.info
+	begin                : Jan 2005
+	copyright            : (C) 2005 by Craig Bradney
+	email                : cbradney@scribus.info
  ***************************************************************************/
 
 /***************************************************************************
@@ -29,10 +29,8 @@ for which a new license (GPL+exception) is in place.
 MenuManager::MenuManager(QMenuBar* mb, QObject *parent) : QObject(parent)
 {
 	scribusMenuBar = mb;
-	menuStrings.clear();
 	m_undoMenu = new QMenu("undo");
 	m_redoMenu = new QMenu("redo");
-	rememberedMenus.clear();
 }
 
 MenuManager::~MenuManager()
@@ -55,12 +53,10 @@ bool MenuManager::createMenu(const QString &menuName, const QString &menuText, c
 }
 
 
-bool MenuManager::clearMenu(const QString &menuName)
+void MenuManager::clearMenu(const QString &menuName)
 {
-	bool retVal = false;
 	if (menuBarMenus.contains(menuName))
 		menuBarMenus[menuName]->clear();
-	return retVal;
 }
 
 void MenuManager::setText(const QString &menuName, const QString &menuText)
@@ -148,7 +144,7 @@ void MenuManager::addMenuItemStringsToMenuBar(const QString &menuName, const QMa
 			menuBarMenus[menuName]->addSeparator();
 			continue;
 		}
-			
+
 		//Add Menu Items
 		if (menuActions.contains(menuString))
 		{
@@ -244,6 +240,7 @@ void MenuManager::showRemberedMenu(const QString& menuName)
 
 void MenuManager::clearMenuStrings(const QString &menuName)
 {
+	clearMenu(menuName);
 	QMenu* menu = rememberedMenus.value(menuName, nullptr);
 	if (menu != nullptr)
 		menu->clear();
@@ -290,7 +287,7 @@ void MenuManager::runMenuAtPos(const QString &menuName, const QPoint& position)
 {
 	/*
 	if (menuList.contains(menuName) && menuList[menuName] != nullptr)
-	{	
+	{
 		QMenu *popupmenu = menuList[menuName]->getLocalPopupMenu();
 		if (popupmenu)
 			popupmenu->exec(position);

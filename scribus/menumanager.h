@@ -5,9 +5,9 @@ a copyright and/or license notice that predates the release of Scribus 1.3.2
 for which a new license (GPL+exception) is in place.
 */
 /***************************************************************************
-    begin                : Jan 2005
-    copyright            : (C) 2005 by Craig Bradney
-    email                : cbradney@scribus.info
+	begin                : Jan 2005
+	copyright            : (C) 2005 by Craig Bradney
+	email                : cbradney@scribus.info
  ***************************************************************************/
 
 /***************************************************************************
@@ -60,7 +60,7 @@ class SCRIBUS_API MenuManager : public QObject
 		bool addMenuStringToMenuBar(const QString& menuName, bool rememberMenu = false);
 		bool addMenuStringToMenuBarBefore(const QString &, const QString &beforeMenuName);
 		void clear();
-		bool clearMenu(const QString &menuName);
+		void clearMenu(const QString &menuName);
 		bool empty();
 		bool menuExists(const QString &menuName);
 		void addMenuItemString(const QString& s, const QString &parent);
