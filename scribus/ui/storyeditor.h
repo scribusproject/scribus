@@ -418,6 +418,8 @@ public:
 
 	void setCurrentDocumentAndItem(ScribusDoc* doc = nullptr, PageItem* item = nullptr);
 	void setSpellActive(bool ssa);
+	//! \brief Saves pending changes to the text frame and closes the editor without asking.
+	void saveAndClose();
 
 	ScribusDoc* currentDocument() const;
 	PageItem* currentItem() const;

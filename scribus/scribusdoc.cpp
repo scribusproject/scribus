@@ -12055,6 +12055,12 @@ void ScribusDoc::itemSelection_DeleteItem(Selection* customSelection, bool force
 		{
 			if (forceDeletion)
 				m_ScMW->storyEditor->setCurrentDocumentAndItem(this, nullptr);
+			else if (isUndoRedoOngoing())
+			{
+				// Undo and redo cannot be cancelled here, so keep the text and close Story Editor instead.
+				// The item stays in the undo history with its text
+				m_ScMW->storyEditor->saveAndClose();
+			}
 			else
 			{
 				ScMessageBox::critical(m_ScMW, tr("Cannot Delete In-Use Item"), tr("The item %1 is currently being edited by Story Editor. The delete operation will be cancelled").arg(currItem->itemName()));

@@ -2177,6 +2177,12 @@ void StoryEditor::setSmart(bool newSmartSelection)
 	m_smartSelection = newSmartSelection;
 }
 
+void StoryEditor::saveAndClose()
+{
+	updateTextFrame();
+	close();
+}
+
 void StoryEditor::closeEvent(QCloseEvent *e)
 {
 	if (m_textChanged)
