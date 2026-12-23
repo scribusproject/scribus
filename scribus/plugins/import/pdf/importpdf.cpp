@@ -34,6 +34,7 @@ for which a new license (GPL+exception) is in place.
 #include "slaoutput.h"
 
 #include "commonstrings.h"
+#include "documentlogmanager.h"
 #include "loadsaveplugin.h"
 #include "pdfimportoptions.h"
 #include "pdfoptions.h"
@@ -48,6 +49,7 @@ for which a new license (GPL+exception) is in place.
 #include "util.h"
 #include "util_os.h"
 #include "ui/multiprogressdialog.h"
+#include "ui/scmessagebox.h"
 
 PdfPlug::PdfPlug(ScribusDoc* doc, int flags)
 {
@@ -69,9 +71,13 @@ QImage PdfPlug::readThumbnail(const QString& fName)
 	PDFDoc pdfDoc{ std::move(fname) };
 	if (!pdfDoc.isOk() || pdfDoc.getErrorCode() == errEncrypted)
 		return QImage();
+	if (pdfDoc.getNumPages() < 1 || !pdfDoc.getPage(1))
+		return QImage();
 
 	double h = pdfDoc.getPageMediaHeight(1);
 	double w = pdfDoc.getPageMediaWidth(1);
+	if (w <= 0.0 || h <= 0.0)
+		return QImage();
 	double scale = qMin(500.0 / h, 500.0 / w);
 	double hDPI = 72.0 * scale;
 	double vDPI = 72.0 * scale;
@@ -132,6 +138,8 @@ bool PdfPlug::importFile(const QString& fNameIn, const TransactionSettings& trSe
 		showProgress = false;
 	}
 	m_baseFile = QDir::cleanPath(QDir::toNativeSeparators(fi.absolutePath() + "/"));
+	// EPS and PS files are imported from a temporary PDF, report the file chosen by the user
+	m_sourceFile = trSettings.description.isEmpty() ? fNameIn : trSettings.description;
 	if (showProgress)
 	{
 		ScribusMainWindow* mw = (m_Doc == nullptr) ? ScCore->primaryMainWindow() : m_Doc->scMW();
@@ -291,6 +299,22 @@ PdfPlug::~PdfPlug()
 	delete m_pdfDoc;
 }
 
+void PdfPlug::reportFailure(const QString& reason)
+{
+	if (m_progressDialog)
+		m_progressDialog->close();
+
+	QString message = DocumentLogManager::msgFileImportFailed(QDir::toNativeSeparators(m_sourceFile)) + ": " + reason;
+	DocumentLogManager::instance().addLog(m_Doc->uuidString(), DocumentLogLevel::Error, "PDF Importer", message);
+
+	// When opening a file, the document and its log are discarded on failure, so the log alone is not enough
+	if (!ScCore->usingGUI() || (m_importerFlags & LoadSavePlugin::lfScripted))
+		return;
+	QApplication::changeOverrideCursor(QCursor(Qt::ArrowCursor));
+	ScMessageBox::warning(m_Doc->scMW(), CommonStrings::trWarning, message);
+	QApplication::changeOverrideCursor(QCursor(Qt::WaitCursor));
+}
+
 bool PdfPlug::convert(const QString& fn)
 {
 	bool firstPg = true;
@@ -329,10 +353,18 @@ bool PdfPlug::convert(const QString& fn)
 				pdfDoc.reset(new PDFDoc(std::move(fname), userPW, userPW, nullptr));
 				QApplication::changeOverrideCursor(QCursor(Qt::WaitCursor));
 			}
-			if ((!pdfDoc) || (pdfDoc->getErrorCode() != errNone))
+			if (!pdfDoc)
 			{
 				if (m_progressDialog)
 					m_progressDialog->close();
+				return false;
+			}
+			if (pdfDoc->getErrorCode() != errNone)
+			{
+				if (pdfDoc->getErrorCode() == errEncrypted)
+					reportFailure( tr("The password is incorrect"));
+				else
+					reportFailure( tr("The file is damaged or is not a valid PDF file"));
 				return false;
 			}
 			if (m_progressDialog)
@@ -347,14 +379,25 @@ bool PdfPlug::convert(const QString& fn)
 			double vDPI = 72.0;
 			int firstPage = 1;
 			int lastPage = pdfDoc->getNumPages();
+			Page* firstPdfPage = nullptr;
+			if (lastPage >= 1)
+				firstPdfPage = pdfDoc->getPage(1);
+			if (!firstPdfPage)
+			{
+				reportFailure( tr("The file does not contain any readable pages"));
+				m_pdfDoc = nullptr;
+				pdfDoc.reset();
+				globalParams.reset();
+				return false;
+			}
 			bool useMediaBox = true;
 			bool crop = true;
 			bool printing = false;
 #if POPPLER_ENCODED_VERSION >= POPPLER_VERSION_ENCODE(26, 6, 0)
-			const PDFRectangle& mediaBox = pdfDoc->getPage(1)->getMediaBox();
+			const PDFRectangle& mediaBox = firstPdfPage->getMediaBox();
 			QRectF mediaRect = QRectF(QPointF(mediaBox.x1, mediaBox.y1), QPointF(mediaBox.x2, mediaBox.y2)).normalized();
 #else
-			const PDFRectangle *mediaBox = pdfDoc->getPage(1)->getMediaBox();
+			const PDFRectangle *mediaBox = firstPdfPage->getMediaBox();
 			QRectF mediaRect = QRectF(QPointF(mediaBox->x1, mediaBox->y1), QPointF(mediaBox->x2, mediaBox->y2)).normalized();
 #endif
 			bool boxesAreDifferent = false;
@@ -401,15 +444,33 @@ bool PdfPlug::convert(const QString& fn)
 					m_progressDialog->show();
 			}
 
-			parsePagesString(pageString, &pageNs, lastPage);
+			// Poppler can report more pages than it is able to read, ignore the unreadable ones
+			QStringList unreadablePages;
+			std::vector<int> requestedPageNs;
+			parsePagesString(pageString, &requestedPageNs, lastPage);
+			for (int pageNumber : requestedPageNs)
+			{
+				if (pdfDoc->getPage(pageNumber))
+					pageNs.push_back(pageNumber);
+				else
+					unreadablePages.append(QString::number(pageNumber));
+			}
+
 			if (m_progressDialog)
 			{
 				m_progressDialog->setTotalSteps("GI", pageNs.size());
 				QApplication::processEvents();
 			}
-			if (pageNs.size() <= 0) {
+			if (pageNs.empty())
+			{
+				reportFailure( tr("The selected pages could not be read"));
 				m_pdfDoc = nullptr;
 				return false;
+			}
+			if (!unreadablePages.isEmpty())
+			{
+				DocumentLogManager::instance().addLog(m_Doc->uuidString(), DocumentLogLevel::Warning, "PDF Importer",
+					tr("Some pages of %1 could not be read and were skipped: %2").arg(QDir::toNativeSeparators(m_sourceFile), unreadablePages.join(", ")));
 			}
 
 			firstPage = pageNs[0];
@@ -576,6 +637,7 @@ bool PdfPlug::convert(const QString& fn)
 							QApplication::processEvents();
 						}
 						int pp = pageNs[i];
+						Page* pdfPage = pdfDoc->getPage(pp);
 						m_Doc->setActiveLayer(baseLayer);
 						if (firstPg)
 							firstPg = false;
@@ -646,13 +708,13 @@ bool PdfPlug::convert(const QString& fn)
 						}
 
 						PDFPresentationData ef;
-						Object trans = pdfDoc->getPage(pp)->getTrans();
+						Object trans = pdfPage->getTrans();
 						Object *transi = &trans;
 						if (transi->isDict())
 						{
 							m_Doc->pdfOptions().PresentMode = true;
 							PageTransition pgTrans(transi);
-							ef.pageViewDuration = pdfDoc->getPage(pp)->getDuration();
+							ef.pageViewDuration = pdfPage->getDuration();
 							ef.pageEffectDuration = pgTrans.getDuration();
 							ef.Dm = pgTrans.getAlignment() == transitionHorizontal ? 0 : 1;
 							ef.M = pgTrans.getDirection() == transitionInward ? 0 : 1;
@@ -780,6 +842,13 @@ bool PdfPlug::convert(const QString& fn)
 
 			m_pdfDoc = nullptr;
 		}
+		else
+		{
+			reportFailure( tr("The file is damaged or is not a valid PDF file"));
+			pdfDoc.reset();
+			globalParams.reset();
+			return false;
+		}
 		pdfDoc.reset();
 	}
 	globalParams.reset();
@@ -800,11 +869,13 @@ bool PdfPlug::convert(const QString& fn)
 
 QImage PdfPlug::readPreview(int pgNum, int width, int height, int box)
 {
-	if (!m_pdfDoc)
+	if (!m_pdfDoc || pgNum < 1 || pgNum > m_pdfDoc->getNumPages() || !m_pdfDoc->getPage(pgNum))
 		return QImage();
 
 	double h = m_pdfDoc->getPageMediaHeight(pgNum);
 	double w = m_pdfDoc->getPageMediaWidth(pgNum);
+	if (w <= 0.0 || h <= 0.0)
+		return QImage();
 	double scale = qMin(height / h, width / w);
 	double hDPI = 72.0 * scale;
 	double vDPI = 72.0 * scale;
@@ -863,32 +934,41 @@ QImage PdfPlug::readPreview(int pgNum, int width, int height, int box)
 
 QRectF PdfPlug::getCBox(int box, int pgNum)
 {
+	if (!m_pdfDoc || pgNum < 1 || pgNum > m_pdfDoc->getNumPages())
+		return QRectF();
+	Page* page = m_pdfDoc->getPage(pgNum);
+	if (!page)
+		return QRectF();
 #if POPPLER_ENCODED_VERSION >= POPPLER_VERSION_ENCODE(26, 6, 0)
 	PDFRectangle cBox;
 	if (box == Media_Box)
-		cBox = m_pdfDoc->getPage(pgNum)->getMediaBox();
+		cBox = page->getMediaBox();
 	else if (box == Bleed_Box)
-		cBox = m_pdfDoc->getPage(pgNum)->getBleedBox();
+		cBox = page->getBleedBox();
 	else if (box == Trim_Box)
-		cBox = m_pdfDoc->getPage(pgNum)->getTrimBox();
+		cBox = page->getTrimBox();
 	else if (box == Crop_Box)
-		cBox = m_pdfDoc->getPage(pgNum)->getCropBox();
+		cBox = page->getCropBox();
 	else if (box == Art_Box)
-		cBox = m_pdfDoc->getPage(pgNum)->getArtBox();
+		cBox = page->getArtBox();
+	else
+		return QRectF();
 	QRectF cRect = QRectF(QPointF(cBox.x1, cBox.y1), QPointF(cBox.x2, cBox.y2)).normalized();
 	return cRect;
 #else
 	const PDFRectangle *cBox = nullptr;
 	if (box == Media_Box)
-		cBox = m_pdfDoc->getPage(pgNum)->getMediaBox();
+		cBox = page->getMediaBox();
 	else if (box == Bleed_Box)
-		cBox = m_pdfDoc->getPage(pgNum)->getBleedBox();
+		cBox = page->getBleedBox();
 	else if (box == Trim_Box)
-		cBox = m_pdfDoc->getPage(pgNum)->getTrimBox();
+		cBox = page->getTrimBox();
 	else if (box == Crop_Box)
-		cBox = m_pdfDoc->getPage(pgNum)->getCropBox();
+		cBox = page->getCropBox();
 	else if (box == Art_Box)
-		cBox = m_pdfDoc->getPage(pgNum)->getArtBox();
+		cBox = page->getArtBox();
+	if (!cBox)
+		return QRectF();
 	QRectF cRect = QRectF(QPointF(cBox->x1, cBox->y1), QPointF(cBox->x2, cBox->y2)).normalized();
 	return cRect;
 #endif

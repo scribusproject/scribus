@@ -80,6 +80,7 @@ public:
 
 private:
 	bool convert(const QString& fn);
+	void reportFailure(const QString& reason);
 	QRectF getCBox(int box, int pgNum);
 	QString UnicodeParsedString(const GooString *s1) const;
 	QString UnicodeParsedString(const std::string& s1) const;
@@ -96,6 +97,7 @@ private:
 	Selection* m_tmpSele {nullptr};
 	int m_importerFlags;
 	QString m_baseFile;
+	QString m_sourceFile;
 	PDFDoc *m_pdfDoc {nullptr};
 
 public slots:
