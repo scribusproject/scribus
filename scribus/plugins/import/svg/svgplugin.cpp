@@ -51,6 +51,18 @@ for which a new license (GPL+exception) is in place.
 
 using namespace std;
 
+// SVG 1.1 links with xlink:href; SVG 2 deprecates it in favour of plain href.
+// Accept both. SVG 2 requires xlink:href to be ignored when both are present.
+static bool hasSvgHref(const QDomElement& e)
+{
+	return e.hasAttribute("href") || e.hasAttribute("xlink:href");
+}
+
+static QString svgHref(const QDomElement& e)
+{
+	return e.hasAttribute("href") ? e.attribute("href") : e.attribute("xlink:href");
+}
+
 int svgimplugin_getPluginAPIVersion()
 {
 	return PLUGIN_API_VERSION;
@@ -1582,7 +1594,7 @@ QList<PageItem*> SVGPlug::parseImage(const QDomElement &e)
 {
 	FPointArray clipPath;
 	QList<PageItem*> IElements;
-	QString hrefData = e.attribute("xlink:href"); //contains filename or xlink:href data:image/png embedded image
+	QString hrefData = svgHref(e); //contains filename or data:image/png embedded image
 	double baseX = m_Doc->currentPage()->xOffset();
 	double baseY = m_Doc->currentPage()->yOffset();
 	double x = e.attribute("x").isEmpty() ? 0.0 : parseUnit(e.attribute("x"));
@@ -1958,18 +1970,18 @@ QList<PageItem*> SVGPlug::parseSwitch(const QDomElement &e)
 		QString STag = parseTagName(de);
 		if (STag == "foreignObject")
 		{
-			if (de.hasAttribute("xlink:href"))
+			if (hasSvgHref(de))
 			{
-				href = de.attribute("xlink:href").mid(1);
+				href = svgHref(de).mid(1);
 				if (!href.isEmpty())
 					hrefs.append(href);
 			}
 			for (QDomNode n1 = de.firstChild(); !n1.isNull(); n1 = n1.nextSibling())
 			{
 				QDomElement de1 = n1.toElement();
-				if (de1.hasAttribute("xlink:href"))
+				if (hasSvgHref(de1))
 				{
-					href = de1.attribute("xlink:href").mid(1);
+					href = svgHref(de1).mid(1);
 					if (!href.isEmpty())
 						hrefs.append(href);
 				}
@@ -2010,7 +2022,7 @@ QList<PageItem*> SVGPlug::parseUse(const QDomElement &e)
 		SvgStyle *gc = m_gc.top();
 		gc->matrix   = QTransform(1.0, 0.0, 0.0, 1.0, xAtt, yAtt) * gc->matrix;
 	}
-	QString href = e.attribute("xlink:href").mid(1);
+	QString href = svgHref(e).mid(1);
 	auto it = m_nodeMap.constFind(href);
 	if (it != m_nodeMap.constEnd())
 	{
@@ -2170,7 +2182,7 @@ QFont SVGPlug::getFontFromStyle(const SvgStyle& style) const
 QDomElement SVGPlug::getReferencedNode(const QDomElement &e) const
 {
 	QDomElement ret;
-	QString href = e.attribute("xlink:href").mid(1);
+	QString href = svgHref(e).mid(1);
 	auto it = m_nodeMap.find(href);
 	if (it != m_nodeMap.end())
 		ret = it.value().toElement();
@@ -3125,7 +3137,7 @@ void SVGPlug::parseMarker(const QDomElement &b)
 void SVGPlug::parsePattern(const QDomElement &b)
 {
 	GradientHelper gradhelper;
-	QString href = b.attribute("xlink:href").mid(1);
+	QString href = svgHref(b).mid(1);
 	if (!href.isEmpty())
 	{
 		if (m_gradients.contains(href))
@@ -3198,7 +3210,7 @@ void SVGPlug::parseGradient(const QDomElement &e)
 	gradhelper.gradient.clearStops();
 	gradhelper.gradient.setRepeatMethod(VGradient::none);
 
-	QString href = e.attribute("xlink:href").mid(1);
+	QString href = svgHref(e).mid(1);
 	double x1 = 0, y1 = 0, x2 = 0, fx = 0, fy = 0;
 	if (!href.isEmpty())
 	{
