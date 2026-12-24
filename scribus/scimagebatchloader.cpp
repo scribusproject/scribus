@@ -155,7 +155,8 @@ void ScImageBatchLoader::decodeFinished()
 	m_activeDecodes.fetchAndSubRelaxed(1);
 }
 
-// Tells the user in the document log when loading was slowed down because little memory was free
+// Notes in the document log when the memory limit was lowered to suit the available memory. This is normal
+// when other applications are running, so it is only a warning when less than half of the limit was left
 void ScImageBatchLoader::logReducedMemoryLimit() const
 {
 	if ((m_lowestLimitMiB == 0) || m_entries.isEmpty())
@@ -164,16 +165,26 @@ void ScImageBatchLoader::logReducedMemoryLimit() const
 	if (!doc)
 		return;
 	const int peakDecodes = m_peakDecodes.loadRelaxed();
-	const QString message = QObject::tr("Available memory was low while loading %n image(s): %1 MiB available, so the memory limit for loading "
-										"was reduced from %2 MiB to %3 MiB. At most %4 of %5 threads decoded images at the same time.", nullptr, m_entries.count())
-								.arg(m_lowestAvailableMiB).arg(m_configuredLimitMiB).arg(m_lowestLimitMiB).arg(peakDecodes).arg(m_threadCount);
+	DocumentLogLevel level = DocumentLogLevel::Info;
+	QString message;
+	if (m_lowestLimitMiB < m_configuredLimitMiB / 2)
+	{
+		level = DocumentLogLevel::Warning;
+		message = QObject::tr("Memory was low while loading %n image(s), so loading may have been slower than usual. "
+							  "Closing other applications or documents can help.", nullptr, m_entries.count());
+	}
+	else
+	{
+		message = QObject::tr("Loading %n image(s) with a memory limit of %1 MiB, adjusted to suit the available memory.", nullptr, m_entries.count())
+					.arg(m_lowestLimitMiB);
+	}
 	const qint64 installedBytes = physicalMemorySize();
 	const QString details = QObject::tr("Installed memory: %1 MiB\nAvailable memory: %2 MiB\nConfigured memory limit: %3 MiB\n"
-										"Reduced memory limit: %4 MiB\nThreads: %5\nMost images decoded at the same time: %6\nImages: %7")
+										"Adjusted memory limit: %4 MiB\nThreads: %5\nMost images decoded at the same time: %6\nImages: %7")
 								.arg((installedBytes > 0) ? QString::number(installedBytes / 1048576) : QObject::tr("unknown"))
 								.arg(m_lowestAvailableMiB).arg(m_configuredLimitMiB).arg(m_lowestLimitMiB)
 								.arg(m_threadCount).arg(peakDecodes).arg(m_entries.count());
-	DocumentLogManager::instance().addLog(doc->uuidString(), DocumentLogLevel::Warning, "Image Loader", message, details);
+	DocumentLogManager::instance().addLog(doc->uuidString(), level, "Image Loader", message, details);
 }
 
 // The memory limit from the preferences, or the automatic limit
