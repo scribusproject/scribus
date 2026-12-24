@@ -795,12 +795,10 @@ void ScribusMainWindow::initPalettes()
 	docCheckerPalette->hide();
 
 	// DocumentLog
-	documentLogViewer = new DocumentLogViewer(this, false);
+	documentLogViewer = dockManager->documentLogViewer;
 	documentLogViewer->setManagerConnections();
-	connect( scrActions["toolsDocumentLog"], SIGNAL(toggled(bool)) , documentLogViewer, SLOT(setPaletteShown(bool)) );
-	connect( documentLogViewer, SIGNAL(paletteShown(bool)), scrActions["toolsDocumentLog"], SLOT(setChecked(bool)));
+	documentLogViewer->setToggleViewAction(scrActions["toolsDocumentLog"]);
 	documentLogViewer->installEventFilter(this);
-	documentLogViewer->hide();
 
 	// Align & Distribute
 	alignDistributePalette = dockManager->alignDistributePalette;
@@ -4324,6 +4322,7 @@ bool ScribusMainWindow::DoFileClose()
 	bookmarkPalette->BView->Last = 0;
 	outlinePalette->unsetDoc();
 	alignDistributePalette->setDoc(nullptr);
+	documentLogViewer->setDocument(QString());
 	//>>
 
 	if ((mdiArea->subWindowList().isEmpty()) || (mdiArea->subWindowList().count() == 1))
@@ -6883,6 +6882,7 @@ int ScribusMainWindow::ShowSubs()
 	layerPalette->startup();
 	docCheckerPalette->startup();
 	alignDistributePalette->startup();
+	documentLogViewer->startup();
 	undoPalette->startup();
 	guidePalette->startup();
 	inlinePalette->startup();
@@ -8736,6 +8736,8 @@ void ScribusMainWindow::languageChange()
 	CommonStrings::languageChange();
 	LanguageManager::instance()->languageChange();
 	QApplication::setLayoutDirection(QLocale(ScCore->getGuiLanguage()).textDirection());
+	//Retitling a dock panel also changes the text of its action, so this must come before the actions are updated
+	documentLogViewer->languageChange();
 	//Update actions
 	if (actionManager != nullptr)
 	{
@@ -8750,7 +8752,6 @@ void ScribusMainWindow::languageChange()
 		m_undoManager->languageChange();
 	statusBarLanguageChange();
 	viewToolBar->languageChange();
-	documentLogViewer->languageChange();
 }
 
 void ScribusMainWindow::localeChange()

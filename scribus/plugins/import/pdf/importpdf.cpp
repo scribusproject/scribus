@@ -305,7 +305,7 @@ void PdfPlug::reportFailure(const QString& reason)
 		m_progressDialog->close();
 
 	QString message = DocumentLogManager::msgFileImportFailed(QDir::toNativeSeparators(m_sourceFile)) + ": " + reason;
-	DocumentLogManager::instance().addLog(m_Doc->uuidString(), DocumentLogLevel::Error, "PDF Importer", message);
+	DocumentLogManager::instance().addLog(m_Doc->uuidString(), DocumentLogLevel::Error, "PDF Import", message);
 
 	// When opening a file, the document and its log are discarded on failure, so the log alone is not enough
 	if (!ScCore->usingGUI() || (m_importerFlags & LoadSavePlugin::lfScripted))
@@ -469,7 +469,7 @@ bool PdfPlug::convert(const QString& fn)
 			}
 			if (!unreadablePages.isEmpty())
 			{
-				DocumentLogManager::instance().addLog(m_Doc->uuidString(), DocumentLogLevel::Warning, "PDF Importer",
+				DocumentLogManager::instance().addLog(m_Doc->uuidString(), DocumentLogLevel::Warning, "PDF Import",
 					tr("Some pages of %1 could not be read and were skipped: %2").arg(QDir::toNativeSeparators(m_sourceFile), unreadablePages.join(", ")));
 			}
 
