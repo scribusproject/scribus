@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
  <class>DocumentLogViewerBase</class>
- <widget class="QDialog" name="DocumentLogViewerBase">
+ <widget class="QWidget" name="DocumentLogViewerBase">
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -43,7 +43,7 @@
        </property>
        <property name="sizeHint" stdset="0">
         <size>
-         <width>40</width>
+         <width>0</width>
          <height>20</height>
         </size>
        </property>
@@ -92,11 +92,29 @@
     </widget>
    </item>
    <item>
-    <widget class="QPushButton" name="clearPushButton">
-     <property name="text">
-      <string>Clear Log</string>
-     </property>
-    </widget>
+    <layout class="QHBoxLayout" name="clearButtonsLayout">
+     <item>
+      <widget class="QPushButton" name="clearSourcePushButton">
+       <property name="text">
+        <string>Clear Source</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="clearLevelPushButton">
+       <property name="text">
+        <string>Clear Level</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="clearPushButton">
+       <property name="text">
+        <string>Clear Log</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
    </item>
   </layout>
  </widget>

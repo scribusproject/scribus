@@ -44,6 +44,7 @@ class Biblio;
 class BookPalette;
 class UndoPalette;
 class SymbolPalette;
+class DocumentLogViewer;
 class DockCentralWidget;
 
 class SCRIBUS_API DockManager : public CDockManager
@@ -95,6 +96,7 @@ public:
 	BookPalette *bookPalette {nullptr};
 	UndoPalette *undoPalette {nullptr};
 	SymbolPalette *symbolPalette {nullptr};
+	DocumentLogViewer *documentLogViewer {nullptr};
 
 public slots:
 	/**

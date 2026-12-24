@@ -114,3 +114,33 @@ void DocumentLogManager::clear(const QString& docID)
 		m_LogEntries[docID].clear();
 	emit logCleared();
 }
+
+void DocumentLogManager::clearLevel(const QString& docID, DocumentLogLevel level)
+{
+	QMutexLocker locker(&m_mutex);
+	QVector<DocumentLogEntry> remaining;
+	const QVector<DocumentLogEntry> entries = m_LogEntries.value(docID);
+	for (const auto& entry : entries)
+	{
+		if (entry.level != level)
+			remaining.append(entry);
+	}
+	m_LogEntries[docID] = remaining;
+	locker.unlock();
+	emit logCleared();
+}
+
+void DocumentLogManager::clearSource(const QString& docID, const QString& source)
+{
+	QMutexLocker locker(&m_mutex);
+	QVector<DocumentLogEntry> remaining;
+	const QVector<DocumentLogEntry> entries = m_LogEntries.value(docID);
+	for (const auto& entry : entries)
+	{
+		if (entry.source != source)
+			remaining.append(entry);
+	}
+	m_LogEntries[docID] = remaining;
+	locker.unlock();
+	emit logCleared();
+}

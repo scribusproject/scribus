@@ -35,6 +35,7 @@ to the COPYING file provided with the program.
 #include "ui/aligndistribute.h"
 #include "ui/bookmarkpalette.h"
 #include "ui/contentpalette.h"
+#include "ui/documentlogviewer.h"
 #include "ui/inlinepalette.h"
 #include "ui/layers.h"
 #include "ui/outlinepalette.h"
@@ -68,6 +69,7 @@ void DockManager::setupDocks()
 	alignDistributePalette = new AlignDistributePalette();
 	bookPalette = new BookPalette(this);
 	contentPalette = new ContentPalette(this);
+	documentLogViewer = new DocumentLogViewer(this);
 	inlinePalette = new InlinePalette(this);
 	layerPalette = new LayerPalette(this);
 	outlinePalette = new OutlinePalette(this);
@@ -81,6 +83,7 @@ void DockManager::setupDocks()
 	configureDock(alignDistributePalette);
 	configureDock(bookPalette);
 	configureDock(contentPalette);
+	configureDock(documentLogViewer);
 	configureDock(inlinePalette);
 	configureDock(layerPalette);
 	configureDock(outlinePalette);
@@ -166,7 +169,7 @@ bool DockManager::hasTemporaryHiddenDocks()
 CDockAreaWidget *DockManager::addDockFromPlugin(CDockWidget *dock, bool closed)
 {
 	CDockAreaWidget *a = addDockWidget(RightDockWidgetArea, dock, dockCenter->dockAreaWidget());
-	dock->toggleView(!closed);	
+	dock->toggleView(!closed);
 	updateIcon(dock);
 	configureDock(dock);
 	return a;
@@ -253,6 +256,8 @@ void DockManager::createDefaultWorkspace()
 	 * 1/4 | Bottom  |         |                   |         |
 	 *     | Left    |         |                   |         |
 	 *     |---------|---------|-------------------|---------|
+	 *     |                     Bottom                      |
+	 *     |-------------------------------------------------|
 	 *
 	 *
 	 *************************************************************/
@@ -273,6 +278,7 @@ void DockManager::createDefaultWorkspace()
 	auto *areaLeftBottom = addDockWidget(BottomDockWidgetArea, layerPalette, areaLeft);
 	addDockWidgetTabToArea(alignDistributePalette, areaLeftBottom);
 	addDockWidgetTabToArea(undoPalette, areaLeftBottom);
+	addDockWidgetTabToArea(documentLogViewer, areaLeftBottom);
 
 	// Right Panel
 	auto *areaRight = addDockWidget(RightDockWidgetArea, propertiesPalette, areaCenter);
@@ -301,6 +307,7 @@ void DockManager::createDefaultWorkspace()
 	layerPalette->closeDockWidget();
 	undoPalette->closeDockWidget();
 	outlinePalette->closeDockWidget();
+	documentLogViewer->closeDockWidget();
 
 	// active palettes
 	areaLeft->setCurrentDockWidget(pagePalette);

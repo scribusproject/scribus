@@ -15,36 +15,46 @@ to the COPYING file provided with the program.
 #define DOCUMENTLOGVIEWER_H
 
 #include "documentlogtypes.h"
+#include "scribusapi.h"
+#include "ui/docks/dock_panelbase.h"
 #include "ui_documentlogviewerbase.h"
-
-#include "scrpalettebase.h"
 
 class DocumentLogManager;
 
-class DocumentLogViewer : public ScrPaletteBase, public Ui::DocumentLogViewerBase
+class SCRIBUS_API DocumentLogViewer : public DockPanelBase, public Ui::DocumentLogViewerBase
 {
 	Q_OBJECT
 	public:
-		explicit DocumentLogViewer(QWidget* parent, bool modal);
+		explicit DocumentLogViewer(QWidget* parent = nullptr);
 		void setManagerConnections();
 		void setDocument(const QString& docID);
 
 	public slots:
+		void setFontSize() override;
 		void languageChange();
+
+	protected:
+		void changeEvent(QEvent* e) override;
 
 	private slots:
 		void onLogAdded(const DocumentLogEntry& entry);
 		void onLogCleared();
 		void clearLog();
+		void clearSelectedLevel();
+		void clearSelectedSource();
+		void updateClearButtons();
 		void filterSet();
 		void addSampleData();
 
 	private:
+		void updateTableStyle();
+		void clearTable();
 		void addEntryRow(const DocumentLogEntry& entry);
 		void setEntryRow(int row, const DocumentLogEntry& entry);
 		void filterLogView(const QString& sourceFilter, DocumentLogLevel levelFilter);
 		QString textForLevel(DocumentLogLevel level);
 
+		QWidget* m_contents {nullptr};
 		QString m_docID;
 		quint64 m_lastShownSequence { 0 }; // sequence of the newest entry in the table
 		QStringList m_sources;

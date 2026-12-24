@@ -49,6 +49,8 @@ class SCRIBUS_API DocumentLogManager : public QObject
 
 	public slots:
 		void clear(const QString& docID);
+		void clearLevel(const QString& docID, DocumentLogLevel level);
+		void clearSource(const QString& docID, const QString& source);
 
 	private:
 		DocumentLogManager(QObject* parent = nullptr);

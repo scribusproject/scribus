@@ -612,6 +612,7 @@ On Dark:  #e580ff; rgb(229, 128, 255); hsl(288, 100, 75)
 		<icon id="panel-bookmarks" file="16/panel-bookmarks.svg" />
 		<icon id="panel-content-properties" file="16/panel-content-properties.svg" />
 		<icon id="panel-custom-shapes" file="16/panel-custom-shapes.svg" />
+		<icon id="panel-document-log" file="16/panel-document-log.svg" />
 		<icon id="panel-frame-properties" file="16/panel-frame-properties.svg" />
 		<icon id="panel-inline-items" file="16/panel-inline-items.svg" />
 		<icon id="panel-layers" file="16/panel-layers.svg" />
