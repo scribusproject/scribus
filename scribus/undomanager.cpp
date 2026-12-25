@@ -99,12 +99,10 @@ UndoTransaction UndoManager::beginTransaction(const QString &targetName,
 	if (!m_undoEnabled)
 		return UndoTransaction(nullptr);
 	
-	/** @brief Dummy object for storing transaction target's name */
-	UndoObject* transactionTarget = new DummyUndoObject();
-	TransactionState* transactionState = new TransactionState();
-	transactionTarget->setUName(targetName); // Name which will be in action history
+	auto* transactionState = new TransactionState();
+	transactionState->transactionTarget()->setUName(targetName);
 	if (targetPixmap)
-		transactionTarget->setUPixmap(targetPixmap);
+		transactionState->transactionTarget()->setUPixmap(targetPixmap);
 	if (name.length() > 0)          // if left to 0 length action will be fetched from the
 		transactionState->setName(name); // last added UndoState in this transaction
 	if (description.length() > 0)
@@ -114,7 +112,6 @@ UndoTransaction UndoManager::beginTransaction(const QString &targetName,
 
 	// Holds the state and data of this transaction:
 	auto *transaction = new TransactionData();
-	transaction->transactionObject = transactionTarget;
 	transaction->transactionState = transactionState;
 	transaction->stackLevel = m_transactions.size();
 	transaction->UM = this;
@@ -335,9 +332,6 @@ void UndoManager::action(UndoObject* target, UndoState* state, QPixmap *targetPi
 
 	if (!m_undoEnabled) // if so flush down the state
 	{
-		auto *ts = dynamic_cast<TransactionState*>(state);
-		if (ts) // flush the TransactionObject too
-			delete target;
 		delete state;
 		return;
 	}

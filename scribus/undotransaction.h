@@ -37,7 +37,6 @@ class QPixmap;
 class TransactionData;
 class TransactionState;
 class UndoManager;
-class UndoObject;
 
 /**
 	Class which handles Undo transactions. No data, just methods.
@@ -54,27 +53,11 @@ public:
 	bool commit(const QString &targetName, QPixmap *targetPixmap, const QString &name = QString(), const QString &description = QString(), QPixmap *actionPixmap = nullptr);
 };
 
-/**
-  This struct is use instead of std::pair<TransactionObject*, TransactionState*> now.
-  Just data, no methods.
-*/
 class TransactionData : public Transaction::TransactionStateBase
 {
 public:
-	TransactionData()
-	{
-	}
-
-	~TransactionData() {
-		/*if (transactionObject)
-			delete transactionObject;
-		if (transactionState)
-			delete transactionState;*/
-	}
-
 	int stackLevel {0};
 	UndoManager* UM {nullptr};
-	UndoObject* transactionObject {nullptr};  // will be DummyUndoObject
 	TransactionState* transactionState {nullptr};
 };
 

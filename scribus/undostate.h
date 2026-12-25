@@ -442,7 +442,10 @@ public:
 	/** @brief Creates a new TransactionState instance */
 	TransactionState();
 	/** @brief Destroys the TransactionState instance */
-	~TransactionState();
+	~TransactionState() override;
+
+	UndoObject* transactionTarget() { return &m_transactionTarget; }
+
 	/** @brief To know if the state is a Transaction */
 	bool isTransaction(){return true;}
 
@@ -505,6 +508,7 @@ public:
 	void redo();
 
 private:
+	DummyUndoObject m_transactionTarget;
 	/** @brief Number of undo states stored in this transaction */
 	uint m_size { 0 };
 	/** @brief vector to keep the states in */

@@ -60,10 +60,7 @@ bool UndoTransaction::cancel()
 	{
 		case Transaction::STATE_OPEN:
 		case Transaction::STATE_WILLFAIL:
-//			qDebug() << "UndoManager::cancelTransaction" << data << data->transactionObject->getUName() << data->transactionState->getName() << stackLevel;
 			data->m_status = Transaction::STATE_FAILED;
-			delete data->transactionObject;
-			data->transactionObject = nullptr;
 			delete data->transactionState;
 			data->transactionState = nullptr;
 			//brutal for now:
@@ -90,9 +87,9 @@ bool UndoTransaction::commit(const QString &targetName,
 	{
 		TransactionData* data = static_cast<TransactionData*>(m_data.data());
 		if (targetName.length() > 0)
-			data->transactionObject->setUName(targetName);
+			data->transactionState->transactionTarget()->setUName(targetName);
 		if (targetPixmap)
-			data->transactionObject->setUPixmap(targetPixmap);
+			data->transactionState->transactionTarget()->setUPixmap(targetPixmap);
 		if (name.length() > 0)
 			data->transactionState->setName(name);
 		if (description.length() > 0)
@@ -108,55 +105,35 @@ bool UndoTransaction::commit()
 {
 	if (!m_data)
 		return false;
-	TransactionData* data = static_cast<TransactionData*>(m_data.data());
-	UndoManager* UM = data->UM;
-	int stackLevel = data->stackLevel;
+	if (m_data->m_status == STATE_WILLFAIL)
+		return cancel();
+	if (m_data->m_status != STATE_OPEN)
+		return false;
 
-	if (!UM->m_undoEnabled)
+	auto* data = static_cast<TransactionData*>(m_data.data());
+	UndoManager* manager = data->UM;
+	if (!manager->m_undoEnabled)
 	{
 		cancel();
 		return false;
 	}
-	
-	UndoObject *tmpu = UM->m_transactions.at(stackLevel)->transactionObject;
-	TransactionState *tmps = UM->m_transactions.at(stackLevel)->transactionState;
-	
-	switch (m_data->m_status)
-	{
-		case Transaction::STATE_OPEN:
-//			qDebug() << "UndoManager::commitTransaction" << data << data->transactionObject->getUName() << data->transactionState->getName() << stackLevel;
-			m_data->m_status = Transaction::STATE_COMMITTED;
 
-			// brutal for now:
-			assert (stackLevel + 1 == signed(UM->m_transactions.size()));
-			
-			if (stackLevel < signed(UM->m_transactions.size()))
-			{
-				UM->m_transactions.erase(UM->m_transactions.begin() + stackLevel);
-			}
-				
-			if (tmps->sizet() > 0) // are there any actions inside the committed transaction
-			{
-				if (tmps->getName().isEmpty())
-					tmps->useActionName();
-				UM->action(tmpu, tmps);
-			} // if not just delete objects
-			else
-			{
-				delete tmpu;
-				tmpu = nullptr;
-				delete tmps;
-				tmps = nullptr;
-			}
-			return true;
-			break;
-		case STATE_WILLFAIL:
-			return cancel();
-			break;
-		default:
-//			qDebug() << "UndoManager::commitTransaction ** already closed **";
-			// nothing
-			break;
+	assert(data->stackLevel + 1 == signed(manager->m_transactions.size()));
+	if (manager->m_transactions.empty() || manager->m_transactions.back() != data)
+		return false;
+
+	manager->m_transactions.pop_back();
+	data->m_status = STATE_COMMITTED;
+	TransactionState* state = data->transactionState;
+	data->transactionState = nullptr;
+	if (state->sizet() == 0)
+	{
+		delete state;
+		return true;
 	}
-	return false;
+
+	if (state->getName().isEmpty())
+		state->useActionName();
+	manager->action(state->transactionTarget(), state);
+	return true;
 }
