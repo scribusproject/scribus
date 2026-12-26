@@ -5,9 +5,9 @@ a copyright and/or license notice that predates the release of Scribus 1.3.2
 for which a new license (GPL+exception) is in place.
 */
 /***************************************************************************
-    begin                : Jan 2005
-    copyright            : (C) 2005 by Craig Bradney
-    email                : cbradney@scribus.info
+	begin                : Jan 2005
+	copyright            : (C) 2005 by Craig Bradney
+	email                : cbradney@scribus.info
  ***************************************************************************/
 
 /***************************************************************************
@@ -79,6 +79,10 @@ double unitValueFromString(const QString& value)
 	{
 		dbl = lowerValue.remove("cm");
 	}
+	else if (lowerValue.indexOf("c") != -1)
+	{
+		dbl = lowerValue.remove("c");
+	}
 	else if (lowerValue.indexOf("°") != -1)
 	{
 		dbl = lowerValue.remove("°");
@@ -124,7 +128,7 @@ scUnit unitIndexFromString(const QString& value)
 	else if (lowerValue.indexOf("c") != -1)
 	{
 		retVal = SC_C;
-	}	
+	}
 	else if (lowerValue.indexOf("°") != -1)
 	{
 		retVal = SC_DEGREES;
@@ -132,7 +136,7 @@ scUnit unitIndexFromString(const QString& value)
 	else if (lowerValue.indexOf("%") != -1)
 	{
 		retVal = SC_PERCENT;
-	}	
+	}
 	else
 		retVal = SC_PT;
 	return retVal;
@@ -153,14 +157,14 @@ QString unitGetSuffixFromIndex(const int index)
  */
 QString unitGetStrFromIndex(const int index)
 {
-	if (index < UNITMIN || index > UNITMAX) 
+	if (index < UNITMIN || index > UNITMAX)
 		return QString();
 	QString suffix[] = {
-						QObject::tr("pt"), 
-						QObject::tr("mm"), 
-						QObject::tr("in"), 
-						QObject::tr("p"), 
-						QObject::tr("cm"), 
+						QObject::tr("pt"),
+						QObject::tr("mm"),
+						QObject::tr("in"),
+						QObject::tr("p"),
+						QObject::tr("cm"),
 						QObject::tr("c"),
 						QObject::tr("\302\260", "degrees, unicode 0xB0"), //degree
 						QObject::tr("%")
@@ -173,7 +177,7 @@ QString unitGetStrFromIndex(const int index)
  */
 QString unitGetUntranslatedStrFromIndex(const int index)
 {
-	if (index < UNITMIN || index > UNITMAX) 
+	if (index < UNITMIN || index > UNITMAX)
 		return QString();
 	QString suffix[] = { "pt", "mm", "in", "p", "cm", "c", "\xB0", "%" };
 	return suffix[index];
@@ -183,7 +187,7 @@ QString unitGetUntranslatedStrFromIndex(const int index)
  */
 int unitGetDecimalsFromIndex(const int index)
 {
-	if (index < UNITMIN || index > UNITMAX) 
+	if (index < UNITMIN || index > UNITMAX)
 		return 0;
 	//                      PT,   MM,    IN,   P,    CM,     C,   °,   %
 	int decimalPoints[] = {100, 1000, 10000, 100, 10000, 10000, 100, 100};
@@ -195,7 +199,7 @@ int unitGetDecimalsFromIndex(const int index)
  */
 int unitGetPrecisionFromIndex(const int index)
 {
-	if (index < UNITMIN || index > UNITMAX) 
+	if (index < UNITMIN || index > UNITMAX)
 		return 0;
 	//                PT,MM,IN, P,CM, C, °, %
 	int precision[] = {2, 3, 4, 2, 4, 4, 2, 2};
@@ -399,7 +403,7 @@ QString value2String(double unitValue, int unitIndex, bool round2Precision, bool
  */
 double unitRulerGetIter1FromIndex(const int index)
 {
-	if (!unitValidForDocUnit(index)) 
+	if (!unitValidForDocUnit(index))
 		return 0;
 	//                 PT,           MM,   IN,    P,          CM,                   C,    °,    %
 	double iter[] = {10.0, 720.0 / 25.4, 18.0, 12.0, 72.0 / 25.4, 72.0 / 25.4 * 4.512, 10.0, 10.0};
