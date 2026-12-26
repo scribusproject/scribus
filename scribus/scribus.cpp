@@ -2558,6 +2558,7 @@ void ScribusMainWindow::newActWin(QMdiSubWindow *w)
 		connect(doc->m_Selection, SIGNAL(selectionChanged()), actionManager, SLOT(handleMultipleSelections()));
 	pagePalette->setView(view);
 	alignDistributePalette->setDoc(doc);
+	undoPalette->setDoc(doc);
 	if (!doc->isLoading())
 	{
 		SwitchWin();
@@ -4322,6 +4323,7 @@ bool ScribusMainWindow::DoFileClose()
 	bookmarkPalette->BView->Last = 0;
 	outlinePalette->unsetDoc();
 	alignDistributePalette->setDoc(nullptr);
+	undoPalette->setDoc(nullptr);
 	documentLogViewer->setDocument(QString());
 	//>>
 
@@ -10197,7 +10199,7 @@ void ScribusMainWindow::setPreviewToolbar()
 	pdfToolBar->setEnabled(!doc->drawAsPreview);
 	symbolPalette->setEnabled(!doc->drawAsPreview);
 	inlinePalette->setEnabled(!doc->drawAsPreview);
-	undoPalette->setEnabled(!doc->drawAsPreview);
+	undoPalette->setDoc(doc);
 	outlinePalette->setEnabled(!(doc->drawAsPreview && !doc->editOnPreview));
 	propertiesPalette->setEnabled(!(doc->drawAsPreview && !doc->editOnPreview));
 	contentPalette->setEnabled(!(doc->drawAsPreview && !doc->editOnPreview));

@@ -40,6 +40,7 @@ class QEvent;
 class QMenu;
 class QListWidget;
 class QCheckBox;
+class ScribusDoc;
 
 
 /**
@@ -280,6 +281,8 @@ public:
 	 * @brief Update the scrActions
 	 */
 	void updateUndoActions() override;
+	/** @brief Set the current document, the contents are disabled without one and in preview mode */
+	void setDoc(ScribusDoc* newDoc);
 	/** @brief Flush deferred list update when palette is visible */
 	void flushIfDirty();
 

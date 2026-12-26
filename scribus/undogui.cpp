@@ -34,6 +34,7 @@ for which a new license (GPL+exception) is in place.
 #include "prefsmanager.h"
 #include "scraction.h"
 #include "scribuscore.h"
+#include "scribusdoc.h"
 #include "ui/scmwmenumanager.h"
 #include "undogui.h"
 
@@ -214,6 +215,7 @@ UndoPalette::UndoPalette(QWidget* parent) : UndoGui(parent, "undoPalette")
 	initialRedoKS = redoButton->shortcut();
 	layout->addLayout(buttonLayout);
 	setWidget(container);
+	container->setEnabled(false); // until there is a document
 
 	updateFromPrefs();
 	languageChange();
@@ -238,6 +240,13 @@ void UndoPalette::clear()
 	undoButton->setEnabled(false);
 	redoButton->setEnabled(false);
 	connect(undoList, SIGNAL(currentRowChanged(int)), this, SLOT(undoListClicked(int)));
+}
+
+void UndoPalette::setDoc(ScribusDoc* newDoc)
+{
+	// The undo manager enables and disables the palette itself when undo is switched on and off,
+	// so use the container here. Both have to be enabled for the contents to be usable
+	container->setEnabled(newDoc && !newDoc->drawAsPreview);
 }
 
 void UndoPalette::updateFromPrefs()
