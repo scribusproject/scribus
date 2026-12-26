@@ -86,8 +86,8 @@ UndoManager::UndoManager()
 
 UndoTransaction UndoManager::beginTransaction(const TransactionSettings& settings)
 {
-	return UndoManager::beginTransaction(settings.targetName, settings.targetPixmap, settings.actionName, 
-	                                     settings.description, settings.actionPixmap);
+	return UndoManager::beginTransaction(settings.targetName, settings.targetPixmap, settings.actionName,
+										 settings.description, settings.actionPixmap);
 }
 
 UndoTransaction UndoManager::beginTransaction(const QString &targetName,
@@ -98,7 +98,7 @@ UndoTransaction UndoManager::beginTransaction(const QString &targetName,
 {
 	if (!m_undoEnabled)
 		return UndoTransaction(nullptr);
-	
+
 	auto* transactionState = new TransactionState();
 	transactionState->transactionTarget()->setUName(targetName);
 	if (targetPixmap)
@@ -115,9 +115,9 @@ UndoTransaction UndoManager::beginTransaction(const QString &targetName,
 	transaction->transactionState = transactionState;
 	transaction->stackLevel = m_transactions.size();
 	transaction->UM = this;
-	
+
 	m_transactions.push_back(transaction);
-	
+
 //	qDebug() << "UndoManager::beginTransaction" << targetName << name << transaction;
 	return UndoTransaction(transaction);
 }
@@ -240,8 +240,7 @@ void UndoManager::disconnectGuis()
 
 		disconnect(gui, SIGNAL(undo(int)), this, SLOT(undo(int)));
 		disconnect(gui, SIGNAL(redo(int)), this, SLOT(redo(int)));
-		disconnect(this, SIGNAL(newAction(UndoObject*, UndoState*)),
-                   gui, SLOT(insertUndoItem(UndoObject*, UndoState*)));
+		disconnect(this, SIGNAL(newAction(UndoObject*, UndoState*)), gui, SLOT(insertUndoItem(UndoObject*, UndoState*)));
 		disconnect(this, SIGNAL(popBack()), gui, SLOT(popBack()));
 		disconnect(this, SIGNAL(undoSignal(int)), gui, SLOT(updateUndo(int)));
 		disconnect(this, SIGNAL(redoSignal(int)), gui, SLOT(updateRedo(int)));
@@ -257,7 +256,7 @@ void UndoManager::removeGui(UndoGui* gui)
 	{
 		if (*it == gui)
 			it = m_undoGuis.erase(it);
-		else  
+		else
 			++it;
 	}
 }
@@ -288,7 +287,7 @@ void UndoManager::renameStack(const QString& newName)
 		m_currentDoc = newName;
 		return;
 	}
-	
+
 	UndoStack tmp(m_stacks.value(m_currentDoc));
 	m_stacks.remove(m_currentDoc);
 	m_stacks[newName] = tmp;

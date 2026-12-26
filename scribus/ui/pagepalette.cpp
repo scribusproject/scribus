@@ -129,6 +129,11 @@ void PagePalette::setView(ScribusView *view)
 		mpWidget->setView(view);
 	m_view = view;
 
+	if (pageWidget)
+		pageWidget->setEnabled(m_view!=nullptr);
+	if (mpWidget)
+		mpWidget->setEnabled(m_view!=nullptr);
+
 	if (!m_view)
 		return;
 

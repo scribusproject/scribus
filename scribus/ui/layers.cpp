@@ -119,40 +119,40 @@ LayerPalette::LayerPalette(QWidget* parent) : DockPanelBase("Layers", "panel-lay
 
 	newLayerButton = new QToolButton( this );
 	newLayerButton->setIconSize(QSize(16, 16));
-	newLayerButton->setMinimumSize( QSize( 48, 0 ) );
-	newLayerButton->setMaximumSize( QSize( 48, 16777215 ) );
+	newLayerButton->setMinimumSize( QSize( 32, 0 ) );
+	newLayerButton->setMaximumSize( QSize( 32, 16777215 ) );
 	newLayerButton->setText( "" );
 	newLayerButton->setIcon(IconManager::instance().loadIcon("list-add"));
 	Layout1->addWidget( newLayerButton );
 
 	deleteLayerButton = new QToolButton( this );
 	deleteLayerButton->setIconSize(QSize(16, 16));
-	deleteLayerButton->setMinimumSize( QSize( 48, 0 ) );
-	deleteLayerButton->setMaximumSize( QSize( 48, 16777215 ) );
+	deleteLayerButton->setMinimumSize( QSize( 32, 0 ) );
+	deleteLayerButton->setMaximumSize( QSize( 32, 16777215 ) );
 	deleteLayerButton->setText( "" );
 	deleteLayerButton->setIcon(IconManager::instance().loadIcon("list-remove"));
 	Layout1->addWidget( deleteLayerButton );
 
 	duplicateLayerButton = new QToolButton( this );
 	duplicateLayerButton->setIconSize(QSize(16, 16));
-	duplicateLayerButton->setMinimumSize( QSize( 48, 0 ) );
-	duplicateLayerButton->setMaximumSize( QSize( 48, 16777215 ) );
+	duplicateLayerButton->setMinimumSize( QSize( 32, 0 ) );
+	duplicateLayerButton->setMaximumSize( QSize( 32, 16777215 ) );
 	duplicateLayerButton->setText( "" );
 	duplicateLayerButton->setIcon(IconManager::instance().loadIcon("edit-copy"));
 	Layout1->addWidget( duplicateLayerButton );
 
 	raiseLayerButton = new QToolButton( this );
 	raiseLayerButton->setIconSize(QSize(16, 16));
-	raiseLayerButton->setMinimumSize( QSize( 48, 0 ) );
-	raiseLayerButton->setMaximumSize( QSize( 48, 16777215 ) );
+	raiseLayerButton->setMinimumSize( QSize( 32, 0 ) );
+	raiseLayerButton->setMaximumSize( QSize( 32, 16777215 ) );
 	raiseLayerButton->setText( "" );
 	raiseLayerButton->setIcon(IconManager::instance().loadIcon("go-up"));
 	Layout1->addWidget( raiseLayerButton );
 
 	lowerLayerButton = new QToolButton( this );
 	lowerLayerButton->setIconSize(QSize(16, 16));
-	lowerLayerButton->setMinimumSize( QSize( 48, 0 ) );
-	lowerLayerButton->setMaximumSize( QSize( 48, 16777215 ) );
+	lowerLayerButton->setMinimumSize( QSize( 32, 0 ) );
+	lowerLayerButton->setMaximumSize( QSize( 32, 16777215 ) );
 	lowerLayerButton->setText( "" );
 	lowerLayerButton->setIcon(IconManager::instance().loadIcon("go-down"));
 	Layout1->addWidget( lowerLayerButton );
@@ -193,8 +193,11 @@ void LayerPalette::clearContent()
 	m_Doc = nullptr;
 	newLayerButton->setEnabled(false);
 	deleteLayerButton->setEnabled(false);
+	duplicateLayerButton->setEnabled(false);
 	raiseLayerButton->setEnabled(false);
 	lowerLayerButton->setEnabled(false);
+	blendMode->setEnabled(false);
+	opacitySpinBox->setEnabled(false);
 }
 
 void LayerPalette::setDoc(ScribusDoc* doc)
@@ -204,22 +207,25 @@ void LayerPalette::setDoc(ScribusDoc* doc)
 	disconnect(opacitySpinBox, SIGNAL(valueChanged(double)), this, SLOT(changeOpacity()));
 	disconnect(Table, SIGNAL(cellClicked(int,int)), this, SLOT(setActiveLayer(int,int)));
 	disconnect(Table, SIGNAL(cellChanged(int,int)), this, SLOT(changeName(int,int)));
+
 	if (!m_Doc)
 	{
 		layers = nullptr;
-		newLayerButton->setEnabled(false);
-		duplicateLayerButton->setEnabled(false);
 		deleteLayerButton->setEnabled(false);
 		raiseLayerButton->setEnabled(false);
 		lowerLayerButton->setEnabled(false);
 		markActiveLayer(0);
 	}
+	bool buttonsEnabled = m_Doc!=nullptr;
+	newLayerButton->setEnabled(buttonsEnabled);
+	duplicateLayerButton->setEnabled(buttonsEnabled);
+	blendMode->setEnabled(buttonsEnabled);
+	opacitySpinBox->setEnabled(buttonsEnabled);
+
 	layers = &m_Doc->Layers;
 	rebuildList();
 
 	markActiveLayer(m_Doc->activeLayer());
-	newLayerButton->setEnabled(true);
-	duplicateLayerButton->setEnabled(true);
 
 	connect(Table, SIGNAL(cellChanged(int,int)), this, SLOT(changeName(int,int)));
 	connect(Table, SIGNAL(cellClicked(int,int)), this, SLOT(setActiveLayer(int,int)));

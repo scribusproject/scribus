@@ -52,87 +52,87 @@ class TransparencyPalette;
 
 class SCRIBUS_API PropertiesPalette : public DockPanelBase
 {
-	Q_OBJECT
+		Q_OBJECT
 
-public:
-	PropertiesPalette(QWidget* parent);
-	~PropertiesPalette() {}
+	public:
+		PropertiesPalette(QWidget* parent);
+		~PropertiesPalette() {}
 
-	void endPatchAdd();
-//	void updateColorSpecialGradient();
-	void updateColorList();
-	void setGradientEditMode(bool);
-	void setTextFlowMode(PageItem::TextFlowMode mode);
+		void endPatchAdd();
+		//	void updateColorSpecialGradient();
+		void updateColorList();
+		void setGradientEditMode(bool);
+		void setTextFlowMode(PageItem::TextFlowMode mode);
 
-	/** @brief Returns true if there is a user action going on at the moment of call. */
-	bool userActionOn(); // not yet implemented!!! This is needed badly.
-                         // When user releases the mouse button or arrow key, changes must be checked
-                         // and if in ScribusView a groupTransaction has been started it must be also
-                         // committed
+		/** @brief Returns true if there is a user action going on at the moment of call. */
+		bool userActionOn(); // not yet implemented!!! This is needed badly.
+		// When user releases the mouse button or arrow key, changes must be checked
+		// and if in ScribusView a groupTransaction has been started it must be also
+		// committed
 
-	PropertiesPalette_Line* linePal {nullptr};
-	PropertiesPalette_Fill* fillPal {nullptr};
-	PropertiesPalette_Shadow* shadowPal {nullptr};
-	PropertiesPalette_Shape* shapePal {nullptr};
-	PropertiesPalette_XYZ* xyzPal {nullptr};
-	PropertiesPalette_Attributes* attributesPal {nullptr};
+		PropertiesPalette_Line* linePal {nullptr};
+		PropertiesPalette_Fill* fillPal {nullptr};
+		PropertiesPalette_Shadow* shadowPal {nullptr};
+		PropertiesPalette_Shape* shapePal {nullptr};
+		PropertiesPalette_XYZ* xyzPal {nullptr};
+		PropertiesPalette_Attributes* attributesPal {nullptr};
 
-protected:
-	void changeEvent(QEvent *e) override;
-	void closeEvent(QCloseEvent *closeEvent) override;
+	protected:
+		void changeEvent(QEvent *e) override;
+		void closeEvent(QCloseEvent *closeEvent) override;
 
-private:
-	PageItem* currentItemFromSelection();
-	void enablePalettes(bool enable);
-	
-public slots:
-	void setMainWindow(ScribusMainWindow *mw);
-	
-	void setDoc(ScribusDoc *d);
-	void AppModeChanged();
-	void setCurrentItem(PageItem *item);
-	void unsetDoc();
-	void unsetItem();
+	private:
+		PageItem* currentItemFromSelection();
+		void enablePalettes(bool enable);
 
-	void handleSelectionChanged();
-	
-	void unitChange();
-	void languageChange();
+	public slots:
+		void setMainWindow(ScribusMainWindow *mw);
 
-	void setLocked(bool);
+		void setDoc(ScribusDoc *d);
+		void AppModeChanged();
+		void setCurrentItem(PageItem *item);
+		void unsetDoc();
+		void unsetItem();
 
-private slots:
+		void handleSelectionChanged();
 
-	void handleNewShape(int frameType);
-	void handleShapeEdit();
+		void unitChange();
+		void languageChange();
 
-	// Gradient Properties
-	void meshGradientToShape();
-	void createNewMeshGradient();
-	void resetMeshGradient();
-	void resetOneControlPoint();
-	void resetAllControlPoints();
-	void snapToPatchGrid(bool val);
-	void handleRemovePatch();
+		void setLocked(bool);
 
-protected:
+	private slots:
 
-	SectionContainer * scXYZ {nullptr};
-	SectionContainer * scShape {nullptr};
-	SectionContainer * scLine {nullptr};
-	SectionContainer * scFill {nullptr};
-	SectionContainer * scShadow {nullptr};
-	SectionContainer * scAttributes {nullptr};
+		void handleNewShape(int frameType);
+		void handleShapeEdit();
 
-	bool m_haveDoc {false};
-	bool m_haveItem {false};
-	double m_unitRatio {1.0};
-	int m_unitIndex {SC_PT};
-	PageItem *m_item {nullptr};
-	ScribusMainWindow* m_ScMW {nullptr};
-	UndoManager *undoManager {nullptr};
-	
-	ScGuardedPtr<ScribusDoc> m_doc;
+		// Gradient Properties
+		void meshGradientToShape();
+		void createNewMeshGradient();
+		void resetMeshGradient();
+		void resetOneControlPoint();
+		void resetAllControlPoints();
+		void snapToPatchGrid(bool val);
+		void handleRemovePatch();
+
+	protected:
+
+		SectionContainer * scXYZ {nullptr};
+		SectionContainer * scShape {nullptr};
+		SectionContainer * scLine {nullptr};
+		SectionContainer * scFill {nullptr};
+		SectionContainer * scShadow {nullptr};
+		SectionContainer * scAttributes {nullptr};
+
+		bool m_haveDoc {false};
+		bool m_haveItem {false};
+		double m_unitRatio {1.0};
+		int m_unitIndex {SC_PT};
+		PageItem *m_item {nullptr};
+		ScribusMainWindow* m_ScMW {nullptr};
+		UndoManager *undoManager {nullptr};
+
+		ScGuardedPtr<ScribusDoc> m_doc;
 };
 
 #endif

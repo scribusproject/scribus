@@ -309,7 +309,7 @@ void PropertiesPalette::setCurrentItem(PageItem *item)
 
 	setTextFlowMode(m_item->textFlowMode());
 
-//CB replaces old emits from PageItem::emitAllToGUI()
+	//CB replaces old emits from PageItem::emitAllToGUI()
 	setLocked(item->locked());
 
 	if ((m_item->isGroup()) && (!m_item->isSingleSel))
@@ -375,59 +375,59 @@ void PropertiesPalette::handleSelectionChanged()
 
 		switch (itemType)
 		{
-		case -1:
-			m_haveItem = false;
-			scXYZ->setBodyEnabled(false);
-			scShape->setBodyEnabled(false);
-			scLine->setBodyEnabled(false);
-			scFill->setBodyEnabled(false);
-			scShadow->setBodyEnabled(false);
-			scAttributes->setBodyEnabled(false);
-			break;
-		case PageItem::ImageFrame:
-		case PageItem::LatexFrame:
-			scXYZ->setBodyEnabled(true);
-			scShadow->setBodyEnabled(true);
-			scShape->setBodyEnabled(true);
-			scLine->setBodyEnabled(true);
-			scFill->setBodyEnabled(true);
-			scAttributes->setBodyEnabled(true);
-			break;
-		case PageItem::OSGFrame:
-			scXYZ->setBodyEnabled(true);
-			scShadow->setBodyEnabled(true);
-			scShape->setBodyEnabled(true);
-			scLine->setBodyEnabled(false);
-			scFill->setBodyEnabled(true);
-			scAttributes->setBodyEnabled(true);
-			break;
-		case PageItem::Line:
-			scXYZ->setBodyEnabled(true);
-			scShadow->setBodyEnabled(true);
-			scShape->setBodyEnabled(false);
-			scLine->setBodyEnabled(true);
-			scFill->setBodyEnabled(false);
-			scAttributes->setBodyEnabled(true);
-			break;
-		case PageItem::Group:
-		case PageItem::Symbol:
-		case PageItem::Table:
-		case PageItem::TextFrame:
-		case PageItem::ItemType1:
-		case PageItem::ItemType3:
-		case PageItem::Polygon:
-		case PageItem::RegularPolygon:
-		case PageItem::Arc:
-		case PageItem::PolyLine:
-		case PageItem::Spiral:
-		case PageItem::PathText:
-			scXYZ->setBodyEnabled(true);
-			scShadow->setBodyEnabled(true);
-			scShape->setBodyEnabled(true);
-			scLine->setBodyEnabled(true);
-			scFill->setBodyEnabled(true);
-			scAttributes->setBodyEnabled(true);
-			break;
+			case -1:
+				m_haveItem = false;
+				scXYZ->setBodyEnabled(false);
+				scShape->setBodyEnabled(false);
+				scLine->setBodyEnabled(false);
+				scFill->setBodyEnabled(false);
+				scShadow->setBodyEnabled(false);
+				scAttributes->setBodyEnabled(false);
+				break;
+			case PageItem::ImageFrame:
+			case PageItem::LatexFrame:
+				scXYZ->setBodyEnabled(true);
+				scShadow->setBodyEnabled(true);
+				scShape->setBodyEnabled(true);
+				scLine->setBodyEnabled(true);
+				scFill->setBodyEnabled(true);
+				scAttributes->setBodyEnabled(true);
+				break;
+			case PageItem::OSGFrame:
+				scXYZ->setBodyEnabled(true);
+				scShadow->setBodyEnabled(true);
+				scShape->setBodyEnabled(true);
+				scLine->setBodyEnabled(false);
+				scFill->setBodyEnabled(true);
+				scAttributes->setBodyEnabled(true);
+				break;
+			case PageItem::Line:
+				scXYZ->setBodyEnabled(true);
+				scShadow->setBodyEnabled(true);
+				scShape->setBodyEnabled(false);
+				scLine->setBodyEnabled(true);
+				scFill->setBodyEnabled(false);
+				scAttributes->setBodyEnabled(true);
+				break;
+			case PageItem::Group:
+			case PageItem::Symbol:
+			case PageItem::Table:
+			case PageItem::TextFrame:
+			case PageItem::ItemType1:
+			case PageItem::ItemType3:
+			case PageItem::Polygon:
+			case PageItem::RegularPolygon:
+			case PageItem::Arc:
+			case PageItem::PolyLine:
+			case PageItem::Spiral:
+			case PageItem::PathText:
+				scXYZ->setBodyEnabled(true);
+				scShadow->setBodyEnabled(true);
+				scShape->setBodyEnabled(true);
+				scLine->setBodyEnabled(true);
+				scFill->setBodyEnabled(true);
+				scAttributes->setBodyEnabled(true);
+				break;
 		}
 	}
 
@@ -709,7 +709,7 @@ void PropertiesPalette::resetAllControlPoints()
 				if (UndoManager::undoEnabled())
 					ss->setStates(m_item->meshGradientPatches[grow].TL, tmp);
 				m_item->meshGradientPatches[grow].TL = tmp;
-		break;
+				break;
 			case 2:
 				tmp = m_item->meshGradientPatches[grow].TR;
 				tmp.controlTop    = tmp.gridPoint;
@@ -719,7 +719,7 @@ void PropertiesPalette::resetAllControlPoints()
 				if (UndoManager::undoEnabled())
 					ss->setStates(m_item->meshGradientPatches[grow].TR, tmp);
 				m_item->meshGradientPatches[grow].TR = tmp;
-		break;
+				break;
 			case 3:
 				tmp = m_item->meshGradientPatches[grow].BR;
 				tmp.controlTop    = tmp.gridPoint;
@@ -729,7 +729,7 @@ void PropertiesPalette::resetAllControlPoints()
 				if (UndoManager::undoEnabled())
 					ss->setStates(m_item->meshGradientPatches[grow].BR, tmp);
 				m_item->meshGradientPatches[grow].BR = tmp;
-		break;
+				break;
 			case 4:
 				tmp = m_item->meshGradientPatches[grow].BL;
 				tmp.controlTop    = tmp.gridPoint;
@@ -739,7 +739,7 @@ void PropertiesPalette::resetAllControlPoints()
 				if (UndoManager::undoEnabled())
 					ss->setStates(m_item->meshGradientPatches[grow].BL, tmp);
 				m_item->meshGradientPatches[grow].BL = tmp;
-		break;
+				break;
 		}
 		if (UndoManager::undoEnabled())
 			undoManager->action(m_item,ss);

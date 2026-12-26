@@ -56,7 +56,7 @@ PropertiesPalette_XYZ::PropertiesPalette_XYZ( QWidget* parent) : QWidget(parent)
 	rotationSpin->setNewUnit(SC_DEG);
 	rotationSpin->setWrapping( true );
 	installSniffer(rotationSpin);
-//	rotationLabel->setBuddy(rotationSpin);
+	//	rotationLabel->setBuddy(rotationSpin);
 
 	levelLabel->setAlignment( Qt::AlignCenter );
 
@@ -126,7 +126,7 @@ void PropertiesPalette_XYZ::setDoc(ScribusDoc *d)
 	m_unitRatio   = m_doc->unitRatio();
 	m_unitIndex   = m_doc->unitIndex();
 	int precision = unitGetPrecisionFromIndex(m_unitIndex);
-//qt4 FIXME here
+	//qt4 FIXME here
 	double maxXYWHVal =  16777215 * m_unitRatio;
 	double minXYVal   = -16777215 * m_unitRatio;
 
@@ -260,7 +260,7 @@ void PropertiesPalette_XYZ::setCurrentItem(PageItem *item)
 
 	levelLabel->setText( QString::number(m_item->level()) );
 
-//CB replaces old emits from PageItem::emitAllToGUI()
+	//CB replaces old emits from PageItem::emitAllToGUI()
 	disconnect(xposSpin, SIGNAL(valueChanged(double)), this, SLOT(handleNewX()));
 	disconnect(yposSpin, SIGNAL(valueChanged(double)), this, SLOT(handleNewY()));
 	disconnect(widthSpin, SIGNAL(valueChanged(double)), this, SLOT(handleNewW()));
@@ -277,8 +277,8 @@ void PropertiesPalette_XYZ::setCurrentItem(PageItem *item)
 	double selH = m_item->height();
 	if (m_doc->m_Selection->count() > 1)
 		m_doc->m_Selection->getGroupRect(&selX, &selY, &selW, &selH);
-//	showXY(selX, selY);
-//	showWH(selW, selH);
+	//	showXY(selX, selY);
+	//	showWH(selW, selH);
 
 	bool checkableFlip = (item->isImageFrame() || item->isTextFrame() || item->isLatexFrame() || item->isOSGFrame() || item->isSymbol() || item->isGroup() || item->isSpiral());
 	flipH->setCheckable(checkableFlip);
@@ -297,7 +297,7 @@ void PropertiesPalette_XYZ::setCurrentItem(PageItem *item)
 	else
 		basePointWidget->setAngle(0);
 
-//CB TODO reconnect PP signals from here
+	//CB TODO reconnect PP signals from here
 	connect(xposSpin    , SIGNAL(valueChanged(double)), this, SLOT(handleNewX()), Qt::UniqueConnection);
 	connect(yposSpin    , SIGNAL(valueChanged(double)), this, SLOT(handleNewY()), Qt::UniqueConnection);
 	connect(widthSpin   , SIGNAL(valueChanged(double)), this, SLOT(handleNewW()), Qt::UniqueConnection);
@@ -404,34 +404,34 @@ void PropertiesPalette_XYZ::handleSelectionChanged()
 		basePointWidget->setSelectedAnchor(m_doc->rotationMode());
 		switch(basePointWidget->selectedAnchor())
 		{
-		case AnchorPoint::None:
-		case AnchorPoint::TopLeft:
-			m_ScMW->view->RCenter = FPoint(gx, gy);
-			break;
-		case AnchorPoint::Top:
-			m_ScMW->view->RCenter = FPoint(gx + gw / 2.0, gy);
-			break;
-		case AnchorPoint::TopRight:
-			m_ScMW->view->RCenter = FPoint(gx + gw, gy);
-			break;
-		case AnchorPoint::Left:
-			m_ScMW->view->RCenter = FPoint(gx, gy + gh / 2.0);
-			break;
-		case AnchorPoint::Center:
-			m_ScMW->view->RCenter = FPoint(gx + gw / 2.0, gy + gh / 2.0);
-			break;
-		case AnchorPoint::Right:
-			m_ScMW->view->RCenter = FPoint(gx + gw, gy + gh / 2.0);
-			break;
-		case AnchorPoint::BottomLeft:
-			m_ScMW->view->RCenter = FPoint(gx, gy + gh);
-			break;
-		case AnchorPoint::Bottom:
-			m_ScMW->view->RCenter = FPoint(gx + gw / 2.0, gy + gh);
-			break;
-		case AnchorPoint::BottomRight:
-			m_ScMW->view->RCenter = FPoint(gx + gw, gy + gh);
-			break;
+			case AnchorPoint::None:
+			case AnchorPoint::TopLeft:
+				m_ScMW->view->RCenter = FPoint(gx, gy);
+				break;
+			case AnchorPoint::Top:
+				m_ScMW->view->RCenter = FPoint(gx + gw / 2.0, gy);
+				break;
+			case AnchorPoint::TopRight:
+				m_ScMW->view->RCenter = FPoint(gx + gw, gy);
+				break;
+			case AnchorPoint::Left:
+				m_ScMW->view->RCenter = FPoint(gx, gy + gh / 2.0);
+				break;
+			case AnchorPoint::Center:
+				m_ScMW->view->RCenter = FPoint(gx + gw / 2.0, gy + gh / 2.0);
+				break;
+			case AnchorPoint::Right:
+				m_ScMW->view->RCenter = FPoint(gx + gw, gy + gh / 2.0);
+				break;
+			case AnchorPoint::BottomLeft:
+				m_ScMW->view->RCenter = FPoint(gx, gy + gh);
+				break;
+			case AnchorPoint::Bottom:
+				m_ScMW->view->RCenter = FPoint(gx + gw / 2.0, gy + gh);
+				break;
+			case AnchorPoint::BottomRight:
+				m_ScMW->view->RCenter = FPoint(gx + gw, gy + gh);
+				break;
 		}
 
 		xposLabel->setText( tr( "&X:" ) );
@@ -501,46 +501,46 @@ void PropertiesPalette_XYZ::handleSelectionChanged()
 		}
 
 		//CB Why can't we do this for lines?
-//		flipH->setEnabled((itemType !=-1) && (itemType != 5));
-//		flipV->setEnabled((itemType !=-1) && (itemType != 5));
+		//		flipH->setEnabled((itemType !=-1) && (itemType != 5));
+		//		flipV->setEnabled((itemType !=-1) && (itemType != 5));
 		flipH->setEnabled(itemType !=-1);
 		flipV->setEnabled(itemType !=-1);
 		switch (itemType)
 		{
-		case -1:
-			xposLabel->setText( tr( "&X:" ) );
-			yposLabel->setText( tr( "&Y:" ) );
-			widthLabel->setText( tr( "&W:" ) );
-			heightLabel->setText( tr( "&H:" ) );
-			levelLabel->setText("  ");
+			case -1:
+				xposLabel->setText( tr( "&X:" ) );
+				yposLabel->setText( tr( "&Y:" ) );
+				widthLabel->setText( tr( "&W:" ) );
+				heightLabel->setText( tr( "&H:" ) );
+				levelLabel->setText("  ");
 
-			xposSpin->showValue(0);
-			yposSpin->showValue(0);
-			widthSpin->showValue(0);
-			heightSpin->showValue(0);
-			rotationSpin->showValue(0);
-			basePointWidget->setAngle(0);
+				xposSpin->showValue(0);
+				yposSpin->showValue(0);
+				widthSpin->showValue(0);
+				heightSpin->showValue(0);
+				rotationSpin->showValue(0);
+				basePointWidget->setAngle(0);
 
-			heightSpin->setVisible(true);
-			heightLabel->setVisible(true);
+				heightSpin->setVisible(true);
+				heightLabel->setVisible(true);
 
-			setEnabled(false);
-			break;
-		case PageItem::ImageFrame:
-		case PageItem::LatexFrame:
-		case PageItem::OSGFrame:
-			if (currItem->isOSGFrame())
-			{
-				setEnabled(true);
-				rotationSpin->setEnabled(false);
-			}
-			break;
-		case PageItem::Line:
-			//basePointWidget->setEnabled(true);
-			basePointWidget->setMode(BasePointWidget::Line);
-			keepFrameWHRatioButton->setVisible(false);
-			buttonLineBasePoint->setVisible(true);
-			break;
+				setEnabled(false);
+				break;
+			case PageItem::ImageFrame:
+			case PageItem::LatexFrame:
+			case PageItem::OSGFrame:
+				if (currItem->isOSGFrame())
+				{
+					setEnabled(true);
+					rotationSpin->setEnabled(false);
+				}
+				break;
+			case PageItem::Line:
+				//basePointWidget->setEnabled(true);
+				basePointWidget->setMode(BasePointWidget::Line);
+				keepFrameWHRatioButton->setVisible(false);
+				buttonLineBasePoint->setVisible(true);
+				break;
 		}
 	}
 	if (currItem)
@@ -616,7 +616,7 @@ void PropertiesPalette_XYZ::showXY(double x, double y)
 		ma.translate(x, y);
 	m_haveItem = false;
 	ma.rotate(r);
-//	AnchorPoint bp = basePointWidget->selectedAnchor();
+	//	AnchorPoint bp = basePointWidget->selectedAnchor();
 	// #8890 : basepoint is meaningless when lines use "end points" mode
 
 	switch (basePointWidget->selectedAnchor())
@@ -654,16 +654,16 @@ void PropertiesPalette_XYZ::showXY(double x, double y)
 	if (useLineMode)
 		n = FPoint(0.0, 0.0);
 
-//	if (bp == AnchorPoint::TopLeft || useLineMode)
-//		n = FPoint(0.0, 0.0);
-//	else if (bp == AnchorPoint::TopRight)
-//		n = FPoint(b, 0.0);
-//	else if (bp == AnchorPoint::Center)
-//		n = FPoint(b / 2.0, h / 2.0);
-//	else if (bp == AnchorPoint::BottomLeft)
-//		n = FPoint(0.0, h);
-//	else if (bp == AnchorPoint::BottomRight)
-//		n = FPoint(b, h);
+	//	if (bp == AnchorPoint::TopLeft || useLineMode)
+	//		n = FPoint(0.0, 0.0);
+	//	else if (bp == AnchorPoint::TopRight)
+	//		n = FPoint(b, 0.0);
+	//	else if (bp == AnchorPoint::Center)
+	//		n = FPoint(b / 2.0, h / 2.0);
+	//	else if (bp == AnchorPoint::BottomLeft)
+	//		n = FPoint(0.0, h);
+	//	else if (bp == AnchorPoint::BottomRight)
+	//		n = FPoint(b, h);
 
 	double inX = ma.m11() * n.x() + ma.m21() * n.y() + ma.dx();
 	double inY = ma.m22() * n.y() + ma.m12() * n.x() + ma.dy();
@@ -740,22 +740,22 @@ void PropertiesPalette_XYZ::handleNewX()
 		m_doc->m_Selection->getGroupRect(&gx, &gy, &gw, &gh);
 
 		switch(basePointWidget->selectedAnchor()){
-		case AnchorPoint::None:
-		case AnchorPoint::TopLeft:
-		case AnchorPoint::Left:
-		case AnchorPoint::BottomLeft:
-			base = gx;
-			break;
-		case AnchorPoint::Top:
-		case AnchorPoint::Center:
-		case AnchorPoint::Bottom:
-			base = gx + gw / 2.0;
-			break;
-		case AnchorPoint::TopRight:
-		case AnchorPoint::Right:
-		case AnchorPoint::BottomRight:
-			base = gx + gw;
-			break;
+			case AnchorPoint::None:
+			case AnchorPoint::TopLeft:
+			case AnchorPoint::Left:
+			case AnchorPoint::BottomLeft:
+				base = gx;
+				break;
+			case AnchorPoint::Top:
+			case AnchorPoint::Center:
+			case AnchorPoint::Bottom:
+				base = gx + gw / 2.0;
+				break;
+			case AnchorPoint::TopRight:
+			case AnchorPoint::Right:
+			case AnchorPoint::BottomRight:
+				base = gx + gw;
+				break;
 		}
 
 		if (!m_userActionOn)
@@ -786,34 +786,34 @@ void PropertiesPalette_XYZ::handleNewX()
 			ma.rotate(m_item->rotation());
 
 			switch(basePointWidget->selectedAnchor()){
-			case AnchorPoint::None:
-			case AnchorPoint::TopLeft:
-				base = m_item->xPos();
-				break;
-			case AnchorPoint::Top:
-				base = ma.m11() * (m_item->width() / 2.0) + ma.m21() * 0.0 + ma.dx();
-				break;
-			case AnchorPoint::TopRight:
-				base = ma.m11() * m_item->width() +			ma.m21() * 0.0 + ma.dx();
-				break;
-			case AnchorPoint::Left:
-				base = ma.m11() * 0.0 +						ma.m21() * (m_item->height() / 2.0) + ma.dx();
-				break;
-			case AnchorPoint::Center:
-				base = ma.m11() * (m_item->width() / 2.0) + ma.m21() * (m_item->height() / 2.0) + ma.dx();
-				break;
-			case AnchorPoint::Right:
-				base = ma.m11() * m_item->width() +			ma.m21() * (m_item->height() / 2.0) + ma.dx();
-				break;
-			case AnchorPoint::BottomLeft:
-				base = ma.m11() * 0.0 +						ma.m21() * m_item->height() + ma.dx();
-				break;
-			case AnchorPoint::Bottom:
-				base = ma.m11() * (m_item->width() / 2.0) + ma.m21() * m_item->height() + ma.dx();
-				break;
-			case AnchorPoint::BottomRight:
-				base = ma.m11() * m_item->width() +			ma.m21() * m_item->height() + ma.dx();
-				break;
+				case AnchorPoint::None:
+				case AnchorPoint::TopLeft:
+					base = m_item->xPos();
+					break;
+				case AnchorPoint::Top:
+					base = ma.m11() * (m_item->width() / 2.0) + ma.m21() * 0.0 + ma.dx();
+					break;
+				case AnchorPoint::TopRight:
+					base = ma.m11() * m_item->width() +			ma.m21() * 0.0 + ma.dx();
+					break;
+				case AnchorPoint::Left:
+					base = ma.m11() * 0.0 +						ma.m21() * (m_item->height() / 2.0) + ma.dx();
+					break;
+				case AnchorPoint::Center:
+					base = ma.m11() * (m_item->width() / 2.0) + ma.m21() * (m_item->height() / 2.0) + ma.dx();
+					break;
+				case AnchorPoint::Right:
+					base = ma.m11() * m_item->width() +			ma.m21() * (m_item->height() / 2.0) + ma.dx();
+					break;
+				case AnchorPoint::BottomLeft:
+					base = ma.m11() * 0.0 +						ma.m21() * m_item->height() + ma.dx();
+					break;
+				case AnchorPoint::Bottom:
+					base = ma.m11() * (m_item->width() / 2.0) + ma.m21() * m_item->height() + ma.dx();
+					break;
+				case AnchorPoint::BottomRight:
+					base = ma.m11() * m_item->width() +			ma.m21() * m_item->height() + ma.dx();
+					break;
 			}
 
 			m_doc->moveItem(x - base, 0, m_item);
@@ -839,22 +839,22 @@ void PropertiesPalette_XYZ::handleNewY()
 		m_doc->m_Selection->getGroupRect(&gx, &gy, &gw, &gh);
 
 		switch(basePointWidget->selectedAnchor()){
-		case AnchorPoint::None:
-		case AnchorPoint::TopLeft:
-		case AnchorPoint::Top:
-		case AnchorPoint::TopRight:
-			base = gy;
-			break;
-		case AnchorPoint::Left:
-		case AnchorPoint::Center:
-		case AnchorPoint::Right:
-			base = gy + gh / 2.0;
-			break;
-		case AnchorPoint::BottomLeft:
-		case AnchorPoint::Bottom:
-		case AnchorPoint::BottomRight:
-			base = gy + gh;
-			break;
+			case AnchorPoint::None:
+			case AnchorPoint::TopLeft:
+			case AnchorPoint::Top:
+			case AnchorPoint::TopRight:
+				base = gy;
+				break;
+			case AnchorPoint::Left:
+			case AnchorPoint::Center:
+			case AnchorPoint::Right:
+				base = gy + gh / 2.0;
+				break;
+			case AnchorPoint::BottomLeft:
+			case AnchorPoint::Bottom:
+			case AnchorPoint::BottomRight:
+				base = gy + gh;
+				break;
 		}
 
 		if (!m_userActionOn)
@@ -885,34 +885,34 @@ void PropertiesPalette_XYZ::handleNewY()
 			ma.rotate(m_item->rotation());
 
 			switch(basePointWidget->selectedAnchor()){
-			case AnchorPoint::None:
-			case AnchorPoint::TopLeft:
-				base = m_item->yPos();
-				break;
-			case AnchorPoint::Top:
-				base = ma.m22() * 0.0 +							ma.m12() * (m_item->width() / 2.0) + ma.dy();
-				break;
-			case AnchorPoint::TopRight:
-				base = ma.m22() * 0.0 +							ma.m12() * m_item->width() + ma.dy();
-				break;
-			case AnchorPoint::Left:
-				base = ma.m22() * (m_item->height() / 2.0) +	ma.m12() * 0.0 + ma.dy();
-				break;
-			case AnchorPoint::Center:
-				base = ma.m22() * (m_item->height() / 2.0) +	ma.m12() * (m_item->width() / 2.0) + ma.dy();
-				break;
-			case AnchorPoint::Right:
-				base = ma.m22() * (m_item->height() / 2.0) +	ma.m12() * m_item->width() + ma.dy();
-				break;
-			case AnchorPoint::BottomLeft:
-				base = ma.m22() * m_item->height() +			ma.m12() * 0.0 + ma.dy();
-				break;
-			case AnchorPoint::Bottom:
-				base = ma.m22() * m_item->height() +			ma.m12() * (m_item->width() / 2.0) + ma.dy();
-				break;
-			case AnchorPoint::BottomRight:
-				base = ma.m22() * m_item->height() +			ma.m12() * m_item->width() + ma.dy();
-				break;
+				case AnchorPoint::None:
+				case AnchorPoint::TopLeft:
+					base = m_item->yPos();
+					break;
+				case AnchorPoint::Top:
+					base = ma.m22() * 0.0 +							ma.m12() * (m_item->width() / 2.0) + ma.dy();
+					break;
+				case AnchorPoint::TopRight:
+					base = ma.m22() * 0.0 +							ma.m12() * m_item->width() + ma.dy();
+					break;
+				case AnchorPoint::Left:
+					base = ma.m22() * (m_item->height() / 2.0) +	ma.m12() * 0.0 + ma.dy();
+					break;
+				case AnchorPoint::Center:
+					base = ma.m22() * (m_item->height() / 2.0) +	ma.m12() * (m_item->width() / 2.0) + ma.dy();
+					break;
+				case AnchorPoint::Right:
+					base = ma.m22() * (m_item->height() / 2.0) +	ma.m12() * m_item->width() + ma.dy();
+					break;
+				case AnchorPoint::BottomLeft:
+					base = ma.m22() * m_item->height() +			ma.m12() * 0.0 + ma.dy();
+					break;
+				case AnchorPoint::Bottom:
+					base = ma.m22() * m_item->height() +			ma.m12() * (m_item->width() / 2.0) + ma.dy();
+					break;
+				case AnchorPoint::BottomRight:
+					base = ma.m22() * m_item->height() +			ma.m12() * m_item->width() + ma.dy();
+					break;
 			}
 
 			m_doc->moveItem(0, y - base, m_item);
@@ -1235,43 +1235,43 @@ void PropertiesPalette_XYZ::handleBasePoint(AnchorPoint m)
 			m_doc->m_Selection->getGroupRect(&gx, &gy, &gw, &gh);
 
 			switch(m){
-			case AnchorPoint::None:
-			case AnchorPoint::TopLeft:
-				inX = gx;
-				inY = gy;
-				break;
-			case AnchorPoint::Top:
-				inX = gx + gw / 2.0;
-				inY = gy;
-				break;
-			case AnchorPoint::TopRight:
-				inX = gx+gw;
-				inY = gy;
-				break;
-			case AnchorPoint::Left:
-				inX = gx;
-				inY = gy + gh / 2.0;
-				break;
-			case AnchorPoint::Center:
-				inX = gx + gw / 2.0;
-				inY = gy + gh / 2.0;
-				break;
-			case AnchorPoint::Right:
-				inX = gx + gw;
-				inY = gy + gh / 2.0;
-				break;
-			case AnchorPoint::BottomLeft:
-				inX = gx;
-				inY = gy+gh;
-				break;
-			case AnchorPoint::Bottom:
-				inX = gx+gw / 2.0;
-				inY = gy+gh;
-				break;
-			case AnchorPoint::BottomRight:
-				inX = gx+gw;
-				inY = gy+gh;
-				break;
+				case AnchorPoint::None:
+				case AnchorPoint::TopLeft:
+					inX = gx;
+					inY = gy;
+					break;
+				case AnchorPoint::Top:
+					inX = gx + gw / 2.0;
+					inY = gy;
+					break;
+				case AnchorPoint::TopRight:
+					inX = gx+gw;
+					inY = gy;
+					break;
+				case AnchorPoint::Left:
+					inX = gx;
+					inY = gy + gh / 2.0;
+					break;
+				case AnchorPoint::Center:
+					inX = gx + gw / 2.0;
+					inY = gy + gh / 2.0;
+					break;
+				case AnchorPoint::Right:
+					inX = gx + gw;
+					inY = gy + gh / 2.0;
+					break;
+				case AnchorPoint::BottomLeft:
+					inX = gx;
+					inY = gy+gh;
+					break;
+				case AnchorPoint::Bottom:
+					inX = gx+gw / 2.0;
+					inY = gy+gh;
+					break;
+				case AnchorPoint::BottomRight:
+					inX = gx+gw;
+					inY = gy+gh;
+					break;
 			}
 
 			m_ScMW->view->RCenter = FPoint(inX, inY);
@@ -1297,34 +1297,34 @@ void PropertiesPalette_XYZ::handleBasePoint(AnchorPoint m)
 			ma.rotate(r);
 
 			switch(basePointWidget->selectedAnchor()){
-			case AnchorPoint::None:
-			case AnchorPoint::TopLeft:
-				n = FPoint(0.0, 0.0);
-				break;
-			case AnchorPoint::Top:
-				n = FPoint(b / 2.0, 0.0);
-				break;
-			case AnchorPoint::TopRight:
-				n = FPoint(b, 0.0);
-				break;
-			case AnchorPoint::Left:
-				n = FPoint(0.0, h / 2.0);
-				break;
-			case AnchorPoint::Center:
-				n = FPoint(b / 2.0, h / 2.0);
-				break;
-			case AnchorPoint::Right:
-				n = FPoint(b, h / 2.0);
-				break;
-			case AnchorPoint::BottomLeft:
-				n = FPoint(0.0, h);
-				break;
-			case AnchorPoint::Bottom:
-				n = FPoint(b / 2.0, h);
-				break;
-			case AnchorPoint::BottomRight:
-				n = FPoint(b, h);
-				break;
+				case AnchorPoint::None:
+				case AnchorPoint::TopLeft:
+					n = FPoint(0.0, 0.0);
+					break;
+				case AnchorPoint::Top:
+					n = FPoint(b / 2.0, 0.0);
+					break;
+				case AnchorPoint::TopRight:
+					n = FPoint(b, 0.0);
+					break;
+				case AnchorPoint::Left:
+					n = FPoint(0.0, h / 2.0);
+					break;
+				case AnchorPoint::Center:
+					n = FPoint(b / 2.0, h / 2.0);
+					break;
+				case AnchorPoint::Right:
+					n = FPoint(b, h / 2.0);
+					break;
+				case AnchorPoint::BottomLeft:
+					n = FPoint(0.0, h);
+					break;
+				case AnchorPoint::Bottom:
+					n = FPoint(b / 2.0, h);
+					break;
+				case AnchorPoint::BottomRight:
+					n = FPoint(b, h);
+					break;
 			}
 
 			inX = ma.m11() * n.x() + ma.m21() * n.y() + ma.dx();
