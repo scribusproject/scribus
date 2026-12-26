@@ -43,88 +43,46 @@ bool UndoStack::action(UndoState *state)
 	return needsPopping;
 }
 
+StateList::const_iterator UndoStack::findNext(const StateList& states, StateList::const_iterator start, int objectId)
+{
+	if (objectId == Um::GLOBAL_UNDO_MODE)
+		return start;
+	for (auto it = start; it != states.end(); ++it)
+	{
+		if ((*it)->involvesOnly(objectId))
+			return it;
+		if ((*it)->involves(objectId))
+			break;
+	}
+	return states.end();
+}
+
 bool UndoStack::undo(uint steps, int objectId)
 {
-	for (uint i = 0; i < steps && !m_undoActions.empty(); ++i)
+	for (uint i = 0; i < steps; ++i)
 	{
-		UndoState *tmpUndoState = nullptr;
-		if (objectId == Um::GLOBAL_UNDO_MODE)
-		{
-			tmpUndoState = m_undoActions[0];
-			m_undoActions.erase(m_undoActions.begin());
-		}
-		else
-		{
-			// object specific mode (search the correct state)
-			for (auto it = m_undoActions.begin(); it != m_undoActions.end(); ++it)
-			{
-				UndoObject *tmp = (*it)->undoObject();
-				if (tmp && tmp->getUId() == static_cast<ulong>(objectId))
-				{
-					tmpUndoState = *it;
-					m_undoActions.erase(it);
-					break;
-				}
-				if ((*it)->isTransaction())
-				{
-					TransactionState *ts = dynamic_cast<TransactionState*>(*it);
-					if(ts && ts->containsOnly(objectId))
-					{
-						tmpUndoState = *it;
-						m_undoActions.erase(it);
-						break;
-					}
-				}
-			}
-		}
-		if (tmpUndoState)
-		{
-			m_redoActions.insert(m_redoActions.begin(), tmpUndoState); // push to the redo actions
-			tmpUndoState->undo();
-		}
+		auto it = findNext(m_undoActions, m_undoActions.begin(), objectId);
+		if (it == m_undoActions.end())
+			break;
+		UndoState *tmpUndoState = *it;
+		m_undoActions.erase(it);
+		m_redoActions.insert(m_redoActions.begin(), tmpUndoState); // push to the redo actions
+		tmpUndoState->undo();
 	}
 	return true;
 }
 
 bool UndoStack::redo(uint steps, int objectId)
 {
-	for (uint i = 0; i < steps && !m_redoActions.empty(); ++i)
+	for (uint i = 0; i < steps; ++i)
 	{
-		UndoState *tmpRedoState = nullptr;
-		if (objectId == Um::GLOBAL_UNDO_MODE)
-		{
-			tmpRedoState = m_redoActions[0];
-			m_redoActions.erase(m_redoActions.begin());
-		}
-		else
-		{ // object specific mode (search the correct state)
-			StateList::iterator it;
-			for (it = m_redoActions.begin(); it != m_redoActions.end(); ++it)
-			{
-				UndoObject *tmp = (*it)->undoObject();
-				if (tmp && tmp->getUId() == static_cast<ulong>(objectId))
-				{
-					tmpRedoState = *it;
-					m_redoActions.erase(it);
-					break;
-				}
-				if((*it)->isTransaction())
-				{
-					TransactionState *ts = dynamic_cast<TransactionState*>(*it);
-					if(ts && ts->containsOnly(objectId))
-					{
-						tmpRedoState = *it;
-						m_redoActions.erase(it);
-						break;
-					}
-				}
-			}
-		}
-		if (tmpRedoState)
-		{
-			m_undoActions.insert(m_undoActions.begin(), tmpRedoState); // push to the undo actions
-			tmpRedoState->redo();
-		}
+		auto it = findNext(m_redoActions, m_redoActions.begin(), objectId);
+		if (it == m_redoActions.end())
+			break;
+		UndoState *tmpRedoState = *it;
+		m_redoActions.erase(it);
+		m_undoActions.insert(m_undoActions.begin(), tmpRedoState); // push to the undo actions
+		tmpRedoState->redo();
 	}
 	return true;
 }
@@ -187,54 +145,16 @@ void UndoStack::clear()
 	m_redoActions.clear();
 }
 
-UndoState* UndoStack::getNextUndo(int objectId)
+UndoState* UndoStack::getNextUndo(int objectId) const
 {
-	if (m_undoActions.empty())
-		return nullptr;
-
-	if (objectId == Um::GLOBAL_UNDO_MODE)
-		return m_undoActions[0];
-	
-	UndoState *state = nullptr;
-	for (auto it = m_undoActions.begin(); it != m_undoActions.end(); ++it)
-	{
-		UndoState*  tmp  = *it;
-		TransactionState *ts = dynamic_cast<TransactionState*>(tmp);
-		if ((tmp && tmp->undoObject() &&
-				tmp->undoObject()->getUId() == static_cast<ulong>(objectId)) || (ts && ts->containsOnly(objectId)))
-		{
-			state = tmp;
-			break;
-		}
-		if (ts && ts->contains(objectId))
-			break;
-	}
-	return state;
+	auto it = findNext(m_undoActions, m_undoActions.begin(), objectId);
+	return (it != m_undoActions.end()) ? *it : nullptr;
 }
 
-UndoState* UndoStack::getNextRedo(int objectId)
+UndoState* UndoStack::getNextRedo(int objectId) const
 {
-	if (m_redoActions.empty())
-		return nullptr;
-
-	if (objectId == Um::GLOBAL_UNDO_MODE)
-		return m_redoActions[0];
-	
-	UndoState *state = nullptr;
-	for (auto it = m_redoActions.begin(); it != m_redoActions.end(); ++it)
-	{
-		UndoState*  tmp  = *it;
-		TransactionState *ts = dynamic_cast<TransactionState*>(tmp);
-		if ((tmp && tmp->undoObject() &&
-				tmp->undoObject()->getUId() == static_cast<ulong>(objectId)) || (ts && ts->containsOnly(objectId)))
-		{
-			state = tmp;
-			break;
-		}
-		if (ts && ts->contains(objectId))
-			break;
-	}
-	return state;
+	auto it = findNext(m_redoActions, m_redoActions.begin(), objectId);
+	return (it != m_redoActions.end()) ? *it : nullptr;
 }
 
 UndoStack::~UndoStack()

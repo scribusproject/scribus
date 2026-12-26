@@ -2559,6 +2559,8 @@ void ScribusMainWindow::newActWin(QMdiSubWindow *w)
 	pagePalette->setView(view);
 	alignDistributePalette->setDoc(doc);
 	undoPalette->setDoc(doc);
+	if (m_objectSpecificUndo)
+		doc->selectionChanged(); // Show the actions of the selected object in this document
 	if (!doc->isLoading())
 	{
 		SwitchWin();
@@ -8611,18 +8613,10 @@ void ScribusMainWindow::setUndoMode(bool isObjectSpecific)
 {
 	m_objectSpecificUndo = isObjectSpecific;
 
-	if (!m_objectSpecificUndo && HaveDoc)
+	if (!m_objectSpecificUndo)
 		m_undoManager->showObject(Um::GLOBAL_UNDO_MODE);
 	else if (HaveDoc)
-	{
-		int docSelectionCount = doc->m_Selection->count();
-		if (docSelectionCount == 1)
-			m_undoManager->showObject(doc->m_Selection->itemAt(0)->getUId());
-		else if (docSelectionCount == 0)
-			m_undoManager->showObject(doc->currentPage()->getUId());
-		else
-			m_undoManager->showObject(Um::NO_UNDO_STACK);
-	}
+		doc->selectionChanged();
 }
 
 bool ScribusMainWindow::isObjectSpecificUndo() const

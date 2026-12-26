@@ -119,6 +119,10 @@ public:
 	virtual void setUndoObject(UndoObject *object);
 	/** @brief return the UndoObject this state belongs to */
 	virtual UndoObject* undoObject();
+	/** @brief Returns true if this state changes the UndoObject with the id <code>uid</code>, possibly among others */
+	virtual bool involves(int uid);
+	/** @brief Returns true if this state changes only the UndoObject with the id <code>uid</code> */
+	virtual bool involvesOnly(int uid);
 
 	int transactionCode { 0 };
 
@@ -476,24 +480,15 @@ public:
 	 * @return a valid UndoState pointer or 0 if transaction is empty.
 	 */
 	UndoState* last() const;
+	/** @brief Returns true if any state in this transaction, or in transactions inside it, changes the UndoObject */
+	bool involves(int uid) override;
 	/**
-	 * @brief Returns true if this transaction contains UndoObject with the id <code>uid</code>
-	 * @brief otherwise returns false.
-	 * @return true if this transaction contains UndoObject with the ide <code>uid</code>
-	 * @return otherwise returns false.
-	 */
-	bool contains(int uid) const;
-	
-	/**
-	 * @brief Tells if this transaction contains only UndoObject with ID uid
-	 * 
+	 * @brief Returns true if all states in this transaction, and in transactions inside it, change only this UndoObject
+	 *
 	 * If a transaction contains only single UndoObject it will be safe to include
 	 * it in the object specific undo.
-	 * @param uid UndoObject's id to look for
-	 * @return true if this transaction only contains actions of the UndoObject whose
-	 *         id is uid
 	 */
-	bool containsOnly(int uid) const;
+	bool involvesOnly(int uid) override;
 	/**
 	 * @brief Replace object with id uid with new UndoObject newUndoObject.
 	 * @param uid id of the object that is wanted to be replaced

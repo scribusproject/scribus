@@ -299,6 +299,9 @@ private:
 	 */
 	int m_currentUndoObjectId { -1 };
 
+	/** @brief True while states are being undone or redone, which can also change the selection */
+	bool m_restoringStates { false };
+
 	/**
 	 * @brief Stores the transactions which are currently started but not
 	 * @brief canceled or committed.
@@ -327,6 +330,15 @@ private:
 	 * that global undo is used.
 	 */
 	void setState(UndoGui* gui, int uid = -1);
+
+	/** @brief Tells the UndoGuis about undone or redone steps, once the states have been restored */
+	void updateGuisAfterRestore(int steps, int objectId, bool isUndo);
+
+private slots:
+	/** @brief Rebuilds the UndoGuis for the current stack and object */
+	void refreshGuis();
+
+private:
 
 	/**
 	 * @brief Disconnect all attached UndoGui instances from signals provided by this

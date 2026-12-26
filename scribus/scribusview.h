@@ -308,11 +308,11 @@ private slots:
 	 * @param y 
 	 */
 	void setRulerPos(int x, int y);
-	void setObjectUndoMode();
-	void setGlobalUndoMode();
 	void dragTimerTimeOut();
 
 public:
+	void setObjectUndoMode();
+	void setGlobalUndoMode();
 	void wheelEvent(QWheelEvent *ev) override;
 	void changeEvent(QEvent *e) override;
 	void nativeGestureEvent(QNativeGestureEvent *e);

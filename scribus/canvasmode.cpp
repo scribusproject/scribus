@@ -930,9 +930,9 @@ void CanvasMode::commonkeyPressEvent_Default(QKeyEvent *e)
 				cmen = new ContextMenu(*(m_doc->m_Selection), mainWindow, m_doc);
 			if (cmen)
 			{
-				mainWindow->setUndoMode(true);
+				m_view->setObjectUndoMode();
 				cmen->exec(QCursor::pos());
-				mainWindow->setUndoMode(false);
+				m_view->setGlobalUndoMode();
 			}
 			delete cmen;
 		}
@@ -1089,9 +1089,9 @@ void CanvasMode::commonkeyPressEvent_NormalNodeEdit(QKeyEvent *e)
 				cmen = new ContextMenu(*(m_doc->m_Selection), mainWindow, m_doc);
 			if (cmen)
 			{
-				mainWindow->setUndoMode(true);
+				m_view->setObjectUndoMode();
 				cmen->exec(QCursor::pos());
-				mainWindow->setUndoMode(false);
+				m_view->setGlobalUndoMode();
 			}
 			delete cmen;
 		}

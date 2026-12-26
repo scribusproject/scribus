@@ -88,6 +88,17 @@ UndoObject* UndoState::undoObject()
 	return m_undoObject;
 }
 
+bool UndoState::involves(int uid)
+{
+	const UndoObject* object = undoObject();
+	return object && (object->getUId() == static_cast<ulong>(uid));
+}
+
+bool UndoState::involvesOnly(int uid)
+{
+	return involves(uid);
+}
+
 /*** SimpleState **************************************************************/
 
 SimpleState::SimpleState(const QString& name, const QString& description, QPixmap* pixmap)
@@ -255,26 +266,24 @@ UndoState* TransactionState::last() const
 	return nullptr;
 }
 
-bool TransactionState::contains(int uid) const
+bool TransactionState::involves(int uid)
 {
-	for (size_t i = 0; i < m_states.size(); ++i)
+	for (UndoState* state : m_states)
 	{
-		UndoObject* undoObject = m_states[i]->undoObject();
-		if (undoObject && undoObject->getUId() == static_cast<uint>(uid))
+		if (state->involves(uid))
 			return true;
 	}
 	return false;
 }
 
-bool TransactionState::containsOnly(int uid) const
+bool TransactionState::involvesOnly(int uid)
 {
-	for (size_t i = 0; i < m_states.size(); ++i)
+	for (UndoState* state : m_states)
 	{
-		UndoObject* undoObject = m_states[i]->undoObject();
-		if (undoObject && undoObject->getUId() != static_cast<uint>(uid))
+		if (!state->involvesOnly(uid))
 			return false;
 	}
-	return true;
+	return !m_states.empty();
 }
 
 void TransactionState::pushBack(UndoObject *target, UndoState *state)

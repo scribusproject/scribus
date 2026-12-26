@@ -10659,6 +10659,7 @@ void ScribusDoc::connectDocSignals()
 			connect(this, SIGNAL(pagePreviewChanged()), m_ScMW, SLOT(slotPreviewCh()));
 			connect(this, SIGNAL(firstSelectedItemType(int)), m_ScMW, SLOT(HaveNewSel()));
 			connect(this->m_Selection, SIGNAL(selectionChanged()), m_ScMW, SLOT(HaveNewSel()));
+			connect(this->m_Selection, SIGNAL(selectionChanged()), this, SLOT(selectionChanged()));
 			connect(autoSaveTimer, SIGNAL(timeout()), this, SLOT(slotAutoSave()));
 		}
 	}
@@ -10674,6 +10675,7 @@ void ScribusDoc::disconnectDocSignals()
 			disconnect(this, SIGNAL(pagePreviewChanged()), m_ScMW, SLOT(slotPreviewCh()));
 			disconnect(this, SIGNAL(firstSelectedItemType(int)), m_ScMW, SLOT(HaveNewSel()));
 			disconnect(this->m_Selection, SIGNAL(selectionChanged()), m_ScMW, SLOT(HaveNewSel()));
+			disconnect(this->m_Selection, SIGNAL(selectionChanged()), this, SLOT(selectionChanged()));
 			disconnect(autoSaveTimer, SIGNAL(timeout()), this, SLOT(slotAutoSave()));
 		}
 	}
@@ -11130,7 +11132,7 @@ void ScribusDoc::selectionChanged()
 		uint docSelectionCount = m_Selection->count();
 		if (docSelectionCount == 1)
 			m_undoManager->showObject(m_Selection->itemAt(0)->getUId());
-		else if (docSelectionCount == 0)
+		else if (docSelectionCount == 0 && m_currentPage)
 			m_undoManager->showObject(m_currentPage->getUId());
 		else
 			m_undoManager->showObject(Um::NO_UNDO_STACK);
@@ -14198,6 +14200,9 @@ void ScribusDoc::setCurrentPage(ScPage *newPage)
 			// Otherwise expect problems when applying masterpages with guides
 			m_ScMW->guidePalette->setupPage(false);
 			m_ScMW->pagePalette->markPage(newPage->pageNr());
+			// Without a selection, object specific undo shows the actions of the current page
+			if (m_Selection->isEmpty())
+				selectionChanged();
 		}
 	}
 	m_constants.insert("pagewidth", newPage->width());

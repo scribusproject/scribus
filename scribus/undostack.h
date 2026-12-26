@@ -67,8 +67,8 @@ public:
 
     void clear();
 
-    UndoState* getNextUndo(int objectId);
-    UndoState* getNextRedo(int objectId);
+    UndoState* getNextUndo(int objectId) const;
+    UndoState* getNextRedo(int objectId) const;
 
 private:
     /* When an action happens it is pushed to the undoActions_ and the redoActions_
@@ -79,6 +79,11 @@ private:
 
     /* maximum amount of actions stored, 0 for no limit */
     uint m_maxSize { 0 };
+
+    /* Finds the next action to undo or redo for the object from the position start on. In the global
+     * mode that is the action at start. The search ends at a transaction which changes the object together
+     * with other objects, as that one can only be undone in the global mode. */
+    static StateList::const_iterator findNext(const StateList& states, StateList::const_iterator start, int objectId);
 
     /* returns true if an action was popped from the stack */
     /* assures that we only hold the maxSize_ number of UndoStates */

@@ -142,76 +142,51 @@ void UndoManager::setState(UndoGui* gui, int uid)
 {
 	gui->clear();
 
-	if ( m_stacks.value(m_currentDoc).size() == 0 )
+	auto stackIt = m_stacks.constFind(m_currentDoc);
+	if ((stackIt == m_stacks.constEnd()) || (uid == Um::NO_UNDO_STACK))
 		return;
 
-	auto currentStack = m_stacks.value(m_currentDoc);
-
-	StateList::iterator itstartU = currentStack.m_undoActions.begin(); // undo actions
-	StateList::iterator itendU   = currentStack.m_undoActions.end();
-
-	StateList::iterator itstartR = currentStack.m_redoActions.begin(); // redo actions
-	StateList::iterator itendR   = currentStack.m_redoActions.end();
-
-	if (uid > -1)
+	// The newest actions come first in the stack, and the oldest ones first in the gui
+	StateList undoStates;
+	const StateList& undoActions = stackIt->m_undoActions;
+	for (auto it = UndoStack::findNext(undoActions, undoActions.begin(), uid); it != undoActions.end(); it = UndoStack::findNext(undoActions, it + 1, uid))
+		undoStates.push_back(*it);
+	for (auto it = undoStates.rbegin(); it != undoStates.rend(); ++it)
 	{
-		// find the range from where actions are added when in obj. spec. mode
-		for (auto it2  = currentStack.m_undoActions.begin();
-			 it2 != currentStack.m_undoActions.end(); ++it2)
-		{
-			UndoState*  tmp  = *it2;
-			TransactionState *ts = dynamic_cast<TransactionState*>(tmp);
-			if (ts && !ts->containsOnly(uid))
-			{
-				if (it2 != currentStack.m_undoActions.begin())
-					itendU = --it2;
-				break;
-			}
-		}
-		for (auto it3  = currentStack.m_redoActions.begin();
-			 it3 != currentStack.m_redoActions.end(); ++it3)
-		{
-			UndoState*  tmp  = *it3;
-			TransactionState *ts = dynamic_cast<TransactionState*>(tmp);
-			if (ts && !ts->containsOnly(uid))
-			{
-				itendR = it3;
-				break;
-			}
-		}
+		UndoObject* target = (*it)->undoObject();
+		if (target)
+			gui->insertUndoItem(target, *it);
 	}
 
-	if (currentStack.undoItems() > 0)
+	const StateList& redoActions = stackIt->m_redoActions;
+	for (auto it = UndoStack::findNext(redoActions, redoActions.begin(), uid); it != redoActions.end(); it = UndoStack::findNext(redoActions, it + 1, uid))
 	{
-		if (itendU == currentStack.m_undoActions.end())
-			--itendU;
-		for (; itendU >= itstartU; --itendU) // insert undo actions
-		{
-			UndoState*  state  = *itendU;
-			UndoObject* target = state->undoObject();
-
-			if (target && (uid == -1 || target->getUId() == static_cast<uint>(uid)))
-				gui->insertUndoItem(target, state);
-			if (itendU == itstartU)
-				break;
-		}
+		UndoObject* target = (*it)->undoObject();
+		if (target)
+			gui->insertRedoItem(target, *it);
 	}
+}
 
-	if (currentStack.redoItems() > 0)
+void UndoManager::refreshGuis()
+{
+	for (UndoGui* gui : m_undoGuis)
+		setState(gui, m_currentUndoObjectId);
+	setTexts();
+}
+
+void UndoManager::updateGuisAfterRestore(int steps, int objectId, bool isUndo)
+{
+	if (objectId == Um::GLOBAL_UNDO_MODE && m_currentUndoObjectId == Um::GLOBAL_UNDO_MODE)
 	{
-		if (itendR > itstartR)
-			--itendR;
-		for (; itstartR <= itendR; ++itstartR) // insert redo actions
-		{
-			UndoState*  state  = *itstartR;
-			UndoObject* target = state->undoObject();
-
-			if (target && (uid == -1 || target->getUId() == static_cast<uint>(uid)))
-				gui->insertRedoItem(target, state);
-			if (itendR == itstartR)
-				break;
-		}
+		if (isUndo)
+			emit undoSignal(steps);
+		else
+			emit redoSignal(steps);
+		return;
 	}
+	// The selection, and so the object, may have changed. This can be called from a signal of the
+	// history list, so do not rebuild that list before the signal has been handled
+	QMetaObject::invokeMethod(this, "refreshGuis", Qt::QueuedConnection);
 }
 
 void UndoManager::connectGuis()
@@ -272,7 +247,7 @@ void UndoManager::switchStack(const QString& stackName)
 
 	m_stacks[m_currentDoc].setMaxSize(prefs_->getInt("historylength", 100));
 	for (size_t i = 0; i < m_undoGuis.size(); ++i)
-		setState(m_undoGuis[i]);
+		setState(m_undoGuis[i], m_currentUndoObjectId);
 
 	setTexts();
 }
@@ -316,7 +291,7 @@ void UndoManager::clearStack()
 	for (size_t i = 0; i < m_undoGuis.size(); ++i)
 	{
 		m_undoGuis[i]->clear();
-		setState(m_undoGuis[i]);
+		setState(m_undoGuis[i], m_currentUndoObjectId);
 	}
 }
 
@@ -335,8 +310,7 @@ void UndoManager::action(UndoObject* target, UndoState* state, QPixmap *targetPi
 		return;
 	}
 
-	if (!isTransactionMode() &&
-		(m_currentUndoObjectId == -1 || m_currentUndoObjectId == static_cast<long>(target->getUId())))
+	if (!isTransactionMode() && m_currentUndoObjectId == Um::GLOBAL_UNDO_MODE)
 	{
 //		qDebug() << "UndoManager: new Action" << state->getName() << "for" << currentUndoObjectId_;
 		emit newAction(target, state); // send action to the guis
@@ -354,8 +328,18 @@ void UndoManager::action(UndoObject* target, UndoState* state, QPixmap *targetPi
 	{
 //		qDebug() << "UndoManager: Action executed:" << target->getUName() << state->getName();
 		state->setUndoObject(target);
-		if (m_stacks[m_currentDoc].action(state))
-			emit popBack();
+		const bool popped = m_stacks[m_currentDoc].action(state);
+		if (m_currentUndoObjectId == Um::GLOBAL_UNDO_MODE)
+		{
+			if (popped)
+				emit popBack();
+		}
+		else if (popped || state->involves(m_currentUndoObjectId))
+		{
+			// Only some of the actions are shown, so the guis cannot work out the change themselves
+			for (UndoGui* gui : m_undoGuis)
+				setState(gui, m_currentUndoObjectId);
+		}
 	}
 	if (targetPixmap)
 		target->setUPixmap(oldIcon);
@@ -385,9 +369,12 @@ void UndoManager::undo(int steps)
 
 	emit undoRedoBegin();
 	setUndoEnabled(false);
-	m_stacks[m_currentDoc].undo(steps, m_currentUndoObjectId);
+	const int objectId = m_currentUndoObjectId;
+	m_restoringStates = true;
+	m_stacks[m_currentDoc].undo(steps, objectId);
+	m_restoringStates = false;
 	setUndoEnabled(true);
-	emit undoSignal(steps);
+	updateGuisAfterRestore(steps, objectId, true);
 	emit undoRedoDone();
 	setTexts();
 }
@@ -399,28 +386,29 @@ void UndoManager::redo(int steps)
 
 	emit undoRedoBegin();
 	setUndoEnabled(false);
-	m_stacks[m_currentDoc].redo(steps, m_currentUndoObjectId);
+	const int objectId = m_currentUndoObjectId;
+	m_restoringStates = true;
+	m_stacks[m_currentDoc].redo(steps, objectId);
+	m_restoringStates = false;
 	setUndoEnabled(true);
-	emit redoSignal(steps);
+	updateGuisAfterRestore(steps, objectId, false);
 	emit undoRedoDone();
 	setTexts();
 }
 
 bool UndoManager::hasUndoActions(int ) const
 {
-	// TODO Needs to fixed for object specific mode
 	auto currentStackIt = m_stacks.constFind(m_currentDoc);
 	if (currentStackIt != m_stacks.constEnd())
-		return (currentStackIt->undoItems() > 0);
+		return currentStackIt->getNextUndo(m_currentUndoObjectId) != nullptr;
 	return false;
 }
 
 bool UndoManager::hasRedoActions(int ) const
 {
-	// TODO Needs to be fixed for object specific mode
 	auto currentStackIt = m_stacks.constFind(m_currentDoc);
 	if (currentStackIt != m_stacks.constEnd())
-		return (currentStackIt->redoItems() > 0);
+		return currentStackIt->getNextRedo(m_currentUndoObjectId) != nullptr;
 	return false;
 }
 
@@ -428,15 +416,16 @@ void UndoManager::showObject(int uid)
 {
 	if (m_currentUndoObjectId == uid)
 		return;
+	if (m_restoringStates)
+	{
+		// The guis are updated once all states have been restored
+		m_currentUndoObjectId = uid;
+		return;
+	}
 	setUndoEnabled(false);
 	m_currentUndoObjectId = uid;
 	for (uint i = 0; i < m_undoGuis.size(); ++i)
-	{
-		if (uid == -2)
-			m_undoGuis[i]->clear();
-		else
-			setState(m_undoGuis[i], m_currentUndoObjectId);
-	}
+		setState(m_undoGuis[i], m_currentUndoObjectId);
 	setUndoEnabled(true);
 	setTexts();
 }
