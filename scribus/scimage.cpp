@@ -2523,8 +2523,8 @@ bool ScImage::loadPicture(const QString & fn, int page, const CMSettings& cmSett
 		{
 			// Input and screen profiles are the same, so the transform would be a null transform.
 			// lcms would still unpack and repack every pixel, so take the direct path below instead.
-			const bool rgbNullTransform = !isCMYK && (inputProf.productDescription() == screenProf.productDescription()) &&
-										  (pDataLoader->useRawImage() ? (inputProfFormat == Format_RGBA_8) : (inputProfFormat == Format_BGRA_8));
+			const bool rgbNullTransform = (inputProf == screenProf) &&
+			                              (inputCSpace.colorFormat() == screenCSpace.colorFormat());
 			if (cmSettings.useColorManagement() && cmSettings.doSoftProofing())
 			{
 				if (!cmSettings.noCacheTransform() && ((imgInfo.profileName == cmSettings.defaultImageRGBProfile()) || (imgInfo.profileName == cmSettings.defaultImageCMYKProfile())))
@@ -2541,20 +2541,19 @@ bool ScImage::loadPicture(const QString & fn, int page, const CMSettings& cmSett
 				}
 			}
 			else if (!rgbNullTransform && (cmSettings.softProofingAllowed() || isCMYK))
-				xform = inputCSpace.createTransform(screenCSpace, cmSettings.intent(), cmsFlags);
-			else
 			{
-				if (pDataLoader->useRawImage())
-				{
-					QImage::operator=(pDataLoader->r_image.convertToQImage(false));
-					profileName = imgInfo.profileName;
-					hasEmbeddedProfile = imgInfo.isEmbedded;
-					imgInfo = pDataLoader->imageInfoRecord();
-					imgInfo.profileName = profileName;
-					imgInfo.isEmbedded = hasEmbeddedProfile;
-					// JG : this line overwrite image profile info and should not be needed here!!!!
-					// imgInfo = pDataLoader->imageInfoRecord();
-				}
+				xform = inputCSpace.createTransform(screenCSpace, cmSettings.intent(), cmsFlags);
+			}
+			else if (pDataLoader->useRawImage())
+			{
+				QImage::operator=(pDataLoader->r_image.convertToQImage(false));
+				profileName = imgInfo.profileName;
+				hasEmbeddedProfile = imgInfo.isEmbedded;
+				imgInfo = pDataLoader->imageInfoRecord();
+				imgInfo.profileName = profileName;
+				imgInfo.isEmbedded = hasEmbeddedProfile;
+				// JG : this line overwrite image profile info and should not be needed here!!!!
+				// imgInfo = pDataLoader->imageInfoRecord();
 			}
 			outputProfColorSpace = ColorSpace_Rgb;
 			outputCSpace = screenCSpace;
