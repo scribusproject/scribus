@@ -76,6 +76,10 @@ double unitValueFromString(const QString& value)
 	{
 		dbl = lowerValue.remove("cm");
 	}
+	else if (lowerValue.indexOf("c") != -1)
+	{
+		dbl = lowerValue.remove("c");
+	}
 	else if (lowerValue.indexOf("°") != -1)
 	{
 		dbl = lowerValue.remove("°");
