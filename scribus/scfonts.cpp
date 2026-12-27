@@ -385,14 +385,18 @@ static QString decodeNameRecord(const FT_SfntName& name)
 	}
 	else if (name.platform_id == TT_PLATFORM_MICROSOFT)
 	{
-		switch (name.encoding_id) {
+		// Per https://learn.microsoft.com/en-us/typography/opentype/spec/name#windows-encoding-ids:
+		// When building a symbol font for Windows, the platform ID should be 3 and the encoding ID 
+		// should be 0. If a font has records for encoding IDs 3 (PRC), 4 (Big5) or 5 (Wansung), 
+		// the corresponding string data should be encoded using code pages 936, 950 and 949, respectively. 
+		// Otherwise, all string data for platform 3 must be encoded in UTF-16BE.
+		switch (name.encoding_id)
+		{
 		case TT_MS_ID_SYMBOL_CS:
 		case TT_MS_ID_UNICODE_CS:
+		case TT_MS_ID_SJIS:
 		case TT_MS_ID_UCS_4:
 			encoding = "UTF-16BE";
-			break;
-		case TT_MS_ID_SJIS:
-			encoding = "Shift-JIS";
 			break;
 		case TT_MS_ID_GB2312:
 			encoding = "GB18030";
@@ -423,6 +427,13 @@ static QString decodeNameRecord(const FT_SfntName& name)
 	}
 
 	QString string = codec->toUnicode(bytes);
+	for (QChar ch : string)
+	{
+		// Reject characters forbidden in XML 1.0
+		char16_t u = ch.unicode();
+		if ((u < 0x20 && u != 0x09 && u != 0x0a && u != 0x0d) || u == 0xfffe || u == 0xffff)
+			return QString();
+	}
 	return string;
 }
 
