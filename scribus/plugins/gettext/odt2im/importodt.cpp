@@ -181,8 +181,10 @@ void ODTIm::parseRawTextSpan(const QDomElement &elem, PageItem* item, const Para
 		QDomElement spEl = spn.toElement();
 		if (spn.nodeName() == "#text")
 			txt = spn.nodeValue();
-		else if (spn.nodeName() == "text:span")
+		else if (spn.nodeName() == "text:span" || spn.nodeName() == "loext:content-control")
 			parseRawTextSpan(spEl, item, tmpStyle, tmpCStyle, posC);
+		else if (spn.nodeName() == "text:a")
+			parseRawTextHyperlink(spEl, item, tmpStyle, tmpCStyle, posC);
 		else if (spn.nodeName() == "text:s")
 		{
 			if (spEl.hasAttribute("text:c"))
@@ -221,6 +223,8 @@ void ODTIm::parseRawTextHyperlink(const QDomElement &elem, PageItem* item, const
 		QDomElement spEl = spn.toElement();
 		if (spn.nodeName() == "#text")
 			txt = spn.nodeValue();
+		else if (spn.nodeName() == "text:span" || spn.nodeName() == "loext:content-control")
+			parseRawTextSpan(spEl, item, tmpStyle, tmpCStyle, posC);
 		else if (spn.nodeName() == "text:s")
 		{
 			if (spEl.hasAttribute("text:c"))
@@ -280,7 +284,7 @@ void ODTIm::parseRawTextParagraph(const QDomNode &elem, PageItem* item, const Pa
 		QDomElement spEl = spn.toElement();
 		if (spn.nodeName() == "#text")
 			txt = spn.nodeValue();
-		else if (spn.nodeName() == "text:span")
+		else if (spn.nodeName() == "text:span" || spn.nodeName() == "loext:content-control")
 			parseRawTextSpan(spEl, item, newStyle, tmpCStyle, posC);
 		else if (spn.nodeName() == "text:a")
 			parseRawTextHyperlink(spEl, item, newStyle, tmpCStyle, posC);
@@ -747,8 +751,10 @@ void ODTIm::parseTextSpan(const QDomElement &elem, PageItem* item, const Paragra
 		QDomElement spEl = spn.toElement();
 		if (spn.nodeName() == "#text")
 			txt = spn.nodeValue();
-		else if (spn.nodeName() == "text:span")
+		else if (spn.nodeName() == "text:span" || spn.nodeName() == "loext:content-control")
 			parseTextSpan(spEl, item, tmpStyle, cStyle, odtStyle, posC);
+		else if (spn.nodeName() == "text:a")
+			parseTextHyperlink(spEl, item, tmpStyle, cStyle, odtStyle, posC);
 		else if (spn.nodeName() == "text:s")
 		{
 			if (spEl.hasAttribute("text:c"))
@@ -802,6 +808,8 @@ void ODTIm::parseTextHyperlink(const QDomElement &elem, PageItem* item, const Pa
 		QDomElement spEl = spn.toElement();
 		if (spn.nodeName() == "#text")
 			txt = spn.nodeValue();
+		else if (spn.nodeName() == "text:span" || spn.nodeName() == "loext:content-control")
+			parseTextSpan(spEl, item, tmpStyle, cStyle, odtStyle, posC);
 		else if (spn.nodeName() == "text:s")
 		{
 			if (spEl.hasAttribute("text:c"))
@@ -916,7 +924,7 @@ void ODTIm::parseTextParagraph(const QDomNode &elem, PageItem* item, const Parag
 		QDomElement spEl = spn.toElement();
 		if (spn.nodeName() == "#text")
 			txt = spn.nodeValue();
-		else if (spn.nodeName() == "text:span")
+		else if (spn.nodeName() == "text:span" || spn.nodeName() == "loext:content-control")
 			parseTextSpan(spEl, item, tmpStyle, tmpCStyle, cStyle, posC);
 		else if (spn.nodeName() == "text:a")
 			parseTextHyperlink(spEl, item, tmpStyle, tmpCStyle, cStyle, posC);
