@@ -41,7 +41,6 @@ public:
 	ScImage(const QImage & image);
 	ScImage(const ScImage & image);
 	ScImage( int width, int height );
-	~ScImage();
 
 	enum RequestType
 	{
@@ -95,8 +94,8 @@ public:
 
 	// Load an image into this ScImage instance
 	// TODO: document params, split into smaller functions
-	bool loadPicture(const QString & fn, int page, const CMSettings& cmSettings, RequestType requestType, int gsRes, bool *realCMYK = 0, bool showMsg = false, double targetPreviewDpi = 0.0);
-	bool loadPicture(ScImageCacheProxy & cache, bool & fromCache, int page, const CMSettings& cmSettings, RequestType requestType, int gsRes, bool *realCMYK = 0, bool showMsg = false, double targetPreviewDpi = 0.0);
+	bool loadPicture(const QString & fn, int page, const CMSettings& cmSettings, RequestType requestType, int gsRes, bool *realCMYK = nullptr, bool showMsg = false, double targetPreviewDpi = 0.0);
+	bool loadPicture(ScImageCacheProxy & cache, bool & fromCache, int page, const CMSettings& cmSettings, RequestType requestType, int gsRes, bool *realCMYK = nullptr, bool showMsg = false, double targetPreviewDpi = 0.0);
 	bool saveCache(ScImageCacheProxy & cache);
 
 	ImageInfoRecord imgInfo;
@@ -116,15 +115,15 @@ private:
 	void contrast(int contrastValue, bool cmyk);
 	void brightness(int brightnessValue, bool cmyk);
 	void invert(bool cmyk);
-	void colorize(ScribusDoc* doc, ScColor color, int shade, bool cmyk);
-	void duotone(ScribusDoc* doc, ScColor color1, int shade1, FPointArray curve1, bool lin1, ScColor color2, int shade2, FPointArray curve2, bool lin2, bool cmyk);
-	void tritone(ScribusDoc* doc, ScColor color1, int shade1, FPointArray curve1, bool lin1, ScColor color2, int shade2, FPointArray curve2, bool lin2, ScColor color3, int shade3, const FPointArray& curve3, bool lin3, bool cmyk);
-	void quadtone(ScribusDoc* doc, ScColor color1, int shade1, FPointArray curve1, bool lin1, ScColor color2, int shade2, FPointArray curve2, bool lin2, ScColor color3, int shade3, FPointArray curve3, bool lin3, ScColor color4, int shade4, FPointArray curve4, bool lin4, bool cmyk);
+	void colorize(ScribusDoc* doc, const ScColor& color, int shade, bool cmyk);
+	void duotone(ScribusDoc* doc, const ScColor& color1, int shade1, const FPointArray& curve1, bool lin1, const ScColor& color2, int shade2, const FPointArray& curve2, bool lin2, bool cmyk);
+	void tritone(ScribusDoc* doc, const ScColor& color1, int shade1, const FPointArray& curve1, bool lin1, const ScColor& color2, int shade2, const FPointArray& curve2, bool lin2, const ScColor& color3, int shade3, const FPointArray& curve3, bool lin3, bool cmyk);
+	void quadtone(ScribusDoc* doc, const ScColor& color1, int shade1, const FPointArray& curve1, bool lin1, const ScColor& color2, int shade2, const FPointArray& curve2, bool lin2, const ScColor& color3, int shade3, const FPointArray& curve3, bool lin3, const ScColor& color4, int shade4, const FPointArray& curve4, bool lin4, bool cmyk);
 	void toGrayscale(bool cmyk);
-	void doGraduate(FPointArray curve, bool cmyk, bool linear);
+	void doGraduate(const FPointArray& curve, bool cmyk, bool linear);
 	void swapRGBA();
 	bool convolveImage(QImage *dest, const unsigned int order, const double *kernel);
-	int  getOptimalKernelWidth(double radius, double sigma);
+	int  getOptimalKernelWidth(double radius, double sigma) const;
 	void applyCurve(const QVector<int>& curveTable, bool cmyk);
 
 	void addProfileToCacheModifiers(ScImageCacheProxy & cache, const QString & prefix, const ScColorProfile & profile) const;

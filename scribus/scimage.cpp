@@ -118,10 +118,6 @@ void ScImage::initialize()
 	imgInfo.BBoxH = 0;
 }
 
-ScImage::~ScImage()
-{
-}
-
 void ScImage::applyEffect(const ScImageEffectList& effectsList, ColorList& colors, bool cmyk)
 {
 	if (effectsList.count() <= 0)
@@ -493,8 +489,8 @@ void ScImage::blur(int radius)
 			bsum += binsum;
 			asum += ainsum;
 
-			stackpointer = (stackpointer+1)%div;
-			sir = stack[(stackpointer)%div];
+			stackpointer = (stackpointer + 1) % div;
+			sir = stack[stackpointer % div];
 
 			routsum += sir[0];
 			goutsum += sir[1];
@@ -686,10 +682,10 @@ bool ScImage::convolveImage(QImage *dest, const unsigned int order, const double
 		}
 	}
 	free(normal_kernel);
-	return(true);
+	return true;
 }
 
-int ScImage::getOptimalKernelWidth(double radius, double sigma)
+int ScImage::getOptimalKernelWidth(double radius, double sigma) const
 {
 	double normalize, value;
 	long width;
@@ -783,7 +779,7 @@ void ScImage::brightness(int brightnessValue, bool cmyk)
 	applyCurve(curveTable, cmyk);
 }
 
-void ScImage::doGraduate(FPointArray curve, bool cmyk, bool linear)
+void ScImage::doGraduate(const FPointArray& curve, bool cmyk, bool linear)
 {
 	QVector<int> curveTable(256);
 	for (int x = 0 ; x < 256 ; x++)
@@ -828,7 +824,7 @@ void ScImage::applyCurve(const QVector<int>& curveTable, bool cmyk)
 	}
 }
 
-void ScImage::colorize(ScribusDoc* doc, ScColor color, int shade, bool cmyk)
+void ScImage::colorize(ScribusDoc* doc, const ScColor& color, int shade, bool cmyk)
 {
 	int h = height();
 	int w = width();
@@ -877,7 +873,7 @@ void ScImage::colorize(ScribusDoc* doc, ScColor color, int shade, bool cmyk)
 	}
 }
 
-void ScImage::duotone(ScribusDoc* doc, ScColor color1, int shade1, FPointArray curve1, bool lin1, ScColor color2, int shade2, FPointArray curve2, bool lin2, bool cmyk)
+void ScImage::duotone(ScribusDoc* doc, const ScColor& color1, int shade1, const FPointArray& curve1, bool lin1, const ScColor& color2, int shade2, const FPointArray& curve2, bool lin2, bool cmyk)
 {
 	int h = height();
 	int w = width();
@@ -919,7 +915,7 @@ void ScImage::duotone(ScribusDoc* doc, ScColor color1, int shade1, FPointArray c
 			m1n = qMin((m1 * curveTable2[(int)cb]) >> 8, 255);
 			y1n = qMin((y1 * curveTable2[(int)cb]) >> 8, 255);
 			k1n = qMin((k1 * curveTable2[(int)cb]) >> 8, 255);
-			ScColor col = ScColor(qMin(cn + c1n, 255), qMin(mn + m1n, 255), qMin(yn + y1n, 255), qMin(kn + k1n, 255));
+			ScColor col(qMin(cn + c1n, 255), qMin(mn + m1n, 255), qMin(yn + y1n, 255), qMin(kn + k1n, 255));
 			if (cmyk)
 				col.getCMYK(&cn, &mn, &yn, &kn);
 			else
@@ -933,7 +929,7 @@ void ScImage::duotone(ScribusDoc* doc, ScColor color1, int shade1, FPointArray c
 	}
 }
 
-void ScImage::tritone(ScribusDoc* doc, ScColor color1, int shade1, FPointArray curve1, bool lin1, ScColor color2, int shade2, FPointArray curve2, bool lin2, ScColor color3, int shade3, const FPointArray& curve3, bool lin3, bool cmyk)
+void ScImage::tritone(ScribusDoc* doc, const ScColor& color1, int shade1, const FPointArray& curve1, bool lin1, const ScColor& color2, int shade2, const FPointArray& curve2, bool lin2, const ScColor& color3, int shade3, const FPointArray& curve3, bool lin3, bool cmyk)
 {
 	int h = height();
 	int w = width();
@@ -987,7 +983,7 @@ void ScImage::tritone(ScribusDoc* doc, ScColor color1, int shade1, FPointArray c
 			m2n = qMin((m2 * curveTable3[(int)cb]) >> 8, 255);
 			y2n = qMin((y2 * curveTable3[(int)cb]) >> 8, 255);
 			k2n = qMin((k2 * curveTable3[(int)cb]) >> 8, 255);
-			ScColor col = ScColor(qMin(cn+c1n+c2n, 255), qMin(mn+m1n+m2n, 255), qMin(yn+y1n+y2n, 255), qMin(kn+k1n+k2n, 255));
+			ScColor col(qMin(cn+c1n+c2n, 255), qMin(mn+m1n+m2n, 255), qMin(yn+y1n+y2n, 255), qMin(kn+k1n+k2n, 255));
 			if (cmyk)
 				col.getCMYK(&cn, &mn, &yn, &kn);
 			else
@@ -1001,7 +997,7 @@ void ScImage::tritone(ScribusDoc* doc, ScColor color1, int shade1, FPointArray c
 	}
 }
 
-void ScImage::quadtone(ScribusDoc* doc, ScColor color1, int shade1, FPointArray curve1, bool lin1, ScColor color2, int shade2, FPointArray curve2, bool lin2, ScColor color3, int shade3, FPointArray curve3, bool lin3, ScColor color4, int shade4, FPointArray curve4, bool lin4, bool cmyk)
+void ScImage::quadtone(ScribusDoc* doc, const ScColor& color1, int shade1, const FPointArray& curve1, bool lin1, const ScColor& color2, int shade2, const FPointArray& curve2, bool lin2, const ScColor& color3, int shade3, const FPointArray& curve3, bool lin3, const ScColor& color4, int shade4, const FPointArray& curve4, bool lin4, bool cmyk)
 {
 	int h = height();
 	int w = width();
@@ -1067,7 +1063,7 @@ void ScImage::quadtone(ScribusDoc* doc, ScColor color1, int shade1, FPointArray 
 			m3n = qMin((m3 * curveTable4[(int)cb]) >> 8, 255);
 			y3n = qMin((y3 * curveTable4[(int)cb]) >> 8, 255);
 			k3n = qMin((k3 * curveTable4[(int)cb]) >> 8, 255);
-			ScColor col = ScColor(qMin(cn+c1n+c2n+c3n, 255), qMin(mn+m1n+m2n+m3n, 255), qMin(yn+y1n+y2n+y3n, 255), qMin(kn+k1n+k2n+k3n, 255));
+			ScColor col(qMin(cn+c1n+c2n+c3n, 255), qMin(mn+m1n+m2n+m3n, 255), qMin(yn+y1n+y2n+y3n, 255), qMin(kn+k1n+k2n+k3n, 255));
 			if (cmyk)
 				col.getCMYK(&cn, &mn, &yn, &kn);
 			else
@@ -1247,7 +1243,7 @@ QByteArray ScImage::ImageToArray() const
 		return imgArray;
 	for (int yi = 0; yi < h; ++yi)
 	{
-		rgb = (QRgb*) this->constScanLine(yi);
+		rgb = (const QRgb*) this->constScanLine(yi);
 		for (int xi = 0; xi < w; ++xi)
 		{
 			u = qRed(*rgb);
@@ -1518,7 +1514,7 @@ bool ScImage::writePSImageToFilter(ScStreamFilter* filter, const QByteArray& mas
 	buffer.resize(bufferSize + 16);
 	if (buffer.isNull()) // Check for memory allocation failure
 		return false;
-	unsigned char* maskData = (unsigned char*) mask.constData();
+	auto* maskData = (const unsigned char*) mask.constData();
 	for (int yi = 0; yi < h; ++yi)
 	{
 		s = (const QRgb*) constScanLine(yi);
@@ -2103,7 +2099,7 @@ bool ScImage::getAlpha(const QString& fn, int page, QByteArray& alpha, bool PDF,
 		if (pdf14)
 		{
 			alpha.resize(hm * wm);
-			if (alpha.size() > 0) //
+			if (!alpha.isEmpty()) //
 			{
 				for (int yi = 0; yi < hm; ++yi)
 				{
@@ -2129,7 +2125,7 @@ bool ScImage::getAlpha(const QString& fn, int page, QByteArray& alpha, bool PDF,
 			if ((wm % 8) != 0)
 				w2++;
 			alpha.resize(hm * w2);
-			if (alpha.size() > 0)
+			if (!alpha.isEmpty())
 			{
 				for (int yi = 0; yi < hm; ++yi)
 				{
@@ -2425,7 +2421,7 @@ bool ScImage::loadPicture(const QString & fn, int page, const CMSettings& cmSett
 	QByteArray embeddedProfile = pDataLoader->embeddedProfile();
 	if (cmSettings.useColorManagement())
 	{
-		if ((embeddedProfile.size() > 0 ) && (cmSettings.useEmbeddedProfile()))
+		if (!embeddedProfile.isEmpty() && cmSettings.useEmbeddedProfile())
 		{
 			inputProf = cmSettings.doc()->colorEngine.openProfileFromMem(embeddedProfile);
 		//	inputProfIsEmbedded = true;
@@ -2468,7 +2464,7 @@ bool ScImage::loadPicture(const QString & fn, int page, const CMSettings& cmSett
 			}
 		}
 	}
-	else if ((cmSettings.useColorManagement() && embeddedProfile.size() > 0) && (cmSettings.useEmbeddedProfile()))
+	else if (cmSettings.useColorManagement() && !embeddedProfile.isEmpty() && cmSettings.useEmbeddedProfile())
 	{
 		inputProf = cmSettings.doc()->colorEngine.openProfileFromMem(embeddedProfile);
 	//	inputProfIsEmbedded = true;
