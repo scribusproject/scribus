@@ -110,6 +110,9 @@ public:
 	/// Indicate that the destination frame also sends an outgoing link (is mid-chain).
 	void setDestinationIsAlsoExit(bool b) { m_dstIsAlsoExit = b; }
 
+	/// Offset applied to selected frames while the canvas renders a live move preview.
+	void setSelectedItemsOffset(const FPoint& offset) { m_selectedItemsOffset = offset; }
+
 	/// Compute frame geometries, pick edges, and build the route waypoints.
 	void route();
 
@@ -126,6 +129,7 @@ private:
 	PageItem* m_srcItem { nullptr };  ///< Source frame
 	PageItem* m_dstItem { nullptr };  ///< Destination frame
 	double m_scale {0.0};             ///< Canvas zoom factor
+	FPoint m_selectedItemsOffset;       ///< Temporary document-space translation for selected frames
 
 	/// True if source frame also receives a link (from prevInChain)
 	bool m_srcIsAlsoEntry = false;

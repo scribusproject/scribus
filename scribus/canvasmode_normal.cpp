@@ -14,6 +14,8 @@
 ***************************************************************************/
 
 
+#include <cmath>
+
 #include <QApplication>
 #include <QButtonGroup>
 #include <QCheckBox>
@@ -70,10 +72,192 @@ inline bool CanvasMode_Normal::GetItem(PageItem** pi)
 	return (*pi) != nullptr;
 }
 
+void CanvasMode_Normal::NearestSnap::useIfNearer(double point, double snapPosition, int snapPage)
+{
+	const double snapDistance = qAbs(snapPosition - point);
+	if (snapDistance < distance)
+	{
+		distance = snapDistance;
+		offset = snapPosition - point;
+		position = snapPosition;
+		page = snapPage;
+	}
+}
+
+void CanvasMode_Normal::NearestSnap::checkPosition(double snapPosition, int snapPage)
+{
+	useIfNearer(start, snapPosition, snapPage);
+	useIfNearer(center, snapPosition, snapPage);
+	useIfNearer(end, snapPosition, snapPage);
+}
+
+bool CanvasMode_Normal::canPreviewMove() const
+{
+	// Nested items move in group coordinates. Welds can move unselected items.
+	for (int i = 0; i < m_doc->m_Selection->count(); ++i)
+	{
+		const PageItem* item = m_doc->m_Selection->itemAt(i);
+		if (item->isGroupChild() || item->isWelded() || item->locked())
+			return false;
+	}
+	return true;
+}
+
+bool CanvasMode_Normal::previewExceedsBounds() const
+{
+	for (int i = 0; i < m_doc->m_Selection->count(); ++i)
+	{
+		const PageItem* item = m_doc->m_Selection->itemAt(i);
+		if (item->hasSoftShadow() || item->isGroup() || item->isTable() || (item->startArrowIndex() != 0) || (item->endArrowIndex() != 0))
+			return true;
+	}
+	return false;
+}
+
+void CanvasMode_Normal::findNearestSnap(NearestSnap& x, NearestSnap& y, const QRectF& anchors, int pageIndex) const
+{
+	if (pageIndex >= 0 && (m_doc->SnapGuides || m_doc->SnapItems))
+	{
+		const ScPage* page = m_doc->Pages->at(pageIndex);
+		const double left = page->xOffset();
+		const double top = page->yOffset();
+		const double right = left + page->width();
+		const double bottom = top + page->height();
+		if (m_doc->SnapGuides)
+		{
+			for (auto type : { GuideManagerCore::Standard, GuideManagerCore::Auto })
+			{
+				for (double guide : page->guides.verticals(type))
+					x.checkPosition(left + guide, pageIndex);
+				for (double guide : page->guides.horizontals(type))
+					y.checkPosition(top + guide, pageIndex);
+			}
+		}
+		if (m_doc->SnapItems)
+		{
+			// Only siblings can be targets. Avoid flattening every group for each anchor.
+			const PageItem* item = m_doc->m_Selection->itemAt(0);
+			const auto& siblings = item->Parent ? item->Parent->groupItemList : *m_doc->Items;
+			for (PageItem* other : siblings)
+			{
+				if (other->OwnPage != pageIndex || other->isSelected())
+					continue;
+				const QRectF rect = other->getVisualBoundingRect();
+				x.checkPosition(rect.left(), pageIndex);
+				x.checkPosition(rect.center().x(), pageIndex);
+				x.checkPosition(rect.right(), pageIndex);
+				y.checkPosition(rect.top(), pageIndex);
+				y.checkPosition(rect.center().y(), pageIndex);
+				y.checkPosition(rect.bottom(), pageIndex);
+			}
+		}
+		MarginStruct bleed;
+		m_doc->getBleeds(page, bleed);
+		for (double target : { left, right, (left + right) / 2, left + page->Margins.left(),
+			right - page->Margins.right(), left - bleed.left(), right + bleed.right() })
+			x.checkPosition(target, pageIndex);
+		for (double target : { top, bottom, (top + bottom) / 2, top + page->Margins.top(),
+			bottom - page->Margins.bottom(), top - bleed.top(), bottom + bleed.bottom() })
+			y.checkPosition(target, pageIndex);
+	}
+
+	if (m_doc->SnapGrid)
+	{
+		for (const QPointF& point : { anchors.topLeft(), anchors.center(), anchors.bottomRight() })
+		{
+			if (m_doc->OnPage(point.x(), point.y()) < 0)
+				continue;
+			const FPoint grid = m_doc->ApplyGridF(FPoint(point.x(), point.y()));
+			x.useIfNearer(point.x(), grid.x(), -1);
+			y.useIfNearer(point.y(), grid.y(), -1);
+		}
+	}
+}
+
+void CanvasMode_Normal::updateMovePreview(const QRectF& bounds, bool feedbackChanged)
+{
+	if (!canPreviewMove())
+	{
+		m_canvas->clearMovePreview();
+		m_canvas->update();
+		return;
+	}
+
+	const QPointF oldOffset = m_canvas->m_movePreviewOffset.value_or(QPointF());
+	const QPointF newOffset(m_objectDeltaPos.x(), m_objectDeltaPos.y());
+	m_canvas->m_movePreviewOffset = newOffset;
+	m_canvas->setForcedRedraw(true);
+	// Links, snap lines, shadows and arrows can extend beyond both selection rectangles.
+	if (feedbackChanged || previewExceedsBounds() || m_doc->guidesPrefs().linkShown || m_canvas->m_viewMode.drawFramelinksWithContents)
+		m_canvas->update();
+	else
+	{
+		const QRectF dirty = bounds.translated(oldOffset).united(bounds.translated(newOffset));
+		constexpr int pad = 8;
+		m_canvas->update(m_canvas->canvasToLocal(dirty).adjusted(-pad, -pad, pad, pad));
+	}
+}
+
+void CanvasMode_Normal::updateMovement(const FPoint& mouse, const QPointF& globalPos, Qt::KeyboardModifiers modifiers)
+{
+	double dx = mouse.x() - m_mousePressPoint.x();
+	double dy = mouse.y() - m_mousePressPoint.y();
+	const bool constrain = (modifiers & Qt::ControlModifier) &&
+		(m_doc->m_Selection->isMultipleSelection() || !(modifiers & (Qt::ShiftModifier | Qt::AltModifier)));
+	const bool lockX = constrain && std::abs(dx) < std::abs(dy);
+	const bool lockY = constrain && !lockX;
+	if (lockX)
+		dx = 0.0;
+	if (lockY)
+		dy = 0.0;
+
+	double gx, gy, gw, gh;
+	m_doc->m_Selection->getVisualGroupRect(&gx, &gy, &gw, &gh);
+	const QRectF bounds(gx, gy, gw, gh);
+	QRectF anchors = bounds;
+	PageItem* item = m_doc->m_Selection->itemAt(0);
+	if (item->isLine() && !m_doc->m_Selection->isMultipleSelection())
+		anchors = QRectF(item->asLine()->startPoint(), item->asLine()->endPoint()).normalized();
+	anchors.translate(dx, dy);
+
+	// Returning to the press point must not pull an unsnapped item off its origin.
+	const bool atOrigin = qFuzzyIsNull(dx) && qFuzzyIsNull(dy);
+	const double radius = m_doc->guidesPrefs().guideRad / m_canvas->scale();
+	NearestSnap x { anchors.left(), anchors.center().x(), anchors.right(), lockX ? 0.0 : radius };
+	NearestSnap y { anchors.top(), anchors.center().y(), anchors.bottom(), lockY ? 0.0 : radius };
+	int pageIndex = m_doc->OnPage(mouse.x(), mouse.y());
+	if (pageIndex < 0)
+		pageIndex = m_doc->OnPage(x.center, y.center);
+	if (!atOrigin)
+		findNearestSnap(x, y, anchors, pageIndex);
+
+	const bool feedbackChanged = m_xSnap.page != x.page || m_ySnap.page != y.page
+		|| (x.page >= 0 && m_xSnap.position != x.position)
+		|| (y.page >= 0 && m_ySnap.position != y.position);
+	m_xSnap = { x.position, x.page };
+	m_ySnap = { y.position, y.page };
+	m_objectDeltaPos.setXY(dx + x.offset, dy + y.offset);
+
+	updateMovePreview(bounds, feedbackChanged);
+
+	// Follow the pointer, not the selection. Scrolling also moves the document under the pointer, so
+	// with a selection which is partly out of view every mouse move would push it further away.
+	const QPoint pointer = m_canvas->canvasToLocal(mouse);
+	m_view->ensureVisible(pointer.x(), pointer.y(), 20, 20);
+	m_doc->m_Selection->getGroupRect(&gx, &gy, &gw, &gh);
+	m_canvas->displayCorrectedXYHUD(globalPos, gx + m_objectDeltaPos.x(), gy + m_objectDeltaPos.y());
+}
+
 void CanvasMode_Normal::drawControls(QPainter* p)
 {
 	// qDebug() << Q_FUNC_INFO;
-	if (m_canvas->m_viewMode.operItemMoving)
+	if (m_canvas->m_movePreviewOffset)
+	{
+		p->save();
+		drawSelection(p, false, *m_canvas->m_movePreviewOffset);
+		p->restore();
+	}
+	else if (m_canvas->m_viewMode.operItemMoving)
 		drawOutline(p, m_objectDeltaPos.x(), m_objectDeltaPos.y());
 	else
 		drawSelection(p, !m_doc->drawAsPreview);
@@ -97,6 +281,7 @@ void CanvasMode_Normal::activate(bool fromGesture)
 	// qDebug() << Q_FUNC_INFO << fromGesture;
 	CanvasMode::activate(fromGesture);
 
+	clearSnapFeedback();
 	m_canvas->m_viewMode.m_MouseButtonPressed = false;
 	m_canvas->resetRenderMode();
 	m_doc->DragP = false;
@@ -121,6 +306,8 @@ void CanvasMode_Normal::activate(bool fromGesture)
 void CanvasMode_Normal::deactivate(bool forGesture)
 {
 	// qDebug() << Q_FUNC_INFO << forGesture;
+	m_canvas->clearMovePreview();
+	clearSnapFeedback();
 	m_view->setRedrawMarkerShown(false);
 	CanvasMode::deactivate(forGesture);
 }
@@ -297,7 +484,6 @@ void CanvasMode_Normal::mouseMoveEvent(QMouseEvent *m)
 	bool wasLastPostOverGuide = m_lastPosWasOverGuide;
 	m_lastPosWasOverGuide = false;
 	PageItem *currItem = nullptr;
-	bool erf = false;
 	m->accept();
 //	qDebug() << "legacy mode move:" << m->x() << m->y() << m_canvas->globalToCanvas(m->globalPosition()).x() << m_canvas->globalToCanvas(m->globalPosition()).y();
 //	emit MousePos(m->x()/m_canvas->scale(),// + m_doc->minCanvasCoordinate.x(),
@@ -540,209 +726,23 @@ void CanvasMode_Normal::mouseMoveEvent(QMouseEvent *m)
 					m_view->setCursor(Qt::ClosedHandCursor);
 				else
 					m_view->setCursor(QCursor(Qt::ArrowCursor));
-				erf = false;
-				double dX = newX - m_mousePressPoint.x(), dY = newY - m_mousePressPoint.y();
-				if (!m_doc->m_Selection->isMultipleSelection())
+				const auto modifiers = m->modifiers();
+				m_movingImage = !m_doc->m_Selection->isMultipleSelection() && currItem->isImageFrame()
+					&& (modifiers & Qt::ControlModifier) && (modifiers & Qt::AltModifier);
+				if (m_movingImage)
 				{
-					erf = true;
-					currItem = m_doc->m_Selection->itemAt(0);
-					//Control Alt drag image in frame without being in edit mode
-					if ((currItem->isImageFrame()) && (m->modifiers() & Qt::ControlModifier) && (m->modifiers() & Qt::AltModifier))
-					{
-						QTransform mm1 = currItem->getTransform();
-						QTransform mm2 = mm1.inverted();
-						QPointF rota = mm2.map(QPointF(newX, newY)) - mm2.map(QPointF(m_mouseSavedPoint.x(), m_mouseSavedPoint.y()));
-						currItem->moveImageInFrame(rota.x() / currItem->imageXScale(), rota.y() / currItem->imageYScale());
-						currItem->update();
-						m_mouseSavedPoint.setXY(newX, newY);
-					}
-					else
-					{
-						//Dragging orthogonally - Ctrl Drag
-						if ((m->modifiers() & Qt::ControlModifier) && !(m->modifiers() & Qt::ShiftModifier) && !(m->modifiers() & Qt::AltModifier))
-						{
-							if (fabs(dX) > fabs(dY))
-								dY = 0;
-							else if (fabs(dY) > fabs(dX))
-								dX = 0;
-							erf = false;
-						}
-						double gx, gy, gh, gw;
-						m_objectDeltaPos.setXY(dX, dY);
-					//	m_doc->m_Selection->getGroupRect(&gx, &gy, &gw, &gh);
-						m_doc->m_Selection->getVisualGroupRect(&gx, &gy, &gw, &gh);
-						// #10677 : temporary hack : we need to introduce the
-						// concept of item snapping points to handle better
-						// the various types of items
-						if (currItem->isLine())
-						{
-							QPointF startPoint = currItem->asLine()->startPoint();
-							QPointF endPoint   = currItem->asLine()->endPoint();
-							gx = qMin(startPoint.x(), endPoint.x());
-							gy = qMin(startPoint.y(), endPoint.y());
-							gw = fabs(startPoint.x() - endPoint.x());
-							gh = fabs(startPoint.y() - endPoint.y());
-						}
-						if (m_doc->SnapGuides)
-						{
-							double nx = gx + m_objectDeltaPos.x();
-							double ny = gy + m_objectDeltaPos.y();
-							double nxo = nx, nyo = ny;
-							m_doc->ApplyGuides(&nx, &ny);
-							m_objectDeltaPos += FPoint(nx - nxo, ny - nyo);
-							nx = nxo = gx + gw + m_objectDeltaPos.x();
-							ny = nyo = gy + gh + m_objectDeltaPos.y();
-							m_doc->ApplyGuides(&nx, &ny);
-							m_objectDeltaPos += FPoint(nx - nxo, ny - nyo);
-							if (false)
-							{
-								nx = nxo = gx + gw / 2 + m_objectDeltaPos.x();
-								ny = nyo = gy + gh / 2 + m_objectDeltaPos.y();
-								m_doc->ApplyGuides(&nx, &ny);
-								m_objectDeltaPos += FPoint(nx - nxo, ny - nyo);
-							}
-						}
-						if (m_doc->SnapItems)
-						{
-							xSnap = 0;
-							ySnap = 0;
-							double snapWidth[] = { 0, gw, gw / 2 };
-							double snapHeight[] = { 0, gh, gh / 2 };
-							if (m_objectDeltaPos.x() < 0)
-								std::swap(snapWidth[0], snapWidth[2]);
-							if (m_objectDeltaPos.y() < 0)
-								std::swap(snapHeight[0], snapHeight[2]);
-							double nx,ny,nyo,nxo;
-							for (int i = 0; i < 3; i++)
-							{
-								nx = gx + snapWidth[i] + m_objectDeltaPos.x();
-								ny = gy + snapHeight[i] + m_objectDeltaPos.y();
-								nxo = nx, nyo = ny;
-								m_doc->ApplyGuides(&nx, &ny,true);
-								m_objectDeltaPos += FPoint(nx - nxo, ny - nyo);
-								if (ny != nyo)
-									ySnap = ny;
-								if (nx != nxo)
-									xSnap = nx;
-							}
-						}
-						if (m_doc->SnapGrid)
-						{
-							double gx, gy, gh, gw, gxo, gyo;
-							m_doc->m_Selection->getVisualGroupRect(&gx, &gy, &gw, &gh);
-							gx += m_objectDeltaPos.x();
-							gy += m_objectDeltaPos.y();
-							gxo = gx;
-							gyo = gy;
-							QRectF nr  = m_doc->ApplyGridF(QRectF(gx, gy, gw, gh));
-							gx = nr.x();
-							gy = nr.y();
-							if ((fabs(gx - gxo) < (m_doc->guidesPrefs().guideRad) / m_canvas->scale()) && (fabs(gy - gyo) < (m_doc->guidesPrefs().guideRad) / m_canvas->scale()))
-								m_objectDeltaPos += FPoint(gx - gxo, gy - gyo);
-						}
-					}
+					m_canvas->clearMovePreview();
+					clearSnapFeedback();
+					m_objectDeltaPos.setXY(0.0, 0.0);
+					const QTransform inverse = currItem->getTransform().inverted();
+					const QPointF delta = inverse.map(QPointF(newX, newY)) - inverse.map(QPointF(m_mouseSavedPoint.x(), m_mouseSavedPoint.y()));
+					currItem->moveImageInFrame(delta.x() / currItem->imageXScale(), delta.y() / currItem->imageYScale());
+					currItem->update();
+					m_mouseSavedPoint.setXY(newX, newY);
+					m_canvas->update();
 				}
 				else
-				{
-					double gx, gy, gh, gw;
-					m_doc->m_Selection->getVisualGroupRect(&gx, &gy, &gw, &gh);
-					double dX = newX - m_mousePressPoint.x(), dY = newY - m_mousePressPoint.y();
-					erf = true;
-					if (m->modifiers() & Qt::ControlModifier)
-					{
-						if (fabs(dX) > fabs(dY))
-							dY = 0;
-						else if (fabs(dY) > fabs(dX))
-							dX = 0;
-						erf = false;
-					}
-					m_objectDeltaPos.setXY(dX, dY);
-					if (m_doc->SnapGuides)
-					{
-						double nx = gx + m_objectDeltaPos.x();
-						double ny = gy + m_objectDeltaPos.y();
-						double nxo = nx, nyo = ny;
-						m_doc->ApplyGuides(&nx, &ny);
-						m_objectDeltaPos += FPoint(nx - nxo, ny - nyo);
-						nx = nxo = gx + gw + m_objectDeltaPos.x();
-						ny = nyo = gy + gh + m_objectDeltaPos.y();
-						m_doc->ApplyGuides(&nx, &ny);
-						m_objectDeltaPos += FPoint(nx-nxo, ny-nyo);
-						if (false)
-						{
-							nx = nxo = gx + gw/2 + m_objectDeltaPos.x();
-							ny = nyo = gy + gh/2 + m_objectDeltaPos.y();
-							m_doc->ApplyGuides(&nx, &ny);
-							m_objectDeltaPos += FPoint(nx-nxo, ny-nyo);
-						}
-					}
-					if (m_doc->SnapItems)
-					{
-						xSnap = 0;
-						ySnap = 0;
-						double snapWidth[] = { 0, gw, gw / 2 };
-						double snapHeight[] = { 0, gh, gh / 2 };
-						if (m_objectDeltaPos.x() <0 )
-							std::swap(snapWidth[0], snapWidth[2]);
-						if (m_objectDeltaPos.y() < 0)
-							std::swap(snapHeight[0], snapHeight[2]);
-						double nx,ny,nyo,nxo;
-						for (int i = 0; i < 3; i++)
-						{
-							nx = gx + snapWidth[i] + m_objectDeltaPos.x();
-							ny = gy + snapHeight[i] + m_objectDeltaPos.y();
-							nxo = nx, nyo = ny;
-							m_doc->ApplyGuides(&nx, &ny,true);
-							m_objectDeltaPos += FPoint(nx - nxo, ny - nyo);
-							if (ny != nyo)
-								ySnap = ny;
-							if (nx != nxo)
-								xSnap = nx;
-						}
-					}
-					if (m_doc->SnapGrid)
-					{
-						double gx, gy, gh, gw, gxo, gyo;
-						m_doc->m_Selection->getVisualGroupRect(&gx, &gy, &gw, &gh);
-						gx += m_objectDeltaPos.x();
-						gy += m_objectDeltaPos.y();
-						gxo = gx;
-						gyo = gy;
-						QRectF nr = m_doc->ApplyGridF(QRectF(gx, gy, gw, gh));
-						gx = nr.x();
-						gy = nr.y();
-						if ((fabs(gx - gxo) < (m_doc->guidesPrefs().guideRad) / m_canvas->scale()) && (fabs(gy - gyo) < (m_doc->guidesPrefs().guideRad) / m_canvas->scale()))
-							m_objectDeltaPos += FPoint(gx - gxo, gy - gyo);
-					}
-				}
-				if (erf)
-				{
-					m_mouseCurrentPoint.setXY(newX, newY);
-				}
-
-				{
-					double gx, gy, gh, gw;
-					m_doc->m_Selection->getVisualGroupRect(&gx, &gy, &gw, &gh);
-					m_doc->adjustCanvas(FPoint(gx,gy), FPoint(gx + gw, gy + gh));
-					QPoint selectionCenter = m_canvas->canvasToLocal(QPointF(gx + gw / 2, gy + gh / 2));
-					QPoint localMousePos = m_canvas->canvasToLocal(mousePointDoc);
-					int localwidth = static_cast<int>(gw * m_canvas->scale());
-					int localheight = static_cast<int>(gh * m_canvas->scale());
-					if (localwidth > 200)
-					{
-						localwidth = 0;
-						selectionCenter.setX(localMousePos.x());
-					}
-					if (localheight > 200)
-					{
-						localheight = 0;
-						selectionCenter.setY(localMousePos.y());
-					}
-					m_view->ensureVisible(selectionCenter.x(), selectionCenter.y(), localwidth / 2 + 20, localheight / 2 + 20);
-					m_canvas->repaint();
-					m_doc->m_Selection->getGroupRect(&gx, &gy, &gw, &gh);
-					m_canvas->displayCorrectedXYHUD(m->globalPosition(), gx + m_objectDeltaPos.x(), gy + m_objectDeltaPos.y());
-				}
+					updateMovement(mousePointDoc, m->globalPosition(), modifiers);
 			}
 		}
 
@@ -839,7 +839,11 @@ void CanvasMode_Normal::mousePressEvent(QMouseEvent *m)
 	const FPoint mousePointDoc = m_canvas->globalToCanvasF(m->globalPosition());
 	PageItem *currItem;
 
-	m_objectDeltaPos  = FPoint(0, 0);
+	m_objectDeltaPos = FPoint(0, 0);
+	m_movingImage = false;
+	m_moveCancelled = false;
+	m_canvas->clearMovePreview();
+	clearSnapFeedback();
 	m_mousePressPoint = m_mouseCurrentPoint = mousePointDoc;
 	m_mouseSavedPoint = mousePointDoc;
 	m_canvas->m_viewMode.m_MouseButtonPressed = true;
@@ -1012,6 +1016,18 @@ void CanvasMode_Normal::mouseReleaseEvent(QMouseEvent *m)
 	PageItem *currItem { nullptr };
 	m_canvas->m_viewMode.m_MouseButtonPressed = false;
 	m_canvas->resetRenderMode();
+	if (m_moveCancelled && m->button() == Qt::LeftButton)
+	{
+		m_moveCancelled = false;
+		m->accept();
+		return;
+	}
+	m_canvas->clearMovePreview();
+	if (m_canvas->m_viewMode.operItemMoving)
+	{
+		clearSnapFeedback();
+		m_canvas->update();
+	}
 	m->accept();
 	m_view->setRedrawMarkerShown(false);
 //	m_view->stopDragTimer();
@@ -1037,7 +1053,7 @@ void CanvasMode_Normal::mouseReleaseEvent(QMouseEvent *m)
 	//<<#10116: Click on overflow icon to get into link frame mode
 	PageItem* clickedItem = nullptr;
 	clickedItem = m_canvas->itemUnderCursor(m->globalPosition(), clickedItem, m->modifiers());
-	if (clickedItem && clickedItem->isTextFrame() && (!clickedItem->isAnnotation()) && (!m_doc->drawAsPreview))
+	if (!m_canvas->m_viewMode.operItemMoving && clickedItem && clickedItem->isTextFrame() && (!clickedItem->isAnnotation()) && (!m_doc->drawAsPreview))
 	{
 		if (clickedItem->frameOverflows())
 		{
@@ -1063,7 +1079,8 @@ void CanvasMode_Normal::mouseReleaseEvent(QMouseEvent *m)
 			if (currItem->isLine())
 				m_view->updateContents();
 		}
-		if (m_canvas->m_viewMode.operItemMoving)
+		const bool moved = !qFuzzyIsNull(m_objectDeltaPos.x()) || !qFuzzyIsNull(m_objectDeltaPos.y());
+		if (m_canvas->m_viewMode.operItemMoving && (m_movingImage || moved))
 		{
 			// we want to invalidate all frames under the moved frame
 			// hm, I will try to be more explicit :) - pm
@@ -1087,49 +1104,12 @@ void CanvasMode_Normal::mouseReleaseEvent(QMouseEvent *m)
 			if (m_doc->m_Selection->isMultipleSelection())
 			{
 				m_doc->moveGroup(m_objectDeltaPos.x(), m_objectDeltaPos.y());
-				// double gx, gy, gh, gw;
-				// m_doc->m_Selection->getVisualGroupRect(&gx, &gy, &gw, &gh);
-				// double nx = gx;
-				// double ny = gy;
-				// if (!m_doc->ApplyGuides(&nx, &ny) && !m_doc->ApplyGuides(&nx, &ny,true))
-				// {
-				// 	QRectF nr  = m_doc->ApplyGridF(QRectF(gx, gy, gw, gh));
-				// 	nx = nr.x();
-				// 	ny = nr.y();
-				// }
-				// m_doc->moveGroup(nx - gx, ny - gy);
-				// m_doc->m_Selection->getVisualGroupRect(&gx, &gy, &gw, &gh);
-				// nx = gx + gw;
-				// ny = gy + gh;
-				// if (m_doc->ApplyGuides(&nx, &ny) && !m_doc->ApplyGuides(&nx, &ny,true))
-				// 	m_doc->moveGroup(nx - (gx + gw), ny - (gy + gh));
 				m_doc->m_Selection->setGroupRect();
 			}
 			else
 			{
 				currItem = m_doc->m_Selection->itemAt(0);
 				m_doc->moveItem(m_objectDeltaPos.x(), m_objectDeltaPos.y(), currItem);
-				// if (m_doc->SnapGrid)
-				// {
-				// 	double nx = currItem->xPos();
-				// 	double ny = currItem->yPos();
-				// 	if (!m_doc->ApplyGuides(&nx, &ny) && !m_doc->ApplyGuides(&nx, &ny,true))
-				// 	{
-				// 		double gx, gy, gh, gw, gxo, gyo;
-				// 		m_doc->m_Selection->getVisualGroupRect(&gx, &gy, &gw, &gh);
-				// 		gxo = gx;
-				// 		gyo = gy;
-				// 		QRectF nr = m_doc->ApplyGridF(QRectF(gx, gy, gw, gh));
-				// 		gx = nr.x();
-				// 		gy = nr.y();
-				// 		if ((fabs(gx - gxo) < (m_doc->guidesPrefs().guideRad) / m_canvas->scale()) && (fabs(gy - gyo) < (m_doc->guidesPrefs().guideRad) / m_canvas->scale()))
-				// 		{
-				// 			nx += (gx - gxo);
-				// 			ny += (gy - gyo);
-				// 		}
-				// 	}
-				// 	m_doc->moveItem(nx-currItem->xPos(), ny-currItem->yPos(), currItem);
-				// }
 			}
 			m_canvas->m_viewMode.operItemMoving = false;
 			if (m_doc->m_Selection->isMultipleSelection())
@@ -1277,7 +1257,6 @@ void CanvasMode_Normal::mouseReleaseEvent(QMouseEvent *m)
 	else
 		m_view->deselectItems(true);
 
-	xSnap = ySnap = 0;
 	m_canvas->setRenderModeUseBuffer(false);
 	m_doc->DragP = false;
 	m_doc->leaveDrag = false;
@@ -1603,6 +1582,22 @@ void CanvasMode_Normal::handleMouseEnter(PageItem* currItem)
 
 void CanvasMode_Normal::keyPressEvent(QKeyEvent *e)
 {
+	if (e->key() == Qt::Key_Escape && (m_moveCancelled || (m_canvas->m_viewMode.operItemMoving && !m_movingImage)))
+	{
+		m_moveCancelled = true;
+		m_doc->DragP = false;
+		m_doc->leaveDrag = false;
+		m_objectDeltaPos.setXY(0.0, 0.0);
+		clearSnapFeedback();
+		m_view->stopAllDrags();
+		m_canvas->hideHUD();
+		m_canvas->resetRenderMode();
+		m_canvas->setForcedRedraw(true);
+		m_canvas->update();
+		setModeCursor();
+		e->accept();
+		return;
+	}
 	commonkeyPressEvent_NormalNodeEdit(e);
 }
 

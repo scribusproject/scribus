@@ -839,6 +839,15 @@ void Canvas::fillBuffer(QPaintDevice* buffer, QPoint bufferOrigin, QRect clipRec
 	painter.end();
 }
 
+void Canvas::clearMovePreview()
+{
+	if (!m_movePreviewOffset)
+		return;
+	m_movePreviewOffset.reset();
+	setForcedRedraw(true);
+	update();
+}
+
 /**
   Actually we have at least three super-layers:
   - background (page outlines, guides if below)
@@ -1523,10 +1532,23 @@ void Canvas::DrawPageItems(ScPainter *painter, const ScLayer& layer, QRect clip,
 			if (currItem->OnMasterPage != m_doc->currentPage()->pageName())
 				continue;
 		}
-		const QRectF paintBounds = currItem->getVisualBoundingRect().adjusted(0.0, 0.0, 1.0, 1.0);
+		const bool moving = m_movePreviewOffset && currItem->isSelected();
+		QRectF paintBounds = currItem->getVisualBoundingRect().adjusted(0.0, 0.0, 1.0, 1.0);
+		if (moving)
+			paintBounds.translate(*m_movePreviewOffset);
 		if (cullingArea.intersects(paintBounds))
 		{
-			if ((m_viewMode.operItemMoving || m_viewMode.drawSelectedItemsWithControls) && currItem->isSelected())
+			if (moving)
+			{
+				// Keep the item in its layer and map the clip back to its original coordinates.
+				const QPointF offset = *m_movePreviewOffset;
+				painter->save();
+				painter->translate(offset.x(), offset.y());
+				currItem->DrawObj(painter, cullingArea.translated(-offset));
+				currItem->DrawObj_Decoration(painter);
+				painter->restore();
+			}
+			else if ((m_viewMode.operItemMoving || m_viewMode.drawSelectedItemsWithControls) && currItem->isSelected())
 			{
 //					qDebug() << "skipping pageitem (move/resizeEdit/selected)" << m_viewMode.operItemMoving << currItem->isSelected();
 			}
@@ -1854,9 +1876,9 @@ void Canvas::DrawPageMargins(ScPainter *p, const QRectF& clip, bool master)
 	else
 	{
 		int docPagesCount = m_doc->Pages->count();
-		for (int a = 0; a < docPagesCount; ++a)
+		for (int i = 0; i < docPagesCount; ++i)
 		{
-			const ScPage *page = m_doc->Pages->at(a);
+			const ScPage *page = m_doc->Pages->at(i);
 			QRectF drawRect(page->xOffset() * m_viewMode.scale, page->yOffset() * m_viewMode.scale, page->width() * m_viewMode.scale + 5, page->height() * m_viewMode.scale + 5);
 			drawRect.translate(-m_doc->minCanvasCoordinate.x() * m_viewMode.scale, -m_doc->minCanvasCoordinate.y() * m_viewMode.scale);
 			if (drawRect.intersects(clip))
@@ -1908,9 +1930,9 @@ void Canvas::DrawPageBaselineGrid(ScPainter *p, const QRectF& clip, bool master)
 	else
 	{
 		int docPagesCount = m_doc->Pages->count();
-		for (int a = 0; a < docPagesCount; ++a)
+		for (int i = 0; i < docPagesCount; ++i)
 		{
-			const ScPage *page = m_doc->Pages->at(a);
+			const ScPage *page = m_doc->Pages->at(i);
 			QRectF drawRect(page->xOffset() * m_viewMode.scale, page->yOffset() * m_viewMode.scale, page->width() * m_viewMode.scale + 5, page->height() * m_viewMode.scale + 5);
 			drawRect.translate(-m_doc->minCanvasCoordinate.x() * m_viewMode.scale, -m_doc->minCanvasCoordinate.y() * m_viewMode.scale);
 			if (drawRect.intersects(clip))
@@ -1948,64 +1970,62 @@ void Canvas::DrawPageGridSub(ScPainter *p, const ScPage *page, const QRectF& cli
 	{
 		if (m_doc->guidesPrefs().gridType == 0)
 		{
-			double i,start;
-			i = m_doc->guidesPrefs().majorGridSpacing;
+			double spacing = m_doc->guidesPrefs().majorGridSpacing;
 			p->setPen(m_doc->guidesPrefs().majorGridColor, lineWidth, Qt::SolidLine, Qt::FlatCap, Qt::MiterJoin);
-			start = floor(lowerBy / i);
-			start *= i;
-			for (double b = start; b <= highBy; b += i)
+			double start = floor(lowerBy / spacing);
+			start *= spacing;
+			for (double i = start; i <= highBy; i += spacing)
 			{
-				p->drawLine(FPoint(qMax(lowerBx, 0.0), b), FPoint(qMin(pageWidth, highBx), b));
+				p->drawLine(FPoint(qMax(lowerBx, 0.0), i), FPoint(qMin(pageWidth, highBx), i));
 			}
-			start = floor(lowerBx / i);
-			start *= i;
-			for (double b = start; b <= highBx; b += i)
+			start = floor(lowerBx / spacing);
+			start *= spacing;
+			for (double i = start; i <= highBx; i += spacing)
 			{
-				p->drawLine(FPoint(b, qMax(lowerBy, 0.0)), FPoint(b, qMin(pageHeight, highBy)));
+				p->drawLine(FPoint(i, qMax(lowerBy, 0.0)), FPoint(i, qMin(pageHeight, highBy)));
 			}
-			i = m_doc->guidesPrefs().minorGridSpacing;
+			spacing = m_doc->guidesPrefs().minorGridSpacing;
 			p->setPen(m_doc->guidesPrefs().minorGridColor, lineWidth, Qt::DotLine, Qt::FlatCap, Qt::MiterJoin);
-			start = floor(lowerBy / i);
-			start *= i;
-			for (double b = start; b <= highBy; b += i)
+			start = floor(lowerBy / spacing);
+			start *= spacing;
+			for (double i = start; i <= highBy; i += spacing)
 			{
-				p->drawLine(FPoint(qMax(lowerBx, 0.0), b), FPoint(qMin(pageWidth, highBx), b));
+				p->drawLine(FPoint(qMax(lowerBx, 0.0), i), FPoint(qMin(pageWidth, highBx), i));
 			}
-			start = floor(lowerBx / i);
-			start *= i;
-			for (double b = start; b <= highBx; b += i)
+			start = floor(lowerBx / spacing);
+			start *= spacing;
+			for (double i = start; i <= highBx; i += spacing)
 			{
-				p->drawLine(FPoint(b, qMax(lowerBy, 0.0)), FPoint(b, qMin(pageHeight, highBy)));
+				p->drawLine(FPoint(i, qMax(lowerBy, 0.0)), FPoint(i, qMin(pageHeight, highBy)));
 			}
 		}
 		else if (m_doc->guidesPrefs().gridType == 1)
 		{
-			double i, startX, startY;
-			i = m_doc->guidesPrefs().minorGridSpacing;
+			double d = m_doc->guidesPrefs().minorGridSpacing;
 			p->setPen(m_doc->guidesPrefs().minorGridColor, 3.0 / m_viewMode.scale, Qt::SolidLine, Qt::RoundCap, Qt::MiterJoin);
-			startY = floor(lowerBy / i);
-			startY *= i;
-			startX = floor(lowerBx / i);
-			startX *= i;
-			for (double b = startY; b <= highBy; b += i)
+			double startY = floor(lowerBy / d);
+			startY *= d;
+			double startX = floor(lowerBx / d);
+			startX *= d;
+			for (double i = startY; i <= highBy; i += d)
 			{
-				for (double bb = startX; bb <= highBx; bb += i)
+				for (double j = startX; j <= highBx; j += d)
 				{
-					p->drawLine(FPoint(bb, b), FPoint(bb, b));
+					p->drawLine(FPoint(j, i), FPoint(j, i));
 				}
 			}
-			i = m_doc->guidesPrefs().majorGridSpacing;
+			d = m_doc->guidesPrefs().majorGridSpacing;
 			p->setPen(m_doc->guidesPrefs().majorGridColor, lineWidth * 2, Qt::SolidLine, Qt::FlatCap, Qt::MiterJoin);
-			startY = floor(lowerBy / i);
-			startY *= i;
-			startX = floor(lowerBx / i);
-			startX *= i;
-			for (double b = startY; b <= highBy; b += i)
+			startY = floor(lowerBy / d);
+			startY *= d;
+			startX = floor(lowerBx / d);
+			startX *= d;
+			for (double i = startY; i <= highBy; i += d)
 			{
-				for (double bb = startX; bb <= highBx; bb += i)
+				for (double j = startX; j <= highBx; j += d)
 				{
-					p->drawLine(FPoint(bb - 4, b), FPoint(bb + 4, b));
-					p->drawLine(FPoint(bb, b - 4), FPoint(bb, b + 4));
+					p->drawLine(FPoint(j - 4, i), FPoint(j + 4, i));
+					p->drawLine(FPoint(j, i - 4), FPoint(j, i + 4));
 				}
 			}
 		}
@@ -2036,9 +2056,9 @@ void Canvas::DrawPageGrid(ScPainter *p, const QRectF& clip, bool master)
 	else
 	{
 		int docPagesCount = m_doc->Pages->count();
-		for (int a = 0; a < docPagesCount; ++a)
+		for (int i = 0; i < docPagesCount; ++i)
 		{
-			const ScPage *page = m_doc->Pages->at(a);
+			const ScPage *page = m_doc->Pages->at(i);
 			QRectF drawRect(page->xOffset() * m_viewMode.scale, page->yOffset() * m_viewMode.scale, page->width() * m_viewMode.scale + 5, page->height() * m_viewMode.scale + 5);
 			drawRect.translate(-m_doc->minCanvasCoordinate.x() * m_viewMode.scale, -m_doc->minCanvasCoordinate.y() * m_viewMode.scale);
 			if (drawRect.intersects(clip))
@@ -2096,9 +2116,9 @@ void Canvas::DrawPageGuides(ScPainter *p, const QRectF& clip, bool master)
 	else
 	{
 		int docPagesCount = m_doc->Pages->count();
-		for (int a = 0; a < docPagesCount; ++a)
+		for (int i = 0; i < docPagesCount; ++i)
 		{
-			const ScPage *page = m_doc->Pages->at(a);
+			const ScPage *page = m_doc->Pages->at(i);
 			QRectF drawRect(page->xOffset() * m_viewMode.scale, page->yOffset() * m_viewMode.scale, page->width() * m_viewMode.scale + 5, page->height() * m_viewMode.scale + 5);
 			drawRect.translate(-m_doc->minCanvasCoordinate.x() * m_viewMode.scale, -m_doc->minCanvasCoordinate.y() * m_viewMode.scale);
 			if (drawRect.intersects(clip))
@@ -2146,9 +2166,9 @@ void Canvas::DrawPageIndicator(ScPainter *p, const QRectF& clip, bool master)
 	else
 	{
 		int docPagesCount = m_doc->Pages->count();
-		for (int a = 0; a < docPagesCount; ++a)
+		for (int i = 0; i < docPagesCount; ++i)
 		{
-			const ScPage *page = m_doc->Pages->at(a);
+			const ScPage *page = m_doc->Pages->at(i);
 			if (page == m_doc->currentPage())
 			{
 				QRectF drawRect(page->xOffset() * m_viewMode.scale, page->yOffset() * m_viewMode.scale, page->width() * m_viewMode.scale + 5, page->height() * m_viewMode.scale + 5);
@@ -2204,6 +2224,8 @@ void Canvas::drawChainLinks(ScPainter* painter, PageItem* chainHead)
 		FrameLinkRouter router(curr, next, m_viewMode.scale);
 		router.setSourceIsAlsoEntry(curr->prevInChain() != nullptr);
 		router.setDestinationIsAlsoExit(next->nextInChain() != nullptr);
+		if (m_movePreviewOffset)
+			router.setSelectedItemsOffset(FPoint(*m_movePreviewOffset));
 		router.route();
 		router.draw(painter);
 		curr = next;

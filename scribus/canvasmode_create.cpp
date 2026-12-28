@@ -181,6 +181,7 @@ void CreateMode::activate(bool fromGesture)
 {
 //	qDebug() << "CreateMode::activate" << fromGesture;
 	CanvasMode::activate(fromGesture);
+	clearSnapFeedback();
 
 	PageItem* currItem;
 	if (!fromGesture || !GetItem(&currItem) || !m_createTransaction)
@@ -275,15 +276,19 @@ void CreateMode::mouseMoveEvent(QMouseEvent *m)
 	//CB: #8099: Readd snapping for drag creation of lines by commenting this else..
 	//else
 	//{
+		clearSnapFeedback();
 		FPoint np2 = m_doc->ApplyGridF(FPoint(newX, newY));
 		double nx = np2.x();
 		double ny = np2.y();
 		m_doc->ApplyGuides(&nx, &ny);
 		m_doc->ApplyGuides(&nx, &ny,true);
+		int snapPage = m_doc->OnPage(nx, ny);
+		if (snapPage < 0)
+			snapPage = static_cast<int>(m_doc->currentPageNumber());
 		if (nx != np2.x())
-			xSnap = nx;
+			m_xSnap = { nx, snapPage };
 		if (ny != np2.y())
-			ySnap = ny;
+			m_ySnap = { ny, snapPage };
 		// #8959 : suppress qRound here as this prevent drawing line with angle constrain
 		// precisely and does not allow to stick precisely to grid or guides
 		newX = /*qRound(*/nx/*)*/;
@@ -312,8 +317,9 @@ void CreateMode::mouseMoveEvent(QMouseEvent *m)
 		m_canvas->displaySizeHUD(m->globalPosition(), trueLength, angle, true);
 	}
 
-	// Necessary for drawControls to be called
-	m_canvas->repaint();
+	const QPoint point = m_canvas->mapFromGlobal(m->globalPosition()).toPoint();
+	m_view->ensureVisible(point.x(), point.y(), 20, 20);
+	m_canvas->update();
 }
 
 void CreateMode::mousePressEvent(QMouseEvent *m)
@@ -377,6 +383,7 @@ void CreateMode::mousePressEvent(QMouseEvent *m)
 void CreateMode::mouseReleaseEvent(QMouseEvent *m)
 {
 	modifiers = m->modifiers();
+	clearSnapFeedback();
 
 	PageItem *currItem;
 	m_MouseButtonPressed = false;

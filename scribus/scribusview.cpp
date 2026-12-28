@@ -2055,6 +2055,7 @@ ScPage* ScribusView::addPage(int nr, bool mov)
 	m_canvas->m_viewMode.m_MouseButtonPressed = false;
 	m_doc->DragP = false;
 	m_doc->leaveDrag = false;
+	m_canvas->clearMovePreview();
 	m_canvas->m_viewMode.operItemMoving = false;
 	MidButt = false;
 	HaveSelRect = false;
@@ -3797,6 +3798,7 @@ void ScribusView::restoreViewState()
 void ScribusView::stopAllDrags() // deprecated
 {
 	m_canvas->m_viewMode.m_MouseButtonPressed = false;
+	m_canvas->clearMovePreview();
 	m_canvas->m_viewMode.operItemMoving = false;
 	m_canvas->m_viewMode.operItemResizing = false;
 	MidButt = false;

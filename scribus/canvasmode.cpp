@@ -70,6 +70,8 @@
 #include <QPainter>
 #include <QPointF>
 
+constexpr double SelectionCenterMarkerPx = 3.0;
+
 CanvasMode::CanvasMode (ScribusView* view) :
 	m_view(view),
 	m_canvas(view->m_canvas),
@@ -220,12 +222,23 @@ void CanvasMode::drawSelectionHandles(QPainter *psx, QRectF selectionRect, bool 
 	drawSelectionHandle(psx, QPointF(x, y + h / 2.0), p, m_canvas->scale());
 }
 
-void CanvasMode::drawSelection(QPainter* psx, bool drawHandles)
+void CanvasMode::drawSelectionCenter(QPainter* psx, const QRectF& selectionRect, const QString& penName, bool drawHandles)
+{
+	if (m_doc->appMode != modeNormal || (!drawHandles && !m_canvas->m_movePreviewOffset))
+		return;
+	const double markerSize = SelectionCenterMarkerPx / m_canvas->scale();
+	QRectF markerRect(0.0, 0.0, markerSize, markerSize);
+	markerRect.moveCenter(selectionRect.center());
+	psx->fillRect(markerRect, m_pen.value(penName).color());
+}
+
+void CanvasMode::drawSelection(QPainter* psx, bool drawHandles, const QPointF& offset)
 {
 	psx->scale(m_canvas->scale(), m_canvas->scale());
 	psx->translate(-m_doc->minCanvasCoordinate.x(), -m_doc->minCanvasCoordinate.y());
 	psx->setClipping(true);
 	psx->setClipRegion(QRegion(m_canvas->exposedRect()));
+	psx->translate(offset);
 	if (m_doc->m_Selection->isMultipleSelection())
 	{
 		PageItem *curItem(nullptr);
@@ -284,6 +297,7 @@ void CanvasMode::drawSelection(QPainter* psx, bool drawHandles)
 		psx->drawRect(QRectF(x, y, w, h));
 		if (drawHandles)
 			drawSelectionHandles(psx, QRectF(x, y, w, h));
+		drawSelectionCenter(psx, QRectF(x, y, w, h), "selection-handle", drawHandles);
 		psx->restore();
 	}
 	else if (m_doc->m_Selection->isNotEmpty())
@@ -325,6 +339,7 @@ void CanvasMode::drawSelection(QPainter* psx, bool drawHandles)
 					psx->drawRect(drRect);
 					if (drawHandles)
 						drawSelectionHandles(psx, QRectF(x, y, w, h), true);
+					drawSelectionCenter(psx, QRectF(x, y, w, h), "selection-group-inside", drawHandles);
 				}
 			}
 			else
@@ -372,6 +387,8 @@ void CanvasMode::drawSelection(QPainter* psx, bool drawHandles)
 					else
 						drawSelectionHandles(psx, QRectF(x, y, w, h));
 				}
+				if (!currItem->locked())
+					drawSelectionCenter(psx, QRectF(x, y, w, h), "selection-handle", drawHandles);
 				if (currItem->isWelded())
 				{
 					for (int i = 0 ; i <  currItem->weldList.count(); i++)
@@ -697,36 +714,40 @@ void CanvasMode::clearPixmapCache()
 
 void CanvasMode::drawSnapLine(QPainter* p)
 {
-	if (!m_doc->SnapItems)
+	if (!hasSnapFeedback())
 		return;
-	if (xSnap == 0.0 && ySnap == 0.0)
+
+	drawSnapLineOnPage(p, m_ySnap, true);
+	drawSnapLineOnPage(p, m_xSnap, false);
+}
+
+void CanvasMode::drawSnapLineOnPage(QPainter* p, const SnapLine& snapLine, bool horizontal)
+{
+	if (snapLine.page < 0 || snapLine.page >= m_doc->Pages->count())
 		return;
-	int page = m_doc->OnPage(m_view->m_mousePointDoc.x(), m_view->m_mousePointDoc.y());
-	if (page == -1)
+
+	ScPage* snapPage = m_doc->Pages->at(snapLine.page);
+	if (!snapPage)
 		return;
+
 	MarginStruct bleedValues;
-	ScPage* dragToPage = m_doc->Pages->at(page);
-	if (!dragToPage)
-		return;
-	m_doc->getBleeds(dragToPage, bleedValues);
-	double xOffset = dragToPage->xOffset() - bleedValues.left();
-	double yOffset = dragToPage->yOffset() - bleedValues.top();
-	QPoint pageOrigin = m_canvas->canvasToLocal(QPointF(xOffset, yOffset));
-	if (ySnap)
+	m_doc->getBleeds(snapPage, bleedValues);
+	const double xOffset = snapPage->xOffset() - bleedValues.left();
+	const double yOffset = snapPage->yOffset() - bleedValues.top();
+	const QPoint pageOrigin = m_canvas->canvasToLocal(QPointF(xOffset, yOffset));
+
+	p->setPen(m_pen["snap-line"]);
+	if (horizontal)
 	{
-		p->setPen(m_pen["snap-line"]);
-		QPoint pt = m_canvas->canvasToLocal(QPointF(xOffset, ySnap));
-		double w  = (dragToPage->width() + bleedValues.left() + bleedValues.right()) * m_canvas->scale();
-		p->drawLine(pageOrigin.x(), pt.y(), pageOrigin.x() + w, pt.y());
-		ySnap = 0;
+		const QPoint pt = m_canvas->canvasToLocal(QPointF(xOffset, snapLine.position));
+		const double width = (snapPage->width() + bleedValues.left() + bleedValues.right()) * m_canvas->scale();
+		p->drawLine(pageOrigin.x(), pt.y(), pageOrigin.x() + width, pt.y());
 	}
-	if (xSnap)
+	else
 	{
-		p->setPen(m_pen["snap-line"]);
-		QPoint pt = m_canvas->canvasToLocal(QPointF(xSnap, yOffset));
-		double h  = (dragToPage->height() + bleedValues.bottom() + bleedValues.top()) * m_canvas->scale();
-		p->drawLine(pt.x(), pageOrigin.y(), pt.x(), pageOrigin.y() + h);
-		xSnap = 0;
+		const QPoint pt = m_canvas->canvasToLocal(QPointF(snapLine.position, yOffset));
+		const double height = (snapPage->height() + bleedValues.bottom() + bleedValues.top()) * m_canvas->scale();
+		p->drawLine(pt.x(), pageOrigin.y(), pt.x(), pageOrigin.y() + height);
 	}
 }
 

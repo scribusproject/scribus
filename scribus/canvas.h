@@ -294,6 +294,8 @@ private:
 		double position;
 	};
 	std::optional<DraggedGuide> m_draggedGuide;
+	std::optional<QPointF> m_movePreviewOffset;
+	void clearMovePreview();
 
 	RenderMode m_renderMode;
 	QPixmap m_buffer;

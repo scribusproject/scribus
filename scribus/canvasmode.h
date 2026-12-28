@@ -133,8 +133,10 @@ public:
 
 	/** Draws the handles for the selection marker */
 	void drawSelectionHandles(QPainter *psx, QRectF selectionRect, bool insideGroup = false);
+	/** Draws a small marker in the center of the selection, when its handles or a live move are shown */
+	void drawSelectionCenter(QPainter* psx, const QRectF& selectionRect, const QString& penName, bool drawHandles);
 	/** Draws the regular selection marker */
-	void drawSelection(QPainter* psx, bool drawHandles);
+	void drawSelection(QPainter* psx, bool drawHandles, const QPointF& offset = QPointF());
 	/** Draws an outline of selected items */
 	void drawSnapLine(QPainter* psx);
 	/** Draws an outline of selected items */
@@ -166,9 +168,17 @@ protected:
 	PanGesture* m_panGesture {nullptr};
 	UndoManager* undoManager;
 	bool   m_isActive { false };
-	double xSnap {0.0};
-	double ySnap {0.0};
-	
+	struct SnapLine
+	{
+		double position {0.0};
+		int page {-1};
+	};
+	SnapLine m_xSnap;
+	SnapLine m_ySnap;
+	void clearSnapFeedback() { m_xSnap = {}; m_ySnap = {}; }
+	bool hasSnapFeedback() const { return m_xSnap.page >= 0 || m_ySnap.page >= 0; }
+	void drawSnapLineOnPage(QPainter* p, const SnapLine& snapLine, bool horizontal);
+
 	void setResizeCursor(int how, double rot = 0.0);
 	bool commonMouseMove(QMouseEvent *m);
 	void commonDrawControls(QPainter* p, bool drawHandles);

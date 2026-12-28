@@ -79,10 +79,38 @@ private:
 	bool SeleItem(QMouseEvent *m);
 	void createContextMenu(PageItem *currItem, double mx, double my);
 
+	/** Finds the nearest position to snap to, horizontally or vertically, for the selection being moved */
+	struct NearestSnap
+	{
+		double start; ///< Left or top edge of the selection
+		double center;
+		double end; ///< Right or bottom edge of the selection
+		double distance; ///< Distance to the nearest snap so far, initially the snapping tolerance
+		double offset {0.0}; ///< How far to move the selection to snap
+		double position {0.0}; ///< Where it snaps to
+		int page {-1}; ///< Page for the snap line, or -1 for none
+
+		/** Checks if one of the edges or the center of the selection can snap to this position */
+		void checkPosition(double snapPosition, int snapPage);
+		/** Uses this position if it is nearer to the point than the nearest snap so far */
+		void useIfNearer(double point, double snapPosition, int snapPage);
+	};
+
+	bool canPreviewMove() const;
+	/** Returns true if the selection paints outside its visual bounds, as with shadows or arrows */
+	bool previewExceedsBounds() const;
+	/** Checks guides, other items, page edges, margins, bleeds and the grid for the nearest position in each direction */
+	void findNearestSnap(NearestSnap& x, NearestSnap& y, const QRectF& anchors, int pageIndex) const;
+	/** Redraws the selection at its new position while it is being moved, live or as an outline */
+	void updateMovePreview(const QRectF& bounds, bool feedbackChanged);
+	void updateMovement(const FPoint& mouse, const QPointF& globalPos, Qt::KeyboardModifiers modifiers);
+
 	FPoint m_mousePressPoint;
 	FPoint m_mouseCurrentPoint;
 	FPoint m_mouseSavedPoint;
 	FPoint m_objectDeltaPos;
+	bool m_movingImage {false};
+	bool m_moveCancelled {false};
 
 	LineMove* m_lineMoveGesture {nullptr};
 	PageItem* m_hoveredItem {nullptr};

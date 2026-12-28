@@ -236,6 +236,17 @@ FrameLinkRouter::FrameGeometry FrameLinkRouter::computeFrameGeom(const PageItem*
 		y2 = y1 + item->height() * grScYi;
 	}
 
+	bool movesWithSelection = item->isSelected();
+	for (PageItem* ancestor = item->Parent; ancestor && !movesWithSelection; ancestor = ancestor->Parent)
+		movesWithSelection = ancestor->isSelected();
+	if (movesWithSelection)
+	{
+		x1 += m_selectedItemsOffset.x();
+		y1 += m_selectedItemsOffset.y();
+		x2 += m_selectedItemsOffset.x();
+		y2 += m_selectedItemsOffset.y();
+	}
+
 	// The pivot point is (x1, y1) — Scribus's xPos/yPos is the rotation
 	// origin. Width and height define the unrotated frame size.
 	// We compute the 4 corners by rotating offsets from the pivot.

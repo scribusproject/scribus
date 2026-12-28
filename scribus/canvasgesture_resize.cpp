@@ -110,6 +110,7 @@ void ResizeGesture::clear()
 void ResizeGesture::activate(bool fromGesture)
 {
 	CanvasGesture::activate(fromGesture);
+	clearSnapFeedback();
 }
 
 
@@ -442,8 +443,8 @@ void ResizeGesture::mouseMoveEvent(QMouseEvent *m)
 		doResize(m->modifiers() & Qt::AltModifier);
 	}
 	m->accept();
-	QPointF point = m->globalPosition() - (m_canvas->mapToParent(QPointF(0, 0)) + m_canvas->parentWidget()->mapToGlobal(QPointF(0, 0)));
-	m_view->ensureVisible(qRound(point.x()), qRound(point.y()), 20, 20);
+	const QPoint point = m_canvas->mapFromGlobal(m->globalPosition()).toPoint();
+	m_view->ensureVisible(point.x(), point.y(), 20, 20);
 	m_canvas->update();
 	QRectF newBounds = m_bounds.normalized();
 	m_canvas->displaySizeHUD(m->globalPosition(), newBounds.width() - m_extraWidth, newBounds.height() - m_extraHeight);
@@ -476,8 +477,7 @@ void ResizeGesture::adjustBounds(QMouseEvent *m)
 	}
 */
 	// snap to grid	+ snap to guides
-	xSnap = 0;
-	ySnap = 0;
+	clearSnapFeedback();
 	bool isCorner = m_handle == Canvas::NORTHWEST || m_handle == Canvas::NORTHEAST 
 		|| m_handle == Canvas::SOUTHWEST || m_handle == Canvas::SOUTHEAST;
 	if (m_rotation == 0 || isCorner)
@@ -486,10 +486,13 @@ void ResizeGesture::adjustBounds(QMouseEvent *m)
 		FPoint snappedPoint2 = applyGuides(snappedPoint1);
 
 		double x = snappedPoint2.x(), y = snappedPoint2.y();
+		int snapPage = m_doc->OnPage(x, y);
+		if (snapPage < 0)
+			snapPage = static_cast<int>(m_doc->currentPageNumber());
 		if (x != snappedPoint1.x() && m_handle != Canvas::NORTH && m_handle != Canvas::SOUTH)
-			xSnap = x;
+			m_xSnap = { x, snapPage };
 		if (y != snappedPoint1.y() && m_handle != Canvas::EAST && m_handle != Canvas::WEST)
-			ySnap = y;
+			m_ySnap = { y, snapPage };
 //		if (m_doc->ApplyGuides(&x, &y))
 //			qDebug() << "guides applied:" << snappedPoint.x() << snappedPoint.y() << "to" << x << y;
 		if (m_handle == Canvas::NORTH || m_handle == Canvas::SOUTH)
