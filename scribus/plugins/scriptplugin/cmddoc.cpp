@@ -31,13 +31,13 @@ PyObject *scribus_newdocument(PyObject* /* self */, PyObject* args)
 	PyObject *p, *m;
 
 	if ((!PyArg_ParseTuple(args, "OOiiiiii|i", &p, &m, &orientation,
-											&firstPageNr, &unit,
-											&pagesType,
-											&firstPageOrder,
-											&numPages, &bindingDirection)) ||
-						(!PyArg_ParseTuple(p, "dd", &pageWidth, &pageHeight)) ||
-						(!PyArg_ParseTuple(m, "dddd", &leftMargin, &rightMargin,
-												&topMargin, &bottomMargin)))
+						   &firstPageNr, &unit,
+						   &pagesType,
+						   &firstPageOrder,
+						   &numPages, &bindingDirection)) ||
+			(!PyArg_ParseTuple(p, "dd", &pageWidth, &pageHeight)) ||
+			(!PyArg_ParseTuple(m, "dddd", &leftMargin, &rightMargin,
+							   &topMargin, &bottomMargin)))
 		return nullptr;
 	if (numPages <= 0)
 		numPages = 1;
@@ -66,13 +66,13 @@ PyObject *scribus_newdocument(PyObject* /* self */, PyObject* args)
 	bottomMargin = value2pts(bottomMargin, unit);
 
 	bool ret = ScCore->primaryMainWindow()->doFileNew(pageWidth, pageHeight,
-								topMargin, leftMargin, rightMargin, bottomMargin,
-								// autoframes. It's disabled in python
-								// columnDistance, numberCols, autoframes,
-								0, 1, false,
-								pagesType, unit, firstPageOrder,
-								orientation, firstPageNr, QSizeF(), true,
-								numPages, true, 0, bindingDirection);
+													  topMargin, leftMargin, rightMargin, bottomMargin,
+													  // autoframes. It's disabled in python
+													  // columnDistance, numberCols, autoframes,
+													  0, 1, false,
+													  pagesType, unit, firstPageOrder,
+													  orientation, firstPageNr, QSizeF(), true,
+													  numPages, true, 0, bindingDirection);
 	ScCore->primaryMainWindow()->doc->setPageSetFirstPage(pagesType, firstPageOrder);
 
 	return PyLong_FromLong(static_cast<long>(ret));
@@ -85,8 +85,8 @@ PyObject *scribus_newdoc(PyObject* /* self */, PyObject* args)
 	int unit, ds, fsl, fNr, ori;
 	PyObject *p, *m;
 	if ((!PyArg_ParseTuple(args, "OOiiiii", &p, &m, &ori, &fNr, &unit, &ds, &fsl)) ||
-	        (!PyArg_ParseTuple(p, "dd", &b, &h)) ||
-	        (!PyArg_ParseTuple(m, "dddd", &lr, &rr, &tpr, &btr)))
+			(!PyArg_ParseTuple(p, "dd", &b, &h)) ||
+			(!PyArg_ParseTuple(m, "dddd", &lr, &rr, &tpr, &btr)))
 		return nullptr;
 	b = value2pts(b, unit);
 	h = value2pts(h, unit);
@@ -121,10 +121,10 @@ PyObject *scribus_getbleeds(PyObject */* self */, PyObject* /*args*/)
 	const MarginStruct& bleeds = ScCore->primaryMainWindow()->doc->bleedsVal();
 
 	return Py_BuildValue("(dddd)",
-		PointToValue(bleeds.left()),
-		PointToValue(bleeds.right()),
-		PointToValue(bleeds.top()),
-		PointToValue(bleeds.bottom()));
+						 PointToValue(bleeds.left()),
+						 PointToValue(bleeds.right()),
+						 PointToValue(bleeds.top()),
+						 PointToValue(bleeds.bottom()));
 }
 
 PyObject *scribus_setbleeds(PyObject */* self */, PyObject *args)
@@ -153,10 +153,10 @@ PyObject* scribus_getmargins(PyObject*/* self */, PyObject* /*args*/)
 	const MarginStruct& margins = ScCore->primaryMainWindow()->doc->marginsVal();
 
 	return Py_BuildValue("(dddd)",
-		PointToValue(margins.left()),
-		PointToValue(margins.right()),
-		PointToValue(margins.top()),
-		PointToValue(margins.bottom()));
+						 PointToValue(margins.left()),
+						 PointToValue(margins.right()),
+						 PointToValue(margins.top()),
+						 PointToValue(margins.bottom()));
 }
 
 PyObject *scribus_setmargins(PyObject* /* self */, PyObject* args)
@@ -187,8 +187,8 @@ PyObject* scribus_getbaseline(PyObject* /* self */)
 	const GuidesPrefs& guides = ScCore->primaryMainWindow()->doc->guidesPrefs();
 
 	return Py_BuildValue("(dd)",
-		PointToValue(guides.valueBaselineGrid),
-		PointToValue(guides.offsetBaselineGrid));
+						 PointToValue(guides.valueBaselineGrid),
+						 PointToValue(guides.offsetBaselineGrid));
 }
 
 PyObject *scribus_setbaseline(PyObject* /* self */, PyObject* args)
@@ -238,9 +238,9 @@ PyObject *scribus_opendoc(PyObject* /* self */, PyObject* args)
 		return nullptr;
 	}
 	return PyBool_FromLong(static_cast<long>(true));
-//	Py_INCREF(Py_True); // compatibility: return true, not none, on success
-//	return Py_True;
-//	Py_RETURN_TRUE;
+	//	Py_INCREF(Py_True); // compatibility: return true, not none, on success
+	//	return Py_True;
+	//	Py_RETURN_TRUE;
 }
 
 PyObject *scribus_savedoc(PyObject* /* self */)
@@ -284,9 +284,9 @@ PyObject *scribus_savedocas(PyObject* /* self */, PyObject* args)
 		return nullptr;
 	}
 	return PyBool_FromLong(static_cast<long>(true));
-//	Py_INCREF(Py_True); // compatibility: return true, not none, on success
-//	return Py_True;
-//	Py_RETURN_TRUE;
+	//	Py_INCREF(Py_True); // compatibility: return true, not none, on success
+	//	return Py_True;
+	//	Py_RETURN_TRUE;
 }
 
 PyObject *scribus_setinfo(PyObject* /* self */, PyObject* args)
@@ -321,9 +321,9 @@ PyObject *scribus_getinfo(PyObject* /* self */)
 
 	const DocumentInformation& docInfo = ScCore->primaryMainWindow()->doc->documentInfo();
 	return Py_BuildValue("(sss)",
-				docInfo.author().toUtf8().data(),
-				docInfo.title().toUtf8().data(),
-				docInfo.comments().toUtf8().data());
+						 docInfo.author().toUtf8().data(),
+						 docInfo.title().toUtf8().data(),
+						 docInfo.comments().toUtf8().data());
 }
 
 PyObject *scribus_setunit(PyObject* /* self */, PyObject* args)
@@ -352,39 +352,39 @@ PyObject *scribus_getunit(PyObject* /* self */)
 
 PyObject *scribus_pointstodocunit(PyObject* /* self */, PyObject *args)
 {
-    double points;
-    if (!PyArg_ParseTuple(args, "d", &points))
-        return nullptr;
-    if (!checkHaveDocument())
-        return nullptr;
+	double points;
+	if (!PyArg_ParseTuple(args, "d", &points))
+		return nullptr;
+	if (!checkHaveDocument())
+		return nullptr;
 
-    return Py_BuildValue("d", PointToValue(points));
+	return Py_BuildValue("d", PointToValue(points));
 }
 
 PyObject *scribus_docunittopoints(PyObject* /* self */, PyObject *args)
 {
-    double value;
-    if (!PyArg_ParseTuple(args, "d", &value))
-        return nullptr;
-    if (!checkHaveDocument())
-        return nullptr;
+	double value;
+	if (!PyArg_ParseTuple(args, "d", &value))
+		return nullptr;
+	if (!checkHaveDocument())
+		return nullptr;
 
-    return Py_BuildValue("d", ValueToPoint(value));
+	return Py_BuildValue("d", ValueToPoint(value));
 }
 
 PyObject *scribus_stringvaluetopoints(PyObject* /* self */, PyObject *args)
 {
-    PyESString strValue;
-    if (!PyArg_ParseTuple(args, "es", "utf-8", strValue.ptr()))
-        return nullptr;
+	PyESString strValue;
+	if (!PyArg_ParseTuple(args, "es", "utf-8", strValue.ptr()))
+		return nullptr;
 
-    QString qv = QString::fromUtf8(strValue.c_str());
+	QString qv = QString::fromUtf8(strValue.c_str());
 
-    int uIdx = unitIndexFromString(qv);
-    double value = unitValueFromString(qv);
-    double points = value / unitGetRatioFromIndex(uIdx);
+	int uIdx = unitIndexFromString(qv);
+	double value = unitValueFromString(qv);
+	double points = value / unitGetRatioFromIndex(uIdx);
 
-    return Py_BuildValue("d", points);
+	return Py_BuildValue("d", points);
 }
 
 PyObject *scribus_loadstylesfromfile(PyObject* /* self */, PyObject *args)
@@ -569,10 +569,10 @@ PyObject* scribus_exportdocumentcheck(PyObject* /* self */, PyObject* args, PyOb
 	PyESString checkProfileNameArg;
 	bool showNonPrintingLayerErrors = false;
 	char *kwargs[] = {const_cast<char*>("jsonFilename"), const_cast<char*>("checkProfileName"),
-		const_cast<char*>("nonPrintingLayers"), nullptr};
+					  const_cast<char*>("nonPrintingLayers"), nullptr};
 	if (!PyArg_ParseTupleAndKeywords(args, kw, "|es$esp", kwargs,
-			"utf-8", targetFilenameArg.ptr(), "utf-8", checkProfileNameArg.ptr(),
-			&showNonPrintingLayerErrors))
+									 "utf-8", targetFilenameArg.ptr(), "utf-8", checkProfileNameArg.ptr(),
+									 &showNonPrintingLayerErrors))
 		return nullptr;
 
 	if (!checkHaveDocument())
@@ -739,17 +739,17 @@ void cmddocdocwarnings()
 	  << scribus_createmasterpage__doc__
 	  << scribus_deletemasterpage__doc__
 	  << scribus_editmasterpage__doc__
-	  << scribus_getbaseline__doc__ 
-	  << scribus_getbleeds__doc__ 
+	  << scribus_getbaseline__doc__
+	  << scribus_getbleeds__doc__
 	  << scribus_getdocname__doc__
 	  << scribus_getinfo__doc__
 	  << scribus_getmargins__doc__
 	  << scribus_getmasterpage__doc__
-	  << scribus_getunit__doc__ 
+	  << scribus_getunit__doc__
 	  << scribus_havedoc__doc__
 	  << scribus_loadstylesfromfile__doc__
-	  << scribus_masterpagenames__doc__ 
-	  << scribus_newdoc__doc__ 
+	  << scribus_masterpagenames__doc__
+	  << scribus_newdoc__doc__
 	  << scribus_newdocument__doc__
 	  << scribus_opendoc__doc__
 	  << scribus_revertdoc__doc__
@@ -757,7 +757,7 @@ void cmddocdocwarnings()
 	  << scribus_savedocas__doc__
 	  << scribus_setbaseline__doc__
 	  << scribus_setbleeds__doc__
-	  << scribus_setdoctype__doc__ 
+	  << scribus_setdoctype__doc__
 	  << scribus_setinfo__doc__
 	  << scribus_setmargins__doc__
 	  << scribus_setunit__doc__;
