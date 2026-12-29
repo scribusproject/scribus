@@ -1819,13 +1819,13 @@ protected: // Start protected variables
 	 * @brief Line shade
 	 * @sa PageItem::lineShade, PageItem::setLineShade()
 	 */
-	double m_lineShade;
+	double m_lineShade {100.0};
 
 	/**
 	 * @brief Fill shade
 	 * @sa PageItem::fillShade, PageItem::setFillShade()
 	 */
-	double m_fillShade;
+	double m_fillShade {100.0};
 
 	/**
 	 * @brief Fill transparency
