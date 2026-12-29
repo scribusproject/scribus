@@ -35,7 +35,7 @@ public:
 	~DocIm();
 
 	void write();
-	bool isRunning();
+	bool isRunning() const;
 
 private:
 	QString filename;

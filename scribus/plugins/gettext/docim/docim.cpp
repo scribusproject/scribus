@@ -10,40 +10,46 @@ for which a new license (GPL+exception) is in place.
 
 #include <QObject>
 #include <QByteArray>
+#include <QElapsedTimer>
+#include <QFileInfo>
 #include <QMessageBox>
 #include <QProcess>
+#include <QProcessEnvironment>
+#include <QStandardPaths>
 #include <QString>
 #include <QStringList>
 #include <QTextCodec>
 
 #include "docim.h"
+#include "documentlogmanager.h"
 #include "gtwriter.h"
 #include "scpaths.h"
+#include "scribus.h"
+#include "scribuscore.h"
+#include "scribusdoc.h"
 #include "scribusstructs.h"
 #include "ui/scmessagebox.h"
 
+QString antiwordExecutable()
+{
+	static const QString result = []() -> QString {
+#if defined(Q_OS_WIN32)
+		const QString bundledPath = ScPaths::instance().libDir() + "tools/antiword/antiword.exe";
+		const QFileInfo bundledInfo(bundledPath);
+		if (bundledInfo.isFile() && bundledInfo.isExecutable())
+			return bundledPath;
+		// Only use the copy distributed with Scribus on Windows, never one from elsewhere
+		return QString();
+#else
+		return QStandardPaths::findExecutable("antiword");
+#endif
+	}();
+	return result;
+}
+
 bool hasAntiword()
 {
-	static bool searched = false, found = false;
-	if (searched) // searched already in this run
-		return found;
-
-	QProcess *test = new QProcess();
-	QString exename("antiword");
-#if defined(_WIN32)
-	exename = ScPaths::instance().libDir() + "tools/antiword/antiword.exe";
-#endif
-	test->start(exename, QStringList());
-	if (test->waitForStarted())
-	{
-		found = true;
-		test->terminate();
-		std::this_thread::sleep_for(std::chrono::milliseconds(5));
-		test->kill();
-	}
-	delete test;
-	searched = true;
-	return found;
+	return !antiwordExecutable().isEmpty();
 }
 
 QString FileFormatName()
@@ -75,22 +81,30 @@ void GetText(const QString& filename, const QString& encoding, bool textOnly, gt
 
 DocIm::DocIm(const QString& fname, const QString& enc, bool textO, gtWriter *w) : textBuffer(this), errorBuffer(this)
 {
-	filename = fname;
+	// An absolute path cannot be mistaken for an option, and does not depend on the working directory
+	filename = QFileInfo(fname).absoluteFilePath();
 	encoding = enc;
 	writer = w;
 	textOnly = textO;
 	failed = false;
 
+	// Antiword availablity is normally checked in GetText()
+	// but check returned path anyway...
+	QString exeName = antiwordExecutable();
+	if (exeName.isEmpty())
+		return;
+
 	textBuffer.open(QIODevice::WriteOnly);
 	errorBuffer.open(QIODevice::WriteOnly);
 
 	proc = new QProcess();
-	QString exename("antiword");
+
 #if defined(Q_OS_WIN32)
-	exename = ScPaths::instance().libDir() + "tools/antiword/antiword.exe";
-	QString homeDir =  QDir::toNativeSeparators(ScPaths::instance().libDir() + "tools");
-	proc->setWorkingDirectory( ScPaths::instance().libDir() + "tools/antiword/" );
-	proc->setEnvironment( QStringList() << QString("HOME=%1").arg(homeDir));
+	QString homeDir = QDir::toNativeSeparators(ScPaths::instance().libDir() + "tools");
+	proc->setWorkingDirectory(ScPaths::instance().libDir() + "tools/antiword/");
+	QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
+	env.insert("HOME", homeDir);
+	proc->setProcessEnvironment(env);
 #endif
 
 	QStringList args;
@@ -104,55 +118,44 @@ DocIm::DocIm(const QString& fname, const QString& enc, bool textO, gtWriter *w) 
 
 	//connect(proc, SIGNAL(readyReadStdout()), this, SLOT(slotReadOutput()));
 	//connect(proc, SIGNAL(readyReadStderr()), this, SLOT(slotReadErr()));
-	proc->start(exename, args);
+	proc->start(exeName, args);
 	if (!proc->waitForStarted())
 	{
 		failed = true;
+		errorBuffer.write(proc->errorString().toLocal8Bit());
+		write();
 		return;
 	}
-	while (proc->waitForReadyRead())
+	proc->closeWriteChannel();
+
+	// Damaged or malicious files can make antiword run forever or write endless output
+	const int maxRunTime = 60 * 1000;
+	const qint64 maxOutputSize = 256 * 1024 * 1024;
+	QElapsedTimer timer;
+	timer.start();
+	while (!proc->waitForFinished(100) && proc->state() != QProcess::NotRunning)
 	{
-		std::this_thread::sleep_for(std::chrono::milliseconds(5));
+		if (timer.elapsed() < maxRunTime && proc->bytesAvailable() < maxOutputSize)
+			continue;
+		failed = true;
+		proc->kill();
+		proc->waitForFinished();
+		errorBuffer.write("antiword was stopped, as it took too long or its output was too large.\n");
+		break;
 	}
 
-	while (!proc->atEnd() || proc->state() == QProcess::Running)
-	{
-		proc->setReadChannel(QProcess::StandardOutput);
-		if ( proc->canReadLine() )
-		{
-			QByteArray bo = proc->readAllStandardOutput();
-			if (bo.size() > 0)
-				textBuffer.write(bo);
-		}
-		else
-		{
-			proc->setReadChannel(QProcess::StandardError);
-			if ( proc->canReadLine() )
-			{
-				QByteArray be = proc->readAllStandardError();
-				if (be.size() > 0)
-					errorBuffer.write(be);
-			}
-			else
-			{
-				std::this_thread::sleep_for(std::chrono::milliseconds(5));
-			}
-		}
-	}
-
+	textBuffer.write(proc->readAllStandardOutput());
+	errorBuffer.write(proc->readAllStandardError());
 	errorBuffer.close();
 	textBuffer.close();
 
-	if (proc->exitStatus() != QProcess::NormalExit)
-	{
+	if (proc->exitStatus() != QProcess::NormalExit || proc->exitCode() != 0)
 		failed = true;
-		return;
-	}
 
 	write();
 }
 
-bool DocIm::isRunning()
+bool DocIm::isRunning() const
 {
 	return proc->state() == QProcess::Running;
 }
@@ -175,6 +178,14 @@ void DocIm::write()
 	if (failed)
 	{
 		QString error = codec->toUnicode( errorBuffer.data() );
+		if (error.isEmpty())
+			error = proc->errorString();
+		ScribusDoc* doc = ScCore->primaryMainWindow()->doc;
+		if (doc)
+		{
+			QString message = DocumentLogManager::msgFileImportFailed(QDir::toNativeSeparators(filename)) + ": " + error.simplified();
+			DocumentLogManager::instance().addLog(doc->uuidString(), DocumentLogLevel::Error, "Word Import", message);
+		}
 		ScMessageBox::information(nullptr, tr("Importing failed"),
 								  tr("Importing Word document failed \n%1").arg(error),
 								  QMessageBox::Ok);
