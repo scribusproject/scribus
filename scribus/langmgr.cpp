@@ -1139,7 +1139,7 @@ void LanguageManager::findHyphDictionarySets(const QStringList& dictionaryPaths,
 {
 	for (const auto& dictionaryPath : dictionaryPaths)
 	{
-		// Find the dic and aff files in the location
+		// Find the dic files in the location
 		QDir dictLocation(dictionaryPath);
 		QStringList dictFilters("hyph*.dic");
 		if (dictionaryPath == ScPaths::userDictDir(ScPaths::Hyph, false))
@@ -1147,6 +1147,9 @@ void LanguageManager::findHyphDictionarySets(const QStringList& dictionaryPaths,
 		QStringList dictList(dictLocation.entryList(dictFilters, QDir::Files, QDir::Name));
 		dictList.replaceInStrings(".dic", "");
 
+		// Dictionaries for regions missing in the language table, e.g. de_LU, only used if nothing in
+		// this directory fits the language better
+		QMap<QString, QString> fallbackMap;
 		for (const QString& dn : std::as_const(dictList))
 		{
 			QString dictName;
@@ -1154,17 +1157,27 @@ void LanguageManager::findHyphDictionarySets(const QStringList& dictionaryPaths,
 				dictName = dn.section('_', 1);
 			else
 				dictName = dn;
-			if (dictionaryMap.contains(dictName))
+			// Store each dictionary under the main abbreviation of its language, e.g. "cs" for "cs_CZ",
+			// so that the first one found is used. The user's own directory is searched first
+			const QString dictFile(dictionaryPath + dn + ".dic");
+			QString langAbbrev(getShortAbbrevFromAbbrev(dictName));
+			if (!langAbbrev.isEmpty())
+			{
+				if (!dictionaryMap.contains(langAbbrev))
+					dictionaryMap.insert(langAbbrev, dictFile);
 				continue;
-			if (dictName.length() <= 2)
-			{
-				dictionaryMap.insert(dictName, dictionaryPath + dn + ".dic");
 			}
-			if (dictName.length() > 2)
-			{
-				QString shortAbbrev(LanguageManager::getShortAbbrevFromAbbrev(dictName));
-				dictionaryMap.insert(shortAbbrev, dictionaryPath + dn + ".dic");
-			}
+			langAbbrev = getShortAbbrevFromAbbrevDecomposition(dictName);
+			if (langAbbrev.isEmpty())
+				langAbbrev = dictName;
+			if (!fallbackMap.contains(langAbbrev))
+				fallbackMap.insert(langAbbrev, dictFile);
+		}
+
+		for (auto it = fallbackMap.cbegin(); it != fallbackMap.cend(); ++it)
+		{
+			if (!dictionaryMap.contains(it.key()))
+				dictionaryMap.insert(it.key(), it.value());
 		}
 	}
 }
