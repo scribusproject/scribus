@@ -18,6 +18,8 @@
 #ifndef CANVAS_MODE_CREATE_H
 #define CANVAS_MODE_CREATE_H
 
+#include <memory>
+
 #include "canvasmode.h"
 #include "fpointarray.h"
 #include "text/frect.h"
@@ -59,6 +61,16 @@ private:
 	void selectPage(QMouseEvent *m);
 	void SetupDrawNoResize(int nr);
 
+	/** The area of the new object as it is being drawn, not normalized for lines */
+	QRectF newObjectRect() const;
+	/** Creates the object being drawn without adding it to the document, or returns nullptr if its type has no live preview */
+	std::unique_ptr<PageItem> createPreviewItem() const;
+	void drawPreviewItem(QPainter* p, PageItem* item) const;
+	/** Resizes the new object to the last mouse position, using the current modifiers */
+	void updateNewObject();
+	/** Shows the effect of pressing or releasing Ctrl or Shift without waiting for the mouse to move */
+	void updateModifiers(const QKeyEvent* e);
+
 	PageItem* doCreateNewObject();
 	bool      doOneClick(FPoint& startPoint, FPoint& endPoint);
 
@@ -79,11 +91,12 @@ private:
 	FPoint canvasCurrCoord;
 	FPoint canvasPressCoord;
 	FPoint createObjectPos;
-	FPoint mouseGlobalCoord;
+	QPointF m_mouseGlobalPos;
 	Qt::KeyboardModifiers modifiers {Qt::NoModifier};
 	UndoTransaction m_createTransaction {nullptr};
 	bool inItemCreation {false};
 	bool m_MouseButtonPressed {false};
+	bool m_dragStarted {false};
 	int createObjectMode {0};
 	int createObjectSubMode {0};
 };

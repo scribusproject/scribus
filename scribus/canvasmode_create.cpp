@@ -21,9 +21,11 @@
 #include <QCheckBox>
 #include <QCursor>
 #include <QEvent>
+#include <QImage>
+#include <QKeyEvent>
 #include <QMessageBox>
 #include <QMouseEvent>
-#include <QPainterPath>
+#include <QPainter>
 #include <QPoint>
 #include <QRect>
 #include <QWidgetAction>
@@ -36,6 +38,7 @@
 #include "prefscontext.h"
 #include "prefsfile.h"
 #include "prefsmanager.h"
+#include "scpainter.h"
 #include "scribus.h"
 #include "scribusdoc.h"
 #include "scribusview.h"
@@ -48,110 +51,132 @@
 CreateMode::CreateMode(ScribusView* view) : CanvasMode(view) 
 {
 	canvasPressCoord.setXY(-1.0, -1.0);
-	mouseGlobalCoord.setXY(-1.0, -1.0);
 }
 
 void CreateMode::drawControls(QPainter* p) 
 {
-	if (!inItemCreation) return;
+	if (!inItemCreation)
+		return;
+
+	// Until the mouse has moved far enough this is a click, which creates an object of the default size
+	if (!m_dragStarted && modifiers != Qt::ShiftModifier)
+		return;
 
 	if (modifiers == Qt::ShiftModifier && createObjectMode == modeDrawTable2)
 		return;
 
-	QPointF topLeft(createObjectPos.x(), createObjectPos.y());
-	QPointF btRight(canvasCurrCoord.x(), canvasCurrCoord.y());
-	QColor  drawColor = QApplication::palette().color(QPalette::Active, QPalette::Highlight);
+	const std::unique_ptr<PageItem> previewItem = createPreviewItem();
+	if (previewItem)
+		drawPreviewItem(p, previewItem.get());
+	if (createObjectMode == modeDrawLine)
+		return;
 
-	if (createObjectMode != modeDrawLine)
+	const QRectF objectRect = previewItem ? QRectF(previewItem->xPos(), previewItem->yPos(), previewItem->width(), previewItem->height()) : newObjectRect();
+	const QRect localRect = m_canvas->canvasToLocal(objectRect);
+	if (localRect.isEmpty())
+		return;
+
+	QColor drawColor = QApplication::palette().color(QPalette::Active, QPalette::Highlight);
+	p->save();
+	p->setPen(QPen(drawColor, 1, Qt::SolidLine, Qt::FlatCap, Qt::MiterJoin));
+	drawColor.setAlpha(64);
+	p->setBrush(previewItem ? QBrush(Qt::NoBrush) : QBrush(drawColor));
+	p->drawRect(localRect);
+	p->restore();
+}
+
+QRectF CreateMode::newObjectRect() const
+{
+	const double width = canvasCurrCoord.x() - createObjectPos.x();
+	double height = canvasCurrCoord.y() - createObjectPos.y();
+	if (createObjectMode == modeDrawLine)
+		return QRectF(createObjectPos.x(), createObjectPos.y(), width, height);
+
+	// Lock height to width, in the direction of the mouse
+	if (modifiers == Qt::ControlModifier)
+		height = (height < 0.0) ? -qAbs(width) : qAbs(width);
+	return QRectF(createObjectPos.x(), createObjectPos.y(), width, height).normalized();
+}
+
+std::unique_ptr<PageItem> CreateMode::createPreviewItem() const
+{
+	const ItemToolPrefs& toolPrefs = m_doc->itemToolPrefs();
+	QRectF rect = newObjectRect();
+	double rotation = 0.0;
+	double lineWidth = toolPrefs.shapeLineWidth;
+	QString fillColor = toolPrefs.shapeFillColor;
+	QString lineColor = toolPrefs.lineColor;
+
+	switch (createObjectMode)
 	{
-		QRectF bounds = QRectF(topLeft, btRight).normalized();
-		//Lock Height to Width for Control Modifier for region drawing
-		if (modifiers == Qt::ControlModifier)
-		{
-			bounds.setHeight(bounds.width());
-			if (btRight.y() < topLeft.y())
-				bounds.moveBottom(topLeft.y());
-			if (btRight.x() < topLeft.x() && btRight.y() > topLeft.y())
-				bounds.moveTop(topLeft.y());
-		}
-		QRect localRect = m_canvas->canvasToLocal(bounds);
-		if (localRect.width() <= 0 || localRect.height() <= 0)
-			return;
-		p->setRenderHint(QPainter::Antialiasing);
-
-		p->save();
-		p->setPen(QPen(drawColor, 1, Qt::SolidLine, Qt::FlatCap, Qt::MiterJoin));
-		drawColor.setAlpha(64);
-		p->setBrush(drawColor);
-		p->drawRect(localRect);
-
-		drawColor.setAlpha(255);
-		p->setBrush(Qt::NoBrush);
-		p->setPen(QPen(drawColor, 1, Qt::DashLine, Qt::FlatCap, Qt::MiterJoin));
-
-		int frameType = 0, itemType = 0;
-		getFrameItemTypes(itemType, frameType);
-		if (frameType == PageItem::Ellipse)
-		{
-			p->drawEllipse(localRect);
-		}
-		else if (createObjectMode == modeDrawArc)
-		{
-			QPainterPath path;
-			path.moveTo(localRect.width() / 2.0, localRect.height() / 2.0);
-			path.arcTo(0.0, 0.0, localRect.width(), localRect.height(), m_doc->itemToolPrefs().arcStartAngle, m_doc->itemToolPrefs().arcSweepAngle);
-			path.closeSubpath();
-			p->translate(localRect.left(), localRect.top());
-			p->drawPath(path);
-		}
-		else if (createObjectMode == modeDrawRegularPolygon)
-		{
-			QPainterPath path = regularPolygonPath(localRect.width(), localRect.height(), m_doc->itemToolPrefs().polyCorners, m_doc->itemToolPrefs().polyUseFactor, m_doc->itemToolPrefs().polyFactor, m_doc->itemToolPrefs().polyRotation, m_doc->itemToolPrefs().polyCurvature, m_doc->itemToolPrefs().polyInnerRot, m_doc->itemToolPrefs().polyOuterCurvature);
-			p->translate(localRect.left(), localRect.top());
-			p->drawPath(path);
-		}
-		else if (createObjectMode == modeDrawSpiral)
-		{
-			QPainterPath path = spiralPath(localRect.width(), localRect.height(), m_doc->itemToolPrefs().spiralStartAngle, m_doc->itemToolPrefs().spiralEndAngle, m_doc->itemToolPrefs().spiralFactor);
-			p->translate(localRect.left(), localRect.top());
-			p->drawPath(path);
-		}
-		else if ((createObjectMode == modeDrawShapes) && (createObjectSubMode > 1))
-		{
-			FPointArray poly;
-			int valCount = m_doc->ValCount;
-			const double *vals = m_doc->ShapeValues;
-			for (int a = 0; a < valCount-3; a += 4)
-			{
-				if (vals[a] < 0)
-				{
-					poly.setMarker();
-					continue;
-				}
-				double x1 = localRect.width()  * vals[a] / 100.0;
-				double y1 = localRect.height() * vals[a + 1] / 100.0;
-				double x2 = localRect.width()  * vals[a + 2] / 100.0;
-				double y2 = localRect.height() * vals[a + 3] / 100.0;
-				poly.addPoint(x1, y1);
-				poly.addPoint(x2, y2);
-			}
-			QPainterPath path = poly.toQPainterPath(false);
-			p->translate(localRect.left(), localRect.top());
-			p->drawPath(path);
-		}
-		p->restore();
+		case modeDrawShapes:
+			lineColor = toolPrefs.shapeLineColor;
+			break;
+		case modeDrawLine:
+			rotation = xy2Deg(rect.width(), rect.height());
+			rect.setSize(QSizeF(distance(rect.width(), rect.height()), 1.0));
+			lineWidth = toolPrefs.lineWidth;
+			break;
+		case modeDrawSpiral:
+			fillColor = CommonStrings::None;
+			break;
+		case modeDrawArc:
+		case modeDrawImage:
+		case modeDrawRegularPolygon:
+		case modeDrawText:
+			break;
+		default:
+			return nullptr;
 	}
-	else
-	{
-		QPoint p1 = m_canvas->canvasToLocal(topLeft);
-		QPoint p2 = m_canvas->canvasToLocal(btRight);
-		
-		p->save();
-		p->setPen(QPen(drawColor, 1, Qt::SolidLine, Qt::FlatCap, Qt::MiterJoin));
-		p->setBrush(drawColor);
-		p->drawLine(p1, p2);
-		p->restore();
-	}
+	// Shift fills the area between the guides and margins around the mouse
+	if (modifiers == Qt::ShiftModifier && createObjectMode != modeDrawLine)
+		rect = m_doc->pageAreaRect(rect.x(), rect.y());
+	if (rect.isEmpty())
+		return nullptr;
+
+	int itemType = 0;
+	int frameType = 0;
+	getFrameItemTypes(itemType, frameType);
+
+	// The preview must not leave undo states behind, or use up an item number
+	const int totalItems = m_doc->TotalItems;
+	undoManager->setUndoEnabled(false);
+	std::unique_ptr<PageItem> item(m_doc->createPageItem((PageItem::ItemType) itemType, (PageItem::ItemFrameType) frameType,
+		rect.x(), rect.y(), rect.width(), rect.height(), lineWidth, fillColor, lineColor));
+	if (createObjectMode == modeDrawShapes && createObjectSubMode > 1)
+		item->SetFrameShape(m_doc->ValCount, m_doc->ShapeValues);
+	if (createObjectMode == modeDrawLine)
+		item->setRotation(rotation);
+	undoManager->setUndoEnabled(true);
+	m_doc->TotalItems = totalItems;
+	return item;
+}
+
+void CreateMode::drawPreviewItem(QPainter* p, PageItem* item) const
+{
+	const QRect visibleRect = m_canvas->visibleRegion().boundingRect();
+	if (visibleRect.isEmpty())
+		return;
+
+	const double pixelRatio = m_canvas->devicePixelRatioF();
+	QImage image(visibleRect.size() * pixelRatio, QImage::Format_ARGB32_Premultiplied);
+	if (image.isNull())
+		return;
+	image.setDevicePixelRatio(pixelRatio);
+	image.fill(Qt::transparent);
+
+	ScPainter painter(&image, image.width(), image.height(), 1.0, 0);
+	painter.translate(-visibleRect.x(), -visibleRect.y());
+	painter.setZoomFactor(m_canvas->scale());
+	painter.translate(-m_doc->minCanvasCoordinate.x(), -m_doc->minCanvasCoordinate.y());
+	item->DrawObj(&painter, QRectF());
+	item->DrawObj_Decoration(&painter);
+	painter.end();
+
+	p->save();
+	p->setOpacity(m_doc->layerTransparency(item->m_layerID));
+	p->drawImage(visibleRect.topLeft(), image);
+	p->restore();
 }
 
 inline bool CreateMode::GetItem(PageItem** pi)
@@ -193,7 +218,6 @@ void CreateMode::activate(bool fromGesture)
 			m_createTransaction.reset();
 		}
 		canvasPressCoord.setXY(-1.0, -1.0);
-		mouseGlobalCoord.setXY(-1.0, -1.0);
 		inItemCreation = false;
 	}		
 	setModeCursor();
@@ -217,12 +241,25 @@ void CreateMode::deactivate(bool forGesture)
 
 void CreateMode::keyPressEvent(QKeyEvent *e)
 {
+	updateModifiers(e);
 	commonkeyPressEvent_Default(e);
 }
 
 void CreateMode::keyReleaseEvent(QKeyEvent *e)
 {
+	updateModifiers(e);
 	commonkeyReleaseEvent(e);
+}
+
+void CreateMode::updateModifiers(const QKeyEvent* e)
+{
+	if (!inItemCreation || !m_MouseButtonPressed)
+		return;
+	if (e->key() != Qt::Key_Control && e->key() != Qt::Key_Shift)
+		return;
+
+	modifiers = e->modifiers();
+	updateNewObject();
 }
 
 void CreateMode::mouseDoubleClickEvent(QMouseEvent *m)
@@ -237,7 +274,6 @@ void CreateMode::mouseMoveEvent(QMouseEvent *m)
 	const FPoint mousePointDoc = m_canvas->globalToCanvas(m->globalPosition());
 	modifiers = m->modifiers();
 	
-	double newX, newY;
 	PageItem *currItem;
 	m->accept();
 
@@ -251,8 +287,21 @@ void CreateMode::mouseMoveEvent(QMouseEvent *m)
 		return;
 	}
 
-	newX = mousePointDoc.x();
-	newY = mousePointDoc.y();
+	if ((m->globalPosition() - m_view->mousePressLocation()).manhattanLength() >= QApplication::startDragDistance())
+		m_dragStarted = true;
+	m_view->HaveSelRect = true;
+	m_mouseGlobalPos = m->globalPosition();
+	updateNewObject();
+
+	const QPoint point = m_canvas->mapFromGlobal(m->globalPosition()).toPoint();
+	m_view->ensureVisible(point.x(), point.y(), 20, 20);
+}
+
+void CreateMode::updateNewObject()
+{
+	const FPoint mousePointDoc = m_canvas->globalToCanvas(m_mouseGlobalPos);
+	double newX = mousePointDoc.x();
+	double newY = mousePointDoc.y();
 	if (createObjectMode == modeDrawLine)
 	{
 		if (m_doc->SnapGrid)
@@ -260,7 +309,7 @@ void CreateMode::mouseMoveEvent(QMouseEvent *m)
 			newX = qRound(newX / m_doc->guidesPrefs().minorGridSpacing) * m_doc->guidesPrefs().minorGridSpacing;
 			newY = qRound(newY / m_doc->guidesPrefs().minorGridSpacing) * m_doc->guidesPrefs().minorGridSpacing;
 		}
-		if (m->modifiers() & Qt::ControlModifier)
+		if (modifiers & Qt::ControlModifier)
 		{
 			QRectF bounds(QPointF(createObjectPos.x(), createObjectPos.y()), QPointF(newX, newY));
 			double newRot = xy2Deg(bounds.width(), bounds.height());
@@ -296,29 +345,17 @@ void CreateMode::mouseMoveEvent(QMouseEvent *m)
 	//}
 
 	canvasCurrCoord.setXY(newX, newY);
-	m_view->HaveSelRect = true;
 
-	double wSize = canvasCurrCoord.x() - createObjectPos.x();
-	double hSize = canvasCurrCoord.y() - createObjectPos.y();
-	QRectF createObjectRect(createObjectPos.x(), createObjectPos.y(), wSize, hSize);
-	createObjectRect = createObjectRect.normalized();
+	const QRectF objectRect = newObjectRect();
 	if (createObjectMode != modeDrawLine)
-	{
-		if (modifiers == Qt::ControlModifier)
-			hSize = wSize;
-		m_canvas->displaySizeHUD(m->globalPosition(), wSize, hSize, false);
-	}
+		m_canvas->displaySizeHUD(m_mouseGlobalPos, objectRect.width(), objectRect.height(), false);
 	else
 	{
-		double angle = -xy2Deg(wSize, hSize);
+		double angle = -xy2Deg(objectRect.width(), objectRect.height());
 		if (angle < 0.0)
 			angle = angle + 360;
-		double trueLength = sqrt(pow(createObjectRect.width(), 2) + pow(createObjectRect.height(), 2));
-		m_canvas->displaySizeHUD(m->globalPosition(), trueLength, angle, true);
+		m_canvas->displaySizeHUD(m_mouseGlobalPos, distance(objectRect.width(), objectRect.height()), angle, true);
 	}
-
-	const QPoint point = m_canvas->mapFromGlobal(m->globalPosition()).toPoint();
-	m_view->ensureVisible(point.x(), point.y(), 20, 20);
 	m_canvas->update();
 }
 
@@ -333,6 +370,8 @@ void CreateMode::mousePressEvent(QMouseEvent *m)
 	m_doc->DragP = false;
 	m_doc->leaveDrag = false;
 	inItemCreation = false;
+	m_dragStarted = false;
+	m_mouseGlobalPos = m->globalPosition();
 //	oldClip = 0;
 	m->accept();
 	m_view->registerMousePress(m->globalPosition());
@@ -565,8 +604,6 @@ PageItem* CreateMode::doCreateNewObject()
 	int z = -1;
 	double rot, len;
 
-	double wSize = canvasCurrCoord.x() - createObjectPos.x();
-	double hSize = canvasCurrCoord.y() - createObjectPos.y();
 	bool skipOneClick = (modifiers == Qt::ShiftModifier);
 	if ((createObjectMode == modeDrawLine) || (createObjectMode == modeDrawTable2) ||
 			(createObjectMode == modeInsertPDFButton) || (createObjectMode == modeInsertPDFTextfield) ||
@@ -577,43 +614,19 @@ PageItem* CreateMode::doCreateNewObject()
 	{
 		skipOneClick = false;
 	}
-	if (!skipOneClick)
+	if (!skipOneClick && !m_dragStarted)
 	{
-		if ((!m_view->moveTimerElapsed()) || ((fabs(wSize) < 2.0) && (fabs(hSize) < 2.0)))
-		{
-			if (!doOneClick(createObjectPos, canvasCurrCoord))
-			{
-				return nullptr;
-			}
-		}
-	}
-
-	wSize = canvasCurrCoord.x() - createObjectPos.x();
-	hSize = canvasCurrCoord.y() - createObjectPos.y();
-	//Lock Height to Width for Control Modifier for final item creation
-	if (createObjectMode != modeDrawLine)
-	{
-		if (modifiers == Qt::ControlModifier)
-			hSize = wSize;
+		if (!doOneClick(createObjectPos, canvasCurrCoord))
+			return nullptr;
 	}
 
 	PageItem *newObject = nullptr, *currItem = nullptr;
-	// FIXME for modeDrawLine
-	QRectF createObjectRect(createObjectPos.x(), createObjectPos.y(), wSize, hSize);
-	if (createObjectMode != modeDrawLine)
-	{
-		createObjectRect = createObjectRect.normalized();
-		if (modifiers == Qt::ControlModifier)
-		{
-			//bottom right and upper left are ok
-			//upper right
-			if (canvasCurrCoord.y() < createObjectPos.y() && createObjectPos.x()<canvasCurrCoord.x())
-				createObjectRect.translate(0.0, -createObjectRect.height());
-			//bottom left
-			if (canvasCurrCoord.x()<createObjectPos.x() && canvasCurrCoord.y()>createObjectPos.y())
-				createObjectRect.translate(0.0, createObjectRect.height());
-		}
-	}
+	const QRectF createObjectRect = newObjectRect();
+	// The mouse, or the grid and guides, can bring a drag back to where it started
+	const bool isEmpty = (createObjectMode == modeDrawLine) ? createObjectRect.isNull() : createObjectRect.isEmpty();
+	if (!skipOneClick && isEmpty)
+		return nullptr;
+
 	double Rxp  = createObjectRect.x();
 	double Ryp  = createObjectRect.y();
 	double Rxpd = createObjectRect.width();
@@ -841,8 +854,9 @@ bool CreateMode::doOneClick(FPoint& startPoint, FPoint& endPoint)
 	double xSize, ySize;
 	int  originPoint = 0;
 	
-	if (QApplication::keyboardModifiers() & Qt::ControlModifier)
-		return true;
+	// Ctrl constrains a drag, there is nothing to constrain on a click
+	if (modifiers & Qt::ControlModifier)
+		return false;
 
 	PrefsContext* sizes = PrefsManager::instance().prefsFile->getContext("ObjectSize");
 	bool doRemember     = sizes->getBool("Remember", true);
