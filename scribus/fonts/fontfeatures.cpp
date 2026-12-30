@@ -246,7 +246,7 @@ quint64 FontFeatures::textFlagsFromList(const QStringList& features)
 			flags |= FontFeatures::StyleSet10;
 		else if (feature == "+ss11")
 			flags |= FontFeatures::StyleSet11;
-		else if (feature == "ss12")
+		else if (feature == "+ss12")
 			flags |= FontFeatures::StyleSet12;
 		else if (feature == "+ss13")
 			flags |= FontFeatures::StyleSet13;
@@ -330,7 +330,7 @@ QStringList FontFeatures::textFeaturesFromFlags(quint64 flags)
 	if (flags & FontFeatures::StyleSet04)
 		features << "+ss04";
 	if (flags & FontFeatures::StyleSet05)
-		features << "+ss04";
+		features << "+ss05";
 	if (flags & FontFeatures::StyleSet06)
 		features << "+ss06";
 	if (flags & FontFeatures::StyleSet07)
