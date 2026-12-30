@@ -116,6 +116,8 @@ void PropertyWidget_Advanced::connectSignals()
 	connect(minGlyphExtSpinBox     , SIGNAL(valueChanged(double)), this, SLOT(handleMinGlyphExtension()) );
 	connect(maxGlyphExtSpinBox     , SIGNAL(valueChanged(double)), this, SLOT(handleMaxGlyphExtension()) );
 
+	connect(styleSetCombo, SIGNAL(activated(int)), this, SLOT(handleStyleSet()), Qt::UniqueConnection);
+
 	connect(textEffects, SIGNAL(State(int))		, this, SLOT(handleTypeStyle(int)), Qt::UniqueConnection);
 	connect(textEffects->ShadowVal->Xoffset		, SIGNAL(valueChanged(double)), this, SLOT(handleShadowOffs()), Qt::UniqueConnection);
 	connect(textEffects->ShadowVal->Yoffset		, SIGNAL(valueChanged(double)), this, SLOT(handleShadowOffs()), Qt::UniqueConnection);
@@ -136,6 +138,8 @@ void PropertyWidget_Advanced::disconnectSignals()
 	disconnect(normWordTrackingSpinBox, SIGNAL(valueChanged(double)), this, SLOT(handleNormWordTracking()) );
 	disconnect(minGlyphExtSpinBox     , SIGNAL(valueChanged(double)), this, SLOT(handleMinGlyphExtension()) );
 	disconnect(maxGlyphExtSpinBox     , SIGNAL(valueChanged(double)), this, SLOT(handleMaxGlyphExtension()) );
+
+	disconnect(styleSetCombo, SIGNAL(activated(int)), this, SLOT(handleStyleSet()));
 
 	disconnect(textEffects, SIGNAL(State(int))	, this, SLOT(handleTypeStyle(int)));
 	disconnect(textEffects->ShadowVal->Xoffset  , SIGNAL(valueChanged(double)), this, SLOT(handleShadowOffs()));
@@ -223,6 +227,14 @@ void PropertyWidget_Advanced::showStrikeThru(double p, double w)
 		return;
 	textEffects->StrikeVal->LPos->showValue(p / 10.0);
 	textEffects->StrikeVal->LWidth->showValue(w / 10.0);
+}
+
+void PropertyWidget_Advanced::showStyleSet(const CharStyle& charStyle)
+{
+	if (!m_ScMW || m_ScMW->scriptIsRunning())
+		return;
+	styleSetCombo->setFace(charStyle.font());
+	styleSetCombo->setFontFeatures(charStyle.fontFeatures());
 }
 
 void PropertyWidget_Advanced::showTextEffects(int s)
@@ -354,6 +366,21 @@ void PropertyWidget_Advanced::handleTextScaleV()
 	}
 }
 
+void PropertyWidget_Advanced::handleStyleSet()
+{
+	if (!m_doc || !m_item || !m_ScMW || m_ScMW->scriptIsRunning())
+		return;
+	PageItem *i2 = m_item;
+	if (m_doc->appMode == modeEditTable)
+		i2 = m_item->asTable()->activeCell().textFrame();
+	if (i2 != nullptr)
+	{
+		Selection tempSelection(this, false);
+		tempSelection.addItem(i2);
+		m_doc->itemSelection_SetFontFeatures(styleSetCombo->fontFeatures(), &tempSelection);
+	}
+}
+
 void PropertyWidget_Advanced::handleTracking()
 {
 	if (!m_doc || !m_item || !m_ScMW || m_ScMW->scriptIsRunning())
@@ -458,6 +485,7 @@ void PropertyWidget_Advanced::updateCharStyle(const CharStyle& charStyle)
 	if (!m_ScMW || m_ScMW->scriptIsRunning())
 		return;
 
+	showStyleSet(charStyle);
 	showTextScaleH(charStyle.scaleH());
 	showTextScaleV(charStyle.scaleV());
 	showTracking(charStyle.tracking());
@@ -478,6 +506,7 @@ void PropertyWidget_Advanced::updateStyle(const ParagraphStyle& newCurrent)
 
 	const CharStyle& charStyle = newCurrent.charStyle();
 
+	showStyleSet(charStyle);
 	showTextScaleH(charStyle.scaleH());
 	showTextScaleV(charStyle.scaleV());
 	showTracking(charStyle.tracking());

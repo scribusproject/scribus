@@ -555,6 +555,7 @@ set(SCRIBUS_SOURCES
 	ui/stylemanager.cpp
 	ui/stylesearchdialog.cpp
 	ui/styleselect.cpp
+	ui/stylesetcombo.cpp
 	ui/styleview.cpp
 	ui/swatchcombo.cpp
 	ui/symbolpalette.cpp

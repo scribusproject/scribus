@@ -646,6 +646,7 @@ HEADERS += scribus/actionmanager.h \
            scribus/ui/stylemanager.h \
            scribus/ui/stylesearchdialog.h \
            scribus/ui/styleselect.h \
+           scribus/ui/stylesetcombo.h \
            scribus/ui/styleview.h \
            scribus/ui/swatchcombo.h \
            scribus/ui/symbolpalette.h \
@@ -1880,6 +1881,7 @@ SOURCES += scribus/actionmanager.cpp \
            scribus/ui/stylemanager.cpp \
            scribus/ui/stylesearchdialog.cpp \
            scribus/ui/styleselect.cpp \
+           scribus/ui/stylesetcombo.cpp \
            scribus/ui/styleview.cpp \
            scribus/ui/swatchcombo.cpp \
            scribus/ui/symbolpalette.cpp \

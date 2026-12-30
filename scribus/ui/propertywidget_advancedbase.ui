@@ -508,6 +508,39 @@
      </property>
     </spacer>
    </item>
+   <item row="6" column="0" colspan="4">
+    <layout class="QHBoxLayout" name="styleSetLayout">
+     <property name="spacing">
+      <number>8</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="styleSetLabel">
+       <property name="text">
+        <string>Stylistic set:</string>
+       </property>
+       <property name="buddy">
+        <cstring>styleSetCombo</cstring>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="StyleSetCombo" name="styleSetCombo"/>
+     </item>
+     <item>
+      <spacer name="styleSetSpacer">
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>0</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
+   </item>
   </layout>
  </widget>
  <customwidgets>
@@ -528,6 +561,11 @@
    <header>ui/styleselect.h</header>
    <container>1</container>
   </customwidget>
+  <customwidget>
+   <class>StyleSetCombo</class>
+   <extends>QComboBox</extends>
+   <header>ui/stylesetcombo.h</header>
+  </customwidget>
  </customwidgets>
  <tabstops>
   <tabstop>textBase</tabstop>
@@ -538,6 +576,7 @@
   <tabstop>normWordTrackingSpinBox</tabstop>
   <tabstop>minGlyphExtSpinBox</tabstop>
   <tabstop>maxGlyphExtSpinBox</tabstop>
+  <tabstop>styleSetCombo</tabstop>
  </tabstops>
  <resources/>
  <connections/>

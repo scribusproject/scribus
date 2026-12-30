@@ -57,6 +57,7 @@ public slots:
 	void showTextScaleH(double e);
 	void showTextScaleV(double e);
 	void showTracking(double e);
+	void showStyleSet(const CharStyle& charStyle);
 
 	void showOutlineW(double x);
 	void showShadowOffset(double x, double y);
@@ -76,6 +77,7 @@ private slots:
 	void handleTextScaleH();
 	void handleTextScaleV();
 	void handleTracking();
+	void handleStyleSet();
 
 	void handleOutlineWidth();
 	void handleShadowOffs();

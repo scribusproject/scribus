@@ -54,6 +54,8 @@ private slots:
 	void slotColorChange();
 	void handleUpdateRequest(int);
 	void slotEnableFontFeatures(const QString& s);
+	void slotStyleSet();
+	void slotShowStyleSet();
 };
 
 #endif

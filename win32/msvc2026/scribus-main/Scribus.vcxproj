@@ -881,6 +881,7 @@
     <moc Include="..\..\..\scribus\styleitem.h" />
     <moc Include="..\..\..\scribus\ui\stylemanager.h" />
     <moc Include="..\..\..\scribus\ui\styleselect.h" />
+    <moc Include="..\..\..\scribus\ui\stylesetcombo.h" />
     <ClInclude Include="..\..\..\scribus\styles\styleset.h" />
     <moc Include="..\..\..\scribus\ui\styleview.h" />
     <moc Include="..\..\..\scribus\ui\swatchcombo.h" />
@@ -1648,6 +1649,7 @@
     <ClCompile Include="..\..\..\scribus\styleitem.cpp" />
     <ClCompile Include="..\..\..\scribus\ui\stylemanager.cpp" />
     <ClCompile Include="..\..\..\scribus\ui\styleselect.cpp" />
+    <ClCompile Include="..\..\..\scribus\ui\stylesetcombo.cpp" />
     <ClCompile Include="..\..\..\scribus\ui\styleview.cpp" />
     <ClCompile Include="..\..\..\scribus\ui\swatchcombo.cpp" />
     <ClCompile Include="..\..\..\scribus\ui\symbolpalette.cpp" />

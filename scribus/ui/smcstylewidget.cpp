@@ -48,6 +48,8 @@ SMCStyleWidget::SMCStyleWidget(QWidget *parent)
 
 	connect(effects_, SIGNAL(State(int)), this, SLOT(slotColorChange()));
 	connect(fontFace_, SIGNAL(fontSelected(QString)), this, SLOT(slotEnableFontFeatures(QString)));
+	connect(styleSetCombo, SIGNAL(activated(int)), this, SLOT(slotStyleSet()));
+	connect(fontfeaturesSetting, SIGNAL(changed()), this, SLOT(slotShowStyleSet()));
 }
 
 void SMCStyleWidget::changeEvent(QEvent *e)
@@ -151,7 +153,20 @@ void SMCStyleWidget::handleUpdateRequest(int updateFlags)
 void SMCStyleWidget::slotEnableFontFeatures(const QString& s)
 {
 	const ScFace& font = PrefsManager::instance().appPrefs.fontPrefs.AvailFonts.value(s);
+	fontfeaturesSetting->nameStyleSets(font);
 	fontfeaturesSetting->enableFontFeatures(font.fontFeatures());
+	styleSetCombo->setFace(font);
+	slotShowStyleSet();
+}
+
+void SMCStyleWidget::slotStyleSet()
+{
+	fontfeaturesSetting->setStyleSet(styleSetCombo->styleSet());
+}
+
+void SMCStyleWidget::slotShowStyleSet()
+{
+	styleSetCombo->setFontFeatures(fontfeaturesSetting->fontFeatures());
 }
 
 void SMCStyleWidget::setDoc(ScribusDoc *doc)
@@ -211,7 +226,10 @@ void SMCStyleWidget::show(const CharStyle *cstyle, const QList<CharStyle> &cstyl
 		fontFace_->setCurrentFont(cstyle->font().scName(), cstyle->isInhFont());
 		fontFace_->setParentFont(parent->font().scName());
 
+		fontfeaturesSetting->nameStyleSets(cstyle->font());
 		fontfeaturesSetting->setFontFeatures(cstyle->fontFeatures(), cstyle->font().fontFeatures());
+		styleSetCombo->setFace(cstyle->font());
+		styleSetCombo->setFontFeatures(cstyle->fontFeatures());
 		fontfeaturesSetting->setParentValue(parent->fontFeatures());
 
 		smallestWordSpinBox->setValue(cstyle->hyphenWordMin(), cstyle->isInhHyphenWordMin());
@@ -244,7 +262,10 @@ void SMCStyleWidget::show(const CharStyle *cstyle, const QList<CharStyle> &cstyl
 		strokeColor->setColor(cstyle->strokeColor(), qRound(cstyle->strokeShade()));
 
 		fontFace_->setCurrentFont(cstyle->font().scName());
+		fontfeaturesSetting->nameStyleSets(cstyle->font());
 		fontfeaturesSetting->setFontFeatures(cstyle->fontFeatures(), cstyle->font().fontFeatures());
+		styleSetCombo->setFace(cstyle->font());
+		styleSetCombo->setFontFeatures(cstyle->fontFeatures());
 		smallestWordSpinBox->setValue(cstyle->hyphenWordMin());
 
 		char32_t hyphenChar = cstyle->hyphenChar();
@@ -626,7 +647,10 @@ void SMCStyleWidget::showFontFeatures(const QList<CharStyle *> &cstyles)
 		fontfeatures = cstyles[i]->fontFeatures();
 		featuresList = cstyles[i]->font().fontFeatures();
 	}
+	fontfeaturesSetting->nameStyleSets(cstyles[0]->font());
 	fontfeaturesSetting->setFontFeatures(fontfeatures, featuresList);
+	styleSetCombo->setFace(cstyles[0]->font());
+	styleSetCombo->setFontFeatures(fontfeatures);
 }
 
 void SMCStyleWidget::clearAll()

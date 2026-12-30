@@ -2724,6 +2724,9 @@
     <ClCompile Include="..\..\..\scribus\ui\styleselect.cpp">
       <Filter>Source Files\ui</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\scribus\ui\stylesetcombo.cpp">
+      <Filter>Source Files\ui</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\..\scribus\ui\styleview.cpp">
       <Filter>Source Files\ui</Filter>
     </ClCompile>
@@ -4712,6 +4715,9 @@
       <Filter>Source Files\ui</Filter>
     </moc>
     <moc Include="..\..\..\scribus\ui\styleselect.h">
+      <Filter>Source Files\ui</Filter>
+    </moc>
+    <moc Include="..\..\..\scribus\ui\stylesetcombo.h">
       <Filter>Source Files\ui</Filter>
     </moc>
     <moc Include="..\..\..\scribus\ui\styleview.h">
