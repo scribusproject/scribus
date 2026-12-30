@@ -11,6 +11,8 @@ for which a new license (GPL+exception) is in place.
 #include "ui_smfontfeaturesbase.h"
 #include <QMenu>
 
+class ScFace;
+
 class StylisticSetsMenu : public QMenu
 {
 	Q_OBJECT
@@ -45,7 +47,10 @@ public:
 	void setFontFeatures(const QString& val, const QStringList& fontFeatures, bool isParentVal);
 	QString fontFeatures();
 	void enableFontFeatures(const QStringList& fontFeatures);
+	void nameStyleSets(const ScFace& face);
 	void resetFontFeatures();
+	/// Turns on the set with this tag alone, or none if it is empty
+	void setStyleSet(const QString& tag);
 
 	void setParentValue(const QString& val);
 	bool useParentValue();
@@ -69,12 +74,14 @@ private:
 	bool m_hasParent = false;
 	bool m_useParentValue = false;
 	QString m_pValue;
+	QStringList m_otherFeatures;
 
 	StylisticSetsMenu *styleSetsMenu = nullptr;
 
 private slots:
 	void slotChange();
 	void slotContextualCheck();
+	void slotContextualAlternatesCheck();
 	void slotCommonCheck();
 	void slotDiscretionaryCheck();
 	void slotHistoricalCheck();

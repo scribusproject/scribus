@@ -9,6 +9,7 @@ for which a new license (GPL+exception) is in place.
 #include "util.h"
 
 #include "fonts/fontfeatures.h"
+#include "fonts/scface.h"
 
 #include <QAction>
 #include <QListWidget>
@@ -22,7 +23,7 @@ SMFontFeatures::SMFontFeatures(QWidget *parent)
 	styleSetsMenu = new StylisticSetsMenu(this);
 	for (int i = 1; i <= 20 ; i++)
 	{
-		QAction *action = new QAction("set " + QString::number(i), styleSetsMenu);
+		QAction *action = new QAction(tr("Set %1").arg(i), styleSetsMenu);
 		action->setCheckable(true);
 		styleSetsMenu->addAction(action);
 	}
@@ -34,6 +35,7 @@ SMFontFeatures::SMFontFeatures(QWidget *parent)
 	connect(this->DiscretionaryCheck, SIGNAL(toggled(bool)), this, SLOT(slotChange()));
 	connect(this->HistoricalCheck, SIGNAL(toggled(bool)), this, SLOT(slotChange()));
 	connect(this->SlashedZeroCheck, SIGNAL(toggled(bool)), this, SLOT(slotChange()));
+	connect(this->ContextualAlternatesCheck, SIGNAL(toggled(bool)), this, SLOT(slotChange()));
 	connect(this->capitalsComboBox, SIGNAL(currentIndexChanged(int)), this, SLOT(slotChange()));
 	connect(this->positionComboBox, SIGNAL(currentIndexChanged(int)), this, SLOT(slotChange()));
 	connect(this->numeralComboBox, SIGNAL(currentIndexChanged(int)), this, SLOT(slotChange()));
@@ -63,6 +65,7 @@ void SMFontFeatures::languageChange()
 	QSignalBlocker blocker09(this->widthComboBox);
 	QSignalBlocker blocker10(this->fractionComboBox);
 	QSignalBlocker blocker11(this->styleSetsMenu);
+	QSignalBlocker blocker12(this->ContextualAlternatesCheck);
 
 	quint64 capitalFeatures  = comboboxFeatures(capitalsComboBox);
 	quint64 positionFeatures = comboboxFeatures(positionComboBox);
@@ -103,6 +106,24 @@ quint64 SMFontFeatures::comboboxFeatures(QComboBox* combo) const
 	return features;
 }
 
+void SMFontFeatures::nameStyleSets(const ScFace& face)
+{
+	const QStringList fontFeatures = face.fontFeatures();
+	const QList<QAction*> actions = styleSetsMenu->actions();
+	for (int i = 0; i < actions.count(); ++i)
+	{
+		const QString tag = QString("ss%1").arg(i + 1, 2, 10, QChar('0'));
+		QString text = tr("Set %1").arg(i + 1);
+		if (fontFeatures.contains(tag))
+		{
+			const QString name = FontFeatures::fontFeatureName(face, tag);
+			if (!name.isEmpty())
+				text += ": " + name;
+		}
+		actions.at(i)->setText(text.replace('&', "&&"));
+	}
+}
+
 void SMFontFeatures::setFontFeatures(const QString& s, const QStringList& fontFeaturesList)
 {
 	disconnectSignals();
@@ -115,6 +136,7 @@ void SMFontFeatures::setFontFeatures(const QString& s, const QStringList& fontFe
 
 	QStringList fontFeatures = s.split(',');
 	quint64 featureFlags = FontFeatures::textFlagsFromList(fontFeatures);
+	m_otherFeatures = FontFeatures::otherTextFeatures(fontFeatures);
 
 	// Ligatures
 	if ((featureFlags & FontFeatures::CommonLigatures) == 0)
@@ -125,6 +147,8 @@ void SMFontFeatures::setFontFeatures(const QString& s, const QStringList& fontFe
 		DiscretionaryCheck->setChecked(true);
 	if (featureFlags & FontFeatures::HistoricalLigatures)
 		HistoricalCheck->setChecked(true);
+
+	ContextualAlternatesCheck->setChecked(featureFlags & FontFeatures::ContextualAlternates);
 
 	// Position comboBox
 	if (featureFlags & FontFeatures::GlyphPositionMask)
@@ -224,6 +248,9 @@ QString SMFontFeatures::fontFeatures()
 	if (HistoricalCheck->isChecked())
 		featureFlags |= FontFeatures::HistoricalLigatures;
 
+	if (ContextualAlternatesCheck->isChecked())
+		featureFlags |= FontFeatures::ContextualAlternates;
+
 	//Position
 	QVariant varVal = positionComboBox->currentData();
 	quint64  value = varVal.toULongLong();
@@ -296,6 +323,7 @@ QString SMFontFeatures::fontFeatures()
 		featureFlags |= FontFeatures::StyleSet20;
 
 	QStringList font_features = FontFeatures::textFeaturesFromFlags(featureFlags);
+	font_features = FontFeatures::mergeTextFeatures(font_features, m_otherFeatures);
 	return font_features.join(",");
 }
 
@@ -315,6 +343,7 @@ bool SMFontFeatures::useParentValue()
 void SMFontFeatures::connectSignals()
 {
 	connect(ContextualCheck, SIGNAL(clicked()), this, SLOT(slotContextualCheck()));
+	connect(ContextualAlternatesCheck, SIGNAL(clicked()), this, SLOT(slotContextualAlternatesCheck()));
 	connect(CommonCheck, SIGNAL(clicked()), this, SLOT(slotCommonCheck()));
 	connect(DiscretionaryCheck, SIGNAL(clicked()), this, SLOT(slotDiscretionaryCheck()));
 	connect(HistoricalCheck, SIGNAL(clicked()), this, SLOT(slotHistoricalCheck()));
@@ -330,6 +359,7 @@ void SMFontFeatures::connectSignals()
 void SMFontFeatures::disconnectSignals()
 {
 	disconnect(ContextualCheck, SIGNAL(clicked()), this, SLOT(slotContextualCheck()));
+	disconnect(ContextualAlternatesCheck, SIGNAL(clicked()), this, SLOT(slotContextualAlternatesCheck()));
 	disconnect(CommonCheck, SIGNAL(clicked()), this, SLOT(slotCommonCheck()));
 	disconnect(DiscretionaryCheck, SIGNAL(clicked()), this, SLOT(slotDiscretionaryCheck()));
 	disconnect(HistoricalCheck, SIGNAL(clicked()), this, SLOT(slotHistoricalCheck()));
@@ -376,6 +406,7 @@ void SMFontFeatures::hideAllFontFeatures()
 	setupNumeralFractionCombo(FontFeatures::NoFeatures);
 
 	SlashedZeroCheck->hide();
+	ContextualAlternatesCheck->hide();
 
 	stylisticSetsLabel->hide();
 	stylisticSetsButton->hide();
@@ -417,17 +448,20 @@ void SMFontFeatures::enableFontFeatures(const QStringList& fontFeatures)
 	fractionLabel->setVisible(fractionComboBox->count() > 1);
 
 	// Ligatures
+	// on by default, also when the font has none
 	CommonCheck->setEnabled(featureFlags & FontFeatures::CommonLigatures);
-	CommonCheck->setChecked(featureFlags & FontFeatures::CommonLigatures);
+	CommonCheck->setChecked(true);
 
 	ContextualCheck->setEnabled(featureFlags & FontFeatures::ContextualLigatures);
-	ContextualCheck->setChecked(featureFlags & FontFeatures::ContextualLigatures);
+	ContextualCheck->setChecked(true);
 
 	DiscretionaryCheck->setEnabled(featureFlags & FontFeatures::DiscretionaryLigatures);
 	HistoricalCheck->setEnabled(featureFlags & FontFeatures::HistoricalLigatures);
 
 	// Numerals Zero
 	SlashedZeroCheck->setVisible(featureFlags & FontFeatures::SlashedZero);
+
+	ContextualAlternatesCheck->setVisible(featureFlags & FontFeatures::ContextualAlternates);
 
 	// Style Sets
 	styleSetsMenu->actions().at(0)->setVisible(featureFlags & FontFeatures::StyleSet01);
@@ -462,7 +496,8 @@ void SMFontFeatures::enableFontFeatures(const QStringList& fontFeatures)
 	stylisticSetsButton->setVisible(featureFlags & FontFeatures::StyleSetsMask);
 
 	if (ligaturesGroupBox->isHidden() && capitalsGroupBox->isHidden()
-			&& numeralsGroupBox->isHidden() && stylisticSetsButton->isHidden())
+			&& numeralsGroupBox->isHidden() && stylisticSetsButton->isHidden()
+			&& ContextualAlternatesCheck->isHidden())
 	{
 		statusLabel->show();
 	}
@@ -559,6 +594,16 @@ void SMFontFeatures::slotContextualCheck()
 		QFont f(font());
 		f.setBold(true);
 		ContextualCheck->setFont(f);
+	}
+}
+
+void SMFontFeatures::slotContextualAlternatesCheck()
+{
+	if (m_hasParent)
+	{
+		QFont f(font());
+		f.setBold(true);
+		ContextualAlternatesCheck->setFont(f);
 	}
 }
 
@@ -672,6 +717,14 @@ void SMFontFeatures::slotSetMenu()
 	}
 }
 
+void SMFontFeatures::setStyleSet(const QString& tag)
+{
+	const QList<QAction*> actions = styleSetsMenu->actions();
+	for (int i = 0; i < actions.count(); ++i)
+		actions.at(i)->setChecked(tag == QString("ss%1").arg(i + 1, 2, 10, QChar('0')));
+	emit changed();
+}
+
 void SMFontFeatures::resetFontFeatures()
 {
 	disconnectSignals();
@@ -685,6 +738,8 @@ void SMFontFeatures::resetFontFeatures()
 	widthComboBox->setCurrentIndex(0);
 	fractionComboBox->setCurrentIndex(0);
 	SlashedZeroCheck->setChecked(false);
+	ContextualAlternatesCheck->setChecked(true);
+	m_otherFeatures.clear();
 
 	for (int i=0; i < styleSetsMenu->actions().count(); i++)
 		styleSetsMenu->actions().at(i)->setChecked(false);

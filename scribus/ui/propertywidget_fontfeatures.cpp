@@ -6,6 +6,7 @@ for which a new license (GPL+exception) is in place.
 */
 
 #include <QButtonGroup>
+#include <QCheckBox>
 
 #include "propertywidget_fontfeatures.h"
 #include "iconmanager.h"
@@ -100,6 +101,7 @@ void PropertyWidget_FontFeatures::iconSetChange()
 void PropertyWidget_FontFeatures::languageChange()
 {
 	retranslateUi(this);
+	m_namedFont.clear();
 }
 
 void PropertyWidget_FontFeatures::localeChange()
@@ -121,7 +123,9 @@ void PropertyWidget_FontFeatures::showFontFeatures(const QString& s, const QStri
 
 	QStringList fontFeatures = s.split(',');
 	quint64 featureFlags = FontFeatures::textFlagsFromList(fontFeatures);
+	m_otherFeatures = FontFeatures::otherTextFeatures(fontFeatures);
 
+	ContextualAlternatesCheck->setChecked(featureFlags & FontFeatures::ContextualAlternates);
 	ContextualCheck->setChecked(true);
 	CommonCheck->setChecked(true);
 	SlashedZeroCheck->setEnabled(true);
@@ -321,6 +325,10 @@ void PropertyWidget_FontFeatures::handleFontFeatures()
 	if (StyleSet20->isChecked())
 		font_feature << "+ss20";
 
+	if (!ContextualAlternatesCheck->isChecked())
+		font_feature << "-calt";
+	font_feature = FontFeatures::mergeTextFeatures(font_feature, m_otherFeatures);
+
 	Selection tempSelection(this, false);
 	tempSelection.addItem(m_item);
 	m_doc->itemSelection_SetFontFeatures(font_feature.join(","), &tempSelection);
@@ -419,6 +427,7 @@ void PropertyWidget_FontFeatures::updateCharStyle(const CharStyle& charStyle)
 	if (!m_ScMW || m_ScMW->scriptIsRunning())
 		return;
 
+	nameStyleSets(charStyle.font());
 	showFontFeatures(charStyle.fontFeatures(), charStyle.font().fontFeatures());
 }
 
@@ -428,6 +437,7 @@ void PropertyWidget_FontFeatures::updateStyle(const ParagraphStyle& newCurrent)
 		return;
 
 	const CharStyle& charStyle = newCurrent.charStyle();
+	nameStyleSets(charStyle.font());
 	showFontFeatures(charStyle.fontFeatures(), charStyle.font().fontFeatures());
 }
 
@@ -466,6 +476,8 @@ void PropertyWidget_FontFeatures::connectSignals()
 	connect(OrdinalCheck, SIGNAL(clicked()), this, SLOT(handleFontFeatures()), Qt::UniqueConnection);
 
 	connect(SlashedZeroCheck, SIGNAL(clicked()), this, SLOT(handleFontFeatures()), Qt::UniqueConnection);
+
+	connect(ContextualAlternatesCheck, SIGNAL(clicked()), this, SLOT(handleFontFeatures()), Qt::UniqueConnection);
 
 	connect(StyleSet01, SIGNAL(clicked()), this, SLOT(handleFontFeatures()), Qt::UniqueConnection);
 	connect(StyleSet02, SIGNAL(clicked()), this, SLOT(handleFontFeatures()), Qt::UniqueConnection);
@@ -524,6 +536,8 @@ void PropertyWidget_FontFeatures::disconnectSignals()
 	disconnect(OrdinalCheck, SIGNAL(clicked()), this, SLOT(handleFontFeatures()));
 
 	disconnect(SlashedZeroCheck, SIGNAL(clicked()), this, SLOT(handleFontFeatures()));
+
+	disconnect(ContextualAlternatesCheck, SIGNAL(clicked()), this, SLOT(handleFontFeatures()));
 
 	disconnect(StyleSet01, SIGNAL(clicked()), this, SLOT(handleFontFeatures()));
 	disconnect(StyleSet02, SIGNAL(clicked()), this, SLOT(handleFontFeatures()));
@@ -665,6 +679,8 @@ void PropertyWidget_FontFeatures::enableFeatures(const QStringList& fontFeatures
 
 	groupBox_7->setVisible(newFlags & FontFeatures::StyleSetsMask);
 
+	ContextualAlternatesCheck->setVisible(newFlags & FontFeatures::ContextualAlternates);
+
 	// Hide Headers
 	labelLigatures->setVisible(newFlags & FontFeatures::LigaturesMask);
 	labelLettercase->setVisible(
@@ -786,7 +802,51 @@ quint64 PropertyWidget_FontFeatures::featureFlags() const
 	if (StyleSet20->isVisible())
 		flags |= FontFeatures::StyleSet20;
 
+	if (ContextualAlternatesCheck->isVisible())
+		flags |= FontFeatures::ContextualAlternates;
+
 	return flags;
+}
+
+QList<QCheckBox*> PropertyWidget_FontFeatures::styleSets() const
+{
+	return { StyleSet01, StyleSet02, StyleSet03, StyleSet04, StyleSet05,
+	         StyleSet06, StyleSet07, StyleSet08, StyleSet09, StyleSet10,
+	         StyleSet11, StyleSet12, StyleSet13, StyleSet14, StyleSet15,
+	         StyleSet16, StyleSet17, StyleSet18, StyleSet19, StyleSet20 };
+}
+
+void PropertyWidget_FontFeatures::nameStyleSets(const ScFace& face)
+{
+	if (m_namedFont == face.scName())
+		return;
+	m_namedFont = face.scName();
+
+	const QStringList fontFeatures = face.fontFeatures();
+	const QList<QCheckBox*> sets = styleSets();
+	QStringList names;
+	for (int i = 0; i < sets.count(); ++i)
+	{
+		const QString tag = QString("ss%1").arg(i + 1, 2, 10, QChar('0'));
+		names << (fontFeatures.contains(tag) ? FontFeatures::fontFeatureName(face, tag) : QString());
+	}
+	const bool hasNames = !names.join(QString()).isEmpty();
+
+	for (int i = 0; i < sets.count(); ++i)
+	{
+		QCheckBox* box = sets.at(i);
+		const QString number = QString::number(i + 1);
+		const QString text = names.at(i).isEmpty() ? number : number + ": " + names.at(i);
+		box->setText(box->fontMetrics().elidedText(text, Qt::ElideRight, 200).replace('&', "&&"));
+		box->setToolTip(names.at(i));
+
+		// one set a line when there are names to read
+		gridLayout->removeWidget(box);
+		if (hasNames)
+			gridLayout->addWidget(box, i, 0, 1, 5);
+		else
+			gridLayout->addWidget(box, i % 4, i / 4);
+	}
 }
 
 void PropertyWidget_FontFeatures::configureWidgets()

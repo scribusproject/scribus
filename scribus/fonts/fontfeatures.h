@@ -10,6 +10,8 @@ for which a new license (GPL+exception) is in place.
 #include <qglobal.h>
 #include <QStringList>
 
+class ScFace;
+
 // Cannot use an enum here (yet) as C++98 doesn't guarantee an enum
 // can reach 64bit in size
 class FontFeatures
@@ -56,6 +58,7 @@ public:
 	static quint64 StyleSet18;
 	static quint64 StyleSet19;
 	static quint64 StyleSet20;
+	static quint64 ContextualAlternates;
 
 	static quint64 LigaturesMask;
 	static quint64 CapsMask;
@@ -70,6 +73,16 @@ public:
 	static quint64 fontFlagsFromList(const QStringList& features);
 	static quint64 textFlagsFromList(const QStringList& features);
 	static QStringList textFeaturesFromFlags(quint64 flags);
+
+	/// Tag of a text feature: "ss01" for "+ss01", "aalt" for "aalt=2"
+	static QString featureTag(const QString& textFeature);
+	/// Text features which have no flag, such as "+cv01" or "aalt=2"
+	static QStringList otherTextFeatures(const QStringList& features);
+	/// Adds to features those of others whose tag is not already there
+	static QStringList mergeTextFeatures(const QStringList& features, const QStringList& others);
+
+	/// Name the font gives to a stylistic set, empty if it has none
+	static QString fontFeatureName(const ScFace& face, const QString& tag);
 };
 
 #endif

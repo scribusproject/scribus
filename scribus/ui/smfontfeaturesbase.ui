@@ -39,6 +39,19 @@
      </property>
     </spacer>
    </item>
+   <item row="3" column="0" colspan="2">
+    <widget class="QCheckBox" name="ContextualAlternatesCheck">
+     <property name="toolTip">
+      <string>Contextual Alternates (calt)</string>
+     </property>
+     <property name="text">
+      <string>Contextual alternates</string>
+     </property>
+     <property name="checked">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
    <item row="4" column="0" colspan="2">
     <layout class="QHBoxLayout" name="horizontalLayout_6" stretch="0,0,1">
      <property name="spacing">

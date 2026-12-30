@@ -12,6 +12,8 @@ for which a new license (GPL+exception) is in place.
 #include "propertywidgetbase.h"
 #include "fonts/scface.h"
 
+class QCheckBox;
+
 class CharStyle;
 class ParagraphStyle;
 class ScribusDoc;
@@ -26,6 +28,7 @@ public:
 	PropertyWidget_FontFeatures(QWidget *parent);
 	~PropertyWidget_FontFeatures() {}
 	void enableFeatures(const QStringList& fontFeatures);
+	void nameStyleSets(const ScFace& face);
 
 protected:
 	void connectSignals();
@@ -39,10 +42,13 @@ protected:
 	bool eventFilter(QObject *obj, QEvent *event) override;
 
 	quint64 featureFlags() const;
+	QList<QCheckBox*> styleSets() const;
 
 	// bool m_blockUpdate {false};
 	PageItem* m_item { nullptr };
 	ScribusMainWindow* m_ScMW { nullptr };
+	QStringList m_otherFeatures;
+	QString m_namedFont;
 
 public slots:
 	void setMainWindow(ScribusMainWindow *mw);

@@ -6,6 +6,14 @@ for which a new license (GPL+exception) is in place.
 */
 #include "fontfeatures.h"
 
+#include <QVector>
+
+#include <harfbuzz/hb.h>
+#include <harfbuzz/hb-ot.h>
+
+#include "scface.h"
+#include "scribuscore.h"
+
 quint64 FontFeatures::NoFeatures               = 0;
 quint64 FontFeatures::CommonLigatures          = 1;
 quint64 FontFeatures::ContextualLigatures      = ((quint64) 1 << 1);
@@ -47,6 +55,7 @@ quint64 FontFeatures::StyleSet17               = ((quint64) 1 << 36);
 quint64 FontFeatures::StyleSet18               = ((quint64) 1 << 37);
 quint64 FontFeatures::StyleSet19               = ((quint64) 1 << 38);
 quint64 FontFeatures::StyleSet20               = ((quint64) 1 << 39);
+quint64 FontFeatures::ContextualAlternates     = ((quint64) 1 << 40);
 
 quint64 FontFeatures::LigaturesMask = FontFeatures::CommonLigatures + FontFeatures::ContextualLigatures +
                                       FontFeatures::DiscretionaryLigatures + FontFeatures::HistoricalLigatures;
@@ -162,6 +171,9 @@ quint64 FontFeatures::fontFlagsFromList(const QStringList& features)
 			flags |= FontFeatures::StyleSet19;
 		else if (feature == "ss20")
 			flags |= FontFeatures::StyleSet20;
+
+		else if (feature == "calt")
+			flags |= FontFeatures::ContextualAlternates;
 	}
 
 	return flags;
@@ -172,6 +184,7 @@ quint64 FontFeatures::textFlagsFromList(const QStringList& features)
 	quint64 flags = 0;
 	flags |= CommonLigatures;
 	flags |= ContextualLigatures;
+	flags |= ContextualAlternates;
 
 	for (int i = 0; i < features.count(); i++)
 	{
@@ -181,6 +194,8 @@ quint64 FontFeatures::textFlagsFromList(const QStringList& features)
 			flags &= ~FontFeatures::CommonLigatures;
 		else if (feature == "-clig")
 			flags &= ~FontFeatures::ContextualLigatures;
+		else if (feature == "-calt")
+			flags &= ~FontFeatures::ContextualAlternates;
 		else if (feature == "+dlig")
 			flags |= FontFeatures::DiscretionaryLigatures;
 		else if (feature == "+hlig")
@@ -278,6 +293,8 @@ QStringList FontFeatures::textFeaturesFromFlags(quint64 flags)
 		features << "-liga";
 	if ((flags & FontFeatures::ContextualLigatures) == 0)
 		features << "-clig";
+	if ((flags & FontFeatures::ContextualAlternates) == 0)
+		features << "-calt";
 	if (flags & FontFeatures::DiscretionaryLigatures)
 		features << "+dlig";
 	if (flags & FontFeatures::HistoricalLigatures)
@@ -363,4 +380,101 @@ QStringList FontFeatures::textFeaturesFromFlags(quint64 flags)
 		features << "+ss20";
 
 	return features;
+}
+
+QString FontFeatures::featureTag(const QString& textFeature)
+{
+	QString tag = textFeature.trimmed();
+	if (tag.startsWith('+') || tag.startsWith('-'))
+		tag.remove(0, 1);
+	return tag.left(4);
+}
+
+QStringList FontFeatures::otherTextFeatures(const QStringList& features)
+{
+	const quint64 defaultFlags = textFlagsFromList(QStringList());
+	QStringList others;
+	for (const QString& feature : features)
+	{
+		if (!feature.isEmpty() && textFlagsFromList(QStringList(feature)) == defaultFlags)
+			others << feature;
+	}
+	return others;
+}
+
+QStringList FontFeatures::mergeTextFeatures(const QStringList& features, const QStringList& others)
+{
+	QStringList tags;
+	for (const QString& feature : features)
+		tags << featureTag(feature);
+
+	QStringList merged(features);
+	for (const QString& other : others)
+	{
+		if (!tags.contains(featureTag(other)))
+			merged << other;
+	}
+	return merged;
+}
+
+static QString nameFromFont(hb_face_t* hbFace, hb_ot_name_id_t nameId)
+{
+	const QByteArray guiLanguage = ScCore->getGuiLanguage().toLatin1();
+	hb_language_t language = hb_language_from_string(guiLanguage.constData(), guiLanguage.length());
+
+	unsigned int length = hb_ot_name_get_utf16(hbFace, nameId, language, nullptr, nullptr);
+	if (length == 0)
+	{
+		language = hb_language_from_string("en", -1);
+		length = hb_ot_name_get_utf16(hbFace, nameId, language, nullptr, nullptr);
+	}
+	if (length == 0)
+	{
+		unsigned int count = 0;
+		const hb_ot_name_entry_t* entries = hb_ot_name_list_names(hbFace, &count);
+		for (unsigned int i = 0; i < count && length == 0; ++i)
+		{
+			if (entries[i].name_id != nameId)
+				continue;
+			language = entries[i].language;
+			length = hb_ot_name_get_utf16(hbFace, nameId, language, nullptr, nullptr);
+		}
+	}
+	if (length == 0)
+		return QString();
+
+	// room for the null HarfBuzz adds at the end
+	QVector<uint16_t> buffer(length + 1);
+	unsigned int size = buffer.size();
+	hb_ot_name_get_utf16(hbFace, nameId, language, &size, buffer.data());
+	return QString::fromUtf16(reinterpret_cast<const char16_t*>(buffer.constData()), size).simplified();
+}
+
+QString FontFeatures::fontFeatureName(const ScFace& face, const QString& tag)
+{
+	hb_font_t* hbFont = reinterpret_cast<hb_font_t*>(face.hbFont());
+	if (!hbFont)
+		return QString();
+	hb_face_t* hbFace = hb_font_get_face(hbFont);
+	const hb_tag_t hbTag = hb_tag_from_string(tag.toLatin1().constData(), tag.length());
+
+	unsigned int count = hb_ot_layout_table_get_feature_tags(hbFace, HB_OT_TAG_GSUB, 0, nullptr, nullptr);
+	QVector<hb_tag_t> tags(count);
+	hb_ot_layout_table_get_feature_tags(hbFace, HB_OT_TAG_GSUB, 0, &count, tags.data());
+
+	// a font lists the feature once per script, not always with a name each time
+	for (unsigned int i = 0; i < count; ++i)
+	{
+		if (tags.at(i) != hbTag)
+			continue;
+		hb_ot_name_id_t labelId = HB_OT_NAME_ID_INVALID;
+		if (!hb_ot_layout_feature_get_name_ids(hbFace, HB_OT_TAG_GSUB, i, &labelId, nullptr, nullptr, nullptr, nullptr))
+			continue;
+		if (labelId == HB_OT_NAME_ID_INVALID)
+			continue;
+		const QString name = nameFromFont(hbFace, labelId);
+		if (!name.isEmpty())
+			return name;
+	}
+	return QString();
 }
